@@ -1,0 +1,63 @@
+23.06.2020
+- rezolvat bug preluare serie PV din miscari in comenzi
+- rezolvat bug afisare stoc la schimbare articol in miscari
+- rezolvat bug preluare preturi la schimbare articol din miscari in comenzi
+- rezolvat bug la schimbare articolid cu serie in miscari, revalidare seria noului articolid
+****** executat
+
+
+- nu se poate inchide sau factura o comanda care nu are in spate o miscare INCHISA
+- nu se inchide automat o comanda odata cu generarea (exportul) facturii. Inchiderea se face manual!
+- revizuire necesar aprovizionare
+- stergere automata a unui articol nou creat daca acesta este repus corect cu un articol din lista
+- adaugare export Excel + print la miscari gestiuni
+- s-a adaugat la intrari campul "Receptie" care reprezinta data efectiva a procesarii intrarii marfii in gestiunea OnService. Acesta se completeaza automat la introducerea primei cantitati in detalii intrare.
+- in fisa service si reclamatii client si este adaugata afisarea si cautarea dupa nr comanda (generata automat din reclamatii client)
+- rezolvare bug resetare filtre (cautare) in tabele, dupa stergerea campului si schimbarea criteriilor de filtrare
+- a fost scos modulul Gestiune->Stocuri si a fost inlocuit cu Gestiune->Articole care afiseaza mai detaliat informatiile referitoare la componenta stocului (inventar, intrari, iesiri, rezervari, etc.)
+
+
+/*18.07.2020 */
+Fisa service:
+- optimizare incarcare si cautare fise service
+- s-a introdus optiunea filtrarii fiselor dupa statusul acestora (in curs, reparat, finalizat, cu piesa la schimb predata, etc). Dupa selectarea optiunilor dorite, se apasa butonul verde cu simbolul lupei pentru filtrare.
+- statusul "reparat" este reprezentat acum printr-un icon "check" de culoare rosie, piesa a fost reparata dar inca nu a fost expediata clientului
+- statusul "finalizat" este reprezentat ca si pana acum cu un icon "check" de culoare verde, piesa reparata a fost expediata clientului (si nu mai apare in lista)
+- statusul "din reclamatii client" este reprezentat printr-un icon cu o silueta umana
+- am adus in fisa service toate comenzile corespondente care au fost generate din sectiunea "reclamatii client" impreuna cu toate AWB corespondente 
+- a fost adaugata optiunea de generare AWB pentru piesele de service trimise la schimb clientilor. Optiunea apare in meniul de actiuni (adauga, sterge, etc.) de deasupra tabelului cu "piese la schimb" si are ca icon un camion
+
+Reclamatii/claim:
+- s-a introdus campul "Data" completat automat la generarea claim-ului
+- selectia randului pentru editare (click pe rand) este acum o actiune diferita fata de selectia randului pentru export (click pe bifa). 
+
+Comenzi/vanzari:
+- s-a reintrodus inchidere automata a comenzii la export factura. Exportul si implicit inchiderea comenzii nu se pot face decat cu miscarea aferenta inchisa (verificare automata).
+- la generare AWB pentru o comanda venita din Reclamatii client se updateaza si Fisa de service aferenta cu nr AWB si "data preluare client"
+- se recalculeaza rezervarile si iesirile pe serii in momentul inchiderii miscarii, nu al comenzii. Aceasta genera inadvertente datorita decalarii in timp intre inchiderea unei miscari (iesire din stoc) si a inchiderii unei comenzi.
+
+Miscari:
+- s-a introdus coloana "Partener" in tabelul Miscari gestiuni
+- optimizare tabel pentru afisarea mai clara a informatiilor, s-a introdus footer tabel cu totaluri cantitati iesite-intrate
+
+Generale:
+- a fost introdusa data si utilizatorul care genereaza AWB, indiferent pentru care din sectiunile aplicatiei.
+
+Articole:
+- a fost introdus footer cu totalul cantitatilor in tabelul de rezervari
+/* finalizat */
+
+/*   */
+
+Fisa service:
+- s-au inchis fisele de service cu status "in lucru" trimise totusi clientilor
+- s-au inchis fisele de service cu status "in lucru" si "piesa de service primita"
+
+Generale:
+- rezolvat inchidere ferestre modale (peste continut / pop-up) la click in exteriorul acestora
+- a fost introdusa Fisa de magazie
+- nu se mai poate "deschide" o miscare finalizata decat de catre userii cu drepturi de administrator!
+
+*/ Adriana */
+- 
+

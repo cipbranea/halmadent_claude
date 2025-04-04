@@ -1,0 +1,83 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	$doc_type = $param['type'];
+	$serviceid = $param['data']['serviceid'];
+	//echo $serviceid;
+?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+		.row{width:100%; font-weight:normal;font-size:14px; display:inline-block;height:30px;}
+		.cell{padding:5px 0; float:left; width:130px;}
+		.cell p {font-weight:bold; text-transform:uppercase;margin:5px 0 !important;}
+		.border_b {border-style:solid;border-color:#000;border-width: 0 0 1px 0;float:left; height:20px;}
+	</style>
+	<title><?php echo APP_NAME; ?> - Fisa service </title>
+</head>
+
+	
+
+<body class="portrait" id="main">
+
+	<table border="0" width="100%">
+	   	<tr>
+	   		<td><?php echo $this->printAntet(); ?></td>
+	   	</tr>
+	  
+	  <tbody id="content">
+	    <tr>
+	      <td width="100%" style="font-size:16px;">
+	      	<div id="download_content" >
+	      	
+	      	<div class='row' style='width:100%;text-align:center;font-size:20px;margin-top:50px;'><b>PROCES VERBAL RIDICARE PRODUS</b></div>
+						
+			<div class='row' style='margin-top:50px;'><div class="cell"><b>Data:</b></div><div class="border_b" style="width:200px;"></div></div>
+			<div class='row'><div class="cell"><b>Nume client:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="cell"><b>Adresa:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="cell"><b>Telefon:</b></div><div class="border_b" style="width:200px;"></div></div>
+			<div class='row'><div class="cell"><b>Preluat de:</b></div><div class="border_b" style="width:500px;"></div></div>
+
+			<div class='row' style='margin-top:50px;'><div class="cell"><b>Echipament:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="cell"><b>Serie:</b></div><div class="border_b" style="width:200px;"></div></div>
+			<div class='row'><div class="cell"><b>Accesorii:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="cell"><b>Descriere defect:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="border_b" style="width:630px"></div></div>
+			<div class='row'><div class='cell'><b>Achizitionat de la:</b></div><div class="border_b" style="width:500px;"></div></div>
+
+			<div class='row' style='margin-top:50px;'><div class='cell'><b>Rezultat service:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class="border_b" style="width:630px"></div></div>
+			<div class='row'><div class='cell'><b>Iesit din service:</b></div><div class="border_b" style="width:200px;"></div></div>
+			<div class='row'><div class='cell'><b>Operator service:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'>
+				<div class='cell' style="margins-left:20px;"><font size="4">&#9723;</font><b>reparat</b></div>
+				<div class='cell' style="margin-right:10px; width:auto;text-align:center;"><font size="4">&#9723;</font><b>inlocuit cu</b></div><div class="border_b" style="width:200px;"></div>
+				<div class='cell' style="margins-left:20px; text-align:center;"><font size="4">&#9723;</font><b>neoperat</b></div>
+				<div class='cell' style="margins-left:20px; text-align:center;"><font size="4">&#9723;</font><b>verificat</b></div>
+			</div>
+			<div class='row' style='margin-top:50px;'><div class='cell'><b>Preluare client:</b></div><div class="border_b" style="width:500px;"></div></div>
+			<div class='row'><div class='cell'><b></b></div><div style="text-align:center; width:500px;">(nume, data, semnatura)</div></div>
+			
+			<div class='row' style='margin-top:20px;'>
+			<div class='cell' style='width:50%'><p></p></div>
+			</div>		
+	      	
+	         	
+	        </div>
+	      </td>
+	   </tr>
+	 </tbody> 
+	  
+	  <tfoot>
+	   <tr>
+	    <td width="100%">
+	     </td>
+	  </tfoot>
+	</table>
+		
+</body>
+</html>

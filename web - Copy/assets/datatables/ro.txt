@@ -1,0 +1,17 @@
+{
+    "sProcessing":   "Proceseaza...",
+    "sLengthMenu":   "Afiseaza _MENU_ inregistrari pe pagina",
+    "sZeroRecords":  "Nu am gasit inregistrari",
+    "sInfo":         "_START_ la _END_ din _TOTAL_ inregistrari",
+    "sInfoEmpty":    "0 la 0 din 0 inregistrari",
+    "sInfoFiltered": "(filtrate dintr-un total de _MAX_ inregistrari)",
+    "sInfoPostFix":  "",
+    "sSearch":       "",
+    "sUrl":          "",
+    "oPaginate": {
+        "sFirst":    "Prima",
+        "sPrevious": "Precedenta",
+        "sNext":     "Urmatoarea",
+        "sLast":     "Ultima"
+    }
+}

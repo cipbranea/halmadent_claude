@@ -1,0 +1,230 @@
+<h3 class="page-title">Furnizor: <span id="client_name"></span>
+    <small id="client_name"></small>
+</h3>
+
+<?php //echo $this->updateLatLong(); ?>
+
+<div class="row">			
+	<input type="text" name="clientid" id="clientid" style="display:none;"/>
+	<div class="col-md-3">
+	<div class="tools"> </div>
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridFurnizori">
+			<thead>
+				<tr>
+					<th class="all">Id</th>
+					<th class="all">Nume client</th>
+					<th>CIF</th>
+					<th >Adresa</th>
+					<th>Localitate</th>
+					<th>Reprezentant</th>
+					<th>Telefon</th>
+				</tr>
+			</thead>
+		</table>					
+	</div>
+
+						
+	<div class="col-md-9">
+
+		<form role="form" method="post" action="" id="FurnizoriForm" name="FurnizoriForm" class="form form-group-sm" autocomplete="off">
+
+    	<div class="form-body">
+    	<div class="row">
+    	
+    		<input type="text" name="furnizorid" id="furnizorid" style="display:none;"/>    		
+    	
+    		<div class="col-md-4">
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="clientid" class="control-label">Cod furnizor</label>
+    					<input type="text"  name="clientid" id="clientid" class="form-control text-right" readonly/>
+    				</div>	
+    		
+    				<div class="form-group col-md-6">
+    					<label for="extID" class="control-label">Cod extern</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="extID" id="extID" class="form-control text-right" readonly/>
+    				</div>	
+    			</div>
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="cif" class="control-label">CIF</label>
+    					<div class="input-group input-group-sm">					
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<input type="text" name="cif" id="cif" class="form-control" />
+    		                <span class="input-group-btn">
+    		                	<button id="getClientApi" class="btn btn-success" type="button" style="width:40px;">
+    		                 		<i class="fa fa-arrow-down fa-fw"></i>
+    		                 		<i class="fa fa-refresh fa-spin hidden"></i>
+    		                 	</button>
+    		                </span>
+    					</div>
+    				</div>
+    				<div class="form-group col-md-6">
+    					<label for="regcom" class="control-label">Reg. Com.</label>
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<input type="text" name="regcom" id="regcom" class="form-control" />
+    				</div>
+    			</div>
+    			
+    			<div class="form-group">
+    				<label for="nume" class="control-label">Denumire</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="nume" id="nume" class="form-control" />
+    			</div>
+    			
+    			<div class="form-group">
+    				<label for="short_name" class="control-label">Denumire scurta</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="short_name" id="short_name" class="form-control" />
+    			</div>
+    			
+    			<div class="form-group">
+    				<label for="short_name" class="control-label">Tip furnizor</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<select name="tip" id="tip" class="form-control">
+							<option value="">-selectati-</option>
+							<option value="0">furnizor marfa</option>
+							<option value="1">tehnician extern</option>
+						</select>
+    			</div>
+    			
+    			<div class="form-group">
+    				<label for="observatii" class="control-label">Observatii</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<input type="text"  name="observatii" id="observatii" class="form-control"/>
+    			</div>
+    			 
+    		</div>
+    	
+    		<div class="col-md-4">
+    			
+    			<div class="form-group">
+    				<label for="adresa1" class="control-label">Strada, nr.</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<input type="text"  name="adresa1" id="adresa1" class="form-control"/>
+    			</div>	
+    			
+    			<div class="form-group">
+    				<label for="adresa2" class="control-label">Bl., Sc., Ap.</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<input type="text"  name="adresa2" id="adresa2" class="form-control"/>
+    			</div>	
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="localitate" class="control-label">Localitatea</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="localitate" id="localitate" class="form-control"/>
+    				</div>	
+    				
+    				<div class="form-group col-md-6">
+    					<label for="judet" class="control-label">Judet</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<?php 
+    						//$judet = (count($adr)>0) ? $adr->judet : '';
+    						$this->DrawSelectJudet('judet', 'judet', 'form-control'); 
+    					?>
+    				</div>
+    			</div>
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="codpost" class="control-label">Cod postal</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="codpost" id="codpost" class="form-control"/>
+    				</div>	
+    				
+    				<div class="form-group col-md-6">
+    					<label for="telefon" class="control-label">Telefon</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="telefon" id="telefon" class="form-control"/>
+    				</div>
+    			</div>
+    			
+    			<div class="form-group">
+    				<label for="contacte" class="control-label">Persoane contact/telefon</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<textarea name="contacte" id="contacte" class="form-control" placeholder="Nume / pozitie / telefon"></textarea>
+    			</div>
+    			
+    		</div>	 
+    				
+    		<div class="col-md-4">
+    			
+    			<div class="row">							
+    				<div class="form-group col-md-6">
+    					<label for="telefonM" class="control-label">Telefon mobil</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="telefonM" id="telefonM" class="form-control"/>
+    				</div>
+    				<div class="form-group col-md-6">
+    					<label for="telefonF" class="control-label">Telefon fix</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="telefonF" id="telefonF" class="form-control"/>
+    				</div>	
+    			</div>	
+    			
+    			<div class="form-group">
+    				<label for="email" class="control-label">Email</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<input type="text"  name="email" id="email" class="form-control"/>
+    			</div>	
+    			
+    			<div class="form-group">
+    				<label for="cont" class="control-label">Cont bancar</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="cont" id="contul" class="form-control"/>
+    			</div>	
+    			
+    			<div class="form-group">
+    				<label for="banca" class="control-label">Banca</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="banca" id="banca" class="form-control"/>
+    			</div>		
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="reprezentant" class="control-label">Reprezentant</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="reprezentant" id="reprezentant" class="form-control"/>
+    				</div>	
+    		
+    				<div class="form-group col-md-6">
+    					<label for="reprezentant_id" class="control-label">Carte identitate</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text"  name="reprezentant_id" id="reprezentant_id" class="form-control"/>
+    				</div>	
+    			</div>
+    			
+    			
+    		</div>
+    		
+    	</div>			
+    	</div>
+    	
+    	<div id="msgFurnizoriForm" class="alert display-hide">
+    		<button class="close" data-close="alert"></button>
+    		<span class="message"></span>
+    	</div>
+		
+    	<div class="form-actions">
+    		<div class="btn-set pull-right">
+    			<button id="FurnizoriForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+    			<button id="FurnizoriForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+    			<button id="FurnizoriForm_delete" type="button" class="btn red btn-sm" disabled="disabled">Sterge</button>							
+    		</div>		
+    	</div>	
+	</form>
+
+				
+				
+				
+			</div>
+		</div>
+	</div>
+	
+</div>
+					

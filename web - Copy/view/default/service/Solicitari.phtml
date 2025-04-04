@@ -1,0 +1,284 @@
+<h3 class="page-title">
+	Solicitari: <span id="client_name"></span> <small id="client_name"></small>
+</h3>
+
+<div class="row">
+	<div class="hidden">
+		
+		<div id="selector" class="form-group-sm datatable_toolbar col-md-6" style="padding:0px;">
+			<div class="row">
+    			<div class="form-group col-md-4">
+    				<select class="form-control" name="search_status" id="search_status">
+    					<option value="">toate fazele</option>
+    					<option value="0">in lucru</option>
+    					<option value="1">programat</option>
+    				</select>
+				</div>
+    			<div class="form-group col-md-4">
+    				<select class="form-control selectpicker" name="search_angajat" id="search_angajat" data-max-options="1">
+    					<?php
+    					$an = json_decode($this->getRep('user','Users'));
+    					echo '<option id="tehnician_0" value="0">-toti angajatii-</option>';
+    					foreach ($an as $usr){
+    						$selected = ($this->getRep('user','UserID') == $usr->angajatid) ? "selected" : ""; 
+    						echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'" '.$selected.'>'.$usr->nume.'</option>';
+    					}
+    					?>
+    				</select>
+    			</div>
+			</div>	
+		</div>		
+	</div>
+	
+	<div class="col-md-12">
+	<label for="finalizate">doar nefinalizate</label><input type="checkbox" id="finalizate" name="finalizate" checked="checked">
+	</div>
+	<div class="col-md-12">
+		<div class="table-container">
+			<table id="gridSolicitari" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column">
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Status</th>
+						<th>Data</th>
+						<th>Urgent</th>
+						<th>Client</th>
+						<th>Localitate</th>
+						<th>Adresa</th>
+						<th>Deranjament</th>
+						<th>Solicitant</th>
+						<th>Telefon</th>						
+						<th>Solutie</th>
+						<th>Observatii</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+	</div>
+</div>
+
+<div class="row">	
+	<div class="col-md-12">			
+	</div>
+</div>
+
+ 
+<div class="modal fade draggable-modal bs-modal-lg" id="editSolicitare" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza solicitare</h4>
+        	</div>
+            <div class="modal-body"> 
+             
+            <form role="form" method="post" action="<?php echo $this->request;?>saveSolicitare" id="SolicitareForm" class="form form-group-sm" name="SolicitareForm" autocomplete="off">
+	
+
+				<div class="row">
+				 	<!-- 
+					<input type="text" name="cli_clientid" id="cli_clientid" style="display:nones;"/>
+					<input type="text" name="cli_adresaid" id="cli_adresaid" style="display:nones;"/>
+					<input type="text" name="solicitareid" id="solicitareid" class="hiddens" />
+					 -->
+	
+					<input type="text" name="clientid" id="clientid" class="full-width hidden" />		
+					<input type="text" name="adresaid1" id="adresaid1" class="full-width hidden" />			
+					<input type="text" name="solicitareid" id="solicitareid" class="full-width hidden" />
+					<input type="text" name="lucrareid" id="lucrareid" class="full-width hidden" />
+					
+					<div class="col-md-6">					
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="solData" class="control-label">Data/ora sesizare</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<input type="text" class="form-control date-picker" name="solData" id="solData" />
+							</div>	
+							
+							<div class="form-group col-md-4">
+								<label for="urgenta" class="control-label">Grad urgenta</label>
+								<div class="input-group input-group-sm">
+									<div id="star"></div>
+									<input type="text" name="urgenta" id="urgenta"/>
+								</div>
+							</div>
+							
+							
+						</div>
+						
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label class="control-label">Preluat de</label>
+								<div class="input-group-sm">
+									<select class="form-control selectpicker" name="angajatIn" id="angajatIn" multiple data-max-options="1">
+										<?php
+										$an = json_decode($this->getRep('user','Users'));
+										foreach ($an as $usr){
+											$selected = ($this->getRep('user','UserID') == $usr->angajatid) ? "selected" : ""; 
+											echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'" '.$selected.'>'.$usr->nume.'</option>';
+										}
+										?>
+									</select>
+								</div>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="numeclient" class="control-label">Client</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+								<div class="input-group input-group-sm">								
+									<div class="input-icon right">
+										<i class="fa fa-search"></i>
+										<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+									</div>
+								<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+								<span class="input-group-btn">
+									<button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+										<i class="fa fa-plus"></i>
+									</button>
+								</span>
+								<?php }
+								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+								<span class="input-group-btn">
+									<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+										<i class="fa fa-pencil"></i>
+									</button>
+								</span>
+								<?php }?>
+								</div>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="adresaid" class="control-label">Adresa client</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<div class="input-group input-group-sm">
+									<select name="adresaid" id="adresaid" class="form-control"></select> 
+									<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+										<span class="input-group-btn">
+										<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+											<i class="fa fa-plus"></i>
+										</button>
+										</span>
+									<?php 
+											}
+										   if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+										<span class="input-group-btn">
+											<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+												<i class="fa fa-pencil"></i>
+											</button>
+										</span>
+									<?php }?>
+	    						</div>
+							</div>	
+						</div>				
+										
+					</div>
+						
+					<div class="col-md-6">									
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="solicitant" class="control-label">Nume solicitant</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<input type="text" id="solicitant" name="solicitant" class="form-control" placeholder="">								
+							</div>
+							<div class="form-group col-md-6">
+								<label for="tel_solicitant" class="control-label">Telefon solicitant</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<input type="text" id="tel_solicitant" name="tel_solicitant" class="form-control" placeholder="">
+							</div>
+						</div>					
+						
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="deranjament" class="control-label">Avarie/defect/deranjament reclamat</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<textarea name="deranjament" id="deranjament" class="form-control"></textarea>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="observatii" class="control-label">Observatii</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<textarea name="observatii" id="observatii" class="form-control"></textarea>
+							</div>
+						</div>					
+					</div>
+								
+				</div>
+
+				<div class="row margin-top-20">
+					<div class="form-group col-md-12">			
+														
+						<div class="row">
+							<div class="form-group col-md-3">
+								<label for="status" class="control-label">Status</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<select id="status" name="status" class="form-control">
+									<option value="0">in lucru</option>
+									<option value="1">programat</option>	
+									<option value="2">finalizat</option>										
+								</select>							
+							</div>
+							<div class="form-group col-md-3">
+								<label class="control-label">Directionat catre</label>
+								<div class="input-group input-group-sm">
+									<select class="form-control selectpicker" name="angajatOut[]" id="angajatOut" multiple>
+										<?php
+										$an = json_decode($this->getRep('user','Users'));
+										foreach ($an as $usr){
+											$selected = ($this->getRep('user','UserID') == $usr->angajatid) ? "selected" : ""; 
+											echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+										}
+										?>
+									</select>
+    								<span class="input-group-btn">
+    									<button class="btn green" type="button" data-title="Trimite SMS" id="sendSMS">
+    										SMS
+    									</button>
+    								</span>
+								</div>
+							</div>							
+						</div>					
+						
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="constatare" class="control-label">Constatare</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<textarea name="constatare" id="constatare" class="form-control"></textarea>
+							</div>
+							<div class="form-group col-md-6">
+								<label for="remediere" class="control-label">Remediere</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<textarea name="remediere" id="remediere" class="form-control"></textarea>								
+							</div>
+						</div>
+					</div>
+				</div>
+			
+			<div class="form-actions">						
+				<div id="msgSolicitareForm" class="alert display-hide">
+					<button class="close" data-close="alert"></button>
+					<span class="message"></span>
+				</div>
+				
+				<div class="btn-set pull-right">
+					<!-- 
+					<button id="SolicitareForm_add" type="button" class="btn blue btn-sm">Adauga</button> 
+					<button id="SolicitareForm_delete" type="button" class="btn red btn-sm" disabled="disabled">Sterge</button>	
+					-->
+					<button id="SolicitareForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
+					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+				</div>		
+			</div>			
+								
+		</form>	 
+            
+            </div>
+         </div>
+	</div>
+</div>
+	

@@ -1,0 +1,20 @@
+// baza de date halmadent_test (inventar curent) si baza de date halmadent_process (contine inchiderea cu stocuri vechi corecte)
+
+1. bag in stocuri test soldurile corecte din process
+
+UPDATE halmadent_process.stoc hpstoc LEFT JOIN halmadent_test.stoc htstoc ON hpstoc.articolid = htstoc.articolid AND hpstoc.depozit = htstoc.depozit
+SET htstoc.stoc_scriptic = hpstoc.stoc_scriptic;
+
+insert into halmadent_process.inventar SELECT * FROM halmadent_test.inventar
+
+
+
+
+// transfer art_sn din test
+INSERT INTO halmadent.art_sn SELECT * FROM halmadent_test.art_sn ht WHERE ht.art_sn_id > 4550;
+// pun in halmadent cantitatile gasite la inventar, isActive, observatii
+UPDATE halmadent.art_sn h LEFT JOIN halmadent_test.art_sn ht ON h.art_sn_id = ht.art_sn_id
+SET h.inv_id = ht.inv_id, h.art_sn_serie = ht.art_sn_serie, h.art_sn_cant = ht.art_sn_cant, h.art_sn_iesit = ht.art_sn_iesit, 
+h.art_sn_explicatii = ht.art_sn_explicatii, h.isActive = ht.isActive;
+// inserez inventarul pentru a calcula diferentele (trigger insert inventar)
+INSERT INTO halmadent.inventar SELECT * FROM halmadent_test.inventar;

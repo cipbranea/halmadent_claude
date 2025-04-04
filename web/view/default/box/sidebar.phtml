@@ -1,0 +1,286 @@
+		<!-- BEGIN SIDEBAR -->
+            <div class="page-sidebar-wrapper">
+                <!-- BEGIN SIDEBAR -->
+                <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                <!-- DOC: Change data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                <div class="page-sidebar navbar-collapse collapse">
+                    <!-- BEGIN SIDEBAR MENU -->
+                    <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
+                    <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
+                    <!-- DOC: Apply "page-sidebar-menu-closed" class right after "page-sidebar-menu" to collapse("page-sidebar-closed" class must be applied to the body element) the sidebar sub menu mode -->
+                    <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                    <!-- DOC: Set data-keep-expand="true" to keep the submenues expanded -->
+                    <!-- DOC: Set data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                    <ul class="page-sidebar-menu  page-header-fixed " data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200" style="padding-top: 20px">
+                        <!-- DOC: To remove the sidebar toggler from the sidebar you just need to completely remove the below "sidebar-toggler-wrapper" LI element -->
+                        <li class="sidebar-toggler-wrapper hide">
+                            <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+                            <div class="sidebar-toggler"> </div>
+                            <!-- END SIDEBAR TOGGLER BUTTON -->
+                        </li>
+                        <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
+                        <li class="sidebar-search-wrapper">
+                            <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                            <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                            <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                            <!-- 
+                            <form class="sidebar-search  " action="page_general_search_3.html" method="POST">
+                                <a href="javascript:;" class="remove">
+                                    <i class="icon-close"></i>
+                                </a>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Search...">
+                                    <input type="text" id="mainpacientname" name="mainpacientname" class="form-control" value="<?php echo $pacient?>" />
+                                    <span class="input-group-btn">
+                                        <a href="javascript:;" class="btn submit">
+                                            <i class="icon-magnifier"></i>
+                                        </a>
+                                    </span>
+                                </div>
+                            </form>
+                             -->
+                            <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?php echo openPage('dashboard');?>" data-transition="slide" class="nav-link nav-toggle">
+                                <i class="icon-home"></i>
+                                <span class="title">Home</span>
+                            </a>                            
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?php echo openPage('client');?>" data-transition="slide" class="nav-link nav-toggle">
+                                <i class="fa fa-folder-open-o icon-userss"></i>
+                                <span class="title">Clienti</span>
+                            </a>                            
+                        </li>
+                        <li class="nav-item contract">
+                            <a href="<?php echo openPage('contract',0);?>" data-transition="slide" class="nav-link nav-toggle">
+                                <i class="fa fa-user icon-notebook"></i>
+                                <span class="title">Contracte</span>
+                            </a>
+                        </li>
+                        <li class="nav-item vanzari">
+                        	<a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="icon-basket"></i>
+                                <span class="title">Vanzari</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+		                        <li class="nav-item contact">
+		                            <a href="<?php echo openPage('vanzari',0);?>" class="nav-link nav-toggle">
+		                                <i class="icon-call-in"></i>
+		                                <span class="title">Contact clienti</span>
+		                            </a>
+		                        </li>
+		                        <!-- 
+		                        <li class="nav-item oferte">
+		                            <a href="<?php echo openPage('vanzari',1);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Oferte</span>
+		                            </a>
+		                        </li>	
+		                         -->
+		                        <li class="nav-item oferte">
+		                            <a href="<?php echo openPage('vanzari',2);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Comenzi</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item reclamatii_client">
+		                            <a href="<?php echo openPage('service',4);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Reclamatii client</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item liste_pret">
+		                            <a href="<?php echo openPage('vanzari',5);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Liste pret</span>
+		                            </a>
+		                        </li>		
+		                        <li class="nav-item sms">
+		                            <a href="<?php echo openPage('vanzari',4);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Facturi</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item sms">
+		                            <a href="<?php echo openPage('vanzari',6);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Jurnal vanzari</span>
+		                            </a>
+		                        </li>		
+								<li class="nav-item sms">
+		                            <a href="<?php echo openPage('vanzari',3);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">SMS</span>
+		                            </a>
+		                        </li>			                        
+		                    </ul>
+		                </li>
+		                <!-- 
+		                <li class="nav-item lucrari">
+                            <a href="<?php echo openPage('lucrare');?>" data-transition="slide" class="nav-link nav-toggle">
+                                <i class="icon-wrench"></i>
+                                <span class="title">Lucrari</span>
+                            </a>
+                        </li>
+                         -->
+                        <li class="nav-item service maps">
+                        	<a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="icon-wrench"></i>
+                                <span class="title">Service</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+		                        <li class="nav-item solicitari">
+		                            <a href="<?php echo openPage('service',0);?>" class="nav-link nav-toggle">
+		                                <i class="icon-call-in"></i>
+		                                <span class="title">Solicitari service</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item fisa_service">
+		                            <a href="<?php echo openPage('service',1);?>" class="nav-link nav-toggle">
+		                                <i class="icon-wrench"></i>
+		                                <span class="title">Fisa service</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item rute_service">
+		                            <a href="<?php echo openPage('maps',0);?>" class="nav-link nav-toggle">
+		                                <i class="icon-pointer"></i>
+		                                <span class="title">Rute service</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item reclamatii">
+		                            <a href="<?php echo openPage('service',2);?>" class="nav-link nav-toggle">
+		                                <i class="icon-wrench"></i>
+		                                <span class="title">Reclamatii</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item biblioteca">
+		                            <a href="<?php echo openPage('service',5);?>" class="nav-link nav-toggle">
+		                                <i class="icon-wrench"></i>
+		                                <span class="title">Mentenanta</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item biblioteca">
+		                            <a href="<?php echo openPage('service',3);?>" class="nav-link nav-toggle">
+		                                <i class="icon-wrench"></i>
+		                                <span class="title">Biblioteca</span>
+		                            </a>
+		                        </li>
+		                    </ul>
+		                </li>
+		                <li class="nav-item schedule">
+                            <a href="<?php echo openPage('schedule',0);?>" data-transition="slide" class="nav-link nav-toggle">
+                                <i class="icon-calendar"></i>
+                                <span class="title">Agenda</span>
+                            </a>
+                        </li>
+                        <li class="nav-item settings">
+                        	<a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="icon-settings"></i>
+                                <span class="title">Setari</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+		                        <li class="nav-item generale">
+		                            <a href="<?php echo openPage('settings',0);?>" class="nav-link nav-toggle">
+		                                <i class="icon-screen-desktop"></i>
+		                                <span class="title">Setari generale</span>
+		                            </a>
+		                        </li>
+		                        <?php if($this->getRep("user", "Acces") < 1){?>
+		                        <li class="nav-item utilizatori">
+		                            <a href="<?php echo openPage('settings',1);?>" class="nav-link nav-toggle">
+		                                <i class="icon-users"></i>
+		                                <span class="title">Setari utilizatori</span>
+		                            </a>
+		                        </li>
+		                        <?php } ?>
+		                        <li class="nav-item editare_documente">
+		                            <a href="<?php echo openPage('settings',5);?>" class="nav-link nav-toggle">
+		                                <i class="icon-printer"></i>
+		                                <span class="title">Editare documente</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item gestiune">
+		                            <a href="<?php echo openPage('settings',6);?>" class="nav-link nav-toggle">
+		                                <i class="icon-printer"></i>
+		                                <span class="title">Gestiune</span>
+		                            </a>
+		                        </li>		 		                       
+		                    </ul>
+		                </li>
+		                <li class="nav-item gestiune">
+                        	<a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="icon-social-dropbox"></i>
+                                <span class="title">Gestiune</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+								<li class="nav-item intrari">
+		                            <a href="<?php echo openPage('gestiune',5);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Intrari</span>
+		                            </a>
+		                        </li>
+		                        <!-- 
+                            	<li class="nav-item stocuri">
+		                            <a href="<?php echo openPage('gestiune',3);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Stocuri</span>
+		                            </a>
+		                        </li>
+		                         -->	 
+		                        <li class="nav-item articole">
+		                            <a href="<?php echo openPage('gestiune',0);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Articole</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item miscari">
+		                            <a href="<?php echo openPage('gestiune',1);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Miscari</span>
+		                            </a>
+		                        </li>		                          
+		                        <li class="nav-item inventar">
+		                            <a href="<?php echo openPage('gestiune',2);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Inventar</span>
+		                            </a>
+		                        </li>	  	 
+		                        <li class="nav-item comenzi_furnizor">
+		                            <a href="<?php echo openPage('gestiune',6);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Comenzi furnizor</span>
+		                            </a>
+		                        </li>
+		                        <li class="nav-item furnizori">
+		                            <a href="<?php echo openPage('gestiune',7);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Furnizori</span>
+		                            </a>
+		                        </li>	
+		                        <?php if($this->getRep("user", "Acces") < 1){?>
+		                        <li class="nav-item saga">
+		                            <a href="<?php echo openPage('gestiune',8);?>" class="nav-link nav-toggle">
+		                                <i class="icon-note"></i>
+		                                <span class="title">Sincronizare SAGA</span>
+		                            </a>
+		                        </li>
+		                        <?php }?>  	                             
+		                    </ul>
+		                </li>                          
+                        
+                    </ul>
+                    <!-- END SIDEBAR MENU -->
+                    <!-- END SIDEBAR MENU -->
+                </div>
+                <!-- END SIDEBAR -->
+            </div>
+            <!-- END SIDEBAR -->
+<script type="javascript">
+
+</script>

@@ -1,0 +1,3 @@
+echo Instalez baza de date....
+c:\xampp\mysql\bin\mysql.exe -u root < c:\xampp\htdocs\onservice\onservice.sql
+echo Instalare finalizata !

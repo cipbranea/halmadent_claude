@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * Auto Generated Record
+ *		-	generated at: 2011-09-06 21:43:27
+ */
+class RecordImage_assign extends ModelActiveRecord{
+
+	const TABLE = 'image_assign';
+	
+	protected $pk = 'img_assign_id';
+	
+	public $img_assign_id;
+	public $parent_type;
+	public $parent_id;
+	public $image_id;
+
+	public static function finder( $fields = '*', $className = __CLASS__ ){
+		return parent::finder($fields, $className);
+	}
+
+	
+	public static function strictFields( $strict ){
+		return parent::strictFields($strict);
+	}
+	
+	
+	/**
+	 * get table name.
+	 */
+	public function getTable(){
+		return self::TABLE;
+	}
+//	we have achit_id as Pk
+	public function getPk(){
+		return "img_assign_id";
+	}	
+}

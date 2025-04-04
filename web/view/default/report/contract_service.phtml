@@ -1,0 +1,373 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+
+	<style>	
+		@page	{size: portrait;}	
+		/*@page rotated { size : landscape }*/
+		
+		@media all {
+	body { 
+	    width: 100%;
+        margin:0;
+        font-family: "Times New Roman";        
+	}
+	.page_content {
+		padding: 0 20mm;
+		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right no-repeat;
+		background-size: 100%;
+	}
+	.f12 {
+		font-size: 1em !important;
+		text-align: justify;
+	}
+	tr.f12 {
+		text-align: left;
+	}
+	thead.report-header {
+		display: table-header-group;
+		page-break-before:avoid;
+	}
+	tfoot.report-footer {
+		display: table-footer-group;
+	}
+	table.report-container {
+		min-height: 200mm;
+	}
+	.header-info {
+		height: 40mm;
+	}
+	.footer-info {
+	   display:table;	
+	   padding-bottom: 10px;  
+	}
+	.footer-info p{
+	   display: block;
+	   vertical-align:bottom;
+	   font-size:10px;
+	   padding-bottom:10px;
+	   font-family:"Arial";
+	   margin:0px;
+	   padding:0px;
+	   line-height:12px;
+	}	
+}
+@media screen {	
+}
+@media print {	
+	@page {
+		size: A4 !important;
+		margin: 0 15mm;
+	}
+	.page_content {
+		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right repeat-y;
+	}
+}
+	</style>
+	<title>Contract service</title>	
+	 
+</head>
+<body class="portrait_" id="main" contenteditable="true">
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	$doc_type = $param['type'];		
+	$comandaid = $param['data']['comandaid'];
+	
+	DboDocumente_save::strictFields(true);
+	$sql = "SELECT * FROM documente_save WHERE doc_tip = '" . $doc_type . "' AND ref_tip = 'comanda' AND ref_id = '" . $comandaid . "'";
+	$fp = DboDocumente_save::finder()->findBySql($sql);
+	
+	if (count($fp) > 0){
+	    echo '<input type="hidden" id="docsave_id" value="'. $fp->docsave_id.'">';
+	    echo html_entity_decode(htmlspecialchars_decode($fp->content));
+	    //echo urldecode($this->getPost('content'));
+	}
+	else {	
+	    echo '<input type="hidden" id="docsave_id">';
+?>	
+<div class="page_content" id="page_content">
+	<table class="report-container">
+       <thead class="report-header">
+         <tr>
+            <th class="report-header-cell">
+               <div class="header-info">
+                	<!-- <h1>header info</h1> -->
+               </div>
+             </th>
+          </tr>
+        </thead>
+        <tfoot class="report-footer">
+          <tr>
+             <td class="report-footer-cell">
+                <div class="footer-info">
+               		<div style="width:50%; display:table-cell;vertical-align:bottom;">
+               		<p>HALMADENT S.R.L.  - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
+					<p>Str. Banatului, Nr. 10, 500209 Brașov , Jud. Brașov</p>
+					<p>Tel.: 0268 414 157  /  0773 322 322  ●  E-mail: office@halmadent.ro</p>
+					<p>www.facebook.com/Halmadent  ●  www.halmadent.ro</p> 
+					<p></p>
+					</div>
+					<div style="width:50%; display:table-cell;vertical-align:bottom;text-align:right;">
+						<img src="<?php echo WEB_PATH . "/logo_footer.png ";?>" width=230px;>
+					</div> 
+               </div>
+              </td>
+          </tr>
+        </tfoot>
+        <tbody class="report-content">
+          <tr>
+             <td class="report-content-cell">
+                <div class="main">
+
+		<table border="0">
+		   	<tr>
+		   		<td><?php //echo $this->printAntet(); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">		         		      
+			<table>
+				<tr><td style="text-align:center;"><span class='f16 normal-height'>
+					<strong>
+    				HD DENTAL REPAIR S.R.L<br>
+                    Reprezentand SC Halmadent SRL sub autorizatia : <br>
+                    	
+                    Ministerul Sanatatii Directia pentru Infrastructura Sanitara, Logistica si Dispozitive Medicale<br>
+                    Aviz de Functionare Nr. 6494/27.06.2019<br><br><br>
+					</strong>
+				</span></td></tr>
+				
+			</table>
+			
+			<?php 
+    			DboComenzi::strictFields(true);
+    			$sql = "SELECT o.*, a.*, c.*, c.nume AS client, DATE_FORMAT(o.data,'%d.%m.%Y') AS data, DATE_FORMAT(o.valabil,'%d.%m.%Y') AS valabil, '' AS stat
+    			FROM comenzi o, adrese a, clienti c
+    			WHERE a.adresaid = o.adresaid AND c.clientid = o.clientid AND o.comandaid = '" . $comandaid . "'";
+    			$fp = DboComenzi::finder()->findBySql($sql);
+    			
+    			//print_r($fp);
+			?>
+			
+			<div id="download_content" contenteditable="true">
+			
+			<div class="f12" style="margin:10px 0;">
+				<strong>CONTRACT DE VERIFICARE PERIODICA APARATURA MEDICALA  Nr….. /……</strong>
+			</div>
+			
+			<div class="f12" style="margin:10px 0;">			
+				Incheiat astăzi <strong><?php echo $fp->valabil; ?></strong>, intre<br><br>
+				
+				<strong>I.PARTILE CONTRACTANTE:</strong>
+				<strong>SC HALMADENT SRL</strong> cu sediul în Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax 0268414157, email: office@halmadent.ro, 
+				număr de înregistrare J8/2101/2004, CUI: RO16749799, 
+				reprezentată de Halmaghi Szabolcs - administrator, în calitate de <strong>prestator</strong>
+				<p>si</p>
+				<strong><?php echo $fp->client;?></strong> cu sediul in <?php echo $fp->localitate;?>, <?php echo $fp->adresa1;?> <?php echo $fp->adresa2;?> 
+				in calitate de <strong>beneficiar</strong>
+			</div>
+			
+			<div class="f12" style="margin:30px 0;" >
+				Au convenit sa incheie prezentul contract cu respectarea urmatoarelor clauze:<br><br>
+
+<strong>II. OBIECTUL CONTRACTULUI</strong><br>
+
+Obiectul prezentului contract in constituie verificarea periodica a echipamentelor enumerate mai jos:<br>
+
+			</div>
+		<?php
+		DboComenzi_det::strictFields(true);		
+		$sql = "SELECT od.* 
+				FROM comenzi_det od				
+				WHERE od.isActive = 1 AND od.comandaid = '" . $comandaid ."' AND pv = 1";
+		$p = DboComenzi_det::finder()->findAllBySQL($sql);
+		$allTreat = count($p);
+
+		echo '<form role="form" method="post" action="" id="" name="contract_form" autocomplete="off">';	
+ 	
+		echo "<table class='f12 with-border' cellspacing='0' style='border: 1px solid #fff'>";
+		echo "<thead>";
+		echo "<tr><td width='30' align='center'>Nr.</td>";
+		echo "<td width='250'>Denumire</td>";
+		echo "<td width='100' align='center'>Serie</td>";
+		echo "<td width='100' align='center'>Nr. buc</td>";
+		echo "<td width='50' align='center'>Frecventa</td>";
+		echo "<td width='100' align='center'>Garantie (luni)</td></tr>";	
+		echo "</thead>";
+			if($allTreat>0){
+			    for($i=0; $i<count($p); $i++){
+			        $j = $i+1;
+			        echo "<tr class='f12'><td align='right'>" . $j . "</td>";
+			        echo "<td>" . $p[$i]->denumire . "</td>";
+			        echo "<td>" . $p[$i]->serie_pv . "</td>";
+			        echo "<td align='center'>" . $p[$i]->cant . "</td>";
+			        echo "<td align='center'><select name='frecventa[" . $p[$i]->comanda_det_id . "]'><option>selectati</option><option>3 luni</option><option>4 luni</option><option>6 luni</option><option>12 luni</option></select></td>";
+			        echo "<td align='center'>" . $p[$i]->garantie . "</td>";
+			        echo "</tr>";			       
+				}						
+			}
+			else {
+				echo "<tr><td colspan='10'>Nu sunt articole executate.<br></td></tr>";	
+			}
+		echo "</table>";
+		echo '<input type = "submit">salveaza date contract </input>';
+		echo '</form>';
+		?>
+		         
+		         <div class="f12" style="margin:20px 0;">
+<strong>III.  DURATA CONTRACTULUI</strong><br><br>
+
+1. Intrarea in vigoare a contractului se va face la data de <strong><?php echo $fp->valabil; ?></strong> stabilita de comun acord intre parti.<br>
+2.  Contractul are o durata de 12 luni.<br>
+3.  Contractul poate inceta in urmatoarele situatii:<br>
+a.	La cererea oricarei parti cu preaviz de 30 zile de la data acordului.<br>
+b.	La expirarea termenului prevazut la punctul 2.<br>
+c.	Datorita nerespectarii obligatiilor uneia dintre parti si in urma repetatelor somatii ale celeilalte.<br>
+d.	Prin hotararea instantei de judecata, in caz de nerezolvare a divergentelor pe cale amiabila.<br><br>
+
+<strong>VI. PRETUL CONTRACTULUI</strong><br><br>
+
+1.	Valoarea contractului este de 80 de ron tva inclus/luna, valoare facturata pe trimestru si include:<br>
+
+Verificare și mentenanță trimestrială:<br>
+
+Unit dentar:<br>
+•	curățarea traseelor aspiratoarelor și conductelor de scurgere<br>
+•	curățarea filtrelor și vaselor separatoare ale aspiratoarelor<br>
+•	ungerea cu vaselină de uz medical a o-ring-urilor cuplelor și micromotoarelor<br>
+•	ungerea componentelor angrenate în mișcare (lagăre, transmisie)<br>
+•	verificarea presiunii aerului la cuplele furtunurilor pieselor de mână<br>
+•	verificarea livrării corecte a apei la piesele de mână<br>
+•	verificarea funcționării corecte a comenzilor: pedală, panou comandă<br>
+•	examinarea traseelor interne ale cablurilor și furtunurilor (necesită demontarea capacelor de protecție)<br>
+•	examinarea integrității capacelor din plastic, pentru depistarea eventualelor fisuri sau spărturi<br>
+•	verificarea funcționalității scaunului pacient<br>
+•	verificarea funcționalității mesei medicale și a lămpii scialitice<br>
+•	verificarea funcționalității aspirației<br>
+•	reglarea componentelor interne<br>
+Compresor:<br>
+•	verificarea și reglarea presiunii aerului<br>
+•	golirea lichidului din butelie (purjare)<br>
+•	verificarea încărcării<br>
+Autoclav :<br>
+•	verificarea încadrării în parametri normali a ciclului de sterilizare<br><br>
+
+
+<strong>V. MODALITATI DE PLATA</strong><br><br>
+1.	Prestatorul se obliga sa emita facturi in functie de cantitatea de servicii efectuate, impreuna cu dispozitiile de lucru detaliate pentru fiecare aparat, la incheierea contractului si trimestrial sau la fiecare interventie solicitata.<br>
+2.	Plata abonamentului pentru primul trimestru se va efectua la data semnării contractului, iar următoarele plăți trimestriale se vor efectua la fiecare verificare programată.<br>
+3.	Taxa de prestari servicii se va face conform normativelor in vigoare.<br>
+4.	Beneficiarul este obligat sa verifice exactitatea datelor si sa achite contravaloarea facturilor in maximul 10 zile de la emiterea lor.<br>
+5.	Plata se va efectua cu ordin de plata in contul bancar al prestatorului, conform legii sau numerar la primirea acesteia, daca este adusa personal de catre reprezentantul prestatorului.<br><br>
+
+<strong>VI. OBLIGATIILE PARTILOR</strong><br><br>
+
+6.1.  Obligatiile prestatorului<br>
+
+1.	Sa efectueze verificarile de intretinere conform planificarii pentru fiecare aparat.
+Doar in urma verificarilor se va elibera buletin de verificare conform normelor in vigoare.<br>
+2.	Sa se prezinte in maxim 72 ore de la solicitare la beneficiar – pentru reparatii accidentale, iar in cazul in care sunt defectiuni majore si nu se poate lucra, in maxim 24 ore, la cererea beneficiarului.<br>
+3.	Sa execute la cerere, reparatiile de orice anvergura la echipamentele existente in dotarea unitatii cu care a incheiat contractul.<br>
+4.	Sa propuna spre casare aparatele care sunt depasite din punct de vedere ethnic si al utilizarii.<br>
+5.	Sa asigure instruirea personalului medical asupra manevrarii corecte a aparatelor si corectarea greselilor de exploatare.<br>
+6.	Sa asigure bunul mers al lucrarilor in unitatile contractate – prin reducerea timpului de reparatie accidentala si programarea verificarilor/reparatiilor curente.<br>
+7.	Sa ofere consultanta la achizitionarea de aparatura si sa se asigure de siguranta de exploatare a acestora , in cazul in care raman in service-ul prestatorului.<br>
+
+6.2.  Drepturile prestatorului<br>
+
+1.	Sa sigileze aparatele si sa sanctioneze orice incercare de violare a sigiliilor de catre persoane neautorizate sau care actioneaza fara acordul sau.<br>
+2.	Sa introduca un aparat in revizie capitala – pt a evita costurile achizitionarii unui aparat nou.<br>
+3.	Sa propuna variante si oferte de aparatura in vederea achizitionarii de catre beneficiar.<br>
+
+6.3.  Obligatiile beneficiarului<br>
+
+1.	Sa achite prestatorului facturile emise de acesta, la data stabilita de comun acord, conform muncii efectuate de acesta si prezentate prin dispozitii de lucru aferente.<br>
+2.	Sa respecte contractul cu prestatorul si sa nu apeleze la un alt prestator, in perioada derularii acestui contract.<br>
+
+6.4.  Drepturile beneficiarului<br>
+
+1.	Sa verifice calitatea reparatiei accidentale efectuate, precum si a serviciilor, prin semnarea unei fise de verificare/deviz  de constatare pentru fiecare lucrare in parte.<br>
+2.	Sa ceara prestatorului detalii tehnice in ceea ce priveste functionarea unui anume aparat.<br>
+3.	Sa se consulte cu prestatorul in orice problema tehnica aparuta.<br><br>
+
+<strong>VII. PENALIZARI</strong><br><br>
+
+1.	Beneficiarul este indreptatit sa primeasca despagubiri de la prestator in valoare de 0,15% pe zi pentru neprezentarea acestuia la solicitare , in termenul stabilit la punctul anterior.<br>
+2.	Pentru orice violare a sigiliilor prestatorul va primii plata reparatiei necesare , separat de plata serviciului efectuat.<br>
+3.	Pentru defectiuni survenite datorita greselilor de exploatare , acestea vor intra in regim de reparatii curente.<br><br>
+
+<strong>VIII.  LITIGII</strong><br><br>
+
+Orice litigiu aparut intre parti se va rezolva, pe cat posibil pe cale amiabila.<br>
+Numai in cazuri extreme se va apela la organele de instanta de pe langa Judecatoria Brasov.<br>
+Partile contractuale au luat la cunostinta continutul acestui act si sunt de acord cu semnarea lui.<br>
+
+Valoarea serviciilor reprezintă prestarea de lucrări de mentenanță în perioada de garanție și post-garanție pentru echipamentele menționate în contract, și nu include cheltuieli cu achiziția pieselor de schimb și consumabilelor în cazul necesității reparațiilor suplimentare.<br>
+
+Extra beneficii contract mentenanță:<br>
+Tarife pentru lucrări de întreținere și reparații efectuate suplimentar față de cele prevăzute în abonamentul de mentenanță:<br>  
+•	manoperă - 150 lei/oră  -  200 lei/oră<br>
+•	deplasare in afara municipiului Brasov 1 leu pe km –  2 ron pe km<br>
+Service în maximum 24 de ore:<br>
+•	în termen de 24 de ore (calculate din zile lucrătoare) de la primirea notificării, în cazul defecțiunilor majore:<br>
+•	nefuncționarea fotoliului<br>
+•	nefuncționarea lămpii scialitice<br>
+•	nefuncționarea postului de turbină<br>
+•	nefuncționarea postului de micromotor<br>
+•	nefuncționarea sistemului de aspirație<br>
+•	în termen de maxim 72 ore lucrătoare de la primirea solicitării, în cazul celorlalte defecțiuni.<br><br>
+
+
+Prezentul contract s-a incheiat astazi, ………………… 2 exemplare, cate unul de fiecare parte.<br>
+
+
+    			</div>
+    			
+    			<div class="f12" style="margin-bottom:50px;">Prezentul proces verbal a fost întocmit în două exemplare, câte unul cu următoarea destinație:<br> 
+					1.	1 exemplar la <strong>SC Halmadent SRL</strong><br>
+					2.	1 exemplar la <strong><?php echo $fp->client;?></strong>
+    			</div>
+                
+    			<div class="f12" style="margin:0 50px;">
+    			
+        			<div style="width:49%; display:inline-block; text-align:center;">
+        				<strong>Am predat,</strong><br>
+        				SC HALMADENT SRL
+        			</div>
+        			<div style="width:50%; text-align:center; display:inline-block; ">
+        				<strong>Am primit,</strong><br>
+        				<?php echo $fp->client;?>
+        			</div>
+			
+		       </div> 
+		       <div class="f12" style="margin:0 50px;"></div>
+		       
+		       
+		       
+		       
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+		
+		</div>
+          </td>
+       </tr>
+     </tbody>
+</table>
+		
+</div>	
+<?php }?>	
+</body>
+</html>
+
+ 

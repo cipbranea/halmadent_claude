@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+	</style>
+	<?php 
+		$param = unserialize($this->getRep('global','PrintParams'));
+		
+		/*
+		$doc_type = $param['type'];
+		
+		$sql = "SELECT continut FROM documente WHERE tip = '" . $doc_type . "' AND isActive = 1";
+		$p = DboDocumente::finder()->findBySql($sql);
+		$content = (count($p)>0) ? stripslashes($p->continut) : "";
+		*/
+		$content = '';
+		
+		DboLucrari_det::strictFields(true);
+		$sql = "SELECT *, sum(cant) AS total FROM lucrari_det WHERE comanda = 1 AND isActive = 1 GROUP BY operatiuneid ";
+		//echo $sql;
+		$p = DboLucrari_det::finder()->findAllBySql($sql);	
+
+		if (count($p) > 0) {
+			$content .= '<table width="100%" class="f11 with-border" cellspacing="0" style="font-family: Arial,Helvetica,sans-serif;">';	
+			$content .= '<thead class="bold"><tr><td align="center">Piese / materiale </td><td align="center">UM</td><td align="center">Cant.</td><td align="center">Pret</td><td align="center">Valoare</td></tr></thead>';	
+							
+			for($i=0; $i<count($p); $i++){				
+				$content .= '<tr><td width="60%">'. $p[$i]->denumire . '</td>';
+				$content .= '<td width="10%" align="center">'. $p[$i]->um . '</td>';
+				$content .= '<td width="10%" align="center" style="vertical-align:middle;">'. $p[$i]->total . '</td>';		
+				$content .= '<td width="10%" align="right" style="vertical-align:middle;">'. $p[$i]->pret . '</td>';
+				$content .= '<td width="10%" align="right" style="vertical-align:middle;">'. number_format($p[$i]->total * $p[$i]->pret, 2). '</td></tr>';	
+				
+			}
+			$content .= '</table>';		
+		}
+		else {
+			//$rows = 0;
+			$content = 'Nici un material de comandat';
+		}
+	
+		
+	?>	
+	<title><?php echo APP_NAME; ?> - Comanda piese</title>
+</head>
+<body class="portrait" id="main">
+		
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php //echo $this->printAntet(); ?></td>
+		   	</tr>
+		   	
+		   	<table>
+				<tr><td style="text-align:center;"><span class='f16 normal-height'>Comanda materiale</span></td></tr>
+				<tr><td style="text-align:center;"><span class="f12 bold">Data: <?php echo date("d.m.Y"); ?><br><br></span></td></tr>
+				<tr><td></td></tr>
+			</table>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		         <div id="download_content"><?php echo $content; ?></div>
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+
+</body>
+</html>

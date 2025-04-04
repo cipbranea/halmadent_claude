@@ -1,0 +1,192 @@
+<?php 
+$r = $this->registry->get('segments');
+	$cli = array();
+	$adr = array();
+if(isset($r[1]) && $r[1] == 'edit')	{
+	if(isset($r[3])) {
+		$cli = DboClienti::finder()->findByclientid($r[3]);
+		$adr = DboAdrese::finder()->findByclientid($cli->clientid);
+	}	
+}
+?>
+<style>
+.ui-autocomplete.ui-menu{
+	max-height:200px;
+	overflow-y: scroll;
+}
+.ui-menu .ui-menu-divider {
+    margin: 5px 0;
+    height: 24px;
+    font-size: 12px;
+    line-height: 12px;
+    border-width: 1px 0 0 0;
+    color: #000;
+}
+</style>
+
+<form role="form" method="post" action="<?php echo $this->request;?>saveFisaService" id="LucrareForm" class="form form-group-sm" name="LucrareForm" autocomplete="off">
+	
+	<div class="form-body">
+	<div class="row">
+
+		<input type="text" name="clientid" id="clientid" class="full-width" style="display:none;"/>
+		<input type="text" name="contractid" id="contractid" class="full-width" style="display:none;"/>
+		<input type="text" name="lucrareid" id="lucrareid" class="full-width" style="display:none;"/>
+		<input type="text" name="angajatid" id="angajatid" class="full-width" style="display:none;"/>
+		<input type="text" name="solicitareid" id="solicitareid" class="full-width" style="display:none;"/>
+		<input type="text" name="sold" id="sold" class="full-width" style="display:none;"/>
+	
+		<div class="col-md-4">					
+			<div class="row">
+				<div class="form-group col-md-4">
+					<label for="nrlucrare" class="control-label">Nr. lucrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select onChange="$('#nrlucrare').val($(this).val());" class="nrlucrare form-control" id="sel_lucrare"  style="display:none;"></select>
+					<input type="text" class="form-control" name="nrlucrare" id="nrlucrare" />
+				</div>	
+				
+				<div class="form-group col-md-4">
+					<label for="data_intrare" class="control-label">Tip lucrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select class="form-control" name="tiplucrare" id="tiplucrare">
+						<option value="">-selectati-</option>
+						<option value="0">instalare</option>
+						<option value="1">service</option>
+						<!-- <option value="2">proiectare</option> -->
+					</select>
+				</div>
+				
+				<div class="form-group col-md-4" style="position:relative;">
+					<label for="nrcontract" class="control-label">Nr. contract</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select onchange="SelectContract();" class="nrcontract form-control" id="sel_contract"></select>
+					<input type="text" name="nrcontract" value="" id="nrcontract" class="form-control"  style="display:none;"/>	
+				</div>
+			</div>
+			
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="numeclient">Beneficiar</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+					<div class="input-group input-group-sm">
+						<div class="input-icon right">
+							<i class="fa fa-search"></i>
+							<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+						</div>
+					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+					<span class="input-group-btn">
+						<button class="btn green" type="button" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-plus"></i>
+						</button>
+					</span>
+					<?php }
+					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+					<span class="input-group-btn">
+						<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-pencil"></i>
+						</button>
+					</span>
+					<?php }?>
+					</div>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="adresaid">Adresa lucrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<div class="input-group input-group-sm">
+						<select name="adresaid" id="adresaid" class="form-control"></select> 
+						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+						<span class="input-group-btn">
+							<button class="btn green" type="button" onclicks="editAdresa('','');" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+						</span>
+						<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+						<span class="input-group-btn">
+							<button class="btn blue" type="button" onclicks="editAdresa('edit', $('#adresaid').val());" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+						</span>
+						<?php }?>
+					</div>
+				</div>	
+			</div>		
+			
+			<div class="row">
+				<div class="form-group col-md-4">
+					<label for="status" class="control-label">Status lucrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="status" id="status" class="form-control" >
+						<option value="0">-selectati-</option>
+						<option value="1">finalizat</option>
+						<option value="0">revenire</option>
+					</select>
+				</div>				
+			</div>
+							
+		</div>
+			
+			
+			
+		<div class="col-md-4">			
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="garantie" class="control-label">Deranjament</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="deranjament" id="deranjament" class="form-control" <?php echo $disabled; ?>></textarea>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="observatii_solicitari" class="control-label">Observatii</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="observatii_solicitari" id="observatii_solicitari" class="form-control" <?php echo $disabled; ?> ></textarea>
+				</div>
+			</div>
+			
+		</div>
+			
+		<div class="col-md-4">
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="constatare" class="control-label">Constatare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="constatare" id="constatare" class="form-control"></textarea>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="remediere" class="control-label">Solutii pentru remediere</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="remediere" id="remediere" class="form-control"></textarea>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="observatii" class="control-label">Observatii lucrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="observatii" id="observatii" class="form-control"></textarea>
+				</div>
+			</div>			
+			
+		</div>	
+	</div>			
+	</div>
+	
+	<div class="form-actions">						
+		<div id="msgClientForm" class="alert display-hide">
+			<button class="close" data-close="alert"></button>
+			<span class="message"></span>
+		</div>
+		
+		<div class="btn-set pull-right">
+			<button id="LucrareForm_add" type="button" class="btn blue">Adauga</button>
+			<button id="LucrareForm_save" type="button" class="btn green">Salveaza</button>
+			<button id="LucrareForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
+		</div>		
+	</div>			
+						
+</form>		

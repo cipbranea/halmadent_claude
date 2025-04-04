@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+	</style>
+	<?php 
+		$param = unserialize($this->getRep('global','PrintParams'));
+		//print_r($param);
+		//$s = $this->registry->get("segments");
+		//$docid = $s[4];
+		$docid = $param['data']['print_docid'];
+
+		//$sql = "SELECT continut FROM documente WHERE tip = '" . $docid . "' AND isActive = 1";
+		//$p = DboDocumente::finder()->findBydocid($docid);
+		$p = DboDocumente::finder()->findBydocid($docid);
+		$content = (count($p)>0) ? stripslashes($p->continut) : "";
+		$format = $p->format;
+	?>	
+	<title><?php echo APP_NAME; ?> - Preview</title>
+
+</head>
+<body class="<?php echo $format; ?>" id="main">
+	
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php //echo $this->printAntet(); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		         <div id="preview_content"><?php echo $content; ?></div>
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+Va reamintim ca in [Scadent] este scadenta factura [Firma] nr. [Factura] in valoare de [Valoare] RON. Daca ati achitat deja, ignorati acest mesaj. Multumim.

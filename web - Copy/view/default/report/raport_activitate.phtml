@@ -1,0 +1,263 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	//echo $this->getRep('global','PrintParams');
+	//print_r($param);
+	$doc_type = $param['type'];	
+	
+	$date_start = $param['data']['print_date_start'];
+	$date_end = $param['data']['print_date_end'];	
+	$angajatid = $param['data']['print_angajatid'];	
+
+?>	
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+		/*@page rotated { size : landscape }*/
+	</style>
+	<title><?php echo APP_NAME; ?> - Raport activitate <?php echo $date_start . " - " . $date_end; ?></title>	
+	 
+</head>
+<body class="portrait" id="main">
+
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php echo $this->printAntet(); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		         <?php //echo $this->RaportActivitate();?>				      
+			<table>
+				<tr><td style="text-align:center;"><span class='f16 normal-height'>Raport activitate</span></td></tr>
+				<tr><td style="text-align:center;"><span class="f12 bold">Perioada: <?php echo $date_start . " - " . $date_end; ?></span></td></tr>
+			</table>
+			
+			<div id="download_content">
+		<?php 		
+		
+		DboClienti::strictFields(true);
+		$sql  = "SELECT ld.*, c.*, l.valoare AS total, l.nrlucrare AS nrlucrare "; 
+		$sql .= "FROM lucrari_det ld LEFT JOIN lucrari l ON l.lucrareid = ld.lucrareid ";
+		$sql .= "LEFT JOIN clienti c ON l.clientid = c.clientid ";
+		$sql .= "WHERE ld.data IS NOT NULL AND ld.isActive = 1 ";
+		$sql .= "AND ld.angajatid REGEXP '" . implode("|", $angajatid) . "' ";
+		$sql .= "AND (ld.data BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$sql .= "ORDER BY ld.data ASC, ld.lucrareid ASC ";
+
+		//echo ($sql);
+		$p = DboClienti::finder()->findAllBySQL($sql);
+		$allTreat = count($p);
+				
+		echo "<table class='f10 with-border' cellspacing='0' style='border: 1px solid #fff'>";
+		echo "<thead class='bold'><tr>";
+		echo "<td width='30' align='center'>Lucr.</td>";
+		echo "<td width='30' align='center'>Nr. lucr.</td>";
+		echo "<td width='70'>Data</td>";
+		echo "<td width='100'>Client</td>";
+		echo "<td width='100'>Tehnicieni</td>";
+		echo "<td width='250'>Piese, materiale, manopere</td>";
+		echo "<td width='30' align='center'>Cant.</td>";
+		echo "<td width='50' align='center'>Pret</td>";
+		echo "<td width='50' align='center'>Valoare</td>";
+		echo "</tr></thead>";
+			if($allTreat>0){
+
+				$angajat = array();
+				DboAngajati::strictFields(true);
+				$sql = "SELECT angajatid, nume FROM angajati WHERE isActive=1";
+				$an = DboAngajati::finder()->findAllBySql($sql);
+				
+				for($i=0; $i<count($an); $i++){
+					$angajat[$an[$i]->angajatid] = $an[$i]->nume;
+				}
+				
+				$totplan = 0;
+				$totach = 0;
+				$clientid = 0;
+				$data = 0;
+				
+					for($i=0; $i<count($p); $i++){						
+						if ($p[$i]->clientid != $clientid || $p[$i]->data != $data) {
+							// este client diferit
+
+							$nume_angajati = (strtr($p[$i]->angajatid, $angajat) != '0') ? strtr($p[$i]->angajatid, $angajat) : '';	
+							
+							if ($i>0) {
+								echo "<tr class='f10'><td rowspan='" . $j . "' align='right'>" . $lucrareid . "</td>";
+								echo "<td rowspan='" . $j . "' align='center'>" . $nrlucrare . "</td>";
+								echo "<td rowspan='" . $j . "' align='center'>" . $data_luc . "</td>";
+								echo "<td rowspan='" . $j . "'>" . $numeclient . "</td>";
+								echo "<td rowspan='" . $j . "'>" . $tehnicieni . "</td>";
+								echo $lucrari;
+								echo "<tr><td colspan='3' align='right'><strong>Total</strong></td><td align='right'><strong>" . number_format($total, 2) . "</strong></td></tr>";					
+							}
+							$lucrareid = $p[$i]->lucrareid;
+							$nrlucrare = $p[$i]->nrlucrare;
+							$numeclient = $p[$i]->nume;
+							$data_luc = date('d.m.Y', strtotime($p[$i]->data));
+							$tehnicieni = str_replace(',', ', ', $nume_angajati);
+							$total = 0;
+							$j = 2;
+							
+							$lucrari  = "<td>" . $p[$i]->denumire . "</td>";
+							$lucrari .= "<td align='right'>" . $p[$i]->cant . "</td>";
+							$lucrari .= "<td align='right'>" . $p[$i]->pret . "</td>";
+							$lucrari .= "<td align='right'>" . number_format($p[$i]->valoare, 2) . "</td></tr>";
+							$total += $p[$i]->valoare;
+						}
+						else {
+							// este acelasi client
+							$lucrari .= "<tr><td>" . $p[$i]->denumire . "</td>";
+							$lucrari .= "<td align='right'>" . $p[$i]->cant . "</td>";
+							$lucrari .= "<td align='right'>" . $p[$i]->pret . "</td>";
+							$lucrari .= "<td align='right'>" . $p[$i]->valoare . "</td>";
+							$total += $p[$i]->valoare;
+							$j++;
+						}
+
+						if ($i == count($p)-1 ) {
+							echo "<tr class='f10'><td rowspan='" . $j . "' align='right'>" . $lucrareid . "</td>";
+							echo "<td rowspan='" . $j . "' align='center'>" . $nrlucrare . "</td>";
+							echo "<td rowspan='" . $j . "' align='center'>" . $data_luc . "</td>";
+							echo "<td rowspan='" . $j . "'>" . $numeclient . "</td>";
+							echo "<td rowspan='" . $j . "'>" . $tehnicieni . "</td>";								
+							echo $lucrari;
+							echo "<tr><td colspan='3' align='right'><strong>Total</strong></td><td align='right'><strong>" . number_format($total, 2) . "</strong></td></tr>";		
+						}
+					
+						$clientid = $p[$i]->clientid;
+						$nrlucrare = $p[$i]->nrlucrare;
+						$data = $p[$i]->data;
+																			
+						$totplan += $p[$i]->valoare;
+										
+					}
+				echo "<tr class='bold'><td colspan='8' align='right'>Total general</td><td align='right'>" . number_format($totplan, 2) . "</td>";
+						
+			}
+			else {
+				echo "<tr><td colspan='10'>Nu sunt lucrari executate.<br></td></tr>";	
+			}
+		echo "</table>";		
+		
+		
+		
+		//chitante
+		DboChitante::strictFields(true);
+		$sql = "SELECT * FROM chitante c, clienti p WHERE (c.partener = p.clientid)
+				AND (c.datachit BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ORDER BY c.tipchit DESC, c.datachit, c.chitanta ASC";
+		//echo ($sql);
+		$trat = DboChitante::finder()->findAllBySQL($sql);
+		$allTreat = count($trat);
+
+		
+		echo "<div  style='float:left;margin-top:20px;'><span class='f11 bold'>Incasari</span>";
+		echo "<table class='f10 with-border' cellspacing='0'>";
+		echo "<thead class='bold'><tr>";
+		echo "<td width='30' align='center'>Nr.crt.</td>";
+		echo "<td width='70'>Data</td>";
+		echo "<td width='70'>Nr. doc.</td>";
+		echo "<td width='150'>Client</td>";
+		echo "<td width='30'>Tip</td>";
+		echo "<td width='60' align='center'>Valoare</td>";
+		echo "</tr></thead>";
+			if($allTreat>0){							
+				$j = 1;
+				$totplan = 0;
+				$totach = 0;
+				$tot_bon = 0;
+				$tot_obs = 0;
+				$tot_chit = 0;
+				$tot_op = 0;
+				$tot_card = 0;
+				$many = count($angajatid);
+							
+					
+					for ($j = 0; $j < count($trat); $j++) {
+						
+						//$avans = ($many > 1) ? $trat[$j]->avans : 0;
+						
+						switch ($trat[$j]->tipchit) {
+						    case "BON":
+						        $tot_bon += $trat[$j]->incasat;
+						        break;
+						   case "CHIT":
+						        $tot_chit += $trat[$j]->incasat;
+						        break;
+						   case "OBS":
+						        $tot_obs += $trat[$j]->incasat;
+						        break;
+						    case "OP":
+						        $tot_op += $trat[$j]->incasat;
+						        break;
+						    case "CARD":
+						        $tot_card += $trat[$j]->incasat;
+						        break;
+						}	
+						
+					
+						echo "<tr class='f10'>";
+						echo "<td align='right'>" . $j . "</td>";	
+						echo "<td align='center'>" . date('d.m.Y', strtotime($trat[$j]->datachit)) . "</td>";
+						echo "<td align='right'>" . $trat[$j]->chitanta . "</td>";
+						echo "<td width='200' nowrap>" . $trat[$j]->nume . "</td>";					
+						echo "<td>" . $trat[$j]->tipchit . "</td>";
+						echo "<td align='right'>" . number_format($trat[$j]->incasat, 2) . "</td>";						
+						echo "</tr>";																				
+
+						$totach += $trat[$j]->incasat;						
+					}
+				if ($tot_bon != 0) {
+					echo "<tr class='bold'><td colspan='5' align='right'>Total bonuri</td>";
+					echo "<td align='right'>" . number_format($tot_bon, 2) . "</td>";
+				}
+				if ($tot_obs != 0) {
+					echo "<tr class='bold'><td colspan='5' align='right'>Obs.</td>";
+					echo "<td align='right'>" . number_format($tot_obs, 2) . "</td>";
+				}
+				if ($tot_chit != 0) {
+					echo "<tr class='bold'><td colspan='5' align='right'>Total chitante</td>";
+					echo "<td align='right'>" . number_format($tot_chit, 2) . "</td>";
+				}
+				if ($tot_card != 0) {
+				echo "<tr class='bold'><td colspan='5' align='right'>Total card</td>";
+				echo "<td align='right'>" . number_format($tot_card, 2) . "</td>";
+				}
+				if ($tot_op != 0) {
+				echo "<tr class='bold'><td colspan='5' align='right'>Total OP</td>";
+				echo "<td align='right'>" . number_format($tot_op, 2) . "</td>";
+				}
+				echo "<tr class='bold'><td colspan='5' align='right'>Total incasari</td>";
+				echo "<td align='right'>" . number_format($totach, 2) . "</td>";
+				//echo "<td align='right'>" . $tot_bon + $tot_chit + $tot_card + zz . "</td>";
+				
+				
+			}
+			else {
+				echo "<tr><td colspan='6'>Nu sunt incasari efectuate.<br></td></tr>";	
+			}
+		echo "</table></div>";
+  
+		         ?>
+		       </div> 
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+		
+</body>
+</html>
+
+ 

@@ -1,0 +1,5 @@
+<FilesMatch "^(config\.php|cursvalutar\.php|cron\.php|php\.ini|php5\.ini)">
+Order allow,deny
+Deny from all
+#Allow from 88.77.66.55
+</FilesMatch>

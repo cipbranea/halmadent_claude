@@ -1,0 +1,56 @@
+PROIECT NOU
+
+FISA SERVICE
+ a. piesa vine in service, se identifica prin denumire, serie, data instalare/vanzare, nr. factura, istoric de service
+ b. se genereaza CLAIM REPORT catre furnizor cu denumire, serie, data instalare/vanzare, foto, defect (introdus de tehnician), 
+ 	bifeaza "trimiteti urgent", se trimite pe email catre furnizor.
+ - se genereaza comanda materiale/piese (denumire, cantitate, poza) pentru piesele in service si/sau pentru stoc piese de schimb
+ - la receptie piese se inchid/bifeaza manual pozitiile sosite->schimba statusul piesei din service bun pt. continuare reparatie
+ - alerta tehnician 2 saptamani de stat in service
+ c. urmarire piesa sosita in service->trimis inlocuire->reparat->trimis piesa->returnare inlocuire, alerta 15 zile
+ c. la intrarea in service a piesei SMS client "Piesa a intrat in service-ul Halmadent" etc.
+ d. SMS la expediere produs catre client, AWB, denumire Curier, tel. curier, suma de plata
+ - prioretizare fisa service
+ - fisa cod bare la intrare in service 
+ 
+ SERVICE echipamente
+ - vanzarea se face cu service propriu sau extern(tehnician)
+ - tehnician exern cu plata la interventie
+ 
+ 
+ INSTALARI
+ - comanda/instalare lansata si instalata, nu este completa dpdv al echipamentelor (alerta "restanta" client ca nu are produsul)
+ - rezervare produse (in aviz) - dupa 15 zile (alerta) de inchidere prin transfer inapoi sau vanzare
+ 
+ 
+ GESTIUNE:
+ - produsul definit in saga se defalca in app (intrari) dupa serii
+ - un produs (ex. unit) se poate disocia in mai multe produse -> serii (dezmembrare)
+ - vizualizare stoc Saga + avize(rezervate)
+ 
+ DIVERSE
+ - asignare task-uri all-to-all
+ 
+ COMERCIAL
+ - garantia este pe produs, nu pe contract
+ 
+ FIRME
+ - tip firma (client, furnizor, colaborator, distribuitor, etc.) pt. sms-uri
+ - ierarhizare firme dupa: valoare vanzari si aleator (ex. potential)-> se poate folosi la extindere garantie, 
+ gratuitate reparatii sau urgenta
+ 
+ INCASARI/PLATI
+ 1. SMS client de confirmare plata prin banca
+ 2. SMS la depasire scadenta cu 7 zile
+ 
+ MARKETING
+ - contact client: cum a aflat de noi (expo, internet, vizita ag. vanzari, tehnician service)
+ - interesat de .......
+ - alocat catre agentul...........
+ - agent->oferta comerciala->sunat a doua zi
+ - daca nu se inchide oferta->reminder recontactare sau cauza pierduta
+ - rata conversie contact/finalizare
+ 
+ 
+ ************** BUGS **********************
+ - gridClienti PaginaCLienti

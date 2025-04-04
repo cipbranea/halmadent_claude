@@ -1,0 +1,223 @@
+<h3 class="page-title">
+	Date utilizator <span id="nume_pacient" style="font-weight:bolds;"></span>
+</h3>
+
+<div class="row">
+	<?php if ($this->getRep('user','Acces') < 2) {?>
+	<div class="col-md-3">
+		<table class="table table-striped table-bordered table-hover table-checkable order-column" id="gridUsers">
+			<thead>
+				<tr>
+					<th>Id</th>
+					<th>Utilizator</th>
+				</tr>
+			</thead>
+		</table>					
+	</div>
+	<?php }?>
+	
+	<div class="col-md-9">
+		<?php if ($this->getRep('user','Acces') < 2) {?>
+		<div class="tabbable-line boxless tabbable-reversed">
+			<ul class="nav nav-tabs">
+				<li class="active"><a href="#user_data" data-toggle="tab">Date utilizator</a></li>
+				<li><a href="#user_access" data-toggle="tab">Nivel acces</a></li>
+			</ul>
+			<div class="tab-content">
+
+				<div class="tab-pane active" id="user_data">								
+		<?php }?>					
+					<form role="form" method="post" action="<?php echo $this->request;?>editUser" id="EditUsersForm" class="form form-group-sm" name="EditUsersForm" autocomplete="off">
+						<div class="form-body">
+							<input type="hidden" name="angajatid" id="angajatid" value="<?php echo $this->GetRep('user','UserID'); ?>" />
+							
+							<?php if ($this->getRep('user','Acces') < 2) {?>
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label class="control-label">Tip utilizator</label> 
+										<i class="fa fa-warning tooltips error" data-original-title=""></i> 
+										<select name="acces" id="acces" class="form-control input-sm">
+											<option></option>
+											<?php if ($this->GetRep('user','Acces') == 0) {?>
+											<option value="0">Administrator</option>
+											<?php }?>
+											<option value="1">Comercial</option>	
+											<option value="2">Tehnic</option>											
+										</select>
+									</div>
+								</div>
+							</div>
+							<?php }?>
+	
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label class="control-label">Nume</label> <i
+											class="fa fa-warning tooltips error"
+											data-original-title=""></i> <input type="text"
+											name="nume" id="nume" class="form-control"
+											placeholder="">
+									</div>
+								</div>
+	
+								<div class="col-md-6">
+									<div class="form-group">
+										<label class="control-label">Email</label>
+										<div class="input-icon right">
+											<i class="fa fa-warning tooltips error" data-original-title=""></i> 
+											<input type="text" name="email" id="email" class="form-control">
+										</div>
+									</div>
+								</div>
+							</div>
+	
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label class="control-label">Telefon</label>
+										<div class="input-icon right">
+											<i class="fa fa-warning tooltips error"
+												data-original-title=""></i> <input type="text"
+												name="telefonacasa" id="telefonacasa" class="form-control">
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label class="control-label">Telefon mobil</label>
+										<div class="input-icon right">
+											<i class="fa fa-warning tooltips error"
+												data-original-title=""></i> <input type="text"
+												name="telefonservici" id="telefonservici" class="form-control">
+										</div>
+									</div>
+								</div>
+							</div>
+							
+							<!-- end date user -->
+						</div>
+						
+						<h4 class="form-section">Schimba parola</h4>
+					
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<label class="control-label">Parola noua</label> <i
+										class="fa fa-warning tooltips error"
+										data-original-title=""></i> <input type="password"
+										name="parola" id="parola" class="form-control"
+										placeholder="">
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="form-group">
+									<label class="control-label">Confirma parola</label>
+									<div class="input-icon right">
+										<i class="fa fa-warning tooltips error"
+											data-original-title=""></i> <input type="password"
+											name="c_parola" id="c_parola" class="form-control">
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="row"></div>
+	
+						<div class="form-actions">											
+							<div id="msgEditUsersForm" class="alert display-hide">
+								<button class="close" data-close="alert"></button>
+								<span class="message"></span>
+							</div>
+							
+							<div class="btn-set pull-right">
+								<button id="EditUsersForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+								<button id="EditUsersForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+								<button id="EditUsersForm_delete" type="button" class="btn red btn-sm">Sterge</button>
+							</div>
+							<div class="col-md-6"></div>							
+						</div>								
+						
+					</form>
+				
+				</div>
+				
+				<?php if ($this->getRep('user','Acces') < 2) {?>
+				<div class="tab-pane" id="user_access">						
+							
+					<form role="form" method="post" action="<?php echo $this->request;?>editUser" id="PermissionForm" class="form form-group-sm" name="PermissionForm" autocomplete="off">
+						<div class="form-body">
+							
+							<?php
+								$sql = "SELECT * FROM permission ORDER BY field(PName, 'Clienti', 'Contract', 'Lucrare', 'Detalii_lucrare', 'Fisa_service', 
+										 'Comanda', 'Solicitare', 'Programari', 'Achit', 'Finance', 'Report', 'Stats', 'Settings')";
+								//$allp = DboPermission::finder()->findAll('ORDER BY PName ASC');
+								$allp = DboPermission::finder()->findAllBySql($sql);
+								$allOp = array('C', 'R', 'U', 'D');
+								
+								foreach ($allp as $p){
+									echo '<div class="row">';
+									echo '<div class="col-md-4"><label>'.getDictio('permission_' . $p->PName).'</label></div>';
+									echo '<div class="col-md-6"><div class="checkbox-list">';
+									foreach($allOp as $op){
+										$id = $p->PermissionID . '_' . $op;
+										echo '<label for="'.$id.'" class="checkbox-inline"><div class="checkers" id="uniform-'.$id.'"><span><input type="checkbox" id="'.$id.'" class="check-inline"/></div>  ' . getDictio('op_' . $op).'</label>';
+									}?>
+										</div></div>
+										<div class="col-md-2" style="float:rights;">
+											<span id="" style="text-decoration:underline;cursor:pointer;" onclick="select_all(<?php echo $p->PermissionID; ?>)">toate</span> | 
+											<span id="" style="text-decoration:underline;cursor:pointer;" onclick="unselect_all('<?php echo $p->PermissionID; ?>')">niciunul</span>		
+										</div>
+									<?php 
+									echo '</div>';
+								}	
+								
+							?>		
+						</div>
+	
+						<div class="form-actions">											
+							<div id="msgPermissionForm" class="alert display-hide">
+								<button class="close" data-close="alert"></button>
+								<span class="message"></span>
+							</div>
+							
+							<div class="btn-set pull-right">
+								<button id="PermissionForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+							</div>
+							<div class="col-md-6"></div>							
+						</div>								
+						
+					</form>
+
+				</div>
+				<?php }?>
+			</div>
+		</div>
+		
+		<div class="row">
+		<form role="form" method="post" action="" id="UserSchedForm" class="form form-group-sm" name="UserSchedForm" autocomplete="off">
+			<div class="form-body">
+    			<div class="form-group col-md-4">
+    				<label for="sched_angajatid" class="control-label">Useri in programari</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+
+						<select class="form-control input-sm selectpicker" name="sched_angajatid[]" id="sched_angajatid" multiple>
+							<?php
+							$an = json_decode($this->getRep('user','Users'));
+							foreach ($an as $usr){
+								echo '<option value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+							}
+							?>							
+						</select>
+                    </div>
+                </div>
+    			<div class="form-group col-md-4">
+    				<button id="UserSchedForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+    			</div>
+    		</div>
+    	</form>
+		</div>
+	
+		
+	</div>

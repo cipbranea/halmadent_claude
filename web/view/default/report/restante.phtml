@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+	</style>
+	<?php 
+		$param = unserialize($this->getRep('global','PrintParams'));
+
+		function RaportRestante() {
+		
+			DboClienti::strictFields(true);
+			$sql = "SELECT * FROM clienti WHERE (deplata - achitat) != 0 AND isActive = 1"; 
+			$p = DboClienti::finder()->findAllBySql($sql);
+			
+			?>
+				<table>
+					<tr><td style="text-align:center;"><span class='f16 normal-height'>Raport restante</span></td></tr>
+					<tr><td style="text-align:center;"><span class="f12 bold">Data: <?php echo date("d.m.Y"); ?><br><br></span></td></tr>				
+				</table>
+			<?php 
+			
+			if (count($p) > 0) {
+				
+			echo "<table class='f11 with-border' cellspacing='0'>";
+			echo "<thead class='bold'><tr>";
+			echo "<td width='30' align='center'>Nr. crt.</td>";
+			//echo "<td width='70' align='center'>Fisa</td>";
+			echo "<td width='150'>Nume client</td>";
+			echo "<td width='100' align='center'>Total lucrari</td>";
+			echo "<td width='100' align='center'>Total achitat</td>";
+			echo "<td width='100' align='center'>Sold</td>";
+			//echo "<td width='100' align='center'>Ultima prezentare</td>";		
+			echo "</tr></thead>";
+			
+				for($i=0; $i<count($p); $i++){	
+					$j = $i+1;
+					echo "<tr>";
+					echo "<td align='center'>" . $j . "</td>";	
+					//echo "<td align='center'>" . $p[$i]->stat_pacientid . "</td>";
+					echo "<td>" . $p[$i]->nume . "</td>";
+					echo "<td align='right'>" . number_format($p[$i]->deplata,2) . "</td>";
+					echo "<td align='right'>" . number_format($p[$i]->achitat,2) . "</td>";
+					echo "<td align='right'>" . number_format($p[$i]->achitat - $p[$i]->deplata,2) . "</td>";
+					//echo "<td align='right'>" . date("d.m.Y",strtotime($p[$i]->data_exec)) . "</td>";
+					echo "</tr>";					
+					}
+			echo "</table>";		
+			}
+			else echo "<span class='f12 bold'>Nu exista clienti cu sold.</span><br>";	
+		}	
+		
+		
+		
+	?>	
+	<title><?php echo APP_NAME; ?> - Raport restante</title>
+
+</head>
+<body class="portrait" id="main" style="background-color:#fff !important;">
+	
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php echo $this->printAntet('text'); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		      	<div id="download_content">
+		         	<?php echo RaportRestante();?>
+		        </div>
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+
+</body>
+</html>

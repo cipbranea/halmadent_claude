@@ -1,0 +1,47 @@
+<h3 class="page-title">
+	Reclamatii furnizor: <span id="client_name"></span>
+</h3>
+
+<div class="row">
+
+	<div class="hidden">
+		<div id="selector" class="input-group-sm col-md-6" style="margin-left:2px;">
+    		<div class="row">
+    			<div class="form-group-sm col-md-4">
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i>    						
+					<div class="input-icon right">
+						<i class="fa fa-search"></i>
+						<input type="text" id="search_furnizor" name="search_furnizor" data-old="" class="form-control full-width furnizorid" placeholder="furnizor">
+						<input type="text" id="search_furnizorid" name="search_furnizorid" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+					</div>
+				</div> 
+    			<div class="form-group-sm col-md-4">
+    				<select class="form-control" name="status_search" id="status_search">
+    					<option value="">- status -</option>
+						<option value="generat">generat</option>
+						<option value="trimis">trimis</option>
+						<option value="in discutie">in discutie</option>
+						<option value="inchis">inchis</option>
+    				</select>
+    			</div>    										
+    		</div>		
+		</div>		
+	</div>
+
+	<div class="col-md-12">
+		<div class="tools"></div>
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridReclamatii"></table>
+	</div>
+
+
+</div>
+
+<div id="generate_claim" class="modal fade draggable-modal bs-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" tabindex="-1" aria-hidden="true">
+        <div class="modal-content">
+        
+        	<?php include 'generateClaim.phtml';?>
+            
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+<form method="post" action="<?php echo $this->request;?>saveAdresa" id="AdresaForm" class="form form-group-sm" name="AdresaForm" autocomplete="off">
+
+<?php 
+	$r = $this->registry->get('segments');
+	$adr = array();
+	if(isset($r[1]) && $r[1] == 'edit')	{
+		if(isset($r[3])) {
+			//echo $r[3];
+			//$cli = DboClienti::finder()->findByclientid($r[3]);
+			$ad = DboAdrese::finder()->findByadresaid($r[3]);
+		}	
+	}
+?>
+<input type="text" name="ad_clientid" id="ad_clientid" class="hidden"/>
+<input type="text" name="ad_adresaid" id="ad_adresaid" class="hidden"/>
+<input type="text" name="ad_sediu" id="ad_sediu" class="hidden"/>
+<input type="text" name="ad_target" id="ad_target" class="hidden"/>
+	
+	
+		<div class="">
+			<!-- 
+			<div class="form-group">
+				<label for="cli_pj" class="control-label">Adresa</label>
+				<div class="input-group">
+					<div class="radio radio-info radio-inline">
+                        <input type="radio" value="1" id="cli_urban-1" name="cli_urban" <?php if(count($cli)>0 && $cli->pj == 1) echo 'checked'; ?> checked>
+                        <label for="cli_urban-1"> mediul urban </label>
+                    </div>
+                    <div class="radio radio-info radio-inline">
+                        <input type="radio" value="0" id="cli_urban-0" name="cli_urban" <?php if(count($cli)>0 && $cli->pj == 0) echo 'checked'; ?>>
+                        <label for="cli_urban-0"> mediul rural </label>
+                    </div>
+                </div>
+			</div>
+			 -->
+			
+			<div class="form-group">
+				<label for="ad_adresa1" class="control-label">Strada, nr.</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="ad_adresa1" id="ad_adresa1" class="form-control"/>
+			</div>	
+			
+			<div class="form-group">
+				<label for="ad_adresa2" class="control-label">Bl., Sc., Ap.</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="ad_adresa2" id="ad_adresa2" class="form-control"/>
+			</div>	
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="ad_localitate" class="control-label">Localitatea</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="ad_localitate" id="ad_localitate" class="form-control"/>
+				</div>	
+				
+				<div class="form-group col-md-6">
+					<label for="ad_judet" class="control-label">Judet</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<?php 
+						$judet = (count($adr)>0) ? $adr->judet : '';
+						$this->DrawSelectJudet('ad_judet', 'ad_judet', 'form-control', $judet); 
+					?>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="ad_codpost" class="control-label">Cod postal</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="ad_codpost" id="ad_codpost" class="form-control"/>
+				</div>	
+				
+				<div class="form-group col-md-6">
+					<label for="ad_telefon" class="control-label">Telefon</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="ad_telefon" id="cli_telefon" class="form-control"/>
+				</div>
+			</div>
+			
+			<div class="row">
+    			<div class="form-group col-md-6">
+    				<label for="cli_gps" class="control-label">Coordonate GPS</label>
+    				<div class="input-group input-group-sm">					
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" name="ad_gps" id="ad_gps" class="form-control" />
+    	                <span class="input-group-btn">
+    	                	<button id="getClientLocationAddress" class="btn btn-success" type="button" style="width:40px;" title="Localizare pe harta">
+    	                 		<i class="fa fa-plane fa-fw"></i>
+    	                 		<i class="fa fa-refresh fa-spin hidden"></i>
+    	                 	</button>
+    	                </span>
+    				</div>
+    			</div>
+    		</div>
+			<!-- 
+			<div class="row">
+    			<div class="form-group col-md-6">
+    				<label for="ad_gps" class="control-label">Coordonate GPS</label>
+    				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    				<input type="text"  name="ad_gps" id="ad_gps" class="form-control"/>
+    			</div>	
+			</div>
+			-->
+		</div>	
+
+</form>				

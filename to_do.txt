@@ -1,0 +1,34 @@
+- generare AWB la trimitere piesa schimb fisa service
+
+Rezolvat
+
+- filtru data pe miscari gestiuni
+- stergere claim
+- alterare comenzi furnizori la modificari miscari -> rezervari de verificat
+
+- comenzi: imagini contracte restrictionate pt. gestiune + service
+- script de repunere/imperechere art_sn_ din miscari/comenzi
+- preluare in comenzi furnizor a nr. comanda din care provine necesarul de aprovizionare
+- adaugare furnizor la adaugare produs nou
+
+2 chestii care sunt f necesare
+1. FiSa produs
+Si 2
+Retrag
+1
+Pot folosi Fi sa magazie deocamdată:)
+
+
+2.
+Sa duci si comenzile din Necesar aprovizionare si Comenzi furnizor
+Ca astea se pierd....
+Adriana removed a message
+Aici ar mai fi ceva de ajutor
+Pana pui tu corect comenzile pe fiecare reper în parte
+As dori si coloana Rez. Din necesar....
+Altfel lucrez tot in exceluri....
+
+
+
+pentru inventar nou
+- dupa generare inventar nu se mai pun intrari pana la inchidere, dar se pot face vanzari

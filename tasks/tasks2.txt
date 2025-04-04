@@ -1,0 +1,15 @@
+
+1. Lista de reclamatii
+
+2. de studiat cum e modulul de claim cum e acum, cu tot ce inseamna js, html, php, mysql
+
+3. de facut buton: "trimite" in fereastra de claim, cu un alert momentan.
+
+4. Contact clienti:
+de refacut
+
+5. calendar 
+
+09.10.2019
+
+se descarca din inventar CO5133,5153,5144

@@ -1,0 +1,489 @@
+<h3 class="page-title">Contract client: <span id="client_name"></span>
+    <small id="client_name"></small>
+</h3>
+
+<div class="row">
+    <div class=" col-md-12">
+    	<table id="gridContracte" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column"></table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3" style="padding-right: 15px;">
+    <form role="form" method="post" action="<?php echo $this->request;?>saveContract" id="ContractForm" name="ContractForm" class="form form-group-sm" autocomplete="off">
+    	
+    	<div class="form-body">
+    	<div class="row">
+    		<input type="text" name="clientid" id="clientid" class="hidden" />
+    		<input type="text" name="lucrareid" id="lucrareid" class="hidden" />
+    		<input type="text" name="contractid" id="contractid" class="hidden" />	
+    		<input type="text" name="frecventa" id="frecventa" class="hiddens" />
+    	
+    		<div class="col-md-12">
+    			<div class="row">
+    				<div class="form-group col-md-4">
+    					<label for="data_contract" class="control-label">Data</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<input type="text" class="form-control date-picker" name="data_contract" id="data_contract" />
+    				</div>
+    				
+    				<div class="form-group col-md-4">
+    					<label for="recall_value" class="control-label">Interval</label>
+    					<div class="input-group input-group-sm">					
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<span class="input-group-text col-md-3">
+    							<input type="text" name="recall_value" id="recall_value" value="" class="form-control" />
+    						</span>
+    						<span class="input-group-text col-md-9">
+    							<select name="recall_unit" id="recall_unit" class="form-control">
+    								<option value="year">ani</option>
+    								<option value="month">luni</option>
+    							</select>
+    						</span>							                
+    					</div>
+    				</div>
+    				 
+    				<div class="form-group col-md-4">
+    					<label for="end_contract" class="control-label">Expira la</label>
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<input type="text" name="end_contract" id="end_contract" class="form-control" />
+    				</div>
+    				
+    			</div>
+    			
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="data_contract" class="control-label">Nr. contract</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+    						<div class="select-editable relative">											 
+    						<select onchange="$('#nrcontract').val($(this).val());" class="nrcontract form-control" id="sel_contract"></select>
+    						<input type="text" name="nrcontract" id="nrcontract" class="form-control" />
+    						</div>											
+    					</div>
+    					
+    					<div class="form-group col-md-6">
+    						<label for="tip_contract" class="control-label">Tip contract</label>
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<select name="tipcontract" id="tipcontract" class="form-control">
+    							<option value="">-selectati-</option>
+    							<option value="1">service 1</option>
+    							<option value="2">service 2</option>
+    						</select>
+    					</div>	
+    				</div>
+    
+    				<div class="row">
+    					<div class="form-group col-md-12">
+                                <label for="numeclient" class="control-label">Beneficiar</label>
+                                <i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                                <div class="input-group input-group-sm">
+                                    <div class="input-icon right">
+                                    <i class="fa fa-search"></i>
+                                    <input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+                                    </div>
+                                    <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>	
+                                    <span class="input-group-btn">
+                                        <button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+                                        	<i class="fa fa-plus"></i>
+                                        </button>
+                                    </span>
+                                    <?php 
+    							}
+    							if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+                                    <span class="input-group-btn">
+                                        <button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+                                        	<i class="fa fa-pencil"></i>
+                                        </button>
+                                    </span>
+                                    <?php }?>
+                                </div>
+    					</div>	
+    				</div>
+    				
+    				<div class="row">
+    					<div class="form-group col-md-12">
+                                <label for="adresaid" class="control-label">Sediul social </label>
+                                <i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                                <div class="input-group input-group-sm">
+                                    <select name="adresaid" id="adresaid" class="form-control"></select> 
+                                    <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+                                    <span class="input-group-btn">
+                                        <button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+                                        	<i class="fa fa-plus"></i>
+                                        </button>
+                                    </span>
+                                    <?php 
+    								}
+    								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+                                    <span class="input-group-btn">
+                                        <button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+                                        	<i class="fa fa-pencil"></i>
+                                        </button>
+                                    </span>
+                                    <?php }?>
+                                </div>
+    					</div>	
+    				</div>
+    				
+    				<div class="row">
+    					<div class="form-group col-md-12">
+                                <label for="livrare_adresaid" class="control-label">Adresa instalare </label>
+                                <i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                                <div class="input-group input-group-sm">
+                                    <select name="livrare_adresaid" id="livrare_adresaid" class="form-control"></select> 
+                                    <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+                                    <span class="input-group-btn">
+                                        <button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+                                        	<i class="fa fa-plus"></i>
+                                        </button>
+                                    </span>
+                                    <?php 
+    								}
+    								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+                                    <span class="input-group-btn">
+                                        <button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+                                        	<i class="fa fa-pencil"></i>
+                                        </button>
+                                    </span>
+                                    <?php }?>
+                                </div>
+    					</div>	
+    				</div>
+    								
+    
+    					
+    				<!-- 
+    				<div class="row">
+    					<div class="form-group col-md-12">
+    						<label for="obiect" class="control-label">Obiectul contractului</label>
+    							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    							<input type="text" name="obiect" id="obiect" class="form-control" />
+    					</div>
+    				</div>
+    					
+    					
+    				<div class="row">
+    					<div class="form-group col-md-6">
+    						<label for="valoare" class="control-label">Valoare contract</label>
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<input type="text" name="valoare" id="valoare" class="form-control"/>
+    					</div>	
+    			
+    					<div class="form-group col-md-6">
+    						<label for="avans" class="control-label">Avans</label>
+    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    						<input type="text" name="avans" id="avans" class="form-control"/>
+    					</div>	
+    				</div>
+    				
+    				-->	
+    		        <!--
+    				<div class="row">
+    					<div class="form-group col-md-6">
+    						<label for="recall_value_g" class="control-label">Interval</label>
+    						<div class="input-group input-group-sm">					
+    							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    							<span class="input-group-text col-md-3">
+    								<input type="text" name="recall_value_g" id="recall_value_g" value="" class="form-control" />
+    							</span>
+    							<span class="input-group-text col-md-9">
+    								<select name="recall_unit_g" id="recall_unit_g" class="form-control">
+    									<option value="year">ani</option>
+    									<option value="month">luni</option>
+    								</select>
+    							</span>							                
+    						</div>
+    					</div>
+    					 
+    					<div class="form-group col-md-6">
+    						<label for="data_garantie" class="control-label">Termen garantie</label>
+    							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    							<input type="text" name="data_garantie" id="data_garantie" class="form-control" />
+    					</div>    					 
+    				</div>
+    				-->
+    				<div class="row">						
+        				<div class="form-group col-md-12">
+        					<label for="observatii" class="control-label">Observatii</label>
+        					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        					<textarea id="observatii" name="observatii" class="form-control" style="height:150px;"></textarea>
+        				</div>        										
+        			</div>	
+            													
+    			</div>
+    					
+    				
+    				
+    			
+    		</div>
+		</div>
+		
+		<div class="form-actions">						
+			<div id="msgContractForm" class="alert display-hide">
+				<button class="close" data-close="alert"></button>
+				<span class="message"></span>
+			</div>
+			
+			<div class="btn-set pull-right">
+				<button id="ContractForm_add" type="button" class="btn blue">Adauga</button>
+				<button id="ContractForm_save" type="button" class="btn green">Salveaza</button>
+				<button id="ContractForm_delete" type="button" class="btn red cancel">Sterge</button>							
+			</div>		
+		</div>
+												
+	</form>
+</div>
+
+
+    <div class="col-md-6">
+    	<div class="row">    	
+    		<table id="gridDetContracte" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column"></table>
+    	</div>
+    </div>
+    
+    <div class="col-md-3">
+    	<div class="row">
+    		<div class="col-md-12" style="padding:15px;">
+			<form role="form" method="post" action="" id="DetContracteForm" class="form form-group-sm" name="DetContracteForm" autocomplete="off">    	
+            	<div class="form-body">
+            		<div class="row">
+            			<input type="text" id="contract_det_id" name="contract_det_id" style="display:none;">
+        			
+        				<div class="form-group">
+        					<label for="denumire" class="control-label">Denumire echipament</label>
+        					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+        					<div class="input-group input-group-sm">
+        						<div class="input-icon right">
+        							<i class="fa fa-search"></i>
+        							<input type="text" id="denumire" name="denumire" class="form-control of_articolid" placeholder="" autofocus>
+        							<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
+        						</div>
+        						<span class="input-group-btn">
+        							<!-- <button class="btn green" type="button" data-toggle="modal" data-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
+        							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+        						</span>
+        					</div>        					  					
+        				</div>
+        				
+        				<div class="row">
+        					<div class="form-group col-md-6">
+        						<label for="serie" class="control-label">Serie echip.</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="serie" id="serie" />		
+        					</div>        					
+        					<div class="form-group col-md-6">
+        						<label for="garantie" class="control-label">Garantie</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="garantie" id="garantie" />		
+        					</div>
+        				</div>
+        				
+        				<div class="row">						
+        					<div class="form-group col-md-12">
+        						<label for="observatii" class="control-label">Observatii</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<textarea id="observatii_det" name="observatii_det" class="form-control" style="height:150px;"></textarea>
+        					</div>        										
+        				</div>
+
+        				<div class="form-actions">						
+                			<div id="msgDetContracteForm" class="alert display-hide">
+                				<button class="close" data-close="alert"></button>
+                				<span class="message"></span>
+                			</div>
+                			
+                			<div class="btn-set pull-right">
+                				<button id="DetContracteForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+                				<button id="DetContracteForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+                				<button id="DetContracteForm_delete" type="button" class="btn red cancel btn-sm">Sterge</button>							
+                			</div>		
+                		</div>
+            		</div>
+            	</div>            	
+            </form>   		
+    		</div>
+    	</div>
+    </div>
+    
+</div>
+
+<!-- 
+<div class="modal fade draggable-modal bs-modal-lg1" id="modal_DetContracte" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza inregistrare</h4>
+        	</div>
+            <div class="modal-body"> 
+             
+            	<form role="form" method="post" action="" id="DetContracteForm" class="form form-group-sm" name="DetContracteForm" autocomplete="off">
+		
+        		<div class="form-body">
+            		<div class="row">		
+            		
+        				<input type="text" id="comanda_det_id" name="comanda_det_id" style="display:none;">
+        				<input type="text" id="ext_articolid" name="ext_articolid" style="display:none;">
+        			
+        				<div class="form-group">
+        					<label for="denumire" class="control-label">Denumire (<span id="stoc1"></span>)</label>
+        					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+        					<div class="input-group input-group-sm">
+        						<div class="input-icon right">
+        							<i class="fa fa-search"></i>
+        							<input type="text" id="denumire" name="denumire" class="form-control of_articolid" placeholder="" autofocus>
+        							<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
+        						</div>
+        						<span class="input-group-btn">        							
+        							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+        						</span>
+        					</div>        					  					
+        				</div>
+        				
+        				<div class="row">
+        					<div class="form-group col-md-4">
+        						<label for="serie" class="control-label">Serie echip.</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="serie" id="serie" />		
+        					</div>
+        					<div class="form-group col-md-4">
+        						<label for="serie_pv" class="control-label">Serie PV</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="serie_pv" id="serie_pv" />		
+        					</div>
+        					<div class="form-group col-md-3">
+        						<label for="garantie" class="control-label">Garantie</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="garantie" id="garantie" />		
+        					</div>
+        				</div>
+        				
+        				<div class="row">						
+        					<div class="form-group col-md-12">
+        						<label for="observatii" class="control-label">Observatii interne</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<textarea id="observatii" name="observatii" class="form-control" style="height:150px;"></textarea>
+        					</div>        										
+        				</div>	
+        				
+        				<div class="row">
+        					<div class="form-group col-md-12">
+        						<label for="observatii_client" class="control-label">Observatii client (serii pe echipamente, indicatii, etc)</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<textarea id="observatii_client" name="observatii_client" class="form-control" style="height:150px;"></textarea>
+        					</div>	
+        				</div>
+        				<div class="form-actions">						
+        					<div id="msgDetContracteForm" class="alert display-hide">
+        						<button class="close" data-close="alert"></button>
+        						<span class="message"></span>
+        					</div>					
+        					<div class="btn-set pull-right">
+        						<button id="DetContracteForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
+        						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        					</div>		
+        				</div>
+            				
+    				</div>
+    				
+				</div>
+        		</form>	
+            
+			</div>
+        </div>
+	</div>
+</div>
+-->
+
+<div class="modal fade draggable-modal bs-modal-lg" id="editClient" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza client</h4>
+        	</div>
+            <div class="modal-body"> 
+            <?php include 'frm/editClient.phtml';?>
+            </div>
+			<div class="modal-footer">
+				<button type="button" class="btn darks btn-outline" data-dismiss="modal">Inchide</button>
+                <button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
+            </div>
+         </div>
+	</div>
+</div>	
+
+<div class="modal fade draggable-modal" id="editAdresa" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza adresa</h4>
+        	</div>
+            <div class="modal-body"> 
+            <?php include 'frm/editAdresa.phtml';?>
+            </div>
+			<div class="modal-footer">
+				<button type="button" class="btn darks btn-outline" data-dismiss="modal">Inchide</button>
+                <button id="AdresaForm_save" type="button" class="btn green">Salveaza</button>
+            </div>
+         </div>
+	</div>
+</div>	
+
+<div class="modal fade draggable-modal bs-modal-lg" id="modal_findProduct" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="widths:450px;">
+    	<div class="modal-content">
+    		<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Produse vandute</h4>
+        	</div>
+        	
+            <div class="modal-body form-group-sm">   
+            	<div class="hidden">
+            		<div id="selector" class="input-group-sm col-md-6" style="margin-left:2px;">
+                		<div class="row">
+                			<div class="form-group-sm col-md-4">
+            					<i class="fa fa-warning tooltips error"	data-original-title=""></i>    						
+            					<div class="input-icon right">
+            						<i class="fa fa-search"></i>
+            						<input type="text" id="search_furnizor" name="search_furnizor" data-old="" class="form-control full-width furnizorid" placeholder="furnizor">
+            						<input type="text" id="search_furnizorid" name="search_furnizorid" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+            					</div>
+            				</div> 
+                			<div class="form-group-sm col-md-4">
+                				<select class="form-control" name="status_search" id="status_search">
+                					<option value="">- status -</option>
+            						<option value="generat">generat</option>
+            						<option value="trimis">trimis</option>
+            						<option value="in discutie">in discutie</option>
+            						<option value="inchis">inchis</option>
+                				</select>
+                			</div> 
+                			<div class="form-group-sm col-md-4"><button type="button">ceva</button></div>     										
+                		</div>		
+            		</div>		
+            	</div> 
+            	<div class="row">	
+            		<div class="form-group col-md-4">
+						<div class="input-icon right">
+                        	<i class="fa fa-search"></i>						 
+							<input type="text" class="form-control" name="src_comanda" id="src_comanda" placeholder="cauta produs"/>	
+						</div>							
+					</div>
+					<div class="form-group col-md-4">
+						<button type="button" class="btn blue btn-sm" id="send_in_contract">Trimite selectia in contract</button>
+					</div>
+					<div class="form-group col-md-4">
+						<input type="text" class="form-control hidden" name="comanda_det_ids" id="comanda_det_ids"/>	
+					</div>
+
+            	</div>         	
+            	<div class="row">	
+            		<div class="tools"></div>	
+    				<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridFindProduct"></table>	
+				</div>
+			</div>							
+    	</div>
+	</div>
+</div>

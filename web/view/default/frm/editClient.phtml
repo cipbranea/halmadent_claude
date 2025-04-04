@@ -1,0 +1,267 @@
+<?php 
+$r = $this->registry->get('segments');
+	$cli = array();
+	$adr = array();
+if(isset($r[1]) && $r[1] == 'edit')	{
+	if(isset($r[3])) {
+		$cli = DboClienti::finder()->findByclientid($r[3]);
+		$adr = DboAdrese::finder()->findByclientid($cli->clientid);
+	}	
+}
+
+?>
+<link rel="stylesheet" href="<?php echo WEB_ROOT; ?>assets/rateit/rateit.css" type="text/css" />
+<form role="form" method="post" action="" id="ClientForm" name="ClientForm" class="form form-group-sm" autocomplete="off">
+	
+	<div class="form-body">
+	<div class="row">
+	
+		<!-- <input type="text" name="clientid" id="clientid" value="<?php if(count($cli)>0) echo $cli->clientid; ?>" style="display:none;"/>-->
+		<input type="text" name="cli_adresaid" id="cli_adresaid" value="<?php if(count($adr)>0) echo $adr->adresaid; ?>" style="display:none;"/>
+	
+		<div class="col-md-4">
+			<!-- 	
+			<div class="form-group">
+				<label for="cli_pj" class="control-label">Statut juridic</label>
+				<div class="input-group">
+					<div class="radio radio-info radio-inline">
+                        <input type="radio" value="1" id="cli_pj-1" name="cli_pj" <?php if(count($cli)>0 && $cli->pj == 1) echo 'checked'; ?> checked>
+                        <label for="cli_pj-1"> pers. juridica </label>
+                    </div>
+                    <div class="radio radio-info radio-inline">
+                        <input type="radio" value="0" id="cli_pj-0" name="cli_pj" <?php if(count($cli)>0 && $cli->pj == 0) echo 'checked'; ?>>
+                        <label for="cli_pj-0"> pers. fizica </label>
+                    </div>
+                </div>
+			</div>
+			-->	
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_clientid" class="control-label">Cod client</label>
+					<input type="text"  name="cli_clientid" id="cli_clientid" value="<?php if(count($cli)>0) echo $cli->clientid; ?>" class="form-control text-right" readonly/>
+				</div>	
+		
+				<div class="form-group col-md-6">
+					<label for="cli_extID" class="control-label">Cod extern</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_extID" id="cli_extID" value="<?php if(count($cli)>0) echo $cli->extID; ?>" class="form-control text-right" readonly/>
+				</div>	
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_cif" class="control-label">CIF</label>
+					<div class="input-group input-group-sm">					
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" name="cli_cif" id="cli_cif" value="<?php if(count($cli)>0) echo $cli->nume; ?>" class="form-control" />
+		                <span class="input-group-btn">
+		                	<button id="getClientApi" class="btn btn-success" type="button" style="width:40px;">
+		                 		<i class="fa fa-arrow-down fa-fw"></i>
+		                 		<i class="fa fa-refresh fa-spin hidden"></i>
+		                 	</button>
+		                </span>
+					</div>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="cli_regcom" class="control-label">Reg. Com.</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" name="cli_regcom" id="cli_regcom" value="<?php if(count($cli)>0)  echo $cli->regcom; ?>" class="form-control" />
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_nume" class="control-label">Denumire</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_nume" id="cli_nume" value="<?php if(count($cli)>0) echo $cli->nume; ?>" class="form-control" />
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_tip" class="control-label">Tip partener</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="cli_tip" id="cli_tip" class="form-control">
+						<option value="">-selectati-</option>
+						<option value="1">client</option>
+						<option value="2">furnizor</option>
+						<option value="3">colaborator</option>
+						<option value="4">distribuitor</option>
+					</select>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="cli_rate" class="control-label">Rating</label>
+						<div class="input-group input-group-sm">
+							<div id="cli_star"></div>
+							<input type="text" name="cli_rate" id="cli_rate"/>
+						</div>						
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_observatii" class="control-label">Observatii</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="cli_observatii" id="cli_observatii" value="<?php if(count($cli)>0) echo $cli->observatii; ?>" class="form-control"/>
+			</div>
+			
+			
+			<!-- 
+			<div class="form-group">
+				<label for="cli_caen_cod" class="control-label">Cod CAEN</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_caen_cod" id="cli_caen_cod" value="<?php if(count($cli)>0) echo $cli->caen_cod; ?>" class="form-control" />
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_caen_desc" class="control-label">Descriere activitate</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="cli_caen_desc" id="cli_caen_desc" class="form-control"><?php if(count($cli)>0) echo $cli->caen_desc; ?></textarea>
+			</div>
+			 -->
+			 
+			 
+		</div>
+	
+		<div class="col-md-4">
+		
+			<!-- 
+			<div class="form-group">
+				<label for="cli_pj" class="control-label">Adresa</label>
+				<div class="input-group">
+					<div class="radio radio-info radio-inline">
+                        <input type="radio" value="1" id="cli_urban-1" name="cli_urban" <?php if(count($cli)>0 && $cli->pj == 1) echo 'checked'; ?> checked>
+                        <label for="cli_urban-1"> mediul urban </label>
+                    </div>
+                    <div class="radio radio-info radio-inline">
+                        <input type="radio" value="0" id="cli_urban-0" name="cli_urban" <?php if(count($cli)>0 && $cli->pj == 0) echo 'checked'; ?>>
+                        <label for="cli_urban-0"> mediul rural </label>
+                    </div>
+                </div>
+			</div>
+			 -->
+			
+			<div class="form-group">
+				<label for="cli_adresa1" class="control-label">Strada, nr.</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="cli_adresa1" id="cli_adresa1" value="<?php if(count($cli)>0) echo $cli->adresa1; ?>" class="form-control"/>
+			</div>	
+			
+			<div class="form-group">
+				<label for="cli_adresa2" class="control-label">Bl., Sc., Ap.</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="cli_adresa2" id="cli_adresa2" value="<?php if(count($cli)>0) echo $cli->adresa2; ?>" class="form-control"/>
+			</div>	
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_localitate" class="control-label">Localitatea</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_localitate" id="cli_localitate" value="<?php if(count($cli)>0) echo $cli->localitate; ?>" class="form-control"/>
+				</div>	
+				
+				<div class="form-group col-md-6">
+					<label for="cli_judet" class="control-label">Judet</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<?php 
+						$judet = (count($adr)>0) ? $adr->judet : '';
+						$this->DrawSelectJudet('cli_judet', 'cli_judet', 'form-control', $judet); 
+					?>
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_gps" class="control-label">Coordonate GPS</label>
+				<div class="input-group input-group-sm">					
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_gps" id="cli_gps" value="<?php if(count($cli)>0) echo $cli->gps; ?>" class="form-control" />
+	                <span class="input-group-btn">
+	                	<button id="getClientLocation" class="btn btn-success" type="button" style="width:40px;" title="Localizare pe harta">
+	                 		<i class="fa fa-plane fa-fw"></i>
+	                 		<i class="fa fa-refresh fa-spin hidden"></i>
+	                 	</button>
+	                </span>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_codpost" class="control-label">Cod postal</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_codpost" id="cli_codpost" value="<?php if(count($cli)>0) echo $cli->codpost; ?>" class="form-control"/>
+				</div>	
+				
+				<div class="form-group col-md-6">
+					<label for="cli_telefon" class="control-label">Telefon</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_telefon" id="cli_telefon" value="<?php if(count($cli)>0) echo $cli->telefon; ?>" class="form-control"/>
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_contacte" class="control-label">Persoane contact/telefon</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<textarea name="cli_contacte" id="cli_contacte" class="form-control" placeholder="Nume / pozitie / telefon"></textarea>
+			</div>
+			
+		</div>	 
+				
+		<div class="col-md-4">
+			
+			<div class="row">							
+				<div class="form-group col-md-6">
+					<label for="cli_telefonM" class="control-label">Telefon mobil</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_telefonM" id="cli_telefonM" value="<?php if(count($cli)>0) echo $cli->telefonM; ?>" class="form-control"/>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="cli_telefonF" class="control-label">Telefon fix</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_telefonF" id="cli_telefonF" value="<?php if(count($cli)>0) echo $cli->telefonF; ?>" class="form-control"/>
+				</div>	
+			</div>	
+			
+			<div class="form-group">
+				<label for="cli_email" class="control-label">Email</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="cli_email" id="cli_email" value="<?php if(count($cli)>0) echo $cli->email; ?>" class="form-control"/>
+			</div>	
+			
+			<div class="form-group">
+				<label for="cli_cont" class="control-label">Cont bancar</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_cont" id="cli_contul" value="<?php if(count($cli)>0) echo $cli->cont; ?>" class="form-control"/>
+			</div>	
+			
+			<div class="form-group">
+				<label for="cli_banca" class="control-label">Banca</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="cli_banca" id="cli_banca" value="<?php if(count($cli)>0) echo $cli->banca; ?>" class="form-control"/>
+			</div>		
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="cli_reprezentant" class="control-label">Reprezentant</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_reprezentant" id="cli_reprezentant" value="<?php if(count($cli)>0) echo $cli->reprezentant; ?>" class="form-control"/>
+				</div>	
+		
+				<div class="form-group col-md-6">
+					<label for="cli_reprezentant_id" class="control-label">Carte identitate</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cli_reprezentant_id" id="cli_reprezentant_id" value="<?php if(count($cli)>0) echo $cli->reprezentant_id; ?>" class="form-control"/>
+				</div>	
+			</div>
+			
+			
+		</div>
+		
+	</div>			
+	</div>
+	
+	<div id="msgClientForm" class="alert display-hide">
+		<button class="close" data-close="alert"></button>
+		<span class="message"></span>
+	</div>	
+						
+</form>		
+
+				

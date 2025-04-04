@@ -1,0 +1,365 @@
+<h3 class="page-title">
+	Fisa service: <span id="client_name"></span>
+</h3>
+
+<div class="row">
+
+	<div class="col-md-12">
+		<div class="tools"></div>
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridService">
+			<thead>
+				<tr>
+					<th class="all">Nr.</th>
+					<th class="all">Intrat</th>
+					<th>Status</th>
+					<th>Clientid</th>
+					<th>Client</th>
+					<th>AdresaId</th>
+					<th>Adresa</th>
+					<th>Localitate</th>
+					<th>Echipament</th>
+					<th>Defect</th>
+					<th>Mod rezolvare</th>
+					<th>Trimis service</th>
+					<th>Sosit service</th>
+					<th>Trimis client</th>
+					<th>Rezolvare</th>
+				</tr>
+			</thead>
+		</table>
+	</div>
+
+	<div class="col-md-12">
+		<div class="tabbable-line boxless tabbable-reversed">
+			<ul class="nav nav-tabs">
+				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii fisa client</a></li>
+				<li><a href="#tab_1" data-toggle="tab">Istoric lucrari</a></li>
+				<li><a href="#tab_2" data-toggle="tab">Solicitari</a></li>
+				<li><a href="#tab_3" data-toggle="tab">Fisa financiara</a></li>
+				<li><a href="#tab_4" data-toggle="tab">Setari client</a></li>
+			</ul>
+			<div class="tab-content">
+
+				<div class="tab-pane active" id="tab_0">
+					<div class="row">
+						
+						<?php 
+$r = $this->registry->get('segments');
+	$cli = array();
+	$adr = array();
+if(isset($r[1]) && $r[1] == 'edit')	{
+	if(isset($r[3])) {
+		$cli = DboClienti::finder()->findByclientid($r[3]);
+		$adr = DboAdrese::finder()->findByclientid($cli->clientid);
+	}	
+}
+?>
+
+<form role="form" method="post" action="<?php echo $this->request;?>saveFisaService" id="FisaServiceForm" class="form form-group-sm" name="FisaServiceForm" autocomplete="off">
+	
+	<div class="form-body">
+	<div class="row">
+	
+		<input type="text" name="cli_clientid" id="cli_clientid" value="<?php if(count($cli)>0) echo $cli->clientid; ?>" style="display:none;"/>
+		<input type="text" name="cli_adresaid" id="cli_adresaid" value="<?php if(count($adr)>0) echo $adr->adresaid; ?>" style="display:none;"/>
+	
+		<div class="col-md-4">					
+			<div class="row">
+				<div class="form-group col-md-4">
+					<label for="serviceid" class="control-label">Nr. fisa service</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" class="form-control date-picker" name="serviceid" id="serviceid" />
+				</div>	
+				
+				<div class="form-group col-md-4">
+					<label for="data_intrare" class="control-label">Data intrare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" class="form-control date-picker" name="data_intrare" id="data_intrare" />
+				</div>
+				
+				<div class="form-group col-md-4">
+					<label for="angajatid" class="control-label">Adus de</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="angajatid" id="angajatid" class="form-control" <?php echo $disabled;?>>
+						<option value="">-selectati-</option>
+						<option value="0">adus/trimis de client</option>
+						<?php 
+							$sort = DboSetari::finder()->findByset_name('sort_angajati');
+							$sort_ids = ( count($sort) > 0 ) ? stripslashes($sort->set_option) : '';
+							
+							DboAngajati::strictFields(true);
+							$sql = "SELECT angajatid, nume FROM angajati WHERE isActive=1 AND acces < 3";
+							if ($sort_ids <> '') $sql .= "  ORDER BY FIELD(angajatid, " . rtrim($sort_ids, ",") . ")";
+							$an = DboAngajati::finder()->findAllBySql($sql);
+							foreach ($an as $usr){
+								echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+							}
+						?>						
+					</select>		
+				</div>
+			</div>
+			
+			
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="numeclient">Beneficiar</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+					<div class="input-group input-group-sm">
+						<div class="input-icon right">
+							<i class="fa fa-search"></i>
+							<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+						</div>
+					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+					<span class="input-group-btn">
+						<button class="btn green" type="button" onclick="editClient('','');" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-plus"></i>
+						</button>
+					</span>
+					<?php }
+					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+					<span class="input-group-btn">
+						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-pencil"></i>
+						</button>
+					</span>
+					<?php }?>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="adresaid">Adresa lucrare</label> <i
+						class="fa fa-warning tooltips error" data-original-title=""></i>
+					<div class="input-group input-group-sm">
+						<select name="adresaid" id="adresaid" class="form-control"></select> 
+			            	<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+			            <span class="input-group-btn">
+							<button class="btn green" type="button" onclick="editAdresa('','');" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+								<i class="fa fa-plus"></i>
+							</button>
+						</span>
+						<?php }
+							if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+			            <span class="input-group-btn">
+							<button class="btn blue" type="button" onclick="editAdresa('edit', $('#adresaid').val());" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+								<i class="fa fa-pencil"></i>
+							</button>
+						</span>
+			            <?php }?>
+			        </div>
+				</div>
+			</div>				
+		</div>
+			
+		<div class="col-md-4">
+			<div class="form-group">
+				<label for="material" class="control-label">Echipament</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<div class="input-icon right">
+						<i class="fa fa-search"></i>
+						<input type="text" id="material" name="material" class="form-control materialid" placeholder="">
+						<input type="text" id="materialid" name="materialid" class="form-control" placeholder="" style="display:none;">
+					</div>
+			</div>	
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="serie" class="control-label">Serie echipament</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" name="serie" id="serie" class="form-control"/>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="factura" class="control-label">Factura</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="factura" id="factura" class="form-control"/>
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="accesorii" class="control-label">Accesorii care insotesc produsul</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text"  name="accesorii" id="accesorii" class="form-control"/>
+			</div>	
+			
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label for="garantie" class="control-label">Garantie</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<select name="garantie" id="garantie" class="form-control">
+							<option value="">-selectati-</option>
+							<option value="in garantie">in garantie</option>
+							<option value="in postgarantie">in postgarantie</option>
+							<option value="altele">altele</option>
+						</select>
+				</div>
+				<div class="form-group col-md-6">
+					<label for="alt_furnizor" class="control-label">Factura</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="alt_furnizor" id="alt_furnizor" class="form-control">
+						<option value="">-selectati-</option>
+						<option value="0">nu</option>
+						<option value="1">da</option>
+					</select>		
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="cli_email" class="control-label">Defect reclamat</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<textarea name="defect" id="defect" class="form-control"></textarea>
+			</div>
+			
+		</div>
+			
+		<div class="col-md-4">
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label for="numeclient">Furnizor</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+					<div class="input-group input-group-sm">
+						<div class="input-icon right">
+							<i class="fa fa-search"></i>
+							<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+						</div>
+					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+					<span class="input-group-btn">
+						<button class="btn green" type="button" onclick="editClient('','');" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-plus"></i>
+						</button>
+					</span>
+					<?php }
+					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+					<span class="input-group-btn">
+						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-toggle="modal" data-target="#editClient">
+							<i class="fa fa-pencil"></i>
+						</button>
+					</span>
+					<?php }?>
+					</div>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="form-group col-md-4">
+					<label for="data_send_service" class="control-label">Trimis in service</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="data_send_service" id="data_send_service" class="form-control"/>
+				</div>
+				<div class="form-group col-md-4">
+					<label for="accesory_sent" class="control-label">Accesorii</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="accesory_sent" id="accesory_sent" class="form-control">
+						<option value="">-selectati-</option>
+						<option value="0">trimis fara accesorii</option>
+						<option value="1">trimis cu accesorii</option>
+					</select>
+				</div>				
+				<div class="form-group col-md-4">
+					<label for="data_receive_service" class="control-label">Sosit din service</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text" name="data_receive_service" id="data_receive_service" class="form-control"/>
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="rezolvare_service" class="control-label">Rezolvare service</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<textarea name="rezolvare_service" id="rezolvare_service" class="form-control"></textarea>
+			</div>
+			
+			<div class="row">			
+				<div class="form-group col-md-4">
+					<label for="data_send_client" class="control-label">Preluare client</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="data_send_client" id="data_send_client" class="form-control"/>
+				</div>
+				<div class="form-group col-md-4">
+					<label for="cost" class="control-label">Cost reparatii</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<input type="text"  name="cost" id="cost" class="form-control"/>
+				</div>				
+				<div class="form-group col-md-4">
+					<label for="mod_rezolvare" class="control-label">Mod rezolvare</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="mod_rezolvare" id="mod_rezolvare" class="form-control">
+						<option value="">-selectati-</option>
+						<option value="reparat">reparat</option>
+						<option value="inlocuit">inlocuit</option>
+						<option value="neoperat">neoperat</option>
+						<option value="verificat">verificat</option>
+					</select>			
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<label for="observatii" class="control-label">Observatii (interne)</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<textarea name="observatii" id="observatii" class="form-control"></textarea>
+			</div>	
+			
+			<div class="form-group">
+				<label for="recomandari" class="control-label">Recomandari client</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<textarea name="recomandari" id="recomandari" class="form-control"></textarea>
+			</div>	
+			
+			
+		</div>	
+	</div>			
+	</div>
+	
+	<div class="form-actions">						
+		<div id="msgClientForm" class="alert display-hide">
+			<button class="close" data-close="alert"></button>
+			<span class="message"></span>
+		</div>
+		
+		<div class="btn-set pull-right">
+			<button id="ClientForm_add" type="button" class="btn blue">Adauga</button>
+			<button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
+			<button id="ClientForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
+		</div>		
+	</div>			
+						
+</form>		
+						
+						
+					</div>								
+				</div>
+
+				<div class="tab-pane" id="tab_1">
+					<div class="row">
+						<div class="col-md-12">
+							
+						</div>
+					</div>
+				</div>
+
+				<div class="tab-pane" id="tab_2">
+					<div class="row">
+						<div class="col-md-12">
+							
+						</div>
+					</div>
+				</div>
+
+				<div class="tab-pane" id="tab_3">
+					<div class="row">
+						<div class="col-md-6">
+							
+						</div>
+					</div>
+				</div>
+
+				<div class="tab-pane" id="tab_4">
+					<?php include '/../frm/setariClient_clienti.phtml'; ?>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+
+</div>
+

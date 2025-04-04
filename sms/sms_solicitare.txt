@@ -1,0 +1,1 @@
+Solicitare service #[Solicitareid] [Urgenta]: [Client], [Adresa], [Tel_client]. Deranjament: [Deranjament]. Atribuit de [Atribuit].

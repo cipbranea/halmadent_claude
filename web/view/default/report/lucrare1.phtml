@@ -1,0 +1,234 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	//echo $this->getRep('global','PrintParams');
+	//print_r($param);
+	$doc_type = $param['type'];	
+	
+	$lucrareid = $param['data']['lucrareid'];
+	
+	$p = (isset($param['data']['print_docid'])) ? DboDocumente::finder()->find("docid = '?'", $param['data']['print_docid'] ) : DboDocumente::finder()->find("tip = '?'", $doc_type);
+	//$content = (count($p)>0) ? stripslashes($p->continut) : "";
+	$content = (count($p)>0) ? str_replace('\"', '', stripslashes($p->continut)) : "";
+	$format = $p->format;
+	$nume_doc = $p->denumire;
+	
+	//events
+	DboEvents::strictFields(true);
+	$sql = "SELECT *, DATE_FORMAT(eventStart,'%d.%m.%Y') AS data, eventId AS nr FROM events WHERE eventId = '" . $lucrareid . "'";
+	$event = DboEvents::finder()->findBySql($sql);
+	foreach ($event as $k=>$v){
+		$v = ($v) ? $v : '-';
+		$content = str_ireplace('{{lucr_' . $k . '}}', $v, $content);
+	};
+	
+	$ore = '';
+	$efectiv = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+	if($event->efectivStart && $event->efectivStart) {
+		$datetime1 = DateTime::createFromFormat('Y-m-d H:i:??', $event->efectivStart); 
+		$datetime2 = DateTime::createFromFormat('Y-m-d H:i:??', $event->efectivEnd);
+		$interval = date_diff($datetime1, $datetime2);
+		//$ore = $interval->format('%H:%I');
+		$ore = ($interval->format('%I') < 30) ? $interval->format('%H') : $interval->format('%H') + 1;
+		//$efectiv = date('H:i', strtotime($event->efectivStart)) . " - " . date('H:i', strtotime($event->efectivEnd));
+	}
+	$content = str_ireplace('{{lucr_oreman}}', $ore, $content);
+	$content = str_ireplace('{{data_sosire}}', date('d.m.Y', strtotime($event->efectivStart)), $content);
+	$content = str_ireplace('{{ora_sosire}}', date('H:i', strtotime($event->efectivStart)), $content);
+	$content = str_ireplace('{{ora_plecare}}', date('H:i', strtotime($event->efectivEnd)), $content);
+	
+	//tehnicieni
+	$angajat = array();
+	DboAngajati::strictFields(true);
+	$sql = "SELECT angajatid, nume FROM angajati WHERE isActive=1";
+	$an = DboAngajati::finder()->findAllBySql($sql);
+	$tehnician = '';
+	for($i=0; $i<count($an); $i++){
+		$angajat[$an[$i]->angajatid] = $an[$i]->nume;
+		//$tehnician .= $an[$i]->nume . "<br/>";
+	}
+	$tehnician = strtr($event->eventUser, $angajat);
+	$tehnician = str_replace(',', '</br>', $tehnician);
+	$content = str_ireplace('{{LUCR_TEHNICIAN}}', $tehnician, $content);//strtr($event->eventUser, $angajat);	
+	
+	
+	// date lucrare din lucrari
+	DboLucrari::strictFields(true);
+	$sql = "SELECT * FROM lucrari WHERE lucrareid = '" . $event->eventLucrareid . "'";
+	$lucrare = DboLucrari::finder()->findBySql($sql);
+	foreach ($lucrare as $k=>$v){
+		$v = str_replace(array('\r\n','\r','\n'), '<br/>', $v);
+		
+		if ($k == 'status') {
+			$status = ($v == '0') ? 'revenire' : 'finalizat';
+			$content = str_ireplace('{{lucr_status}}', $status, $content);
+		}
+		
+		$content = str_ireplace('{{lucr_' . $k . '}}', $v, $content);		
+	};
+	$lucr_total = ($lucrare->estimat) ? $lucrare->estimat : $lucrare->valoare;
+	$content = str_ireplace('{{LUCR_TOTAL}}', number_format($lucr_total, 2), $content);
+	$lucr_sold = ($lucrare->estimat) ? $lucrare->estimat - $lucrare->incasat : $lucrare->valoare - $lucrare->incasat;
+	$content = str_ireplace('{{LUCR_SOLD}}', number_format($lucr_sold, 2), $content);
+	
+	
+	//date firma
+	$ab = DboSetari::finder()->findByset_name('company');
+	if (count($ab) > 0) {
+		$firma = json_decode(stripslashes($ab->set_option), true);		
+		foreach ($firma as $k=>$v){
+			$content = str_ireplace('{{' . $k . '}}', $v, $content);
+		};		
+	};
+	
+	//date client
+	DboClienti::strictFields(true);
+	$sql = "SELECT c.*, IF(c.pj=0, '', CONCAT('REG.COM. ',c.cif) ) AS reg_com, IF(c.pj=0, CONCAT('CNP ', c.cif), CONCAT('cod fiscal ',c.cif) ) AS cif, deplata - achitat AS SOLD  
+			FROM clienti c WHERE c.clientid = '" . $lucrare->clientid . "'";
+	$cli = DboClienti::finder()->findBySql($sql);
+	if (count($cli) > 0) {
+		foreach ($cli as $k=>$v){
+			$v = ($v) ? $v : '-';
+			$content = str_ireplace('{{cli_' . $k . '}}', $v, $content);
+		};		
+	};
+	
+	//adresa lucrare
+	DboAdrese::strictFields(true);
+	$sql = "SELECT a.* FROM adrese a WHERE a.adresaid = '" . $lucrare->adresaid . "'";
+	$cli = DboAdrese::finder()->findBySql($sql);
+	if (count($cli) > 0) {
+		foreach ($cli as $k=>$v){
+			$v = ($v) ? $v : '-';
+			$content = str_ireplace('{{cli_' . $k . '}}', $v, $content);
+		};		
+	};
+
+
+	//detalii lucrare materiale
+	$sql = "SELECT *, DATE_FORMAT(data,'%d.%m.%Y') AS data FROM lucrari_det WHERE isActive = 1 AND lucrareid = '" . $lucrare->lucrareid . "' AND cat = 'mat'";// AND data IS NULL ";
+	$p = DboLucrari_det::finder()->findAllBySql($sql);
+	$detalii = '';
+	$j = 0;
+	$detalii .= '<table width="100%" class="f11 with-border" cellspacing="0" style="font-family: Arial,Helvetica,sans-serif;">';		
+	$detalii .= '<thead class="bold"><tr><td align="center">Data</td><td align="center">Piese / materiale folosite (necesare)</td><td align="center">UM</td><td align="center">Cant.</td></tr></thead>';
+	
+		if (count($p) > 0) {	
+			for($i=0; $i<count($p); $i++){
+				$j = $i+1;	
+				//$detalii .= $i+1 .". " . $p[$i]->denumire . " - " . number_format($p[$i]->cant, 0) . " buc.<br/>";
+				$detalii .= '<tr height="20px">';
+				$detalii .= '<td width="10%" style="vertical-align:middle;">'. $p[$i]->data . '</td>';
+				$detalii .= '<td width="60%" style="vertical-align:middle;">'. $p[$i]->denumire . '</td>';
+				$detalii .= '<td width="10%" align="center" style="vertical-align:middle;">'. $p[$i]->um . '</td>';	
+				$detalii .= '<td width="10%" align="right" style="vertical-align:middle;padding-right:5px;">'. $p[$i]->cant . '</td>';	
+				//$detalii .= '<td width="10%" align="right" style="vertical-align:middle;">'. $p[$i]->pret . '</td>';
+				//$detalii .= '<td width="10%" align="right" style="vertical-align:middle;">'. number_format($p[$i]->cant * $p[$i]->pret, 2). '</td></tr>';	
+				//$detalii .= '<td width="10%" align="right" style="vertical-align:middle;">'. $p[$i]->valoare. '</td></tr>';
+			}	
+		}
+		
+	for($i=$j; $i<10; $i++){
+		$detalii .= '<tr height="20px"><td>&nbsp;</td><td></td><td></td><td></td></tr>';
+	}
+	$detalii .= '</table>';	
+	$content = str_ireplace('{{lucr_detalii_mat}}', $detalii, $content);
+	
+	
+	//detalii lucrare
+	$sql = "SELECT *, DATE_FORMAT(data,'%d.%m.%Y') AS data FROM lucrari_det WHERE isActive = 1 AND lucrareid = '" . $lucrare->lucrareid . "'";// AND data IS NULL ";
+	$p = DboLucrari_det::finder()->findAllBySql($sql);
+	$detalii = '';
+	$j = 0;
+	$val = 0;
+	$detalii .= '<table width="100%" class="f11 with-border" cellspacing="0" style="font-family: Arial,Helvetica,sans-serif;">';		
+	$detalii .= '<thead class="bold"><tr><td align="center">Data</td><td align="center">Denumire</td><td align="center">UM</td><td align="center">Cant.</td><td align="center">Val.</td></tr></thead>';
+	
+		if (count($p) > 0) {	
+			for($i=0; $i<count($p); $i++){
+				$j = $i+1;	
+				//$detalii .= $i+1 .". " . $p[$i]->denumire . " - " . number_format($p[$i]->cant, 0) . " buc.<br/>";
+				$detalii .= '<tr height="20px">';
+				$detalii .= '<td width="10%" style="vertical-align:middle;">'. $p[$i]->data . '</td>';
+				$detalii .= '<td width="60%" style="vertical-align:middle;">'. $p[$i]->denumire . '</td>';
+				$detalii .= '<td width="10%" align="center" style="vertical-align:middle;">'. $p[$i]->um . '</td>';	
+				$detalii .= '<td width="10%" align="right" style="vertical-align:middle;padding-right:5px;">'. $p[$i]->cant . '</td>';
+				$detalii .= '<td width="10%" align="right" style="vertical-align:middle;padding-right:5px;">'. $p[$i]->valoare . '</td>';
+				$val += $p[$i]->valoare;			
+			}	
+		}
+		
+	for($i=$j; $i<10; $i++){
+		$detalii .= '<tr height="20px"><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>';
+	}
+	$detalii .= '</table>';	
+	$content = str_ireplace('{{lucr_detalii_toate}}', $detalii, $content);
+	$content = str_ireplace('{{lucr_detalii_toate_total}}', $val, $content);
+	
+	
+	//detalii lucrare
+	$sql = "SELECT *, DATE_FORMAT(data,'%d.%m.%Y') AS data FROM lucrari_det WHERE isActive = 1 AND lucrareid = '" . $lucrare->lucrareid . "' AND data IS NOT NULL ";
+	$p = DboLucrari_det::finder()->findAllBySql($sql);
+	$detalii = '';
+	$j = 0;
+	$val = 0;
+	$detalii .= '<table width="100%" class="f11 with-border" cellspacing="0" style="font-family: Arial,Helvetica,sans-serif;">';		
+	$detalii .= '<thead class="bold"><tr><td align="center">Data</td><td align="center">Denumire</td><td align="center">UM</td><td align="center">Cant.</td><td align="center">Val.</td></tr></thead>';
+	
+		if (count($p) > 0) {	
+			for($i=0; $i<count($p); $i++){
+				$j = $i+1;	
+				//$detalii .= $i+1 .". " . $p[$i]->denumire . " - " . number_format($p[$i]->cant, 0) . " buc.<br/>";
+				$detalii .= '<tr height="20px">';
+				$detalii .= '<td width="10%" style="vertical-align:middle;">'. $p[$i]->data . '</td>';
+				$detalii .= '<td width="60%" style="vertical-align:middle;">'. $p[$i]->denumire . '</td>';
+				$detalii .= '<td width="10%" align="center" style="vertical-align:middle;">'. $p[$i]->um . '</td>';	
+				$detalii .= '<td width="10%" align="right" style="vertical-align:middle;padding-right:5px;">'. $p[$i]->cant . '</td>';
+				$detalii .= '<td width="10%" align="right" style="vertical-align:middle;padding-right:5px;">'. $p[$i]->valoare . '</td>';
+				$val += $p[$i]->valoare;			
+			}	
+		}
+		
+	for($i=$j; $i<10; $i++){
+		$detalii .= '<tr height="20px"><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>';
+	}
+	$detalii .= '</table>';	
+	$content = str_ireplace('{{lucr_detalii}}', $detalii, $content);
+	$content = str_ireplace('{{lucr_detalii_total}}', $val, $content);
+	
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+	</style>
+	<title><?php echo APP_NAME; ?> - Comanda lucrare</title>
+
+</head>
+<body class="portrait" id="main">
+		
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php echo $this->printAntet('grafic'); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		         <div id="preview_content"><?php echo $content; ?></div>
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+
+</body>
+</html>

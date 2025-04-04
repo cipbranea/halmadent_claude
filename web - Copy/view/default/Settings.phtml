@@ -1,0 +1,41 @@
+<?php include_once 'box/header.phtml'; ?>
+
+<body
+	class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+    
+    	<?php include_once 'box/top_navigation.phtml'; ?>
+        
+        <!-- BEGIN HEADER & CONTENT DIVIDER -->
+	<div class="clearfix"></div>
+	<!-- END HEADER & CONTENT DIVIDER -->
+
+
+	<!-- BEGIN CONTAINER -->
+	<div class="page-container">
+        
+        <?php include_once 'box/sidebar.phtml'; ?>
+            
+            <!-- BEGIN CONTENT -->
+		<div class="page-content-wrapper">
+			<!-- BEGIN CONTENT BODY -->
+			<div class="page-content">					
+				
+				<?php
+					include_once $this->pname . '/' . ucfirst($this->subpage) . '.phtml';
+				?>
+
+			</div>
+			<!-- END CONTENT BODY -->
+		</div>
+		<!-- END CONTENT -->
+            
+            <?php //include_once 'box/quick_sidebar.phtml'; ?>
+            
+        </div>
+	<!-- END CONTAINER -->
+        
+        <?php include_once 'box/footer.phtml'; ?>
+        
+    </body>
+
+</html>

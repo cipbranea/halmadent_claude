@@ -1,0 +1,142 @@
+<style>
+.thumb {padding:0;}
+.icon16 {margin:0 9px;}
+.img_title {
+	top:2px;
+	left:2px;
+	background: #000;
+	color:#fff;
+	padding:2px;
+	text-align:center;
+	font-weight:regular;
+	position:absolute;
+	opacity: 0.6;
+	filter: alpha(opacity=0.6);
+}
+#imagine_wraper {position:relative;}
+#imagine {background: #999; height:430px;border:1px solid #888;overflow:auto;z-index:-10;}
+.preload{background: #666 url(../../css/images/loader-big.gif) no-repeat 50% 50%; position:absolute;
+	top:0; left:0;z-index:1000;width:100%;height:100%;opacity: 0.8;
+	filter: alpha(opacity=0.8);visibility:hidden;}
+
+#imagine a {color:#666;}
+ul.pic_menu li { display:inline-block;margin-left:-3px;width:50%;}
+ul.pic_menu li a, ul.pic_menu li p {border-left: 1px solid #fff;border-right: 1px solid #b3b3b3;}
+li.albums {
+	background:#eee;display:inline-block;margin:7px;border: 1px solid white;width:120px;height:120px;
+	-moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+	-webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+	overflow:hidden;
+	position:relative;
+	text-align:center;
+}
+li.albums:hover .pic_menu{display:block;}
+
+.pic_menu {height:20px;width:100%;position:absolute;bottom:0px;background: #555555;display:none;}
+#pic_edit {padding-left:3px;border-left:none;}
+#pic_delete {border-right:none;}
+.pic_button{height:18px;width:31%; display:inline-block; text-align:center;}
+.pic_button a img{margin:2px;}
+#drop span{text-transform:none;font-size:10px;margin:11px;display:block;}
+ul.upload_response{padding-left:0px;}
+p.file_name{margin:5px 0; font-size:12px;}
+
+</style>	
+
+	<div class="col-md-4">
+		<form id="upload" method="post" class="form form-group-sm" action="<?php echo $this->request;?>FileUpload" name="UploadForm" id="UploadForm" enctype="multipart/form-data">
+			
+			<div class="form-group col-md-6">
+				<label for="image_date" class="control-label">Data imagini</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<input type="text" class="form-control date-picker" name="image_date" id="image_date"/>
+			</div>	
+			
+			<div class="form-group col-md-6">
+				<label for="etapa" class="control-label">Etapa</label>
+				<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+				<select class="form-control" name="etapa" id="etapa" >
+					<option value="initial">initial</option>
+					<option value="in_curs">in curs</option>
+					<option value="final">final</option>
+				</select>
+			</div>
+			
+			<div class="col-md-12">
+	   			<div id="msgupload" class="message custom-alerts alert alert-danger fade in" style="display:none;"></div>
+			</div>
+			
+			<div class="col-md-12">
+	   			<?php if(1==1){//if($this->hasPerm(PERM_LUCRARE, 'U')) {?>
+					<div id="drop">
+						Adauga aici
+						<span style="">imagini, documente, arhive (jpg,jpeg,gif,png,pdf,zip,rar), max. 10Mb</span>
+						<a>Selecteaza</a>
+						<input type="file" name="files[]" multiple />
+						<input type="text" name="lucrareid" value="3" />
+					</div>	
+					<ul class="upload_response"></ul>
+				<?php }
+				else {
+					echo '<strong>Nu aveti permisiunea de a adauga imagini.</strong>';
+				}
+				?>
+			</div>
+			
+			<div class="col-md-12">
+				<button id="ShowCamera" type="button" class="btn blue btn-sm">Camera</button>	   			
+			</div>
+		
+		</form>
+	</div>
+
+	<div class="col-md-8">
+		<div class="" id="imagine_wraper">
+   			<div id="imagine_load" class="preload"></div>
+   			<div id="imagine"></div>		   					   					   					   		 
+   		</div>
+	</div>
+
+<!-- Form stergere -->
+	<div id="msgDelete" style="display:none;" class="modal-window block-border">
+		<div class="block-content">				
+			<div class="columns">
+				<div class="icon16 stop no-margin" style="margin-right:5px;"></div>
+				Sunteti sigur ca doriti stergerea inregistrarii ?
+			</div>
+		</div>		
+	</div>
+	
+<!-- modal captura camera -->	
+<div class="modal fade draggable-modal bs-modal-lg1" id="modal_camera" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:fit-content;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Captura imagine</h4>
+        	</div>
+        	
+            <div class="modal-body"> 		
+				<video id="video" autoplay="autoplay" width="640" height="480"></video>
+				<canvas id="canvas" width="640" height="480" style="display:none;"> </canvas>
+	
+	 
+				<!-- Font awsome icons used in buttons -->
+				<div class="cambuttons" style="margin-top: 10px;">
+					<button id="snap" class="btn btn-default" style="display: none;"> <i class="fa fa-camera"></i> Fotografie </button>
+					<button id="reset" class="btn btn-default" style="display: none;"> <i class="fa fa-camera"></i> Alta fotografie </button>
+					<button id="upload" class="btn btn-default" style="display: none;"> <i class="fa fa-save"></i> Salveaza </button>
+					
+					<button id="close" class="btn btn-default" style="display: none;"> <i class="fa fa-save"></i> Inchide </button>
+				 
+					<span id="uploading" style="display: none;"> Salvez imaginea . . . </span>
+					<span id="uploaded" style="display: none;"> Imaginea a fost salvata. </span>
+				</div>
+				<div id="camFeedback"></div> 
+			</div>
+			
+		</div>			
+
+	</div>
+</div>

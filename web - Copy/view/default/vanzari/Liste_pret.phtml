@@ -1,0 +1,271 @@
+<h3 class="page-title">
+	Gestiune ListePret: <span id="client_name"></span>
+</h3>
+
+<style>
+    .img_thumb{
+        max-height: 100px;
+        width: auto;
+        max-width: 130px;
+    }
+</style>
+
+<script type="text/javascript">
+	var acces = "<?php echo $this->getRep('user','Acces');?>";	
+</script>
+
+<div class="row">
+
+	<div class="hidden">
+		<div id="selector" class="input-group-sm col-md-6" style="margin-left:2px;">
+    		<div class="row">
+  
+				<div class="form-group col-md-4">						
+					<div class="input-icon right">
+						<i class="fa fa-search"></i>
+						<input type="text" id="furnizor_search" name="furnizor_search" data-old="" class="form-control full-width furnizorid_search input-sm" placeholder="furnizor">
+						<input type="text" id="furnizorid_search" name="furnizorid_search" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+					</div>	
+				</div>
+				
+				<?php if($this->getRep("user", "Acces") < 1){?>
+				<div class="form-group-sm col-md-4">	
+            		<div class="btn-group">
+                    	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+            				<i class="fa fa-angle-down"></i>
+            			</button>
+            			<ul class="dropdown-menu pull-right" role="menu">
+            				<li><a href="#" id="actualizare_pret" onClick=""><i class="fa fa-refresh"></i> Actualizare in articole </a></li>
+            				<li><a href="#" id="import_liste" onClick=""><i class="fa fa-print"></i> Import liste din xls </a></li>	
+            				<!-- <li><a href="#" id="transferDepozit" onClick=""><i class="fa fa-print"></i> Transfer depozite </a></li> -->	
+            			</ul>
+        			</div>
+				</div>
+				<?php }?>
+ 										
+    		</div>		
+		</div>		
+	</div>
+
+	<div class="col-md-12">
+		<div class="tools"></div>	
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridListePret"></table>	
+	</div>
+</div>
+
+<div class="modal fade draggable-modal bs-modal-sm" id="modal_liste" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sms">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza</h4>
+        	</div>
+        	
+            <div class="modal-body form-group-sm1"> 
+            	<div class="row">
+            	
+            			<form method="post" class="form form-group-sm upload" action="" name="ListeForm" id="ListeForm" enctype="multipart/form-data">	
+							<div class="form-body">
+								<div class="row">
+									<input type="text" name="listaid" id="listaid" style="display:none;">
+									<input type="text" name="img_src" id="img_src" style="display:none;">		
+									<input type="text" name="image" id="image" style="display:none;">																	
+													
+									<div class="col-md-6">	
+										<div class="row">
+											<div class="form-group col-md-6">
+                    							<label for="actualizat" class="control-label">Ultima actualizare</label>
+                    							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                    							<input type="text" class="form-control" name="actualizat" id="actualizat" readonly="readonly"/>
+                    						</div>
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-12">
+                        						<label for="furnizorid" class="control-label">Furnizor</label>
+                        						<i class="fa fa-warning tooltips error"	data-original-title=""></i>    						
+                    							<div class="input-icon right">
+                    								<i class="fa fa-search"></i>
+                    								<input type="text" id="furnizor" name="furnizor" data-old="" class="form-control full-width furnizorid" placeholder="">
+                    								<input type="text" id="furnizorid" name="furnizorid" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+                    							</div>	
+                        					</div>										
+										</div>	
+										
+										<div class="row">									
+    										<div class="form-group col-md-12">
+    											<label for="denumire" class="control-label">Denumire</label>
+    											<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+    											<input type="text" id="denumire" name="denumire" class="form-control" placeholder="">    											
+    										</div>
+    									</div>
+    									
+    									<div class="row">									
+    										<div class="form-group col-md-12">
+    											<label for="cod_ext" class="control-label">Cod furnizor</label>
+    											<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+    											<input type="text" id="cod_ext" name="cod_ext" class="form-control" placeholder="">    											
+    										</div>
+    									</div>    									
+	
+										<div class="row">
+											<div class="form-group col-md-6">
+												<label for="pretEuro" class="control-label">Pret euro</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="pretEuro" id="pretEuro" class="form-control text-right"/>
+											</div>																						
+										</div>
+    																		
+										<div class="row">
+											<div class="form-group col-md-12">
+                            					<label for="observatii" class="control-label">Observatii</label>
+                            					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                            					<textarea name="observatii" id="observatii" class="form-control"></textarea>
+                            				</div>
+										</div>		
+										
+										
+																			
+									</div>	
+									
+									<div class="col-md-6">
+									
+										<div class="row">
+											<div class="form-group col-md-12" style="text-align:center;border:1px solid #ccc; min-height:150px;">
+												<button id="deleteImage" class="btn red btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;position:absolute; top:0; left:0" title="Sterge imagine"><i class="fa fa-close"></i></button>
+                            					<img id="imagine" src="" width="100%" class="img_thumbs" style="max-height:150px; max-width: 200px; width:auto;"/>
+                            				</div>
+										</div>	
+										
+										<div class="row">
+    										<div class="col-md-12">
+                                	   			<div id="msgupload_img" class="message custom-alerts alert alert-danger fade in" style="display:none;"></div>
+                                			</div>												
+    										<div class="col-md-12">
+                                	   			<?php if(1==1){//if($this->hasPerm(PERM_LUCRARE, 'U')) {?>
+                                					<div id="drop" class="upload">
+														<!-- 
+                                						Adauga aici
+                                						<span style="">imagini, documente, arhive (jpg,jpeg,gif,png,pdf,zip,rar), max. 50Mb</span>
+                                						<a>Selecteaza</a>
+                                						-->
+                                						<input type="file" name="files[]" multiple />
+                                					</div>	
+                                					<ul class="upload_response"></ul>
+                                				<?php }
+                                				else {
+                                					echo '<strong>Nu aveti permisiunea de a adauga imagini.</strong>';
+                                				}
+                                				?>
+                                			</div>
+										</div>
+										
+									</div>						
+									 
+								</div>			
+							</div>
+							
+							<div class="form-actions">						
+								<div id="msgListeForm" class="alert display-hide">
+									<button class="close" data-close="alert"></button>
+									<span class="message"></span>
+								</div>
+								
+								<div class="btn-set pull-right">
+									<button id="ListeForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+									<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>							
+								</div>
+	
+							</div>			
+												
+						</form>		
+
+						
+					</div>		
+            	
+            	
+			</div>			
+		</div>
+	</div>
+</div>
+
+
+
+<div class="modal fade draggable-modal bs-modal-md" id="modal_liste_upload" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-md">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Import liste pret</h4>
+        	</div>
+        	
+            <div class="modal-body form-group-sm1"> 
+            	<div class="rows">
+            	
+            			<form method="post" class="form form-group-sm upload" action="" name="ListeUploadForm" id="ListeUploadForm" enctype="multipart/form-data">	
+							<div class="form-body">
+								<div class="row">
+									
+									<div class="col-md-8">	
+										<div class="rows">
+											Va rugam descarcati modelul de fisier Excel pentru a asigura compatibilitatea informatiilor introduse si importate.
+											<!-- Ulterior acesta va fi incarcat in sectiunea de mai jos pentru declansarea procedurii de import. -->
+										</div>
+									</div>
+									<div class="col-md-4">
+										<button id="download_model" type="button" class="btn green btn-sm" style="width:100%;">Descarca model</button>
+									</div>	
+									
+									<div class="col-md-12">	
+										<div class="row" style="height:50px;">
+											
+										</div>
+									</div>	
+									
+									<div class="col-md-12">	
+    									<div id="drop" class="drop">
+    														
+                    						Adauga aici
+                    						<span style="">fisierul Excel (.xls), max. 10Mb</span>
+                    						<a>Incarca fisier</a>
+    
+                                        	
+                                    		<input type="file" name="xls_file" id="xls_file" class="custom-file-input">	
+                                    		
+                                    	</div>                                						
+                                    	<ul class="upload_response"></ul>
+                                    	
+									</div>
+									
+									<div class="col-md-4"></div>
+									<div class="col-md-4">
+										<button id="process_xls" type="button" class="btn green btn-sm hidden" style="width:100%;">Proceseaza fisier</button>
+									</div>
+									<div class="col-md-4"><input type="text" id="uploaded_file" class="hidden" /></div>
+									 
+								</div>			
+							</div>
+							
+							<div class="form-actions">						
+								<div id="msgListeUploadForm" class="alert display-hide">
+									<button class="close" data-close="alert"></button>
+									<span class="message"></span>
+								</div>
+								
+								<div class="btn-set pull-right">
+									<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>							
+								</div>
+	
+							</div>			
+												
+						</form>		
+
+						
+					</div>		
+            	
+            	
+			</div>			
+		</div>
+	</div>
+</div>

@@ -1,0 +1,133 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	//echo $this->getRep('global','PrintParams');
+	//print_r($param);
+	$doc_type = $param['type'];		
+	$comandaid = $param['data']['comandaid'];
+
+?>	
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<!-- <link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" /> -->
+
+	<style>	
+		@page	{size: portrait;}	
+		/*@page rotated { size : landscape }*/
+		
+		@media all {
+        	body { 
+        	    width: 100%;
+                margin:0;
+                font-family: "Times New Roman";        
+        	}
+        	.page_content {
+        		padding: 0 25mm;
+        		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right no-repeat;
+        		background-size:contain;
+        	}
+        	.f12 {
+        		font-size: 1em !important;
+        		text-align: justify;
+        	}
+        	tr.f12 {
+        		text-align: left;
+        	}
+        	thead.report-header {
+        		display: table-header-group;
+        	}
+        	tfoot.report-footer {
+        		display: table-footer-group;
+        	}
+        	table.report-container {
+        		//page-break-after: always;
+        		min-height: 200mm;
+        	}
+        	.header-info {
+        		height: 40mm;
+        	}
+        	.footer-info {
+        		//height: 40mm;
+        		display:table;
+        		padding-bottom:30px;
+        	}
+        	.footer-info p{
+        	   display: block;
+        	   vertical-align:bottom;
+        	   font-size:10px;
+        	   padding-bottom:10px;
+        	   font-family:"Arial";
+        	   margin:0px;
+        	   padding:0px;
+        	   line-height:12px;
+        	}	
+        }
+        @media screen {	
+        @page {
+        		size: A4 !important;
+        		margin: 0;
+        	}
+        }
+        @media print {	
+        	@page {
+        		size: A4 !important;
+        		margin: 0;
+        	}
+        	.page_content {
+        		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right repeat-y;
+        	}
+        	/*
+        	tfoot.report-footer {
+        		position: fixed;
+        		bottom: 0px;
+        	}
+        	*/	
+        }
+	</style>
+	<title>Proces verbal punere in functiune</title>	
+	 
+</head>
+<body class="portrait_" id="main" contenteditable="true">
+    <div class="page_content">
+      	
+    	<table class="report-container">
+           <thead class="report-header">
+             <tr>
+                <th class="report-header-cell">
+                   <div class="header-info">
+                    	<!-- <h1>header info</h1>  -->
+                   </div>
+                 </th>
+              </tr>
+            </thead>
+            <tfoot class="report-footer">
+              <tr>
+                 <td class="report-footer-cell">
+                   <div class="footer-info">
+                   		<!-- <h1>footer info</h1> -->
+                   		<p>FPO-4-01.0/2018</p>
+                   </div>
+                  </td>
+              </tr>
+            </tfoot>
+            <tbody class="report-content">
+              <tr>
+                 <td class="report-content-cell">
+                    <div class="main">
+                    
+                   
+                   		
+                   
+                    
+                    
+                    </div>
+                  </td>
+               </tr>
+             </tbody>
+        </table>
+    		
+    </div>		
+</body>
+</html>
+
+ 

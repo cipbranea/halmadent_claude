@@ -1,0 +1,235 @@
+<h3 class="page-title">
+	Gestiune articole: <span id="client_name"></span>
+</h3>
+
+<div class="row">
+	<?php //echo generateEAN('00003537'); ?>
+	
+	<div class="tabbable-line boxless tabbable-reversed">
+	
+		<ul class="nav nav-tabs">
+			<li class="active"><a href="#tab_0" data-toggle="tab">Miscari</a></li>
+			<li><a href="#tab_1" data-toggle="tab">Solduri</a></li>
+		</ul>
+		
+		<div class="tab-content">
+
+			<div class="tab-pane active" id="tab_0">
+				<div class="col-md-12">
+					<div class="tools"></div>
+					<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridMiscari">
+						<thead>
+							<tr>
+								<th>Id</th>
+								<th>Data</th>
+								<th>Angajatid_out</th>
+								<th>Angajatid_in</th>
+								<th>Preda</th>
+								<th>Primeste</th>
+								<th>Tip</th>
+								<th>Nr.</th>
+								<th>Articolid</th>
+								<th>Denumire</th>	
+								<th>Iesit</th>
+								<th>Intrat</th>
+								<th>Garantial</th>
+								<th>Observatii</th>	
+							</tr>
+						</thead>
+					</table>
+				</div>				
+			</div>
+			
+			<div class="tab-pane" id="tab_1">
+									
+			</div>
+			
+		</div>
+		
+	</div>
+	
+	
+</div>
+
+<div class="modal fade draggable-modal bs-modal-lg" id="modal_Miscari" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:500px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza inregistrare</h4>
+        	</div>
+            <div class="modal-body"> 
+             
+            <form role="form" method="post" action="" id="MiscariForm" name="MiscariForm" class="form form-group-sm" autocomplete="off">
+	
+			<div class="form-body">
+				<div class="row">				
+					
+					<input type="text" name="id" id="id" class="full-width hidden" />
+					<input type="text" name="det_serviceid" id="det_serviceid" class="full-width hidden" />
+					 
+					<div class="row">			
+						<div class="form-group col-md-4">
+							<label for="angajat_out" class="control-label">Gestionar</label>
+							<div class="input-group-sm">
+								<select class="form-control selectpicker" name="angajat_out" id="angajat_out" readonly="readonly">
+									<?php
+									$an = json_decode($this->getRep('user','Users'));
+									foreach ($an as $usr){
+										$selected = ($this->getRep('user','UserID') == $usr->angajatid) ? "selected" : ""; 
+										echo '<option id="'.$usr->angajatid.'" value="'.$usr->angajatid.'" '.$selected.'>'.$usr->nume.'</option>';
+									}
+									?>
+								</select>
+							</div>
+						</div>
+						
+						<div class="form-group col-md-4">
+							<label for="data" class="control-label">Data</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control date-picker" name="data" id="data" />
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="form-group col-md-4">
+							<label for="tip" class="control-label">Pentru</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<select name="tip" id="tip" class="form-control">
+								<option value="">-selectati-</option>
+								<option value="FS">Fisa service</option>
+								<option value="IN">Instalare</option>
+								<option value="TE">Tehnician extern</option>
+							</select>		
+						</div>
+						<div class="form-group col-md-4">
+							<label for="tip_id" class="control-label">Nr. doc.</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<div class="input-group input-group-sm">
+								<input type="text" class="form-control text-right" name="tip_id" id="tip_id" />
+								<span class="input-group-btn">
+									<button class="btn green" type="button" title="Cauta" id="searchTip">
+										<i class="fa fa-search"></i>
+									</button>
+								</span>
+							</div>
+						</div>
+						
+						<div class="form-group col-md-4">
+							<label for="angajat_in" class="control-label">Primitor</label>
+							<div class="input-group-sm">
+								<select class="form-control selectpicker" name="angajat_in" id="angajat_in" readonly="readonly">
+									<option value="">selectati</option>
+									<?php
+									$an = json_decode($this->getRep('user','Users'));
+									foreach ($an as $usr){
+										$selected = "";//($this->getRep('user','UserID') == $usr->angajatid) ? "selected" : ""; 
+										echo '<option id="'.$usr->angajatid.'" value="'.$usr->angajatid.'" '.$selected.'>'.$usr->nume.'</option>';
+									}
+									?>
+								</select>
+							</div>
+						</div>
+						
+					</div>
+					
+					<!-- 
+					<div class="rows" id="result_tab">
+						<div class="scroller" style="height: 150px;" data-always-visible="1" data-rail-visible="0">
+                        	<ul class="feeds" id="result_table">
+            
+							</ul>	
+						</div>				
+					</div>
+					 -->
+					
+					<div class="rows" id="result_tab">
+						<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridDetService">
+							<thead style='display:none;'></thead>
+						</table>
+					</div>
+				 	
+				 	
+					<div class="form-group">
+						<label for="det_denumire" class="control-label">Denumire articol</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+						<div class="input-group input-group-sm">
+							<div class="input-icon right">
+								<i class="fa fa-search"></i>
+								<input type="text" id="denumire" name="denumire" data-old="" class="form-control articolid" placeholder="">
+								<input type="text" id="articolid" name="articolid" data-saga="" class="form-control" placeholder="" style="display:none;">
+							</div>	
+							
+							<span class="input-group-btn">
+								<button class="btn" type="button" title="Comanda">
+									<span id="stoc"></span>
+								</button>
+							</span>	
+ 							
+						</div>
+						<div class="form-groups">
+							<label><input type="checkbox" value="1" name="comanda" id="det_comanda"> de comandat </label><label style="color:#aaa;font-size:12px;margin-left:15px;">COD: NNUINOGOY</label>
+						</div>						
+					</div>
+					
+					<div class="row">						
+						<div class="form-group col-md-3">
+							<label for="iesit" class="control-label">Iesit</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control text-right" name="iesit" id="iesit" />
+						</div>
+						<div class="form-group col-md-3">
+							<label for="intrat" class="control-label">Intrat</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control text-right" name="intrat" id="intrat" />
+						</div>
+						<div class="form-group col-md-3">
+							<label for="pret" class="control-label">Pret lei</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control text-right" name="pret" id="pret" />		
+						</div>
+						<div class="form-group col-md-3">
+							<label for="pretEuro" class="control-label">Pret Euro</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control text-right" name="pretEuro" id="pretEuro" />		
+						</div>	
+						
+					</div>
+					
+					<div class="row">
+						<div class="form-group col-md-9">
+							<label for="serie" class="control-label">Serie</label>
+							<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+							<input type="text" class="form-control" name="serie" id="serie" />		
+						</div>	
+						<div class="form-group col-md-3">
+							<label style="margin-top:20px;"><input type="checkbox" value="1" name="garantial" id="garantial"> garantial </label>
+						</div>	
+					</div>					
+
+					
+					<div class="form-group">
+						<label for="observatii" class="control-label">Observatii</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<textarea name="observatii" id="observatii" class="form-control"></textarea>
+					</div>	
+					
+					<div class="form-actions">						
+						<div id="msgMiscariForm" class="alert display-hide">
+							<button class="close" data-close="alert"></button>
+							<span class="message"></span>
+						</div>						
+						<div class="btn-set pull-right">
+							<button id="MiscariForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
+							<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+						</div>		
+					</div>	
+				</div>
+			</div>
+			
+		</div>								
+		</form>	
+
+        </div>
+	</div>
+</div>

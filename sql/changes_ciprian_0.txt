@@ -1,0 +1,806 @@
+ALTER TABLE comenzi_det MODIFY COLUMN serie VARCHAR(255) NOT NULL;
+
+/* tot ce tine de fisa service incepe cu "service_" */
+
+ALTER TABLE service_claim CHANGE COLUMN cod_ext_replace cod_ext_replace1 VARCHAR(45),
+ ADD COLUMN cod_ext_replace2 VARCHAR(45) NOT NULL AFTER cod_ext_replace1,
+ADD COLUMN cod_ext_replace3 VARCHAR(45) NOT NULL AFTER cod_ext_replace2;
+
+ALTER TABLE service CHANGE mod_achitare mod_achitare INT NULL DEFAULT NULL;
+
+CREATE TABLE documente_save (
+  docsave_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  ref_id INTEGER UNSIGNED NOT NULL,
+  ref_tip VARCHAR(45) NOT NULL,
+  doc_tip VARCHAR(45) NOT NULL,
+  content LONGTEXT NOT NULL,
+  data DATETIME NOT NULL,
+  PRIMARY KEY (docsave_id)
+)
+CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+/*schimbare status in finalizat pentru miscari, daca comenzile sunt facturate*/
+/*
+select m.* FROM miscari m, comenzi c
+WHERE m.tip_id = c.comandaid AND m.tip = 'CO' AND c.status = 3
+*/
+Update miscari m left join comenzi c
+ON m.tip_id = c.comandaid SET m.status = 1 WHERE m.tip = 'CO' AND c.status = 3
+
+/* si pentru fisa service */
+select m.* FROM miscari m, service s
+WHERE m.tip_id = s.serviceid AND m.tip = 'FS' AND s.status = 1
+
+Update miscari m left join service s
+ON m.tip_id = s.serviceid SET m.status = 1 WHERE m.tip = 'FS' AND s.status = 1
+
+drop TABLE events;
+create table events
+(
+  eventId int AUTO_INCREMENT not null primary key ,
+  eventTitle text,
+  eventStart datetime,
+  eventEnd datetime,
+  eventDescription text,
+  eventColor varchar(45),
+  eventType int unsigned default '0'
+);
+
+ALTER TABLE comenzi_det ADD COLUMN observatii_client TEXT NOT NULL AFTER observatii;
+
+
+////AWB
+CREATE TABLE awb (
+  awb_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  clientid INTEGER UNSIGNED NOT NULL,
+  adresaid INTEGER UNSIGNED NOT NULL,
+  awb text NOT NULL,
+  tip text NOT NULL,
+  banca text NOT NULL,
+  iban text NOT NULL,
+  nr_plic INTEGER UNSIGNED NOT NULL,
+  nr_colet INTEGER UNSIGNED NOT NULL,
+  greutate DOUBLE NOT NULL,
+  plata_expeditii text NOT NULL,
+  ramburs text NOT NULL,
+  plata_ramburs_la text NOT NULL,
+  valoare DOUBLE NOT NULL,
+  pers_cont_exp text NOT NULL,
+  observatii TEXT NOT NULL,
+  continut text NOT NULL,
+  destinatar text NOT NULL,
+  pers_cont_dest text NOT NULL,
+  telefon text NOT NULL,
+  fax text NOT NULL,
+  email text NOT NULL,
+  judet text NOT NULL,
+  localitate text NOT NULL,
+  strada text NOT NULL,
+  nr text NOT NULL,
+  bloc text NOT NULL,
+  scara text NOT NULL,
+  ap text NOT NULL,
+  etaj text NOT NULL,
+  zip text NOT NULL,
+  height DOUBLE NOT NULL,
+  width DOUBLE NOT NULL,
+  length DOUBLE NOT NULL,
+  restituire text NOT NULL,
+  centru_cost text NOT NULL,
+  optiuni text NOT NULL,
+  packing text NOT NULL,
+  date_personale text NOT NULL,
+  isActive BOOLEAN NOT NULL DEFAULT 1,
+  PRIMARY KEY (awb_id)
+)
+ENGINE = InnoDB
+CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+ALTER TABLE comenzi ADD COLUMN awb TEXT NOT NULL AFTER status;
+ALTER TABLE service ADD COLUMN awb TEXT NOT NULL AFTER status;
+
+
+
+//aprilie
+https://dba.stackexchange.com/questions/90283/mysql-script-to-automate-creation-of-audit-history-tables-and-triggers
+http://www.jicdesign.com/blog/3964-2/
+
+CREATE TABLE intrari (
+  intrareid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_intrare INTEGER UNSIGNED NOT NULL,
+  data_intrare DATETIME NOT NULL,
+  nir VARCHAR(20) NOT NULL,
+  factura TEXT NOT NULL,
+  furnizor TEXT,
+  tip INTEGER UNSIGNED NOT NULL DEFAULT '0',
+  isActive SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (intrareid)
+)
+ENGINE = InnoDB;
+
+
+CREATE TABLE audit (
+  auditid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  date DATETIME NOT NULL,
+  tabel TEXT NOT NULL,
+  query TEXT NOT NULL,
+  userid INTEGER UNSIGNED NOT NULL,
+  PRIMARY KEY (auditid)
+)
+ENGINE = InnoDB;
+
+CREATE TABLE intrari_det (
+  intrare_det_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  intrareid INTEGER UNSIGNED NOT NULL,
+  articolid INTEGER UNSIGNED NOT NULL,
+  ext_articolid TEXT NOT NULL,
+  denumire TEXT NOT NULL,
+  cant DOUBLE(15,2) NOT NULL,
+  depozit INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  art_sn_id INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  isActive SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (intrare_det_id)
+)
+ENGINE = InnoDB;
+
+
+CREATE TABLE stoc (
+  stocid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  articolid INTEGER UNSIGNED NOT NULL,
+  denumire TEXT NOT NULL,
+  depozit INTEGER UNSIGNED NOT NULL,
+  cant DOUBLE NOT NULL,
+  PRIMARY KEY (stocid)
+)
+ENGINE = InnoDB;
+
+DROP TRIGGER IF EXISTS sold_intrari_insert;
+DROP TRIGGER IF EXISTS sold_intrari_update;
+DROP TRIGGER IF EXISTS sold_intrari_delete;
+
+DELIMITER ||
+CREATE TRIGGER sold_intrari_insert AFTER INSERT ON intrari_det
+  FOR EACH ROW BEGIN
+    DECLARE artid BOOL DEFAULT 0;
+    DECLARE old_cant INT DEFAULT 0;
+    SELECT COUNT(stocid) INTO artid FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    SELECT SUM(cant) INTO old_cant FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    IF(artid = 1) THEN
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN UPDATE stoc SET cant = cant - old_cant + NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      ELSEIf (NEW.isActive = 0) THEN UPDATE stoc SET cant = cant - NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      END IF;
+    ELSE
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN INSERT INTO stoc (articolid, denumire, depozit, cant) VALUES (NEW.articolid, NEW.denumire, NEW.depozit, NEW.cant);
+      END IF;
+    END IF;
+  END;
+||
+
+CREATE TRIGGER sold_intrari_update AFTER UPDATE ON intrari_det
+  FOR EACH ROW BEGIN
+    DECLARE artid BOOL DEFAULT 0;
+    DECLARE old_cant INT DEFAULT 0;
+    SELECT COUNT(stocid) INTO artid FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    IF(artid = 1) THEN
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN UPDATE stoc SET cant = cant + NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      ELSEIf (NEW.isActive = 0) THEN UPDATE stoc SET cant = cant - NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      END IF;
+    ELSE
+      INSERT INTO stoc (articolid, denumire, depozit, cant) VALUES (NEW.articolid, NEW.denumire, NEW.depozit, NEW.cant);
+    END IF;
+  END;
+||
+
+CREATE TRIGGER sold_intrari_delete AFTER DELETE ON intrari_det
+  FOR EACH ROW BEGIN
+      IF(OLD.isActive = 1) THEN UPDATE stoc SET cant = cant - OLD.cant WHERE articolid = OLD.articolid AND depozit = OLD.depozit;
+      END IF;
+  END;
+||
+
+DELIMITER ;
+
+ALTER TABLE intrari_det ADD COLUMN cant_nir DOUBLE(15,2) NOT NULL DEFAULT 0 AFTER cant;
+ALTER TABLE intrari ADD COLUMN status INTEGER NOT NULL DEFAULT 0 AFTER tip;
+ALTER TABLE service_claim ADD COLUMN intrare_det_id INTEGER NOT NULL DEFAULT 0 AFTER status;
+
+CREATE TABLE dezmembrari (
+  dez_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  articolid INTEGER UNSIGNED NOT NULL,
+  denumire TEXT NOT NULL,
+  serie text NOT NULL,
+  out_articolid INTEGER UNSIGNED NOT NULL,
+  out_denumire TEXT NOT NULL,
+  out_serie text NOT NULL,
+  cant DOUBLE NOT NULL,
+  isActive SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (dez_id)
+)
+ENGINE = InnoDB;
+ALTER TABLE miscari_det ADD COLUMN dez_id INTEGER NOT NULL DEFAULT 0 AFTER ext_articolid;
+
+
+/******* 30.07.2019 *****/
+ALTER TABLE furnizori 
+	ADD COLUMN extID VARCHAR(255) NOT NULL AFTER furnizorid,
+	ADD COLUMN short_name TEXT NOT NULL AFTER nume;
+ALTER TABLE adrese ADD COLUMN isClient TINYINT(2) UNSIGNED NOT NULL DEFAULT 1 AFTER clientid;
+ALTER TABLE intrari ADD COLUMN furnizorid INTEGER UNSIGNED NOT NULL AFTER factura;
+
+CREATE TABLE com_fur (
+  com_fur_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  tip INTEGER UNSIGNED NOT NULL,
+  furnizorid INTEGER UNSIGNED NOT NULL,
+  data_comanda DATETIME NOT NULL,
+  status INTEGER UNSIGNED NOT NULL,
+  data_livrare DATETIME NOT NULL,
+  isActive SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (com_fur_id)
+)
+ENGINE = InnoDB;
+
+CREATE TABLE com_fur_det (
+  com_fur_det_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  com_fur_id INTEGER UNSIGNED NOT NULL,
+  tip VARCHAR(45) NOT NULL,
+  tip_id INTEGER UNSIGNED NOT NULL,
+  furnizorid INTEGER UNSIGNED NOT NULL,
+  articolid INTEGER UNSIGNED NOT NULL,
+  cod_ext VARCHAR(45) NOT NULL,
+  denumire TEXT NOT NULL,
+  cant DOUBLE NOT NULL DEFAULT 0,
+  observatii TEXT NOT NULL,
+  isActive TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (com_fur_det_id)
+)
+ENGINE = InnoDB;
+
+ALTER TABLE service_claim ADD COLUMN furnizorid INTEGER UNSIGNED NOT NULL AFTER producator;
+ALTER TABLE articole ADD COLUMN furnizorid INTEGER UNSIGNED NOT NULL AFTER producator;
+
+
+ALTER TABLE miscari_det 
+	ADD COLUMN art_sn_id INTEGER UNSIGNED NOT NULL AFTER dez_id,
+	ADD COLUMN claimid INTEGER UNSIGNED NOT NULL AFTER garantial;
+
+CREATE TABLE liste_pret (
+  listaid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  cod_ext TEXT NOT NULL,
+  denumire TEXT NOT NULL,
+  pretEuro DOUBLE(15,2) NOT NULL default 0,
+  furnizorid INTEGER UNSIGNED NOT NULL,
+  observatii TEXT NOT NULL,
+  image TEXT NOT NULL,
+  PRIMARY KEY (listaid)
+)
+ENGINE = InnoDB;
+
+/*
+load data local infile 'd:\ekom.csv' into table liste_pret
+ fields terminated by ','
+ lines terminated by '\n'
+(cod_ext, denumire, pretEuro)
+
+https://thdoan.github.io/mr-data-converter/
+*/
+
+CREATE TABLE docs (
+  docs_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  furnizorid INTEGER UNSIGNED NOT NULL,
+  articolid INTEGER UNSIGNED NOT NULL,
+  denumire TEXT NOT NULL,
+  type TEXT NOT NULL,
+  observatii TEXT NOT NULL,
+  url TEXT NOT NULL,
+  image_id TEXT NOT NULL,
+  isActive SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (docs_id)
+)
+ENGINE = InnoDB;
+
+CREATE TABLE image_assign (
+  img_assign_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  parent_type TEXT NOT NULL,
+  parent_id INTEGER UNSIGNED NOT NULL,
+  image_id INTEGER UNSIGNED NOT NULL,
+  PRIMARY KEY (img_assign_id)
+)
+ENGINE = InnoDB;
+
+ALTER TABLE service_man ADD COLUMN man_garantial INTEGER UNSIGNED NOT NULL AFTER man_timp;
+
+/* Update cod producator cu furnizorid */
+//UPDATE service_claim s LEFT JOIN category_value c ON s.producator = c.catID SET s.furnizorid = (SELECT f.furnizorid FROM furnizori f WHERE c.catName = f.short_name);
+/* Update cod producator cu furnizorid */
+//UPDATE articole s LEFT JOIN category_value c ON s.producator = c.catID SET s.furnizorid = (SELECT f.furnizorid FROM furnizori f WHERE c.catName = f.short_name);
+/* Update cod producator cu furnizorid */
+//UPDATE intrari s SET s.furnizorid = (SELECT f.furnizorid FROM furnizori f WHERE f.nume = s.furnizor);
+//UPDATE articole a, liste_pret l SET a.pretEuro = l.pretEuro, a.furnizorid = l.furnizorid WHERE a.cod_ext = l.cod_ext AND a.cod_ext != '';
+
+ALTER TABLE com_fur MODIFY COLUMN data_comanda DATETIME DEFAULT NULL,
+ MODIFY COLUMN data_livrare DATETIME DEFAULT NULL;
+ 
+ 
+ALTER TABLE art_sn ADD COLUMN inv_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER art_sn_id;
+ 
+ 
+ /* dupa inventar */
+UPDATE ARTICOLE SET inv = 0, dif = 0, stoc = 0, stoc1 = 0, rezervat = 0;
+
+
+/* update articole inv cu totaluri din inventar->art_sn */
+UPDATE articole a JOIN (SELECT art_sn_articolid, SUM(art_sn_cant) AS inv FROM art_sn where isActive = 1 group by art_sn_articolid ) AS i ON a.articolid = i.art_sn_articolid SET a.inv = i.inv 
+-- corect 
+UPDATE articole a JOIN (SELECT articolid, SUM(cant) AS inv FROM inventar group by articolid ) AS i ON a.articolid = i.articolid SET a.inv = i.inv 
+
+/*view stocuri*/
+CREATE VIEW stocuri AS 
+SELECT CONCAT(pacienti.nume,_latin1' ',pacienti.prenume) AS pacient,
+	pacienti.pacientid AS pacientid,
+	(SELECT sum(chitante.incasat) AS SUM(chitante.incasat) FROM chitante WHERE (chitante.partener = pacienti.pacientid) GROUP BY pacienti.pacientid) AS totalachitat,
+	SUM(fisapacient.deplata) AS totaldeplata,
+	MAX(date_format(fisapacient.data_exec,_utf8'%d.%m.%Y')) AS data_exec_formated,
+	MAX(fisapacient.data_exec) AS data_exec FROM (fisapacient join pacienti) WHERE ((fisapacient.pacientid = pacienti.pacientid) AND (pacienti.isActive = 1)) 
+GROUP BY pacienti.nume,pacienti.prenume;
+
+
+view stocuri - inlocuit mai jos fara subquery
+SELECT a.articolid, r.rezervat, i.intrat
+FROM articole a
+LEFT JOIN (SELECT cd.articolid, SUM(cd.cant) AS rezervat FROM comenzi_det cd LEFT JOIN comenzi c ON c.comandaid = cd.comandaid WHERE c.isActive = 1 AND cd.isActive = 1 GROUP BY cd.articolid ) AS r ON a.articolid = r.articolid
+LEFT JOIN (SELECT id.articolid, SUM(id.cant) AS intrat FROM intrari_det id WHERE id.isActive = 1 GROUP BY id.articolid ) AS i ON i.articolid = a.articolid
+
+CREATE OR REPLACE VIEW stocuri AS
+SELECT a.articolid, r.rezervat, i.intrat
+FROM articole a,
+(SELECT cd.articolid, SUM(cd.cant) AS rezervat FROM comenzi_det cd LEFT JOIN comenzi c ON c.comandaid = cd.comandaid WHERE c.isActive = 1 AND cd.isActive = 1 GROUP BY cd.articolid) AS r,
+(SELECT id.articolid, SUM(id.cant) AS intrat FROM intrari_det id WHERE id.isActive = 1 GROUP BY id.articolid ) AS i
+WHERE a.articolid = r.articolid AND a.articolid = i.articolid
+
+ALTER TABLE art_sn MODIFY COLUMN art_sn_cant NOT NULL DOUBLE(15,2) DEFAULT 0;
+
+/* script cautare comenzi neinchise cu factura sau awb sau proces verbal */
+SELECT c.comandaid, c.factura, c.AWB, d.docsave_id AS doc_id, d.doc_tip AS tip_document FROM comenzi c LEFT JOIN documente_save d ON c.comandaid = d.ref_id
+WHERE c.status < 3 AND (c.factura <> '' OR d.ref_tip = 'comanda' OR c.AWB <> '') AND c.isActive = 1
+ORDER BY comandaid ASC
+
+
+
+/* triggere update */
+DROP TRIGGER IF EXISTS inventar_sn_insert;
+DROP TRIGGER IF EXISTS inventar_sn_update;
+DROP TRIGGER IF EXISTS inventar_sn_delete;
+
+DELIMITER ||
+CREATE TRIGGER inventar_sn_insert AFTER INSERT ON art_sn
+  FOR EACH ROW BEGIN
+    IF(NEW.inv_id > 0) THEN
+      UPDATE inventar SET cant = (SELECT SUM(art_sn_cant) FROM art_sn WHERE art_sn_articolid = NEW.art_sn_articolid AND inv_id = NEW.inv_id AND isActive = 1 GROUP BY inv_id) WHERE inv_id = NEW.inv_id;
+    END IF;
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_sn_update AFTER UPDATE ON art_sn
+  FOR EACH ROW BEGIN
+    IF(NEW.inv_id > 0) THEN
+      UPDATE inventar SET cant = (SELECT SUM(art_sn_cant) FROM art_sn WHERE art_sn_articolid = NEW.art_sn_articolid AND inv_id = NEW.inv_id AND isActive = 1 GROUP BY inv_id) WHERE inv_id = NEW.inv_id;
+    END IF;
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_sn_delete AFTER DELETE ON art_sn
+  FOR EACH ROW BEGIN
+    IF(OLD.inv_id > 0) THEN
+      UPDATE inventar SET cant = (SELECT SUM(art_sn_cant) FROM art_sn WHERE art_sn_articolid = OLD.art_sn_articolid AND inv_id = OLD.inv_id AND isActive = 1 GROUP BY inv_id) WHERE inv_id = OLD.inv_id;
+    END IF;
+  END;
+||
+
+DELIMITER ;
+
+/* trigger update articole inv dupa modificare inventar */
+DROP TRIGGER IF EXISTS inventar_insert;
+DROP TRIGGER IF EXISTS inventar_update;
+DROP TRIGGER IF EXISTS inventar_delete;
+
+DELIMITER ||
+CREATE TRIGGER inventar_insert AFTER INSERT ON inventar
+  FOR EACH ROW BEGIN
+    UPDATE articole SET inventariat = 1, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = NEW.articolid GROUP BY articolid) WHERE articolid = NEW.articolid;
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_update AFTER UPDATE ON inventar
+  FOR EACH ROW BEGIN
+    UPDATE articole SET inventariat = 1, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = NEW.articolid GROUP BY articolid) WHERE articolid = NEW.articolid;
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_delete AFTER DELETE ON inventar
+  FOR EACH ROW BEGIN
+    UPDATE articole SET inventariat = 1, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = OLD.articolid GROUP BY articolid) WHERE articolid = OLD.articolid;
+  END;
+||
+
+DELIMITER ;
+
+
+/* view v_rezervari */
+CREATE OR REPLACE VIEW v_rezervari AS
+SELECT cd.articolid, SUM(cd.cant) AS rezervat
+FROM comenzi_det cd LEFT JOIN comenzi c ON c.comandaid = cd.comandaid 
+WHERE c.isActive = 1 AND cd.isActive = 1 AND cd.iesireid = 0 AND c.status < 2 AND c.tip != 'RC'
+Group BY cd.articolid
+
+
+/* view v_intrari */
+CREATE OR REPLACE VIEW v_intrari AS
+SELECT id.articolid, SUM(id.cant) AS intrat FROM intrari_det id LEFT JOIN intrari i ON id.intrareid = i.intrareid
+WHERE id.isActive = 1 AND i.isActive = 1
+GROUP BY id.articolid
+
+/* view v_iesiri */
+CREATE OR REPLACE VIEW v_iesiri AS
+SELECT id.articolid, SUM(id.cant) AS iesit FROM iesiri id WHERE id.isActive = 1
+GROUP BY id.articolid
+
+/* view v_stocuri */
+CREATE OR REPLACE VIEW v_stocuri AS
+SELECT a.articolid, COALESCE(a.inv,0) AS inv, COALESCE(intr.intrat,0) AS intrat, COALESCE(i.iesit,0) AS iesit, COALESCE(r.rezervat,0) AS rezervat, (inv + intrat - iesit) AS stoc
+FROM articole a
+LEFT JOIN v_intrari intr ON a.articolid = intr.articolid
+LEFT JOIN v_rezervari r ON a.articolid = r.articolid
+LEFT JOIN v_iesiri i ON a.articolid = i.articolid
+WHERE a.isActive = 1
+
+ALTER TABLE art_comp ADD COLUMN art_comp_cant DOUBLE(15,2) NOT NULL DEFAULT 0 AFTER art_comp_child;
+
+CREATE TABLE iesiri (
+  iesireid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  data DATETIME NOT NULL,
+  tip VARCHAR(45) NOT NULL,
+  tip_id INTEGER UNSIGNED NOT NULL,
+  articolid INTEGER UNSIGNED NOT NULL,
+  cant DOUBLE NOT NULL,
+  isActive TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (iesireid)
+)
+ENGINE = InnoDB;
+
+ALTER TABLE comenzi ADD COLUMN validat TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER awb;
+ALTER TABLE comenzi_det ADD COLUMN iesireid INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER observatii_client;
+ALTER TABLE articole ADD COLUMN inventariat TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER inv;
+ALTER TABLE comenzi_det ADD COLUMN pv TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER iesireid;
+
+
+/* UPDATE 17.10.2019 */
+//sterg intrarile vechi, mai putin cele care fac parte din inventar
+UPDATE intrari_det SET isActive = 0 WHERE intrareid NOT IN(294,314,312,311,310,305,304,303,302);
+UPDATE intrari SET isActive = 0 WHERE intrareid NOT IN(294,314,312,311,310,305,304,303,302);
+UPDATE intrari_det SET cant = cant_nir WHERE intrareid IN(294,314,312,311,310,305,304,303,302);
+
+//inchid temporar comenzi mai vechi de 01.01.2019 (fara instalari)
+UPDATE comenzi c SET c.status = '4' WHERE c.data < '2019-01-01' AND c.tip <> 'CI' AND c.status < 3;
+
+
+/*update 21.10.2019*/
+ALTER TABLE comenzi_det ADD COLUMN art_sn_id INTEGER UNSIGNED AFTER observatii_client;
+ALTER TABLE art_sn ADD COLUMN art_sn_rez INTEGER UNSIGNED DEFAULT 0 AFTER art_sn_cant;
+
+/* trigger update art_sn la update in comenzi_det */
+DROP TRIGGER IF EXISTS comenzi_det_insert;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_insert AFTER INSERT ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+    IF(NEW.comanda = 1) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+    	VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.cant, NEW.observatii);
+    END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS comenzi_det_update;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_update AFTER UPDATE ON comenzi_det
+  FOR EACH ROW BEGIN
+	  IF(NEW.isActive = 1) THEN
+	    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+      IF(OLD.comanda = 0 AND NEW.comanda = 1) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+    	  VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.cant, NEW.observatii);
+      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 1) THEN UPDATE com_fur_det SET articolid=NEW.articolid,
+        denumire=NEW.denumire, cant=NEW.cant, observatii=NEW.observatii WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+      ELSEIF(NEW.iesireid > 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+      END IF;
+	  END IF;
+    IF(NEW.isActive = 0) THEN
+	    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = NEW.art_sn_id;
+	  END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS comenzi_det_delete;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_delete AFTER DELETE ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = OLD.art_sn_id;
+    UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=OLD.comandaid AND articolid = OLD.articolid;
+  END;
+||
+DELIMITER ;
+
+
+
+
+ALTER TABLE comenzi_det MODIFY COLUMN pv TINYINT(1) UNSIGNED NOT NULL DEFAULT 1;
+
+/**25.11.2019**/
+ALTER TABLE comenzi ADD COLUMN data_factura DATETIME DEFAULT NULL AFTER factura;
+ALTER TABLE service ADD COLUMN data_factura DATETIME DEFAULT NULL AFTER factura;
+
+/*** 17.12.2019 ***/
+CREATE OR REPLACE VIEW v_stocuri AS
+SELECT a.articolid, COALESCE(a.inv,0) AS inv, COALESCE(intr.intrat,0) AS intrat, COALESCE(i.iesit,0) AS iesit, COALESCE(r.rezervat,0) AS rezervat, 
+(COALESCE(a.inv,0) + COALESCE(intr.intrat,0) - COALESCE(i.iesit,0)) AS stoc
+FROM articole a
+LEFT JOIN v_intrari intr ON a.articolid = intr.articolid
+LEFT JOIN v_rezervari r ON a.articolid = r.articolid
+LEFT JOIN v_iesiri i ON a.articolid = i.articolid
+WHERE a.isActive = 1;
+
+ALTER TABLE comenzi_det MODIFY COLUMN comanda DOUBLE NOT NULL DEFAULT 0;
+ALTER TABLE service_det MODIFY COLUMN comanda DOUBLE NOT NULL DEFAULT 0;
+ALTER TABLE service ADD COLUMN livrare_adresaid INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER adresaid;
+
+/* trigger update art_sn la update in comenzi_det */
+DROP TRIGGER IF EXISTS comenzi_det_insert;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_insert AFTER INSERT ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+    IF(NEW.comanda > 0) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+    	VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.comanda, NEW.observatii);
+    END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS comenzi_det_update;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_update AFTER UPDATE ON comenzi_det
+  FOR EACH ROW BEGIN
+  	  DECLARE com_fur_det_id BOOL DEFAULT 0;
+	  IF(NEW.isActive = 1) THEN
+	  
+	  	  /* update pe comenzi furnizori */
+	   	  
+		  SELECT COUNT(com_fur_det_id) INTO com_fur_det_id FROM com_fur_det WHERE articolid = NEW.articolid AND tip='CO' AND tip_id=NEW.comandaid;
+
+		    IF(com_fur_det_id = 1) THEN
+		      UPDATE com_fur_det SET articolid=NEW.articolid,denumire=NEW.denumire, cant = cant - OLD.comanda + NEW.comanda, observatii=NEW.observatii WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+		    ELSE
+		      IF(NEW.comanda > 0) THEN 
+		      INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii) VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.comanda, NEW.observatii);
+		      END IF;
+		    END IF;
+	  
+	  	  /* update pe art_sn */
+	   	  UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+	   	  
+	   	  /*
+	      IF(OLD.comanda = 0 AND NEW.comanda > 0) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+	    	  VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.comanda, NEW.observatii);
+	      ELSEIF(OLD.comanda > 0 AND NEW.comanda > 0 ) THEN UPDATE com_fur_det SET articolid=NEW.articolid,
+	        denumire=NEW.denumire, cant=NEW.comanda, observatii=NEW.observatii WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      ELSEIF(OLD.comanda > 0 AND NEW.comanda = 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      */
+	      
+	      /* face iesire */
+	      IF(NEW.iesireid > 0) THEN 
+	      UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      END IF;
+	  ELSE
+	  	  UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = NEW.art_sn_id;
+	  END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS comenzi_det_delete;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_delete AFTER DELETE ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = OLD.art_sn_id;
+    UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=OLD.comandaid AND articolid = OLD.articolid;
+  END;
+||
+DELIMITER ;
+
+
+CREATE TABLE iesiri (
+  iesireid INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  data DATETIME NOT NULL,
+  tip text NOT NULL,
+  tip_id INTEGER UNSIGNED NOT NULL,
+  miscari_id INTEGER UNSIGNED NOT NULL,
+  clientid INTEGER UNSIGNED NOT NULL,
+  factura text NOT NULL,
+  data_factura DATETIME NOT NULL,
+  awb text NOT NULL,
+  isActive BOOLEAN NOT NULL DEFAULT 1,
+  PRIMARY KEY (iesireid)
+)
+CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+CREATE TABLE iesiri_det (
+  iesire_det_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  iesireid INTEGER UNSIGNED NOT NULL,
+  miscari_det_id INTEGER UNSIGNED NOT NULL,
+  articolid INTEGER UNSIGNED NOT NULL,
+  denumire text NOT NULL,
+  cant DOUBLE NOT NULL,
+  serie text NOT NULL,  
+  depozit INTEGER UNSIGNED NOT NULL,  
+  art_sn_id INTEGER UNSIGNED NOT NULL,  
+  claimid INTEGER UNSIGNED NOT NULL,
+  isActive BOOLEAN NOT NULL DEFAULT 1,
+  PRIMARY KEY (iesire_det_id)
+)
+CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+
+########01.09.2019
+
+/* trigger update art_sn la update in comenzi_det */
+DROP TRIGGER IF EXISTS comenzi_det_insert;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_insert AFTER INSERT ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+    IF(NEW.comanda > 0) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+    	VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.comanda, NEW.observatii);
+    END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS comenzi_det_update;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_update BEFORE UPDATE ON comenzi_det
+  FOR EACH ROW BEGIN
+	  IF(NEW.isActive = 1) THEN
+	      UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = OLD.art_sn_id;
+	      UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.cant WHERE art_sn_id = NEW.art_sn_id;
+	      IF(OLD.comanda = 0 AND NEW.comanda = 1) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+	    	  VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.cant, NEW.observatii);
+	      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 1) THEN UPDATE com_fur_det SET articolid=NEW.articolid,
+	        denumire=NEW.denumire, cant=NEW.cant, observatii=NEW.observatii WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      ELSEIF(NEW.iesireid > 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      END IF;
+	  END IF;
+    IF(NEW.isActive = 0) THEN
+	    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = NEW.art_sn_id;
+	END IF;
+  END;
+||
+DELIMITER;
+
+DROP TRIGGER IF EXISTS comenzi_det_delete;
+DELIMITER ||
+CREATE TRIGGER comenzi_det_delete BEFORE DELETE ON comenzi_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.cant WHERE art_sn_id = OLD.art_sn_id;
+    UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=OLD.comandaid AND articolid = OLD.articolid;
+  END;
+||
+DELIMITER ;
+
+
+/* view v_iesiri */
+CREATE OR REPLACE VIEW v_iesiri AS
+SELECT id.articolid, SUM(id.iesit) AS iesit FROM miscari_det id WHERE id.isActive = 1
+GROUP BY id.articolid
+
+/*
+CREATE OR REPLACE VIEW v_iesiri AS
+SELECT t.*, u.iesit FROM
+	(SELECT SUM(id.iesit - id.intrat) AS iesit_depozit, articolid, depozit FROM miscari_det id WHERE id.isActive = 1 GROUP BY articolid, depozit) t
+LEFT JOIN
+	(SELECT SUM(iesit) AS iesit, articolid FROM miscari_det WHERE isActive = 1 GROUP BY articolid) u
+ON t.articolid = u.articolid
+*/
+
+ALTER TABLE miscari
+	ADD COLUMN factura text NOT NULL AFTER partener,
+	ADD COLUMN data_factura DATETIME DEFAULT NULL AFTER factura,
+	ADD COLUMN data_livrare DATETIME DEFAULT NULL AFTER data,
+	ADD COLUMN awb text NOT NULL AFTER data_factura;
+
+ALTER TABLE miscari_det
+	ADD COLUMN comanda INTEGER NOT NULL AFTER comandat;
+	
+ALTER TABLE comenzi MODIFY COLUMN valabil DATETIME DEFAULT null;
+
+
+/* trigger update art_sn la update in miscari_det */
+DROP TRIGGER IF EXISTS miscari_det_insert;
+DELIMITER ||
+CREATE TRIGGER miscari_det_insert AFTER INSERT ON miscari_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.iesit WHERE art_sn_id = NEW.art_sn_id;
+    IF(NEW.comanda > 0) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+    	VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.comanda, NEW.observatii);
+    END IF;
+  END;
+||
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS miscari_det_update;
+DELIMITER ||
+CREATE TRIGGER miscari_det_update BEFORE UPDATE ON miscari_det
+  FOR EACH ROW BEGIN
+	  IF(NEW.isActive = 1) THEN
+	      UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.iesit WHERE art_sn_id = OLD.art_sn_id;
+	      UPDATE art_sn SET art_sn_rez = art_sn_rez + NEW.iesit WHERE art_sn_id = NEW.art_sn_id;
+	      IF(OLD.comanda = 0 AND NEW.comanda = 1) THEN INSERT INTO com_fur_det (tip, tip_id, articolid, denumire, cant, observatii)
+	    	  VALUES ('CO', NEW.comandaid, NEW.articolid, NEW.denumire, NEW.cant, NEW.observatii);
+	      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 1) THEN UPDATE com_fur_det SET articolid=NEW.articolid,
+	        denumire=NEW.denumire, cant=NEW.cant, observatii=NEW.observatii WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      ELSEIF(OLD.comanda = 1 AND NEW.comanda = 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      ELSEIF(NEW.iesireid > 0) THEN UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=NEW.comandaid AND articolid=NEW.articolid;
+	      END IF;
+	  END IF;
+    IF(NEW.isActive = 0) THEN
+	    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.iesit WHERE art_sn_id = NEW.art_sn_id;
+	END IF;
+  END;
+||
+DELIMITER;
+
+DROP TRIGGER IF EXISTS miscari_det_delete;
+DELIMITER ||
+CREATE TRIGGER miscari_det_delete BEFORE DELETE ON miscari_det
+  FOR EACH ROW BEGIN
+    UPDATE art_sn SET art_sn_rez = art_sn_rez - OLD.iesit WHERE art_sn_id = OLD.art_sn_id;
+    UPDATE com_fur_det SET isActive=0 WHERE tip='CO' AND tip_id=OLD.comandaid AND articolid = OLD.articolid;
+  END;
+||
+DELIMITER ;
+
+
+
+CREATE TABLE `halmadent`.`stoc_rec` (
+  `articolid` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  `saga` VARCHAR(45) NOT NULL,
+  `denumire` VARCHAR(100) NOT NULL,
+  `stoc` DOUBLE NOT NULL,
+  PRIMARY KEY (`articolid`)
+)
+ENGINE = InnoDB;
+
+LOAD DATA INFILE "D:\stoc.csv"
+INTO TABLE stoc_rec
+COLUMNS TERMINATED BY ','
+OPTIONALLY ENCLOSED BY '"'
+ESCAPED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 LINES;
+
+
+
+
+// script export PV comenzi
+SELECT o.comandaid, o.tip AS tipul, cd.articolid, cd.denumire, cd.serie, c.nume AS client, c.cif, a.adresa1 AS adresa, a.localitate AS localitate, a.judet, a.telefon, a.gps, pv.data_pv
+FROM comenzi o
+LEFT JOIN comenzi_det cd ON o.comandaid = cd.comandaid AND cd.isActive = 1
+LEFT JOIN adrese a ON a.adresaid = o.adresaid
+LEFT JOIN clienti c ON c.clientid = o.clientid
+LEFT JOIN (SELECT docsave_id, ref_id, ref_tip, doc_tip, DATE_FORMAT(data,'%d.%m.%Y') AS data_pv FROM documente_save GROUP BY ref_id ORDER BY data asc) AS pv ON pv.ref_id = o.comandaid AND pv.ref_tip = 'comanda'
+WHERE o.isActive = 1 AND o.status = 3 AND a.isClient=1 AND pv.data_pv IS NOT NULL order by o.comandaid asc

@@ -1,0 +1,287 @@
+              
+	<div class="col-md-3">
+		<form role="form" method="post" action="<?php echo $this->request;?>saveSolicitare" id="SolicitareForm" class="form form-group-sm" name="SolicitareForm" autocomplete="off">
+	
+			<div class="form-body">
+				<div class="row">
+					<div id="datepicker" class="" style=""></div>	
+				</div>
+				
+				<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="angajatid" class="control-label">Directionat catre</label>
+    					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+    					<select name="angajatid" id="angajatid" class="form-control" <?php echo $disabled;?>>
+    						<option value="">-selectati-</option>
+    						<?php 
+    							$sort = DboSetari::finder()->findByset_name('sort_angajati');
+    							$sort_ids = ( count($sort) > 0 ) ? stripslashes($sort->set_option) : '';
+    							
+    							DboAngajati::strictFields(true);
+    							$sql = "SELECT angajatid, nume FROM angajati WHERE isActive=1 AND acces < 3";
+    							if ($sort_ids <> '') $sql .= "  ORDER BY FIELD(angajatid, " . rtrim($sort_ids, ",") . ")";
+    							$an = DboAngajati::finder()->findAllBySql($sql);
+    							foreach ($an as $usr){
+    								echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+    							}
+    						?>						
+    					</select>		
+    				</div>
+				</div>
+				
+				<div class="row">
+					<div class="form-group col-md-6">
+						<label for="status" class="control-label">Eveniment</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" class="form-control" name="eveniment" id="eveniment" />						
+					</div>
+				</div>
+				
+				<div class="row">
+					<table id="gridLucrari" class="table table-striped table-bordered table-hover dt-responsives table-checkable order-column">
+        				<thead>
+        					<tr>
+        						<th>Id</th>
+        						<th>Data</th>
+        						<th>Tip contact</th>
+        						<th>Client</th>
+        						<th>Localitate</th>
+        						<th>Adresa</th>
+        						<th>Observatii</th>
+        					</tr>
+        				</thead>
+        			</table>
+				</div>
+				
+				
+			</div>
+		</form>
+	</div>
+	
+	<div class="col-md-9">
+		<div style="position:relative;">	
+			<div id="imagine_loads" class="preload"></div>	
+			<div id="calendar" class=""></div>
+		</div>
+	</div>
+
+
+
+<!-- 
+	<article class="">	
+
+		<section id="left_tabs" class="grid_3">
+			<div class="box">
+				<div class="block-border">
+					<div id="datepicker" class="" style=""></div>					
+					 
+					<div class="form block-content columns">	
+												
+						<div class="row">
+							<p class="">
+								<label for="angajatid">Angajat</label>
+								<?php $this->DrawSelectAngajati('sel_angajatid','sel_angajatid'); ?>								
+							</p>
+						</div>
+						
+						<div class="row">						
+							<p class="">
+								<label for="eveniment">Eveniment</label>
+								<input type="text" id="eveniment" class="eveniment full-width" name="eveniment" />
+							</p>
+						</div>
+						
+						<div class="row">			
+							<table id="GridLucrari"></table>
+						</div>
+						
+						
+						
+					</div>
+				
+				</div>
+			</div>
+		</section>	
+
+		
+		<section id="left" class="grid_9">
+			<div class="box">	
+				
+				<div class="box-header">	
+					<ul class="controls-buttons" style="float:right;">
+						<li><h1>zile afisate</h1></li>
+						<li><button class="day1 small-grey" title="1 zi" onclick="resetCal(1)">1</button></li>
+						<li><button class="day3 small-grey" title="3 zile" onclick="resetCal(3)">3</button></li>
+						<li><button class="day5 small-grey" title="5 zile" onclick="resetCal(5)">5</button></li>
+						<li><button class="day7 small-grey" title="7 zile" onclick="resetCal(7)">7</button></li>
+					</ul>					
+				</div>
+				<div style="position:relative;">	
+					<div id="imagine_load" class="preload"></div>	
+					<div id="calendar" class=""></div>
+				</div>
+			
+			</div>
+		</section>
+
+-->			
+		
+		<!-- Formular editare -->
+		<div id="editSchedule" style="display:none;" class="grid_9">
+		<div class="modal-window" style="position:relative;">
+						
+		<div id="event_edit_container">
+			<form method="post" action="<?php echo $this->request;?>saveSchedule" id="ScheduleForm" class="ScheduleForm form" name="ScheduleForm" autocomplete="off">
+				<div style="display:none;">
+					<input type="text" id="id" name="id" value=""/>	
+					<input type="text" id="lucrareid" name="lucrareid"/>			
+					<input type="text" id="angajatid" name="angajatid"/>
+					<input type="text" id="clientid" name="clientid"/>
+					<input type="text" id="adresaid" name="adresaid"/>					
+					<input type="text" id="type" name="type" value="0" />
+					<!-- <input type="text" id="tehnicieni1" name="tehnicieni1"/> -->	
+				</div>
+
+				<div class="box no-shadow">
+				<!--
+					<div class="box-header">					
+						<ul class="tabs js-tabs">							 
+							<li class="current"><a href="#ed_schedule">Programare</a></li>
+							<li><a href="#ed_alerts">Alerte</a></li>
+							<li><a href="#ed_history">Istoric</a></li>							
+						</ul>						
+					</div>
+				-->	
+					<div class="tabs-content block-border" style="">
+						<div id="ed_schedule">
+
+							<table width="100%">
+								<tr>
+									<td><label for="title">Eveniment</label></td>
+									<td><input type="text" id="title" name="title" class="full-width" readonly /></td>
+								</tr>
+								<tr>
+									<td><label for="client">Client</label></td>
+									<td><input type="text" id="client" name="client" class="full-width" readonly/></td>
+
+								</tr>
+								<tr>
+									<td><label for="client">Adresa</label></td>
+									<td><input type="text" id="adresa" name="adresa" class="full-width" readonly/></td>
+
+								</tr>
+								<tr>
+									<td><label for="angajat">Angajat</label></td>
+									<!-- <td><input type="text" id="numeangajat" name="numeangajat" class="full-width" readonly/></td> -->
+									<td>
+									<select name="tehnicieni[]" id="tehnicieni" class="full-width" multiple="multiple">
+										<?php
+										/*
+											if ($acces == 2){
+												echo '<option value="'.$userid.'" selected>' . $username . '</option>';										
+											}
+											else { 	
+												$an = DboAngajati::finder(array('angajatid','nume'))->findAll("isActive = ? AND acces < ?", 1 ,3);							
+												foreach ($an as $usr){
+													echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+												}
+											}
+										*/
+										$an = DboAngajati::finder(array('angajatid','nume'))->findAll("isActive = ? AND acces < ?", 1 ,3);							
+										foreach ($an as $usr){
+											echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+										}
+										?>
+									</select>
+									</td>
+								</tr>
+								<tr>
+									<td><label for="madebyname">Programat de</label></td>
+									<td><input type="text" id="madebyName" name="madebyName" class="full-width" value="<?php $this->getRep('user','UserID'); ?>" readonly /></td>
+								</tr>
+								<tr>
+									<td><label for="madetime">Programat in</label></td>
+									<td><input type="text" id="madetime" name="madetime" class="full-width" readonly /></td>
+								</tr>
+								<tr>
+									<td><label for="start">Durata</label></td>
+									<td>
+										<select name="start"><option value="">Select Start Time</option></select> - 
+										<select name="end"><option value="">Select End Time</option></select>
+									</td>
+								</tr>
+							</table>				
+							
+							<div class="columns">
+								<p>
+								<label for="obs">Observatii</label>
+								<textarea id="obs" name="obs" class="full-width" maxlength="50"></textarea>
+								</p>
+							</div>	
+							
+
+							<div class="columns">
+								<label for="obs"></label>
+								<ul class="keywords">
+								<?php 
+									$ab = DboSetari::finder()->findByset_name('event_legend');
+									if ($ab) {
+										//$json = json_decode($ab->set_option);
+										$json = json_decode(stripslashes($ab->set_option));
+										foreach($json as $val)	{
+										?>							
+									 
+									<li id="type<?php echo $val->id; ?>" class="schedule_type" style="background:<?php echo $val->color; ?>;color:<?php echo $val->color_font; ?>">
+										<input type="radio" name="tip" id="tip_<?php echo $val->id; ?>" value="<?php echo $val->id; ?>" onclick="select_tip('<?php echo $val->id; ?>')" />	
+										<label for="tip_<?php echo $val->id; ?>" class="full-width" style="color:<?php echo $val->color_font; ?>"><?php echo $val->denumire; ?></label>					
+									</li>	
+										<?php 	
+									}
+								}?>
+									<li id="type999" class="stripes schedule_type" style="color:#333;background-color:#eee;">
+										<input type="radio" name="tip" id="tip_999" value="999" onclick="select_tip('999')" />	
+										<label for="tip_999" class="full-width" style="">Personal</label>					
+									</li>
+								</ul>
+							</div>
+						</div>						
+						
+					</div>
+				</div>
+		
+		<div class="columns">
+			<div id="msgScheduleForm" class="message" style="opacity:0;position:absolute;"></div>
+		</div>
+		<div class="block-footer align-right">
+			<button type="button" class="green" id="save"><?php echo getDictio('Salveaza');?></button>
+			<button type="button" class="red" id="delete"><?php echo getDictio('Sterge');?></button>
+			<button type="button" id="cancel"><?php echo getDictio('Renunta');?></button>
+		</div>
+		</form>
+		
+	</div>		
+	</div>
+		<!-- End Formular editare -->
+			
+	</div>
+			
+	</article>	
+	
+	<div id="msgDelete" style="display:none;" class="modal-window block-border">
+		<div class="block-content">				
+			<div class="columns">
+				<div class="icon16 stop no-margin" style="margin-right:5px;"></div>
+				Sunteti sigur ca doriti stergerea acestei programari ?
+			</div>
+			<div class="columns">&nbsp;</div>
+			<div class="columns">
+				<input type="radio" name="del_angajatid" value="0" id="del_all"><label for="del_all" style="display:inline;">sterg programarea pentru toti angajatii</label>
+			</div>
+			<div class="columns">
+				<input type="radio" name="del_angajatid" value="" id="del_angajatid"><label for="del_angajatid" style="display:inline;">sterg programarea doar pentru <span id="del_angajat"></span></label>
+			</div>
+		</div>		
+	</div>
+	
+	
+	

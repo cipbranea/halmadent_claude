@@ -1,0 +1,942 @@
+<style>	
+	//@page	{size: 58mm 44mm; margin: 1mm;}	
+	.label_panel{}
+	.label_content{width:58mm; height:42mm; border:0px solid #000;position:relative;margin:2px;page-break-after: always;}
+	.label_header{font-size:9px;font-family: Tahoma;}
+	.label_product{font-size:11px; overflow:hidden; margin:10px 0 0 0; max-width:58mm; height:3em;font-family: Tahoma;}
+	.label_barcode1{positions:absolute; bottoms:0px;}
+	.label_barcode2{position:absolute; top:2px; right:-5px;z-index:1;}
+	.label_code{font-size:12px;margin-left:10px;}
+	@media print {
+		@page {
+	    size: 58mm 44mm;
+	    //size: portrait;
+	    //size: 0.5in 0.5in;
+	    margin: 0;		    
+	  	}
+	  	//@page :left {margin-left: 0cm;}
+	  	//@page :right {margin-right: 0cm;}
+	  	.label_content{page-break-after: always;}
+	  	.label_body {border:1px solid #fff !important;}
+	}
+	tr.inactive, tr.inactive td.sorting_1 {background-color:#ededed !important};
+	
+	table{
+      margin: 0 auto;
+      width: 100%;
+      clear: both;
+      border-collapse: collapse;
+      table-layout: fixed; 
+      word-wrap:break-word;
+    }
+</style>
+<h3 class="page-title">
+	Gestiune articole: <span id="client_name"></span>
+</h3>
+
+
+<div class="row">
+
+	<div class="hidden">
+		<div id="selector" class="input-group-sm col-md-8" style="margin-left:2px;">
+    		<div class="row">
+    		
+    			<div class="form-group-sm col-md-4">
+    				<select name="depozit_search" id="depozit_search" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+						<option value=""></option>
+						<?php							
+							$an = $this->getRep("Gest","Depozite");
+							foreach ($an as $dep){
+								echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+							}	
+						?>
+					</select>
+    			</div>
+    			
+    			<div class="form-group-sm col-md-4">						
+					<div class="input-icon right">
+						<i class="fa fa-search"></i>
+						<input type="text" id="search_furnizor" name="search_furnizor" data-old="" class="form-control full-width search_furnizorid input-sm" placeholder="furnizor">
+						<input type="text" id="search_furnizorid" name="search_furnizorid" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+					</div>	
+				</div>
+				
+				<?php if($this->getRep("user", "Acces") < 1){?>
+				<div class="form-group-sm col-md-4">	
+            		<div class="btn-group">
+                    	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+            				<i class="fa fa-angle-down"></i>
+            			</button>
+            			<ul class="dropdown-menu pull-right" role="menu">
+            				<li><a href="#" id="importArticoleSaga" onClick=""><i class="fa fa-refresh"></i> Import articole SAGA</a></li>
+            				<li><a href="#" id="exportListeInventar" onClick=""><i class="fa fa-print"></i> Export liste inventar </a></li>
+            				<li><a href="#" id="exportInventar" onClick=""><i class="fa fa-print"></i> Export inventar </a></li>
+            				<li><a href="#" id="inventarNou" onClick=""><i class="fa fa-refresh"></i> Inventar nou </a></li>	
+            				<li><a href="#" id="repunereStoc" onClick=""><i class="fa fa-refresh"></i> Actualizare stoc din inventar </a></li>  
+            				<li><a href="#" id="diferenteInventar" onClick=""><i class="fa fa-refresh"></i> Diferente inventar </a></li>          				
+            			</ul>
+        			</div>
+				</div>
+				<?php }?>
+ 										
+    		</div>		
+		</div>		
+	</div>
+
+	<div class="col-md-6">
+	
+    	<div class="row" style="padding-bottom:10px;">
+        	<div class="form-group-sm col-md-1">
+        		<label for="inv_m_id" class="control-label">Inventar: </label>
+        	</div>
+            <div class="form-group-sm col-md-2">						
+            	<select name="inv_m_id" id="inv_m_id" class="form-control input-sm" data-live-search="true"  title="">
+					<!-- <option value=""></option> -->
+					<?php	
+					DboInventar_master::strictFields(true);
+					$sql = "SELECT inv_m_id, DATE_FORMAT(inv_data, '%d.%m.%Y') AS data, procesat
+                            FROM inventar_master ORDER BY inv_m_id ASC";
+					$st = DboInventar_master::finder()->findAllBySql($sql);				
+					if(count($st) > 0){
+                        foreach ($st as $p){
+                            //$procesat = ($p->procesat > 0) ? 'style="color:red"' : '';
+                            $procesat = ($p->procesat > 0) ? '*' : '';
+							echo '<option value="'.$p->inv_m_id.'" ' . $procesat . ' selected>'.$p->data.' ' . $procesat . '</option>';
+						}
+                    }
+					?>
+				</select>
+            </div>
+        </div>
+        
+        <div class="row">  
+            <div class="col-md-12">  	
+        		<div class="tools"></div>
+        		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridInventar">
+        		</table>    		
+        	</div>
+    	</div>
+    	
+	</div>
+
+	<div class="col-md-6">
+		<div class="tabbable-line boxless tabbable-reversed">
+			<ul class="nav nav-tabs">
+				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii articol</a></li>
+				<li><a href="#tab_1" data-toggle="tab">Serii articol</a></li>				
+			</ul>
+			<div class="tab-content">
+
+				<div class="tab-pane active" id="tab_0">
+					<div class="row">
+
+						<form role="form" method="post" id="InventarForm" class="form form-group-sm" name="InventarForm" autocomplete="off">
+							
+							<div class="form-body">
+								<div class="row">
+																					
+									<div class="col-md-8">	
+										<div class="row">
+											<div class="form-group col-md-4">
+												<label for="inv_id" class="control-label">Inv ID</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="inv_id" id="inv_id" class="form-control text-right" readonly/>
+											</div>																													
+										</div>									
+										
+									
+										<div class="row">
+											<div class="form-group col-md-4">
+												<label for="articolid" class="control-label">Articolid</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="articolid" id="articolid" class="form-control text-right" readonly/>
+											</div>	
+											<div class="form-group col-md-4">
+												<label for="ext_articolid" class="control-label">Cod Saga</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="ext_articolid" id="ext_articolid" class="form-control text-right" readonly/>
+											</div>		
+																												
+										</div>		
+										<div class="row">
+											<div class="form-group col-md-4">
+												<label for="ext_articolid" class="control-label">Cod furnizor</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="cod_ext" id="cod_ext" class="form-control text-right"/>
+											</div>	
+    										<div class="form-group col-md-8">
+                    							<label for="producator" class="control-label">Furnizor</label>
+                    							<i class="fa fa-warning tooltips error"	data-original-title=""></i>    						
+                    							<div class="input-icon right">
+                    								<i class="fa fa-search"></i>
+                    								<input type="text" id="furnizor" name="furnizor" data-old="" class="form-control full-width furnizorid" placeholder="">
+                    								<input type="text" id="furnizorid" name="furnizorid" data-furnizorid="" class="form-control" placeholder="" style="display:none;">
+                    							</div>
+                    						</div>
+										</div>							
+										<div class="form-group">
+											<label for="denumire" class="control-label">Denumire</label>
+											<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+											<div class="input-icon right">	
+												<i class="fa fa-search"></i>											
+												<input type="text" id="denumire" name="denumire" class="form-control" placeholder="">
+											</div>
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-3">
+												<label for="um" class="control-label">UM</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<select name="um" id="um" class="form-control">
+													<option value="buc">buc</option>
+													<option value="m">metri</option>	
+													<option value="kg">kg</option>	
+													<option value="l">litri</option>
+													<option value="val">val</option>
+													<option value="cut">cut</option>
+													<option value="set">set</option>
+												</select>
+											</div>
+											<div class="form-group col-md-3">
+												<label for="garantie" class="control-label">Garantie</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="garantie" id="garantie" class="form-control text-right"/>
+											</div>	
+											<div class="form-group col-md-3">
+												<label for="pret" class="control-label">Pret</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="pret" id="pret" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-3">
+												<label for="pretEuro" class="control-label">Pret Euro</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="pretEuro" id="pretEuro" class="form-control text-right"/>
+											</div>																								
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-3">
+												<label for="cant" class="control-label">Cant</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="cant" id="cant" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-3">
+												<label for="depozit" class="control-label">Depozit</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+												<select name="depozit" id="depozit" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+													<option value=""></option>
+													<option value="0">fara depozit</option>
+													<?php							
+														$an = $this->getRep("Gest","Depozite");
+														foreach ($an as $dep){
+															echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+														}	
+													?>
+												</select>
+											</div>											
+											<!-- 
+											<div class="form-group col-md-3">
+												<label for="stoc" class="control-label">Stoc</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="stoc" id="stoc" class="form-control text-right" readonly/>
+											</div>
+											<div class="form-group col-md-3">
+												<label for="stoc1" class="control-label">Stoc1</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="stoc1" id="stoc1" class="form-control text-right" readonly/>
+											</div>	
+											<div class="form-group col-md-3">
+												<label for="dif" class="control-label">Diferente</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="dif" id="dif" class="form-control text-right"/>
+											</div>
+											 -->		
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="serie" class="control-label">Observatii articol</label>												
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<textarea name="observatii" id="observatii" class="form-control"></textarea>
+											</div>
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="serie" class="control-label">Serie (serii, despartite prin ";")</label>
+												<label class="pull-right"><input type="checkbox" value="1" name="same_series" id="same_series"> serii identice </label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<textarea name="serie" id="serie" class="form-control"></textarea>
+											</div>
+											<div class="form-group col-md-12">
+												<label for="serie" class="control-label">se inregistreaza mai multe serii daca produsele sunt identice si ajung in acelasi depozit</label>
+											</div>
+										</div>
+										
+										<div class="row">
+    										<div class="form-group col-md-2">
+    											<label for="serie_inceput" class="control-label">Plaja serii</label>
+    										</div>
+    										<div class="form-group col-md-3">												
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="serie_prefix" id="serie_prefix" placeholder="prefix serie" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-2">												
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="serie_start" id="serie_start" placeholder="start" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-2">
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="serie_end" id="serie_end" placeholder="sfarsit" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-3">
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="serie_sufix" id="serie_sufix" placeholder="sufix serie" class="form-control text-right"/>
+											</div>
+										</div>
+										
+										
+										
+										<!-- 
+										<div class="row">
+											<div class="form-group col-md-6">
+												<label for="depozit" class="control-label">Depozit</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+												<select name="depozit" id="depozit" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+													<option value=""></option>
+													<?php							
+														$an = $this->getRep("Gest","Depozite");
+														foreach ($an as $dep){
+															echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+														}	
+													?>
+												</select>
+											</div>
+											<div class="form-group col-md-6">												
+
+											</div>											
+										</div>				
+										 -->													
+									</div>
+										
+									<div class="col-md-6" id="">
+											
+										
+									</div>										
+									
+								</div>			
+							</div>
+							
+							<div class="form-actions">						
+								<div id="msgInventarForm" class="alert display-hide">
+									<button class="close" data-close="alert"></button>
+									<span class="message"></span>
+								</div>
+								<?php if($this->getRep("user", "Acces") < 1){?>
+								<div class="btn-set pull-left">
+									<button id="InventarForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+									<button id="InventarForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+									<button id="InventarForm_delete" type="button" class="btn red btn-sm">Sterge</button>						
+								</div>
+								<?php }?>	
+								<div class="btn-set pull-right">
+									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Cod bare</button>					
+								</div>			
+							</div>			
+												
+						</form>		
+						
+						
+					</div>								
+				</div>
+
+				<div class="tab-pane" id="tab_1">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="tools"></div>
+							<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridArtSn" style="width:100%">
+								
+							</table>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-12">
+							<form role="form" method="post" action="" id="ArtSnForm" class="form form-group-sm" name="ArtSnForm" autocomplete="off">
+							
+							<div class="form-body">
+								<div class="row">		
+									<input type="text" id="ids" name="ids" class="hidden"/>	
+									<div class="col-md-5">	
+										<div class="row" style="display:none;">
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">Art_SN_ID</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="art_sn_id" id="art_sn_id" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">artId</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="art_sn_articolid" id="art_sn_articolid" class="form-control text-right" readonly/>
+											</div>	
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">artId</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="art_sn_denumire" id="art_sn_denumire" class="form-control text-right" readonly/>
+											</div>																						
+										</div>	
+												
+										<div class="row">											
+											<div class="form-group col-md-9">
+												<label for="art_sn_serie" class="control-label">Serie produs</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="art_sn_serie" id="art_sn_serie" class="form-control text-right"/>
+											</div>
+											<div class="form-group col-md-3">
+												<label for="art_sn_serie" class="control-label">Cant.</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="art_sn_cant" id="art_sn_cant" class="form-control text-right"/>
+											</div>
+											<!-- 
+											<div class="form-group col-md-3">
+												<label for="depozit" class="control-label">Depozit</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<select name="art_sn_depozit" id="art_sn_depozit" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+													<option value=""></option>
+													<?php						
+														$an = $this->getRep("Gest","Depozite");
+														foreach ($an as $dep){
+															echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+														}	
+													?>
+												</select>
+											</div>	
+											-->																		
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-12">												
+												<label for="explicatii" class="control-label">Observatii</label>
+												<textarea name="art_sn_explicatii" id="art_sn_explicatii" class="form-control"></textarea>
+											</div>
+										</div>
+										
+										<div class="row">
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">Aspiratie</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<select name="aspiratie" id="aspiratie" class="form-control">
+													<option></option>
+													<option value="Cattani">Cattani</option>
+													<option value="Venturi">Venturi</option>
+													<option value="Durr CS1">DURR CS1</option>
+												</select>
+											</div>
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">Furtune</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<select name="furtune" id="furtune" class="form-control">
+													<option></option>
+													<option value="furtune sus">furtune sus</option>
+													<option value="furtune jos">furtune jos</option>
+												</select>
+											</div>	
+											<div class="form-group col-md-4">
+												<label for="art_sn_articolid" class="control-label">Culoare</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+												<input type="text" name="culoare" id="culoare" class="form-control"/>
+											</div>																						
+										</div>					
+																							
+									</div>
+										
+										
+									<div class="col-md-7" id="">										
+										<div class="row">
+											<div class="col-md-12">
+												<div class="tools">contine</div>
+												<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridDetArtSn">
+													<thead>
+														<tr>
+															<th>snid</th>
+															<th>articolid</th>
+															<th>parent</th>
+															<th>denumire</th>
+															<th>serie</th>
+															<th>cant</th>
+														</tr>
+													</thead>
+												</table>
+											</div>
+										
+										</div>
+																				
+									</div>										
+									
+								</div>			
+							</div>
+							
+							<div class="form-actions">						
+								<div id="msgArtSnForm" class="alert display-hide">
+									<button class="close" data-close="alert"></button>
+									<span class="message"></span>
+								</div>
+								
+								<div class="btn-set pull-left">
+									<button id="ArtSnForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+									<button id="ArtSnForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+									<button id="ArtSnForm_delete" type="button" class="btn red btn-sm">Sterge</button>
+									<button id="ArtSnForm_iesit" type="button" class="btn blue btn-sm">Iesit</button>							
+								</div>
+								<div class="btn-set pull-right">
+									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Eticheta</button>					
+								</div>		
+							</div>			
+												
+						</form>		
+						</div>
+					</div>
+				</div>
+
+				<div class="tab-pane" id="tab_2">
+					
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<div class="modal fade draggable-modal bs-modal-lg1" id="modal_barcode" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza AWB</h4>
+        	</div>
+        	
+            <div class="modal-body"> 
+            <?php 
+            $ab = DboSetari::finder()->findByset_name('company');
+            if (count($ab) > 0) {
+            	$firma = json_decode(stripslashes($ab->set_option), true);
+            };
+            ?>
+            
+            <?php //echo $this->getRep('DateFirma','numefirma'); ?>		
+				
+				<div class="label_panel">
+					<div class="label_content" style="">
+						<div class="label_header"><?php echo $firma['numefirma']; ?></div>
+						<div class="label_header"><?php echo $firma['localitate']; ?>, <?php echo $firma['adresa']; ?></div>
+						<div class="label_header">Tel./Fax: <?php echo $firma['telefon']; ?></div>
+						
+						<div class="label_product"></div>
+						<?php 
+						//$generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
+						//echo '<img src="data:image/png;base64,' . base64_encode($generator->getBarcode('081231723897', $generator::TYPE_CODE_128)) . '">';
+						?>
+						
+						<img id="barcode1" class="label_barcode1" style="widths:100%;"/>
+						
+						<img id="barcode2" class="label_barcode2" style="widths:100%;"/>
+						
+						<!-- <div class="label_code"><?php //echo generateEAN($art->ext_articolid);?>-CMA3</div> -->
+						<div class="label_code"></div>
+					</div>
+				</div>
+				
+				
+						
+			</div>
+			
+			<div class="modal-footer">
+			<div class="form-actions">										
+					<div class="btn-set pull-right">
+						<button id="PrintCB" type="button" class="btn green btn-sm">Salveaza</button>					
+						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+					</div>		
+				</div>
+			</div>
+			
+		</div>			
+
+	</div>
+</div>
+
+
+<div class="modal fade draggable-modal bs-modal-lg1" id="modal_component" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Adauga component</h4>
+        	</div>
+        	
+            <div class="modal-body">
+            <form role="form" method="post" action="" id="ChildDetForm" name="ChildDetForm" class="form form-group-sm" autocomplete="off">	
+			
+			<input type="text" name="child_art_sn_id" id="child_art_sn_id" style="display:none;">
+			<div class="form-body"> 
+            	<div class="row">
+					<div class="form-group col-md-12">
+						<label for="det_denumire" class="control-label">Produs in componenta</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<div class="input-icon right">	
+							<i class="fa fa-search"></i>											
+							<input type="text" id="det_denumire" name="det_denumire" class="form-control child_articolid" placeholder="">
+							<input type="text" name="child_articolid" id="child_articolid" class="form-control" placeholder="" style="display:none;">
+						</div>
+					</div>						
+				</div>
+				<div class="row">
+					<div class="form-group col-md-3">
+						<label for="art_sn_cant" class="control-label">Cant</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" name="child_art_sn_cant" id="child_art_sn_cant" class="form-control text-right"/>
+					</div>
+					<div class="form-group col-md-6">
+						<label for="art_sn_serie" class="control-label">Serie</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" name="child_art_sn_serie" id="child_art_sn_serie" class="form-control text-right"/>
+					</div>							
+				</div>	
+            
+            </div>
+			
+
+			<div class="form-actions">						
+				<div id="msgChildDetForm" class="alert display-hide">
+					<button class="close" data-close="alert"></button>
+					<span class="message"></span>
+				</div>					
+				<div class="btn-set pull-right">
+					<button id="ChildDetForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
+					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+				</div>		
+			</div>
+
+			</form>
+		</div>			
+
+	</div>
+</div>
+</div>
+
+
+
+<div class="modal fade draggable-modal bs-modal-lg" id="modal_Transfer" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:500px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Transfer depozite</h4>
+        	</div>
+            <div class="modal-body"> 
+             
+                <form role="form" method="post" action="" id="TransferForm" name="TransferForm" class="form form-group-sm" autocomplete="off">
+    	
+        			<div class="form-body">
+        				<div class="row">        					
+	
+							<div class="form-group col-md-2">
+								<label for="depozit_cant" class="control-label">Cant</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<input type="text" name="depozit_cant" id="depozit_cant" class="form-control text-right"/>
+							</div>											
+							<div class="form-group col-md-5">
+								<label for="depozit_out" class="control-label">Depozit iesire</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<select name="depozit_out" id="depozit_out" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+								</select>
+							</div>
+							<div class="form-group col-md-5">
+								<label for="depozit_in" class="control-label">Depozit intrare</label>
+								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+								<select name="depozit_in" id="depozit_in" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+									<option value=""></option>
+									<?php						
+										$an = $this->getRep("Gest","Depozite");
+										foreach ($an as $dep){
+											echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+										}	
+									?>
+								</select>
+							</div>																			
+
+        				</div>
+        			</div>
+        			
+        			<div class="form-actions">						
+        				<div id="msgTransferForm" class="alert display-hide">
+							<button class="close" data-close="alert"></button>
+							<span class="message"></span>
+						</div>    								
+						<div class="btn-set pull-left">
+							<button id="TransferForm_save" type="button" class="btn green btn-sm">Transfer</button>    
+							<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>															
+						</div>	
+        			</div>
+        				
+    			</form>	
+    			
+			</div>
+        </div>
+	</div>
+</div>
+
+
+<div class="modal fade draggable-modal bs-modal-sm" id="modal_inchidere" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="widths:450px;">
+		<div class="modal-content">
+		
+			<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Recalculare stocuri</h4>
+        	</div>
+        	
+        	<div class="modal-body">
+				<form role="form" method="post" action="" id="" name="" class="form form-group-sm" autocomplete="off">	
+					<div class="form-body">
+						<div class="row">
+        					<div class="form-group">
+        						<label class="control-label">
+        							Doriti recalcularea stocurilor pe baza inventarului?<br>
+        							Va recomandam ca in prealabil sa exportati datele acestuia.<br><br>							
+        						</label>
+        					</div>
+        				</div>
+        				
+        				<div class="row">				
+            				<div class="form-group col-md-6">
+            					<label for="depozit_in" class="control-label">Depozit</label>
+            				</div>
+            				
+            				<div class="form-group col-md-6">					
+            					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+            					<select name="depozit_inventar" id="depozit_inventar" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+            						<option value="0">toate depozitele</option>
+            						<?php						
+            							$an = $this->getRep("Gest","Depozite");
+            							foreach ($an as $dep){
+            								echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+            							}	
+            						?>
+            					</select>
+            				</div>
+            
+                        	<div class="row">
+            					<div class="form-group">
+            						<label class="control-label">&nbsp;</label>		
+            					</div>			
+            				</div>            
+                        </div>			
+        				
+					</div>
+					
+					<div class="form-actions">						
+        				<div id="msgchangeCodeForm" class="alert display-hide">
+        					<button class="close" data-close="alert"></button>
+        					<span class="message"></span>
+        				</div>					
+        				<div class="btn-set pull-right">
+        					<button id="inchidereInventar" type="button" class="btn green btn-sm">Actualizeaza</button>							
+        					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        				</div>		
+        			</div>
+				</form>
+			</div>
+		
+		</div>
+	</div>
+</div>
+
+
+<div class="modal fade draggable-modal bs-modal-sm" id="modal_diferente" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="widths:450px;">
+		<div class="modal-content">
+		
+			<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Export diferente inventar</h4>
+        	</div>
+        	
+        	<div class="modal-body">
+				<form role="form" method="post" action="" id="" name="" class="form form-group-sm" autocomplete="off">	
+					<div class="form-body">
+						<div class="row">
+        					<div class="form-group">
+        						<label class="control-label">
+        							&nbsp;	
+        						</label>
+        					</div>
+        				</div>
+        				
+        				<div class="row">				
+            				<div class="form-group col-md-4">
+            					<label for="depozit_in" class="control-label">Afisare</label>
+            				</div>
+            				
+            				<div class="form-group col-md-8">					
+            					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+            					<select name="diferente_type" id="diferente_type" class="form-control input-sm" title="">
+            						<option value="0">sumar pe articole</option>
+            						<option value="1">detaliat pe depozite</option>
+            					</select>
+            				</div>
+            
+                        	     
+                        </div>	
+                        
+                        <div class="row">
+            					<div class="form-group">
+            						<label class="control-label">&nbsp;</label>		
+            					</div>			
+            				</div>       		
+        				
+					</div>
+					
+					<div class="form-actions">						
+        				<div id="msgchangeCodeForm" class="alert display-hide">
+        					<button class="close" data-close="alert"></button>
+        					<span class="message"></span>
+        				</div>					
+        				<div class="btn-set pull-right">
+        					<button id="inchidereInventar" type="button" class="btn green btn-sm">Actualizeaza</button>							
+        					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        				</div>		
+        			</div>
+				</form>
+			</div>
+		
+		</div>
+	</div>
+</div>
+
+<div class="modal fade draggable-modal bs-modal-sm" id="modal_deschidere" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="widths:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Inventar nou</h4>
+        	</div>        	
+            <div class="modal-body">
+            <form role="form" method="post" action="" id="" name="" class="form form-group-sm" autocomplete="off">			
+			<div class="form-body"> 
+				<div class="row">
+					<div class="form-group">
+						<label class="control-label">
+							Doriti generarea unui nou inventar?<br>
+							Aceasta operatiune sterge inventarul precedent.<br><br>							
+						</label>
+					</div>
+				</div>
+				<div class="row">
+				
+				<div class="form-group col-md-6">
+					<label for="depozit_in" class="control-label">Depozit</label>
+				</div>
+				
+				<div class="form-group col-md-6">					
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="depozit_new" id="depozit_new" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+						<option value="0">toate depozitele</option>
+						<?php						
+							$an = $this->getRep("Gest","Depozite");
+							foreach ($an as $dep){
+								echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+							}	
+						?>
+					</select>
+				</div>
+
+            	<div class="row">
+					<div class="form-group">
+						<label class="control-label">&nbsp;</label>		
+					</div>			
+				</div>            
+            </div>			
+
+			<div class="form-actions">						
+				<div id="msgchangeCodeForm" class="alert display-hide">
+					<button class="close" data-close="alert"></button>
+					<span class="message"></span>
+				</div>					
+				<div class="btn-set pull-right">
+					<button id="newInventar" type="button" class="btn green btn-sm">Inventar nou</button>							
+					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+				</div>		
+			</div>
+
+			</form>
+		</div>			
+
+	</div>
+</div>
+</div>
+
+<div class="modal fade draggable-modal bs-modal-sm" id="modal_deschidere" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="widths:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Inventar nou</h4>
+        	</div>        	
+            <div class="modal-body">
+            <form role="form" method="post" action="" id="" name="" class="form form-group-sm" autocomplete="off">			
+			<div class="form-body"> 
+				<div class="row">
+					<div class="form-group">
+						<label class="control-label">
+							Doriti generarea unui nou inventar?<br>
+							Aceasta operatiune sterge inventarul precedent.<br><br>							
+						</label>
+					</div>
+				</div>
+				<div class="row">
+				
+				<div class="form-group col-md-6">
+					<label for="depozit_in" class="control-label">Depozit</label>
+				</div>
+				
+				<div class="form-group col-md-6">					
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<select name="depozit_new" id="depozit_new" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+						<option value="0">toate depozitele</option>
+						<?php						
+							$an = $this->getRep("Gest","Depozite");
+							foreach ($an as $dep){
+								echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+							}	
+						?>
+					</select>
+				</div>
+
+            	<div class="row">
+					<div class="form-group">
+						<label class="control-label">&nbsp;</label>		
+					</div>			
+				</div>            
+            </div>			
+
+			<div class="form-actions">						
+				<div id="msgchangeCodeForm" class="alert display-hide">
+					<button class="close" data-close="alert"></button>
+					<span class="message"></span>
+				</div>					
+				<div class="btn-set pull-right">
+					<button id="newInventar" type="button" class="btn green btn-sm">Inventar nou</button>							
+					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+				</div>		
+			</div>
+
+			</form>
+		</div>			
+
+	</div>
+</div>
+</div>
+
+ -->

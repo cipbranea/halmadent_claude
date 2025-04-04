@@ -1,0 +1,172 @@
+<?php 
+	/*
+	$class = ($this->getRep('patient','MedicalAlert')) ? "exclamation" : "";
+	$pacient = ($this->getRep('patient','FName')) ? $this->getRep('patient','FName') . " " . $this->getRep('patient','LName') : "";	
+	$pacientid = ($this->getRep('patient','PatientID')) ? $this->getRep('patient','PatientID') : "";
+	$full_checked = (!isset($_COOKIE['fullscreen']) || $_COOKIE['fullscreen'] == 'false') ? "" : "checked";
+	*/
+	$topRecall = '';
+	$count_topRecall = '';
+	$topOrder = '';
+	$count_topOrder = '';
+	$topService = '';
+	$count_topService = '';
+	if ($this->getRep('global','TopAlerts')){
+		$alerts = unserialize($this->getRep('global','TopAlerts'));
+		
+		$topRecall = $alerts['topRecall'];
+		$count_topRecall = $alerts['count_topRecall'];
+		$topOrder = $alerts['topOrder'];
+		$count_topOrder = $alerts['count_topOrder'];
+		$topService = $alerts['topService'];
+		$count_topService = $alerts['count_topService'];
+	}
+	//$pname = (isset($this->subpage)) ? $this->subpage : $this->pname;
+	$pname = (isset($this->subpage)) ? ucfirst($this->pname) . " &#92; " . ucfirst(str_replace("_"," ",$this->subpage)) : ucfirst($this->pname);
+	
+?>
+<!-- BEGIN HEADER -->
+<div class="page-header navbar navbar-fixed-top">
+	<!-- BEGIN HEADER INNER -->
+	<div class="page-header-inner ">
+		<!-- BEGIN LOGO -->
+		<div class="page-logo">
+			<a href="<?php echo openPage('home');?>"> <img src="<?php echo WEB_ROOT; ?>img/logo.png" alt="logo"
+				class="logo-default" />
+			</a>
+			<div class="menu-toggler sidebar-toggler"></div>
+		</div>
+		<!-- END LOGO -->
+		<!-- BEGIN RESPONSIVE MENU TOGGLER -->
+		<a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse"> </a>
+		<!-- END RESPONSIVE MENU TOGGLER -->
+		<div class="page-name"><?php echo $pname; ?></div>
+
+		<!-- BEGIN TOP NAVIGATION MENU -->
+		<div class="top-menu">
+			<ul class="nav navbar-nav pull-right">
+				<!-- BEGIN NOTIFICATION DROPDOWN -->
+				<!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+				 
+				<li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true"> 
+						<i class="icon-bell"></i> 
+						<span class="badge badge-default count_topRecall"><?php echo $count_topRecall;?></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li class="external">
+							<h3>
+								 notificari expirare: <span class="bold count_topRecall"><?php echo $count_topRecall;?></span>
+							</h3> <!-- <a href="page_user_profile_1.html">view all</a> -->
+						</li>
+						<li>
+							<ul id="topRecall" class="dropdown-menu-list scroller" style="height: 250px;" data-handle-color="#637283">	
+								<?php echo $topRecall;?>														
+							</ul>
+						</li>
+					</ul>
+				</li>
+				 
+				<!-- END NOTIFICATION DROPDOWN -->
+				<!-- BEGIN INBOX DROPDOWN -->
+				<!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->				
+				<li class="dropdown dropdown-extended dropdown-inbox" id="header_notification_bar">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true"> 
+						<i class="icon-envelope-open"></i> 
+						<span class="badge badge-default count_topOrder"><?php echo $count_topOrder;?></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li class="external">
+							<h3>
+								 comenzi piese: <span class="bold count_topOrder"><?php echo $count_topService;?></span>
+							</h3> <!-- <a href="page_user_profile_1.html">view all</a> -->
+						</li>
+						<li>
+							<ul id="topOrder" class="dropdown-menu-list scroller" style="height: 250px;" data-handle-color="#637283">	
+								<?php echo $topOrder;?>														
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<!-- END INBOX DROPDOWN -->
+				<!-- BEGIN TODO DROPDOWN -->
+				<!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+				<li class="dropdown dropdown-extended dropdown-tasks" id="header_notification_bar">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true"> 
+						<i class="icon-calendar"></i> 
+						<span class="badge badge-default count_topService"><?php echo $count_topService;?></span>
+					</a>
+					<ul class="dropdown-menu">
+						<li class="external">
+							<h3>
+								produse in service: <span class="bold count_topService"><?php echo $count_topService;?></span>
+							</h3> <!-- <a href="page_user_profile_1.html">view all</a> -->
+						</li>
+						<li>
+							<ul id="topService" class="dropdown-menu-list scroller" style="height: 250px;" data-handle-color="#637283">	
+								<?php echo $topService;?>														
+							</ul>
+						</li>
+					</ul>
+				</li>
+				
+				<!-- END TODO DROPDOWN -->
+				<!-- BEGIN USER LOGIN DROPDOWN -->
+				<!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+				<li class="dropdown dropdown-user">
+					<a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true"> 
+						<span class="username username-hide-on-mobile"> 
+							<h4 style="margin:0 0 0 20px;"><?php echo $this->getRep('user','Name');?></h4> 
+						</span> 
+						<i class="fa fa-angle-down"></i>
+					</a>
+					<ul class="dropdown-menu dropdown-menu-default">
+						<?php if ($this->getRep('user','Acces') < 2) {?>
+							<li><a href="<?php echo openPage('settings',1);?>"><i class="icon-user"></i>Profilul meu</a></li>
+						<?php } else {?>
+							<li><a href="<?php echo openPage('client',3);?>"><i class="icon-user"></i>Profilul meu</a></li>
+						<?php }?>
+						<!-- 
+						<li><a href="app_calendar.html"> <i class="icon-calendar"></i> My
+								Calendar
+						</a></li>
+						<li><a href="app_inbox.html"> <i class="icon-envelope-open"></i>
+								My Inbox <span class="badge badge-danger"> 3 </span>
+						</a></li>
+						<li><a href="app_todo.html"> <i class="icon-rocket"></i> My Tasks
+								<span class="badge badge-success"> 7 </span>
+						</a></li>
+						<li class="divider"></li>
+						<li><a href="page_user_lock_1.html"> <i class="icon-lock"></i>
+								Lock Screen
+						</a></li>
+						 -->
+						<li><a href="<?php echo openPage('logout');?>"> <i class="icon-key"></i>Deautentificare</a></li>
+					</ul></li>
+				<!-- END USER LOGIN DROPDOWN -->
+				<!-- BEGIN QUICK SIDEBAR TOGGLER -->
+				<!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+				<!-- 
+				<li class="dropdown dropdown-quick-sidebar-toggler"><a
+					href="javascript:;" class="dropdown-toggle"> <i class="icon-logout"></i>
+				</a></li>
+				 -->
+				<!-- END QUICK SIDEBAR TOGGLER -->
+			</ul>
+			<ul class="nav navbar-nav pull-right" style="margin-top:5px;display:nones;">
+				<li style="margin:0 5px">
+    				<div class="curr" id="val_curs_euro">&euro; <?php echo $this->getRep('global','CursEuro');?></div>
+    				<div class="curr" id="val_curs_dolar">$ <?php echo $this->getRep('global','CursUSD');?></div>				
+				</li>
+				<li style="margin:0 5px">
+    				<div class="curr"><?php echo $this->getRep('global','DataCurs');?></div>
+    				<div class="curr"><span class="badge badge-success" id="update_curs" style="cursor: default;">update curs</span></div>
+				</li>
+			</ul>			
+				
+		</div>
+		<!-- END TOP NAVIGATION MENU -->
+	</div>
+	<!-- END HEADER INNER -->
+</div>
+<!-- END HEADER -->

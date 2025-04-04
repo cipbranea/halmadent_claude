@@ -1,0 +1,8 @@
+RewriteEngine on
+#RewriteBase /fhnd/
+
+
+RewriteRule ^(en|fr)/([a-z]*) /index.php
+RewriteRule !\.(js|ico|gif|jpg|png|css|swf|html|txt|xml|php)$ index.php 
+
+RewriteRule ^(form|ajax|captcha|upload)/([a-z]*) /index.php

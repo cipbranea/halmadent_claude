@@ -1,0 +1,403 @@
+/************ pentru inventar nou **************/
+
+DROP TABLE stoc;
+CREATE TABLE stoc (
+  stocid int UNSIGNED DEFAULT NULL AUTO_INCREMENT,
+  articolid int UNSIGNED NOT NULL,
+  depozit int UNSIGNED NOT NULL DEFAULT 0,
+  stoc_initial double(15,2) NOT NULL DEFAULT '0.00',
+  stoc_inventar double(15,2) NOT NULL DEFAULT '0.00',
+  stoc_scriptic double(15,2) NOT NULL DEFAULT '0.00',
+  diferente double(15,2) AS (stoc_inventar - stoc_scriptic) PERSISTENT,
+  PRIMARY KEY (stocid),
+  INDEX (articolid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+/* aduc din inventar informatiile in stoc ca stoc_initial */
+INSERT INTO stoc (articolid, depozit, stoc_initial) SELECT articolid, depozit, SUM(cant) FROM inventar WHERE procesat = 0 GROUP BY articolid, depozit ORDER BY articolid ASC;
+
+/* fac o tabela temporara cu informatiile din inventar si stoc */
+/*DROP TABLE IF EXISTS transfer;*/
+CREATE TABLE transfer AS SELECT t.articolid, t.depozit, SUM(t.inv) AS stoc_initial, SUM(t.stoc) AS stoc_inventar
+FROM (
+    SELECT articolid, depozit, SUM(cant) AS inv, 0 AS stoc, 1 AS qry FROM inventar WHERE procesat = 0 GROUP BY articolid, depozit
+  UNION
+    SELECT articolid, 0 AS depozit, 0 AS inv, cant AS stoc, 2 as qry FROM v_stocuri GROUP BY articolid, depozit
+) t
+GROUP BY t.articolid, t.depozit order by t.articolid ASC;
+/* golesc tabela stoc */
+TRUNCATE TABLE stoc;
+/* repopulez stoc cu valorile din transfer */
+INSERT INTO stoc (articolid, depozit, stoc_initial, stoc_scriptic, stoc_inventar) SELECT articolid, depozit, stoc_initial, stoc_inventar, stoc_inventar FROM transfer;
+/* sterg tabela transfer */
+DROP TABLE transfer;
+
+/******** view v_intrari fara intrari = 0 */
+CREATE OR REPLACE VIEW v_intrari AS
+SELECT id.articolid, SUM(id.cant) AS intrat, id.depozit FROM intrari_det id LEFT JOIN intrari i ON id.intrareid = i.intrareid
+WHERE id.isActive = 1 AND i.isActive = 1
+GROUP BY id.articolid, id.depozit HAVING intrat != 0;
+
+/******** view v_iesiri fara iesiri = 0 */
+CREATE OR REPLACE VIEW v_iesiri AS
+SELECT md.articolid, SUM(md.iesit) - SUM(md.intrat) AS iesit, md.depozit
+FROM miscari_det md LEFT JOIN miscari m ON m.miscari_id = md.miscari_id
+WHERE m.isActive = 1 AND md.isActive = 1 AND m.status = 1
+GROUP BY md.articolid, md.depozit HAVING iesit != 0;
+
+/******* view v_rezervari **********/
+CREATE OR REPLACE VIEW v_rezervari AS
+SELECT cd.articolid, SUM(cd.cant) AS rezervat
+FROM comenzi_det cd LEFT JOIN comenzi c ON c.comandaid = cd.comandaid
+WHERE c.isActive = 1 AND cd.isActive = 1 AND cd.iesireid = 0 AND c.status < 2 AND c.tip != 'RC'
+GROUP BY cd.articolid;
+
+/******* v_inventar ************/
+CREATE OR REPLACE VIEW v_inventar AS
+SELECT t.articolid, t.depozit, SUM(t.stoc_initial) AS stoc_initial, sum(t.stoc_inventar) AS stoc_inventar, 0 AS diferente, t.qry
+FROM (
+    SELECT articolid, depozit, COALESCE(SUM(cant),0) AS stoc_initial, 0 AS stoc_inventar, 1 AS qry FROM inventar WHERE procesat = 0 GROUP BY articolid, depozit 
+  UNION
+    SELECT articolid, depozit, 0 AS stoc_initial, COALESCE(SUM(stoc_inventar),0) AS stoc, 2 AS qry FROM stoc GROUP BY articolid, depozit 
+) t
+WHERE 1=1 GROUP BY articolid, depozit;
+
+
+/* triggere inventar */
+DROP TRIGGER IF EXISTS inventar_insert;
+DROP TRIGGER IF EXISTS inventar_update;
+DROP TRIGGER IF EXISTS inventar_delete;
+
+DELIMITER ||
+CREATE TRIGGER inventar_insert AFTER INSERT ON inventar
+  FOR EACH ROW BEGIN
+  	DECLARE inv_cant DOUBLE;
+    DECLARE vstoc DOUBLE;
+  	SELECT COALESCE(SUM(cant),0) INTO inv_cant FROM inventar WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.procesat = 0;
+    SELECT SUM(stoc_inventar) INTO vstoc FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit;    
+    	UPDATE articole SET inventariat = 1, dif = 0, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = NEW.articolid AND NEW.procesat = 0 GROUP BY articolid) WHERE articolid = NEW.articolid;
+    	
+	    IF (vstoc IS NULL) THEN INSERT INTO stoc (articolid, depozit, stoc_inventar) VALUES (NEW.articolid, NEW.depozit, inv_cant);
+	    ELSEIF (vstoc IS NOT NULL) THEN UPDATE stoc SET stoc_inventar =  inv_cant WHERE depozit = NEW.depozit AND articolid = NEW.articolid;	    
+	    END IF;  
+	      
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_update AFTER UPDATE ON inventar
+  FOR EACH ROW BEGIN
+  	DECLARE inv_cant DOUBLE;
+    DECLARE vstoc DOUBLE;
+  	SELECT COALESCE(SUM(cant),0) INTO inv_cant FROM inventar WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.procesat = 0;
+    SELECT SUM(stoc_inventar) INTO vstoc FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit;    
+    	IF @emp_trigger IS NULL OR @emp_trigger = 1 THEN
+	    	UPDATE articole SET inventariat = 1, dif = 0, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = NEW.articolid AND NEW.procesat = 0 GROUP BY articolid) WHERE articolid = NEW.articolid;
+	    	UPDATE stoc SET stoc_inventar = (stoc_inventar - NEW.cant) WHERE depozit = OLD.depozit AND articolid = OLD.articolid;
+		    IF (vstoc IS NULL) THEN INSERT INTO stoc (articolid, depozit, stoc_inventar) VALUES (NEW.articolid, NEW.depozit, inv_cant);
+		    ELSEIF (vstoc IS NOT NULL) THEN UPDATE stoc SET stoc_inventar =  inv_cant WHERE depozit = NEW.depozit AND articolid = NEW.articolid;	    
+		    END IF; 
+	    END IF; 
+  END;
+||
+
+DELIMITER ||
+CREATE TRIGGER inventar_delete AFTER DELETE ON inventar
+  FOR EACH ROW BEGIN
+  DECLARE inv_cant DOUBLE;
+    DECLARE vstoc DOUBLE;
+  	SELECT SUM(cant) INTO inv_cant FROM inventar WHERE articolid = OLD.articolid AND depozit = OLD.depozit AND OLD.procesat = 0;
+    SELECT SUM(stoc_inventar) INTO vstoc FROM stoc WHERE articolid = OLD.articolid AND depozit = OLD.depozit;
+	    IF @emp_trigger IS NULL OR @emp_trigger = 1 THEN
+	    	UPDATE articole SET inventariat = 1, dif = 0, inv = (SELECT SUM(cant) FROM inventar WHERE articolid = OLD.articolid AND OLD.procesat = 0 GROUP BY articolid) WHERE articolid = OLD.articolid;
+	    	UPDATE stoc SET stoc_inventar = (stoc_inventar - OLD.cant) WHERE depozit = OLD.depozit AND articolid = OLD.articolid;
+	    	/*
+			IF (vstoc IS NULL) THEN INSERT INTO stoc (articolid, depozit, stoc_inventar) VALUES (OLD.articolid, OLD.depozit, inv_cant);
+		    ELSEIF (vstoc IS NOT NULL) THEN UPDATE stoc SET stoc_inventar =  inv_cant WHERE depozit = OLD.depozit AND articolid = OLD.articolid;	    
+		    END IF;	  
+		    */  
+		END IF;    
+  END;
+||
+DELIMITER ;
+
+CREATE OR REPLACE VIEW v_stocuri AS
+SELECT t.articolid, t.depozit, SUM(inv) + SUM(t.intrat) - SUM(t.iesit) AS cant, sum(t.inv) AS inventar, sum(t.intrat) AS intrat, sum(t.iesit) AS iesit, t.qry
+FROM (
+    SELECT s.articolid, s.depozit, s.stoc_initial AS inv, 0 AS intrat, 0 AS iesit, 2 as qry
+    FROM stoc s
+  UNION
+    SELECT intr.articolid, intr.depozit, 0 AS inv, SUM(intr.intrat) AS intrat, 0 AS iesit, 3 as qry
+    FROM v_intrari intr
+    GROUP BY intr.articolid, intr.depozit
+  UNION
+    SELECT md.articolid, md.depozit, 0 AS inv, 0 as intrat, SUM(md.iesit) AS iesit, 4 as qry
+    FROM v_iesiri md GROUP BY md.articolid, md.depozit
+) t
+WHERE 1=1 GROUP BY articolid, depozit;
+
+
+
+DROP TRIGGER IF EXISTS sold_intrari_insert;
+DROP TRIGGER IF EXISTS sold_intrari_update;
+DROP TRIGGER IF EXISTS sold_intrari_delete;
+
+/*
+DELIMITER ||
+CREATE TRIGGER sold_intrari_insert AFTER INSERT ON intrari_det
+  FOR EACH ROW BEGIN
+    DECLARE artid BOOL DEFAULT 0;
+    DECLARE old_cant INT DEFAULT 0;
+    SELECT COUNT(stocid) INTO artid FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    SELECT SUM(cant) INTO old_cant FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    IF(artid = 1) THEN
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN UPDATE stoc SET cant = cant - old_cant + NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      ELSEIf (NEW.isActive = 0) THEN UPDATE stoc SET cant = cant - NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      END IF;
+    ELSE
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN INSERT INTO stoc (articolid, denumire, depozit, cant) VALUES (NEW.articolid, NEW.denumire, NEW.depozit, NEW.cant);
+      END IF;
+    END IF;
+  END;
+||
+
+CREATE TRIGGER sold_intrari_update AFTER UPDATE ON intrari_det
+  FOR EACH ROW BEGIN
+    DECLARE artid BOOL DEFAULT 0;
+    DECLARE old_cant INT DEFAULT 0;
+    SELECT COUNT(stocid) INTO artid FROM stoc WHERE articolid = NEW.articolid AND depozit = NEW.depozit AND NEW.depozit > 0;
+    IF(artid = 1) THEN
+      IF (NEW.isActive = 1 AND NEW.depozit > 0) THEN UPDATE stoc SET cant = cant + NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      ELSEIf (NEW.isActive = 0) THEN UPDATE stoc SET cant = cant - NEW.cant WHERE articolid = NEW.articolid AND depozit = NEW.depozit;
+      END IF;
+    ELSE
+      INSERT INTO stoc (articolid, denumire, depozit, cant) VALUES (NEW.articolid, NEW.denumire, NEW.depozit, NEW.cant);
+    END IF;
+  END;
+||
+
+CREATE TRIGGER sold_intrari_delete AFTER DELETE ON intrari_det
+  FOR EACH ROW BEGIN
+      IF(OLD.isActive = 1) THEN UPDATE stoc SET cant = cant - OLD.cant WHERE articolid = OLD.articolid AND depozit = OLD.depozit;
+      END IF;
+  END;
+||
+
+DELIMITER ;
+*/
+
+
+#########################
+#########################
+#########################
+
+CREATE TABLE inventar_master (
+  inv_m_id int UNSIGNED DEFAULT NULL AUTO_INCREMENT,
+  inv_data DATETIME,
+  procesat SMALLINT(1) UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (inv_m_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ALTER TABLE inventar ADD COLUMN inv_m_id INT DEFAULT 0 AFTER inv_id, ADD COLUMN procesat SMALLINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER cant;
+
+insert into inventar_master (inv_data) values ('2021-01-04');
+UPDATE inventar SET inv_m_id = 1;
+/*DELETE FROM stoc where stoc_initial = 0 AND stoc_inventar = 0 AND stoc_scriptic = 0;*/
+
+
+
+/* se adauga angajatid in miscari_det*/
+ALTER TABLE miscari_det ADD COLUMN angajatid INT DEFAULT 0 AFTER depozit;
+ALTER TABLE miscari_det ADD COLUMN operatiune TEXT(1) DEFAULT '' AFTER angajatid;
+
+//verificare stocuri halmadent -> halmadent_test
+//halmadent
+SELECT a.articolid, a.ext_articolid, a.denumire,
+SUM(v.intrat) AS intrat, SUM(v.iesit) AS iesit, SUM(v.inventar) AS inv, COALESCE(SUM(v.cant) + COALESCE(a.dif,0),0) AS stoc_final
+FROM articole a
+LEFT JOIN v_stocuri v ON a.articolid = v.articolid
+WHERE a.isActive = 1 GROUP BY a.articolid having stoc_final != 0 order by articolid ASC
+			
+//halmadent_test	
+SELECT s.articolid, s.stoc + a.dif
+FROM v_stocuri s LEFT JOIN articole a ON s.articolid = a.articolid AND a.isActive = 1
+where a.isActive = 1 AND s.stoc + a.dif != 0 order by articolid ASC;	
+
+
+
+//depozite refacut
+
+CREATE TABLE dezmembrari (
+  dez_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  data_dez DATETIME,
+  angajatid INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  miscari_id INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  articolid INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  denumire TEXT NOT NULL,
+  serie TEXT NOT NULL,
+  depozit_out INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  depozit_in INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  isActive TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (dez_id)
+)
+ENGINE = InnoDB;
+
+CREATE TABLE dezmembrari_det (
+  dez_det_id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  dez_id INTEGER UNSIGNED NOT NULL,
+  articolid TEXT NOT NULL DEFAULT 0,
+  denumire TEXT NOT NULL,
+  serie TEXT NOT NULL,
+  cant DOUBLE NOT NULL DEFAULT 0,
+  depozit INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  isActive TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (dez_det_id)
+)
+ENGINE = InnoDB;
+
+INSERT INTO dezmembrari (dez_id, data_dez, angajatid, articolid, denumire, serie) SELECT dez_id, '2022-02-01', 1, articolid, denumire, serie FROM dezmembrari1;
+INSERT INTO dezmembrari_det (dez_id, articolid, denumire, serie, cant) SELECT dez_id, out_articolid, out_denumire, out_serie, cant FROM dezmembrari1;
+//DROP TABLE dezmembrari;
+//RENAME TABLE dezmembrari1 TO dezmembrari;
+
+ALTER TABLE dezmembrari ADD COLUMN art_sn_id INT DEFAULT 0 AFTER serie;
+//ALTER TABLE dezmembrari_det ADD COLUMN miscari_det_id INT DEFAULT 0 AFTER dez_id;
+ALTER TABLE dezmembrari_det ADD COLUMN art_sn_id INT DEFAULT 0 AFTER miscari_det_id;
+
+//12.04.2022
+ALTER TABLE dezmembrari_det ADD COLUMN intrat DOUBLE DEFAULT 0 AFTER cant;
+ALTER TABLE dezmembrari_det CHANGE COLUMN cant iesit DOUBLE NOT NULL DEFAULT 0;
+
+//01.09.2022
+ALTER TABLE furnizori ADD COLUMN tip INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER reprezentant_id;
+ALTER TABLE comenzi ADD COLUMN tehn_v_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER livrare_adresaid;
+ALTER TABLE comenzi ADD COLUMN tehn_v_tip INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER tehn_v_id;
+ALTER TABLE comenzi ADD COLUMN tehn_s_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER tehn_v_tip;
+ALTER TABLE comenzi ADD COLUMN tehn_s_tip INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER tehn_s_id;
+
+
+
+#10.05.2022
+CREATE TABLE contract (
+  contractid int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  clientid int(10) UNSIGNED NOT NULL,
+  adresaid int(10) UNSIGNED NOT NULL,
+  livrare_adresaid int(10) UNSIGNED NOT NULL,
+  nrcontract varchar(45) NOT NULL,
+  tipcontract int(10) UNSIGNED DEFAULT NULL,
+  data_contract datetime NOT NULL,
+  end_contract datetime NOT NULL,
+  frecventa INTEGER UNSIGNED DEFAULT 0,
+  observatii mediumtext DEFAULT NULL,
+  isActive tinyint(3) UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (contractid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE contract_det (
+  contract_det_id int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  contractid int(10) UNSIGNED DEFAULT NULL,
+  articolid int(10) UNSIGNED NOT NULL DEFAULT 0,
+  denumire mediumtext NOT NULL,
+  cant double(6,2) NOT NULL DEFAULT 0.00,
+  serie text NOT NULL,
+  data_service datetime DEFAULT NULL,
+  data_revizie datetime DEFAULT NULL,
+  data_garantie datetime DEFAULT NULL,
+  frecventa INTEGER UNSIGNED NOT NULL DEFAULT 0,
+  observatii TEXT NOT NULL,
+  isActive tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (contract_det_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+ALTER TABLE service ADD COLUMN tip INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER serviceid;
+ALTER TABLE service ADD COLUMN contractid INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER tip;
+
+ALTER TABLE service_schimb ADD COLUMN mentenanta_det_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER serviceid;
+ALTER TABLE service_det ADD COLUMN mentenanta_det_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER serviceid;
+ALTER TABLE service_man ADD COLUMN mentenanta_det_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER man_serviceid;
+ALTER TABLE service_claim ADD COLUMN mentenanta_det_id INTEGER UNSIGNED NOT NULL DEFAULT 0 AFTER serviceid;
+
+CREATE TABLE mentenanta_det (
+  mentenanta_det_id int(10) UNSIGNED NOT NULL,
+  mentenanta_id int(10) UNSIGNED NOT NULL DEFAULT 0,
+  livrare_adresaid int(10) UNSIGNED NOT NULL DEFAULT 0,
+  furnizorid int(10) UNSIGNED NOT NULL,
+  urgent tinyint(1) UNSIGNED NOT NULL DEFAULT 0,
+  articolid int(10) UNSIGNED NOT NULL,
+  denumire mediumtext NOT NULL,
+  cant double NOT NULL DEFAULT 1,
+  serie TEXT NOT NULL,
+  factura varchar(45) NOT NULL,
+  data_factura datetime DEFAULT NULL,
+  accesorii text NOT NULL,
+  garantie varchar(45) NOT NULL,
+  alt_furnizor tinyint(1) DEFAULT 0,
+  defect text NOT NULL,
+  constatare text NOT NULL,
+  rezolvare text NOT NULL,
+  mod_rezolvare text NOT NULL,
+  observatii text NOT NULL,
+  recomandari text NOT NULL,
+  isActive tinyint(1) DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+ALTER TABLE mentenanta_det
+  ADD PRIMARY KEY (mentenanta_det_id) USING BTREE;
+ ALTER TABLE mentenanta_det
+  MODIFY mentenanta_det_id int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  
+ CREATE TABLE mentenanta (
+  mentenanta_id int(10) UNSIGNED NOT NULL,
+  tip int(10) UNSIGNED NOT NULL DEFAULT 0,
+  contractid int(10) UNSIGNED NOT NULL DEFAULT 0,
+  inregistrat_de int(11) NOT NULL,
+  angajatid int(11) NOT NULL,
+  clientid varchar(100) DEFAULT NULL,
+  adresaid varchar(255) DEFAULT NULL,
+  livrare_adresaid int(10) UNSIGNED NOT NULL DEFAULT 0,
+  urgent tinyint(1) UNSIGNED NOT NULL DEFAULT 0,
+  defect text NOT NULL,
+  constatare text NOT NULL,
+  rezolvare text NOT NULL,
+  mod_rezolvare text NOT NULL,
+  time_start datetime DEFAULT NULL,
+  time_end datetime DEFAULT NULL,
+  time_price double NOT NULL DEFAULT 0,
+  distanta double NOT NULL DEFAULT 0,
+  distanta_price double NOT NULL DEFAULT 0,
+  data_service datetime DEFAULT NULL,
+  data_receive_service datetime DEFAULT NULL,
+  rezolvare_service mediumtext NOT NULL,
+  data_send_client datetime DEFAULT NULL,
+  cost_primire double(15,2) NOT NULL DEFAULT 0.00,
+  cost double DEFAULT 0,
+  cost_serv_ext double NOT NULL DEFAULT 0,
+  factura_serv mediumtext NOT NULL,
+  mod_achitare int(11) DEFAULT NULL,
+  observatii text NOT NULL,
+  recomandari text NOT NULL,
+  comandaid int(10) UNSIGNED NOT NULL,
+  status tinyint(1) UNSIGNED NOT NULL DEFAULT 0,
+  awb text NOT NULL,
+  sign_client MEDIUMBLOB NOT NULL DEFAULT '',
+  sign_angajat MEDIUMBLOB NOT NULL DEFAULT '',
+  isActive tinyint(1) DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+ALTER TABLE mentenanta
+  ADD PRIMARY KEY (mentenanta_id) USING BTREE;
+ALTER TABLE mentenanta
+  MODIFY mentenanta_id int(10) UNSIGNED NOT NULL AUTO_INCREMENT;  
+  
+ALTER TABLE service_det ADD COLUMN det_observatii TEXT NOT NULL DEFAULT '' AFTER isActive;
+ALTER TABLE mentenanta ADD COLUMN time_price double NOT NULL DEFAULT 0 AFTER time_end;
+ALTER TABLE mentenanta ADD COLUMN distanta_price double NOT NULL DEFAULT 0 AFTER distanta;
+ALTER TABLE service ADD COLUMN mentenanta_id INTEGER UNSIGNED NOT NULL AFTER serviceid;
+
+/* Se introduce image in articole */
+ALTER TABLE `halmadent`.`articole` ADD COLUMN `image` TEXT NOT NULL AFTER `garantie`;
+
+/* Se introduce si gestiunea Distribution */
+// defalcare in intrari
+ALTER TABLE intrari ADD COLUMN gestiune TEXT NOT NULL DEFAULT 'H' AFTER data_receptie;
+
+/* 04.02.2025 - se introduce generare awb-uri cu selectie companie */
+ALTER TABLE awb ADD COLUMN company TEXT AFTER data_awb;
+

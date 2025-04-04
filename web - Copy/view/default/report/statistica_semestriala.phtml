@@ -1,0 +1,195 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	//echo $this->getRep('global','PrintParams');
+	//print_r($param);
+	$doc_type = $param['type'];	
+	
+	$date_start = $param['data']['print_date_start'];
+	$date_end = $param['data']['print_date_end'];
+	//print_r($this->getRep('global','DateFirma')) ;	
+	$datefirma = $this->getRep('global','DateFirma');
+	$date = explode('.', $date_start);
+	$anul = $date[2];
+	$semestrul = ($date[1] < 7) ? '1' : '2';
+
+?>	
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+		/*@page rotated { size : landscape }*/
+	</style>
+	<title><?php echo APP_NAME; ?> - Statistica semestriala <?php echo $date_start . " - " . $date_end; ?></title>	
+	 
+</head>
+<body class="portrait" id="main">
+
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php echo $this->printAntet(); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">
+		         <?php //echo $this->RaportActivitate();?>				      
+			<table>
+				<tr><td style="text-align:center;"><span class='f16 normal-height'>STATISTICA</span></td></tr>
+				<tr><td style="text-align:center;"><span class="f12 bold">activitatii desfasurate de catre <?php echo $datefirma['numefirma']?>, licentiata in domeniul STA, <br/>in semestrul <?php echo $semestrul; ?> / <?php echo $anul;?></span></td></tr>
+			</table>
+			
+			<div id="download_content">
+		<?php 		
+		
+		DboClienti::strictFields(true);
+		$sql  = "SELECT ld.*, c.*, l.valoare AS total "; 
+		$sql .= "FROM lucrari_det ld LEFT JOIN lucrari l ON l.lucrareid = ld.lucrareid ";
+		$sql .= "LEFT JOIN clienti c ON l.clientid = c.clientid ";
+		$sql .= "WHERE ld.data IS NOT NULL AND ld.isActive = 1 ";
+		$sql .= "AND (ld.data BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$sql .= "ORDER BY ld.data ASC, ld.lucrareid ASC ";
+
+		//echo ($sql);
+		$p = DboClienti::finder()->findAllBySQL($sql);
+		$allTreat = count($p);
+		
+		
+		//4. contracte de service
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT contractid FROM contracte WHERE tipcontract = '2' AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total4 = count($p);
+		
+		//5. total lucrari efectuate, inclusiv cele nesupuse avizarii politiei
+		DboLucrari::strictFields(true);		
+		/*
+		$sql = "
+		SELECT DISTINCT l.lucrareid AS tot_luc
+		FROM lucrari l RIGHT JOIN lucrari_det ld ON l.lucrareid = ld.lucrareid AND ld.isActive = '1'
+		WHERE l.status = '1' AND ld.data IS NOT NULL AND l.isActive = 1
+		AND (ld.data BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		*/
+		$sql = "
+		SELECT contractid FROM contracte WHERE (igp = '1' OR igp = '0') AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		//$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		
+		$p = DboLucrari::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total5 = count($p);
+		
+		//6. Instalatii cu sisteme de alarma la efractie
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT contractid FROM contracte WHERE tipsistem = '0' AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total6 = count($p);
+		
+		//7. Instalatii de supraveghere TVCI
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT contractid FROM contracte WHERE tipsistem = '1' AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total7 = count($p);
+		
+		//8. 	Instalatii cu sisteme de alarma la efractie si TVCI
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT contractid FROM contracte WHERE tipsistem = '2' AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total8 = count($p);
+		
+		//9. 	Cu proiecte avizate de politie
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT contractid FROM contracte 
+		WHERE igp = '1' AND isActive = 1
+		AND (data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total9 = count($p);
+		
+		//10. 	Lucrari executate in afara judetului/Capitalei in care societatea are sediul social
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT c.contractid FROM contracte c LEFT JOIN adrese a ON c.adresaid = a.adresaid
+		WHERE a.judet <> '" . $datefirma['judet'] . "' AND c.isActive = 1
+		AND (c.data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total10 = count($p);
+		
+		//11. 	Sisteme executate in mediul rural
+		DboContracte::strictFields(true);		
+		$sql = "
+		SELECT c.contractid FROM contracte c LEFT JOIN adrese a ON c.adresaid = a.adresaid
+		WHERE a.urban = '0' AND c.isActive = 1
+		AND (c.data_contract BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+		$p = DboContracte::finder()->findAllBySQL($sql);
+		//echo $sql;
+		$total11 = count($p);
+		
+				
+		?>		
+		<table class='f10 with-border' cellspacing='0' style='border: 1px solid #fff'>
+			<thead class='bold'>
+				<tr><td width='50' align='center'>0</td><td width='70'>0</td><td width='80%'>Nr.crt</td><td width=''></td></tr>	
+			</thead>
+			<tr><td width='50' align='center'></td><td width='70'>1</td><td>TOTAL personal tehnic angajat</td><td width=''></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>2</td><td>Nr. angajati "full-time"</td><td width=''></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>3</td><td>Nr. angajati care au studii superioare</td><td width=''></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>4</td><td>TOTAL sisteme aflate in mentenanta (cu contract de prestari servicii)</td><td width=''><?php echo $total4; ?></td></tr>
+			<tr><td width='50' align='center'>0</td><td width='70'>5</td><td><strong>TOTAL lucrari executate in perioada de raportare, inclusiv cele care nu sunt supuse avizarii de politie</strong></td><td width=''><?php echo $total5; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>6</td><td>Instalatii cu sisteme de alarma la efractie</td><td width=''><?php echo $total6; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>7</td><td>Instalatii de supraveghere TVCI</td><td width=''><?php echo $total7; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>8</td><td>Instalatii cu sisteme de alarma la efractie si TVCI</td><td width=''><?php echo $total8; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>9</td><td>Cu proiecte avizate de politie</td><td width=''><?php echo $total9; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>10</td><td>Lucrari executate in afara judetului/Capitalei in care societatea are sediul social</td><td width=''><?php echo $total10; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>11</td><td>Sisteme executate in mediul rural</td><td width=''><?php echo $total11; ?></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>12</td><td>Interventii de mentenanta </td><td width=''></td></tr>
+			<tr><td width='50' align='center'>0</td><td width='70'>13</td><td><strong>TOTAL</strong></td><td width=''></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>14</td><td>Spargeri in obiective asigurate cu sisteme de alarmare nefunctionale</td><td width=''></td></tr>
+			<tr><td width='50' align='center'></td><td width='70'>15</td><td>Spargeri cu distrugerea componentelor sistemului de alarmare</td><td width=''></td></tr>
+
+		
+		<?php 
+			if($allTreat>0){
+			
+			}
+			else {
+				echo "<tr><td colspan='10'>Nu sunt lucrari executate.<br></td></tr>";	
+			}
+		echo "</table>";		
+		
+  
+		         ?>
+		       </div> 
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+		
+</body>
+</html>
+
+ 

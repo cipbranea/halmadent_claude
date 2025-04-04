@@ -1,0 +1,24 @@
+    DELETE ar FROM articole ar
+    LEFT JOIN intrari_det i ON ar.articolid = i.articolid
+    Left JOIN comenzi_det c ON c.articolid = ar.articolid
+    WHERE (ar.furnizorid = 0 OR ar.furnizorid > 1) AND ar.ext_articolid > '50000000' AND ar.ext_articolid < '60000000' AND i.articolid is null AND c.articolid is null;
+    
+    SELECT a.articolid, a.ext_articolid, a.isActive FROM articole a
+WHERE a.furnizorid = 0 OR a.furnizorid > 1
+AND a.articolid IN (
+    SELECT ar.articolid
+    FROM articole ar
+    WHERE ar.furnizorid = 0 OR ar.furnizorid > 1
+    GROUP BY ar.ext_articolid
+    HAVING COUNT(*) > 1
+    order by ar.ext_articolid
+);
+
+select articolid, ext_articolid, count(ext_articolid) from articole group by ext_articolid having count(ext_articolid) > 1;
+
+    SELECT ar.articolid, ar.ext_articolid, i.articolid, c.articolid
+    FROM articole ar
+    LEFT JOIN intrari_det i ON ar.articolid = i.articolid
+    Left JOIN comenzi_det c ON c.articolid = ar.articolid
+    WHERE (ar.furnizorid = 0 OR ar.furnizorid > 1) AND ar.ext_articolid > '50000000' AND ar.ext_articolid < '60000000'
+    ORDER BY ar.ext_articolid;

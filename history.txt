@@ -1,0 +1,6 @@
+01.10.2016 - onservice 2
+15.10.2015 - evidenta miscarii echipamentelor returnate de client in regim de service 
+21.07.2015 - setari echipamente instalate la clienti (IP-uri, parole, etc.)
+03.05.2015 - s-a introdus posibilitatea update-ului online al aplicatiei
+07.04.2014 - prima varianta a aplicatiei intra in productie (devine publica)
+08.04.2014 - rezolvare problema afisare rapoarte si listari, alte incompatibilitati intre platformele Windows si Linux

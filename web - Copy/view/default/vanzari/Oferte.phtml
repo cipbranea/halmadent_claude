@@ -1,0 +1,298 @@
+<h3 class="page-title">
+	Oferte: <span id="client_name"></span>
+</h3>
+
+<div class="row">
+	<div class="col-md-12">
+		<label for="finalizate">doar nefinalizate</label><input type="checkbox" id="finalizate" name="finalizate" checked="checked">
+		<div class="tools"></div>
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridOferte">
+			<thead>
+				<tr>
+					<th class="all">Nr.</th>
+					<th class="all">Data</th>
+					<th>Client</th>
+					<th>Localitate</th>
+					<th>Adresa</th>
+					<th>Solicitare</th>
+					<th>Valoare</th>
+				</tr>
+			</thead>
+		</table>
+	</div>	
+</div>
+	
+<div class="row">
+
+	<div class="col-md-4">
+	<form role="form" method="post" action="" id="OfertaForm" class="form form-group-sm" name="OfertaForm" autocomplete="off">
+		
+		<div class="form-body">
+		<div class="row">		
+			<div class="col-md-12">					
+				<div class="row">
+					<div class="form-group col-md-4">
+						<label for="ofertaid" class="control-label">Nr. doc</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" class="form-control" name="ofertaid" id="ofertaid" readonly="readonly"/>
+					</div>	
+					
+					<div class="form-group col-md-4">
+						<label for="data" class="control-label">Data </label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" class="form-control date-picker" name="data" id="data" />
+					</div>
+					
+					<div class="form-group col-md-4">
+						<label for="angajatid" class="control-label">Emisa de</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<select name="angajatid" id="angajatid" class="form-control">
+							<option value="">-selectati-</option>
+							<?php 
+								$sort = DboSetari::finder()->findByset_name('sort_angajati');
+								$sort_ids = ( count($sort) > 0 ) ? stripslashes($sort->set_option) : '';
+								
+								DboAngajati::strictFields(true);
+								$sql = "SELECT angajatid, nume FROM angajati WHERE isActive=1 AND acces < 3";
+								if ($sort_ids <> '') $sql .= "  ORDER BY FIELD(angajatid, " . rtrim($sort_ids, ",") . ")";
+								$an = DboAngajati::finder()->findAllBySql($sql);
+								foreach ($an as $usr){
+									echo '<option id="tehnician_'.$usr->angajatid.'" value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+								}
+							?>						
+						</select>		
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="form-group col-md-12">
+						<label for="numeclient" class="control-label">Client</label>
+						<!-- <i class="fa fa-warning tooltips error" data-original-title=""></i> -->
+						<div class="input-group input-group-sm">
+							<div class="input-icon right">
+								<i class="fa fa-search"></i>
+								<input type="text" name="clientid" id="clientid" style="display:none;"/>
+								<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="">
+							</div>
+						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+						<span class="input-group-btn">
+							<button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+								<i class="fa fa-plus"></i>
+							</button>
+						</span>
+						<?php }
+						if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+						<span class="input-group-btn">
+							<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+								<i class="fa fa-pencil"></i>
+							</button>
+						</span>
+						<?php }?>
+						</div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="form-group col-md-12">
+						<label for="adresaid" class="control-label">Adresa</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<div class="input-group input-group-sm">
+							<select name="adresaid" id="adresaid" class="form-control"></select> 
+							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+							<span class="input-group-btn">
+								<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+							</span>
+							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+							<span class="input-group-btn">
+								<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+							</span>
+							<?php }?>
+						</div>
+					</div>	
+				</div>	
+				<!-- 
+				<div class="row">
+					<div class="form-group col-md-12">
+						<label for="livrare_adresaid" class="control-label">Adresa livrare</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<div class="input-group input-group-sm">
+							<select name="livrare_adresaid" id="livrare_adresaid" class="form-control"></select> 
+							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
+							<span class="input-group-btn">
+								<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add" data-id="livrare_adresaid"><i class="fa fa-plus"></i></button>
+							</span>
+							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
+							<span class="input-group-btn">
+								<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit" data-id="livrare_adresaid"><i class="fa fa-pencil"></i></button>
+							</span>
+							<?php }?>
+						</div>
+					</div>	
+				</div>	
+				 -->	
+				<div class="form-group">
+					<label for="solicitare" class="control-label">Solicitare client</label>
+					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+					<textarea name="solicitare" id="solicitare" class="form-control"></textarea>
+				</div>
+				
+				<div class="row">
+					<div class="form-group col-md-4">
+						<label for="valoare" class="control-label">Valoare</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" class="form-control date-picker" name="valoare" id="valoare" />
+					</div>
+					
+					<div class="form-group col-md-4">
+						<label for="valabil" class="control-label">Valabilitate</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<input type="text" class="form-control date-picker" name="valabil" id="valabil" />
+					</div>
+					
+					<div class="form-group col-md-4">
+						<label for="status" class="control-label">Status</label>
+						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+						<select name="status" id="status" class="form-control">
+							<option value="">-selectati-</option>
+							<option value="0">in curs</option>	
+							<option value="1">pregatire</option>	
+							<option value="2">finalizata</option>							
+						</select>	
+					</div>
+				</div>
+				
+				
+			
+			</div>
+		</div>
+		</div>
+		<div class="form-actions col-md-12">						
+			<div id="msgOfertaForm" class="alert display-hide">
+				<button class="close" data-close="alert"></button>
+				<span class="message"></span>
+			</div>
+			
+			<div class="btn-set pull-rights">
+				<button id="OfertaForm_add" type="button" class="btn blue btn-sm">Adauga</button>
+				<button id="OfertaForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+				<button id="OfertaForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+			</div>		
+		</div>			
+	</form>			
+	</div>
+	
+	<!-- detalii oferta -->
+	<div class="col-md-8">
+		<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridDetOferte">
+			<thead>
+				<tr>
+					<th class="all">Nr.</th>
+					<th>Denumire</th>
+					<th>Buc.</th>
+					<th>Pret</th>
+					<th>Pret &euro;</th>
+					<th>Observatii</th>
+					<th>Garantie</th>
+				</tr>
+			</thead>
+		</table>
+	</div>
+	
+</div>
+
+<div class="modal fade draggable-modal bs-modal-lg1" id="modal_DetOferte" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm" style="width:450px;">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Editeaza inregistrare</h4>
+        	</div>
+            <div class="modal-body"> 
+             
+            	<form role="form" method="post" action="" id="DetOferteForm" class="form form-group-sm" name="DetOferteForm" autocomplete="off">
+		
+        		<div class="form-body">
+            		<div class="row">		
+            		
+        				<input type="text" id="of_det_id" name="of_det_id" style="display:none;">
+        			
+        				<div class="form-group">
+        					<label for="of_denumire" class="control-label">Denumire (<span id="stoc1"></span>)</label>
+        					<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+        					<div class="input-group input-group-sm">
+        						<div class="input-icon right">
+        							<i class="fa fa-search"></i>
+        							<input type="text" id="of_denumire" name="of_denumire" class="form-control of_articolid" placeholder="">
+        							<input type="text" id="of_articolid" name="of_articolid" class="form-control" placeholder="" style="display:none;">
+        						</div>
+        						<span class="input-group-btn">
+    							<button class="btn green" type="button" title="Comanda">
+    								<!-- <i class="icon-basket"></i> -->
+    								<span id="stoc"></span>
+    							</button>
+    							</span>	
+        					</div>
+        					<div class="form-groups">
+        						<label><input type="checkbox" value="1" name="of_comanda" id="of_comanda"> de comandat </label>
+        					</div>
+        				</div>
+        				
+        				<div class="row">
+        					<div class="form-group col-md-2">
+        						<label for="of_cant" class="control-label">Cant.</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="of_cant" id="of_cant" />
+        					</div>
+        					<div class="form-group col-md-3">
+        						<label for="of_pret" class="control-label">Pret</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="of_pret" id="of_pret" />		
+        					</div>	
+        					<div class="form-group col-md-3">
+        						<label for="of_pretEuro" class="control-label">Pret euro</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="of_pretEuro" id="of_pretEuro" />		
+        					</div>        					
+        				</div>
+        				
+        				<div class="row">
+        					<div class="form-group col-md-5">
+        						<label for="of_serie" class="control-label">Serie</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="of_serie" id="of_serie" />		
+        					</div>
+        					<div class="form-group col-md-3">
+        						<label for="of_garantie" class="control-label">Garantie</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<input type="text" class="form-control text-right" name="of_garantie" id="of_garantie" />		
+        					</div>
+        				</div>
+        				
+        				<div class="row">						
+        					<div class="form-group col-md-12">
+        						<label for="of_observatii" class="control-label">Observatii</label>
+        						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        						<textarea id="of_observatii" name="of_observatii" class="form-control" style="height:150px;"></textarea>
+        					</div>					
+        				</div>		
+        				
+        				<div class="form-actions">						
+        					<div id="msgDetOferteForm" class="alert display-hide">
+        						<button class="close" data-close="alert"></button>
+        						<span class="message"></span>
+        					</div>					
+        					<div class="btn-set pull-right">
+        						<button id="DetOferteForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
+        						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        					</div>		
+        				</div>
+            				
+    				</div>
+    				
+				</div>
+        		</form>	
+            
+			</div>
+        </div>
+	</div>
+</div>

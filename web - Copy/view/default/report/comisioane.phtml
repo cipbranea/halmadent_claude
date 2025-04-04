@@ -1,0 +1,166 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	//echo $this->getRep('global','PrintParams');
+	//print_r($param);
+	$doc_type = $param['type'];	
+	
+	$date_start = $param['data']['print_date_start'];
+	$date_end = $param['data']['print_date_end'];	
+	$angajatid = $param['data']['print_angajatid'];	
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+		@page rotated { size : landscape }
+	</style>
+	<title><?php echo APP_NAME; ?> - Raport activitate <?php echo $date_start . " - " . $date_end; ?></title>
+</head>
+<body class="portrait" id="main">
+
+	<div id="printCtr" class="noPrint">
+		<a href="#" class="print_icon">Tipareste</a>
+	</div>
+	
+		<table border="0" width="100%">
+		   	<tr>
+		   		<td><?php echo $this->printAntet('grafic'); ?></td>
+		   	</tr>
+		   	
+		 	<table>
+				<tr><td style="text-align:center;"><span class='f16 normal-height'>Raport comisioane</span></td></tr>
+				<tr><td style="text-align:center;"><span class="f12 bold">Perioada: <?php echo $date_start . " - " . $date_end; ?></span></td></tr>
+			</table>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">			      
+			  <div id="download_content">
+		<?php 
+
+		DboAngajati::strictFields(true);
+		$sql = "SELECT angajatid, nume, comision FROM angajati WHERE angajatid REGEXP '" . implode("|", $angajatid) . "' AND isActive = 1 AND comision = '1'";
+		$a = DboAngajati::finder()->findAllBySQL($sql);		
+		//print_r($a);
+		
+		$sql = "SELECT angajatid FROM angajati WHERE comision = '1' AND isActive = 1";
+		$tc = DboAngajati::finder(array('angajatid'))->findAll("comision = '0' AND isActive = '1'");
+		
+		$tehn_comis = array();
+		foreach($tc as $inner) {
+		    $tehn_comis[] = current($inner);        
+		}
+		/*
+		for($c=0; $c<count($tc); $c++){
+			$result[] = $tc[$c]->angajatid;
+		}
+		*/
+		//print_r($tehn_comis);
+
+		
+		for($t=0; $t<count($a); $t++){
+			
+			$nume_tehnician = $a[$t]->nume;
+			$id_tehnician = $a[$t]->angajatid;
+			$comision_tehnician = $a[$t]->comision;
+			
+		
+			DboClienti::strictFields(true);
+			$sql  = "SELECT ld.*, ld.valoare AS val_lucrare_det, ld.pret AS pret_lucrare_det, m.*, m.pret AS pret_manopera, c.nume AS numeclient "; 
+			$sql .= "FROM lucrari_det ld INNER JOIN manopere m ON m.manoperaid = ld.operatiuneid AND ld.cat = 'man' ";
+			$sql .= "LEFT JOIN lucrari l ON l.lucrareid = ld.lucrareid LEFT JOIN clienti c ON l.clientid = c.clientid ";
+			$sql .= "WHERE ld.data IS NOT NULL AND ld.cat = 'man' AND ld.isActive = 1 AND (m.procent>0 OR m.tarif>0) ";
+			$sql .= "AND ld.angajatid REGEXP '" . $id_tehnician . "' ";
+			$sql .= "AND (ld.data BETWEEN '" . datefmt($date_start,"Y-m-d") . "' AND '" . datefmt($date_end,"Y-m-d") . "') ";
+			$sql .= "ORDER BY ld.data ASC, ld.lucrareid ASC ";
+	
+			//echo ($sql);
+			$p = DboClienti::finder()->findAllBySQL($sql);
+			$allTreat = count($p);
+
+			echo "<div class='f11 bold'>" . $nume_tehnician . "</div>";
+			echo "<table class='f10 with-border' cellspacing='0'>";
+			echo "<thead class='bold'><tr valign='middle'>";
+			echo "<td width='30' align='center'>Lucr.</td>";
+			echo "<td width='70' align='center'>Data</td>";
+			echo "<td width='150'>Client</td>";
+			echo "<td width='30' align='center'>Echipa</br>(comis.)</td>";
+			echo "<td width='250'>Piese, materiale, manopere</td>";
+			echo "<td width='30' align='center'>Cant.</td>";
+			echo "<td width='30' align='center'>UM</td>";
+			echo "<td width='50' align='center'>Pret manop.</td>";
+			echo "<td width='50' align='center'>Comision</td>";
+			echo "<td width='50' align='center'>Val. comis.</td>";
+			echo "</tr></thead>";
+				if($allTreat>0){
+				
+					$total = 0;					
+					
+						for($i=0; $i<count($p); $i++){	
+							
+							$echipa = explode(",", $p[$i]->angajatid);
+							//print_r(array_diff($echipa, $tehn_comis));
+							$nr_echipa = count($echipa);
+							$nr_echipa_comis = count(array_diff($echipa, $tehn_comis));
+							
+							if ($p[$i]->tarif != 0) {
+								$comision = $p[$i]->tarif; 
+								$val_comision = $p[$i]->cant * $p[$i]->tarif / $nr_echipa_comis;
+							}
+							else {
+								$comision = $p[$i]->procent . " %"; 
+								//$val_comision = $p[$i]->cant * $p[$i]->pret_manopera * $p[$i]->procent / 100 / $nr_echipa_comis;
+								$val_comision = $p[$i]->cant * $p[$i]->pret_lucrare_det * $p[$i]->procent / 100 / $nr_echipa_comis;
+							}
+							
+							//$echipa = count($echipa);
+
+							echo "<tr><td align='right'>" . $p[$i]->lucrareid . "</td>";
+							echo "<td align='center'>" . date('d.m.Y', strtotime($p[$i]->data)) . "</td>";
+							echo "<td>" . $p[$i]->numeclient . "</td>";
+							echo "<td align='center'>" . $nr_echipa . " (" . $nr_echipa_comis . ")</td>";
+							echo "<td>" . $p[$i]->denumire . "</td>";
+							echo "<td align='center'>" . $p[$i]->cant . "</td>";
+							//echo "<td align='right'>" . $p[$i]->pret_lucrare_det . "</td>";
+							echo "<td align='center'>" . $p[$i]->um . "</td>";
+							echo "<td align='right'>" . $p[$i]->val_lucrare_det . "</td>";
+							//echo "<td align='right'>" . $p[$i]->pret_manopera . "</td>";
+							echo "<td align='right'>" . $comision . "</td>";
+							echo "<td align='right'>" . number_format($val_comision, 2) . "</td></tr>";
+
+							$total += $val_comision;
+											
+						}
+					echo "<tr class='bold'><td colspan='9' align='right'>Total</td><td align='right'>" . number_format($total, 2) . "</td>";
+							
+				}
+				else {
+					echo "<tr><td colspan='10'>Nu sunt lucrari executate.<br></td></tr>";	
+				}
+			echo "</table>";		
+		
+		} //end for
+		
+		
+		
+		?>
+		     </div> 
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+		
+</body>
+</html>
+
+ 

@@ -1,0 +1,383 @@
+<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT;?>js/framework/jquery.ux/multiselect/jquery.multiselect.css" />
+<script type="text/javascript" src="<?php echo WEB_ROOT;?>js/framework/jquery.ux/multiselect/jquery.multiselect.min.js" ></script>
+<!-- <script type="text/javascript" src="<?php echo WEB_ROOT;?>js/page/Report.js" ></script> -->
+<script type="text/javascript">
+$(document).ready(function(){
+	
+	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
+	$("#print_pacient_name").val( $('#mainpacientname').val() );
+	$("#print_pacientid").val( $('#mainpacientid').val() );
+	
+	$('name:categorie').val('');
+	$("#print_date_start").datepicker({dateFormat: 'dd.mm.yy'});//.datepicker('setDate', new Date());
+	$("#print_date_end").datepicker({dateFormat: 'dd.mm.yy'});//.datepicker('setDate', new Date());
+	
+	
+	$("#print_angajatid").multiselect({
+		multiple: true,
+		checkAllText: 'Toate',
+		uncheckAllText: 'Niciuna',
+		noneSelectedText: 'Selectati',
+		selectedText: '# selectate',
+		classes: 'full-width',
+	});
+	
+	$("#print_categorie").multiselect({
+		multiple: true,
+		checkAllText: 'Toate',
+		uncheckAllText: 'Niciuna',
+		noneSelectedText: 'Selectati',
+		selectedText: '# selectate',
+		classes: 'full-width'
+	});
+	
+	$("#print_pacient_name").autocomplete({		
+		source: function( request, response ) {			
+			$.ajax({
+				type: "POST",
+				url: req + 'searchPatient',
+				dataType: "json",
+				data: {patname: request.term},
+				success: function(data) {
+					//var data = jQuery.parseJSON(responseText);
+					if (data != null) {
+						response($.map(data.date, function(item) {
+							return {
+								label: item.nume,
+								value: item.nume,
+								desc: item.pacientid
+							}
+						}))
+					};					
+				}
+			});	
+		},	
+		minLength: 2,
+		select: function( event, ui ) {
+			$("#print_pacientid").val( ui.item.desc );
+		},
+	});	
+
+	$( "#numeclient" ).autocomplete({		
+		source: function( request, response ) {			
+			$.ajax({
+				type: "POST",
+				url: web_path + lang + '/info-clienti/ajax/searchClient',
+				dataType: "json",
+				data: {search_key: request.term},
+				context: this,
+				success: function(data) {
+					//var data = jQuery.parseJSON(responseText);
+					if (data != null) {
+						response($.map(data.date, function(item) {
+							return {
+								label: item.nume,
+								value: item.nume,
+								desc: item.clientid
+							}
+						}))
+					};					
+				}
+			});	
+		},	
+		minLength: 2,
+		select: function( event, ui ) {				
+			$("#print_clientid").val( ui.item.desc );
+		},
+		change: function(event,ui)	{
+			_log('ceva');
+        if (ui.item==null)	{
+            $(this).val('');
+            $("#print_clientid").val('');
+            $(this).focus();
+            }
+        }						
+	});	
+	$( "#numeclient" ).on("keyup", function() {
+		$("#print_clientid").val('');
+	});
+	
+	
+	$('#showPrint').click(function(){
+		report = $("#report").val();
+
+		if ($("#print_date_start").length) {
+			if( !$("#print_date_start").val() || !$("#print_date_end").val()) {
+				if ($("#print_all_records").length) {
+					if (!$('#print_all_records').is(':checked')){
+						alert('Selectati perioada pentru care doriti raportul.');
+						return false;
+					}
+				}
+				else {
+					alert('Selectati perioada pentru care doriti raportul.');
+					return false;
+				}
+				
+			}
+		}
+		/*
+		if ($("#print_all_records").length) {
+			if( (!$("#print_date_start").val() || !$("#print_date_end").val()) && !$('#print_all_records').is(':checked') ) {
+				alert('Selectati perioada pentru care doriti raportul.');
+				return false;
+			}
+		}	
+		*/
+		if ($("#print_angajatid").length) {
+			if( !$("#print_angajatid").val() ) {				
+				alert('Selectati utilizatorii pentru care doriti raportul.');
+				return false;
+			}
+		}
+		if ($("#print_docid").length) {
+			if( $("#print_docid").val() == '0' ) {
+				alert('Selectati tipul de document.');
+				return false;
+			}
+		}
+		if ($("#print_clientid").length) {
+			if( !$("#print_clientid").val() ) {				
+				alert('Selectati clientul pentru care doriti raportul.');
+				return false;
+			}
+		}
+
+		var data = $('#PrintForm').serialize() + '&print_all_records=' + $('#print_all_records').is(':checked') + '&print_observatii=' + $('#print_observatii').is(':checked');
+		PrintPreview({'type':$("#report").val(), 'data':data});		
+		//PrintPreview({data:data});
+	})
+	
+	$('#cancelPrint').click(function(){
+		$("#print_option").dialog('close');
+	})
+
+})	
+</script>
+<?php
+global $param, $acces, $userid, $username, $report; 
+$acces = $this->getRep('user','Acces');
+$userid = $this->getRep('user','UserID');
+$username = $this->getRep('user','Name');
+$param = unserialize($this->getRep('global','PrintParams'));
+//print_r($param);
+
+	function documents(){
+		global $param;
+	?>
+		<div class="x-hiddens" id="show_documents">
+			<div class="columns">
+				<p class="">
+					<label for="print_categorie">Tip document</label>				
+					<select name="print_docid" id="print_docid" class="full-width">
+						<option value="0">-selecteaza-</option>
+						<?php	
+						DboDocumente::strictFields(true);						
+						$sql = "SELECT * FROM documente WHERE tip = '" . $param['type'] . "' AND isActive = 1";
+						$p = DboDocumente::finder()->findAllBySql($sql);
+							foreach ($p as $doc){
+								echo '<option value="'.$doc->docid.'">'.$doc->denumire.'</option>';
+							}
+						?>
+					</select>
+				</p>
+			</div>
+		</div>
+	<?php 
+	}	
+
+	function patient() {
+	?>	
+		<div class="x-hiddens" id="show_patient">
+			<div class="columns">
+				<input type="hidden" name="print_pacientid" id="print_pacientid" class="full-width" value = ""/>						
+				<p class="">
+					<label for="print_pacient_name"><?php echo getDictio('Pacient');?></label>						
+					<input type="text" id="print_pacient_name" class="full-width" name="print_pacient_name" value=""/>
+				</p>
+			</div>
+		</div>
+	<?php 
+	}
+	
+	function observatii() {
+	?>
+		<div class="x-hiddens" id="show_observatii">
+			<div class="columns">									
+				<p>
+					<span class="relative input-height light-grey-bg" style="line-height:1.5em;padding:0.1em 0.5em;margin-top:0.2em;">							
+						<input type="checkbox" name="print_observatii" id="print_observatii" value="1">&nbsp;<label style="" for="print_observatii">tipareste observatii</label>
+					</span>
+				</p>	
+			</div>
+		</div>
+	<?php 
+	}
+	
+	function interval() {
+	?>	
+		<div class="x-hiddens" id="show_interval">
+			<div class="columns">
+				<p class="colx2-left">
+					<label for="print_date_start">Data inceput</label>						
+					<input type="text" id="print_date_start" class="full-width" name="print_date_start" value=""/>
+				</p>
+				<p class="colx2-right">
+					<label for="print_date_end">Data sfarsit</label>						
+					<input type="text" id="print_date_end" class="full-width" name="print_date_end" value=""/>
+				</p>
+			</div>							
+		</div>
+	<?php 	
+	}
+	
+	function all_records() {
+	?>	
+		<div class="x-hiddens" id="show_all_records">
+			<div class="columns">
+				<p>
+					<span class="relative input-height grey-bg" style="line-height:1.5em;padding:0.1em 0.5em;margin-top:0.2em;">							
+						<input type="checkbox" name="print_all_records" id="print_all_records" value="1">&nbsp;<label style="" for="print_all_records">toate inregistrarile</label>
+					</span>
+				</p>				
+			</div>							
+		</div>
+	<?php 	
+	}
+	
+	function users() {
+	?>
+		<div class="x-hiddens" id="show_users">
+			<div class="columns">
+				<p class="">
+					<label for="angajat">Utilizator</label>						
+					<select name="print_angajatid[]" id="print_angajatid" class="full-width" multiple="multiple">
+						<!-- <option value="toti">Toti</option> -->
+						<?php
+							if ($acces == 2){
+								echo '<option value="'.$userid.'" selected>' . $username . '</option>';										
+							}
+							else { 	
+								$an = DboAngajati::finder(array('angajatid','nume'))->findAll("isActive = ? AND acces < ?", 1 ,3);							
+								foreach ($an as $usr){
+									echo '<option value="'.$usr->angajatid.'">'.$usr->nume.'</option>';
+								}
+							}
+						?>
+					</select>
+				</p>
+			</div>
+		</div>
+	<?php 
+	}	
+	
+	function categories(){
+	?>
+		<div class="x-hiddens" id="show_categories">
+			<div class="columns">
+				<p class="">
+					<label for="print_categorie">Categorie pacienti</label>						
+					<select name="print_categorie[]" id="print_categorie" class="full-width" multiple="multiple">
+						<option value="0">Fara categorie</option>
+						<?php
+						DboCategory_value::strictFields(true);
+						$sql = "SELECT a.* FROM category_value a, category b WHERE b.categoryID = a.categoryID AND b.categoryName = 'patient' AND a.isActive = 1";
+						$se = DboCategory_value::finder()->findAllBySql($sql);
+							foreach ($se as $cat){
+								echo '<option value="'.$cat->catID.'">'.$cat->catName.'</option>';
+							}
+						?>
+					</select>
+				</p>
+			</div>
+		</div>
+	<?php 
+	}	
+	
+	
+	function clients() {
+	?>
+		<div class="x-hiddens" id="show_clients">
+			<input type="text" id="print_clientid" name="print_clientid" class="hidden" />
+			<div class="columns">
+				<p class="">
+					<label for="numeclient">Client</label>						
+					<input type="text" id="numeclient" name="numeclient" class="full-width" />
+				</p>
+			</div>
+		</div>
+	<?php 
+	}	
+	
+	
+	function moneda(){
+	?>
+		<div class="x-hiddens" id="show_moneda">
+			<div class="columns">
+				<p class="colx2-left">
+					<label for="date_start">Moneda</label>						
+					<select name="moneda" id="moneda" class="full-width">
+						<option value="0" selected>RON</option>
+						<option value="1">EURO</option>
+					</select>
+				</p>
+			</div>							
+		</div>
+	<?php 
+	}
+	
+	function bon_options(){
+	?>
+		<div class="x-hiddens" id="show_bon">
+			<div class="columns">
+				<label for="print_categorie"></label>
+				<input id="payed" type="radio" value="payed" name="bon_option" checked>
+				<label for="payed">tipareste tratamentele achitate</label>
+			</div>
+			<div class="columns">
+				<input id="executed" type="radio" value="executed" name="bon_option">
+				<label for="executed">tipareste tratamentele executate</label>
+			</div>
+		</div>
+	<?php 
+	}
+
+?>
+
+
+
+	<div id="mask_print1" class="special-page dark" style="display:none;">loading...</div>
+	<div id="allCt_print1" style="display: block; margin-top:0;" class="container_31">	
+		<section class="grid_12">
+
+			<div id="repCt1" class="form">					
+				<form method="post" action="<?php echo $this->request;?>printTest" id="PrintForm" name="PrintForm">
+					<input type="text" value="<?php echo $param['type']; ?>" id="report" name="report" class="hidden"/>
+					<?php 
+						foreach ($param['print_options'] as $show){
+							//echo $show;
+							$show();
+						}
+					?>		
+					<div class="x-hiddens" id="bon" class="ctButtons" style="margin-top:15px;">
+						<div class="columns">
+							<p class="colx2-left">
+								<button type="button" id="showPrint" class="full-width print" >Vizualizare</button>
+							</p>
+							<p class="colx2-right">
+								<button type="button" id="cancelPrint" onclick="$('.x-hidden').hide();" class="red full-width">Inchide</button>
+							</p>
+						</div>
+						
+						<div class="columns">
+							<p>&nbsp;</p>							
+						</div>										
+					</div>
+					
+				</form>
+			</div>				
+		</section>
+	
+	</div>
+
+

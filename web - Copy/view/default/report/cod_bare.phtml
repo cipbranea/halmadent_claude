@@ -1,0 +1,125 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	$doc_type = $param['type'];
+	//$articolid = $param['data']['articolid'];
+	$inv_id = isset($param['data']['inv_id']) ? $param['data']['inv_id'] : '';
+	$intrare_det_id = isset($param['data']['intrare_det_id']) ? $param['data']['intrare_det_id'] : '';
+	$articolid = isset($param['data']['articolid']) ? $param['data']['articolid'] : '';
+	$depozit = isset($param['data']['depozit']) ? $param['data']['depozit'] : '';
+	
+	//print_r($param);
+	
+	require_once APP_PATH . 'lib/ImageResize.php';	
+	include(APP_PATH . 'lib/phpbarcode/BarcodeGenerator.php');
+	include(APP_PATH . 'lib/phpbarcode/BarcodeGeneratorPNG.php');
+	include(APP_PATH . 'lib/phpbarcode/BarcodeGeneratorSVG.php');
+	include(APP_PATH . 'lib/phpbarcode/BarcodeGeneratorJPG.php');
+	include(APP_PATH . 'lib/phpbarcode/BarcodeGeneratorHTML.php');
+
+	$ab = DboSetari::finder()->findByset_name('company');
+	if (count($ab) > 0) {
+		$firma = json_decode(stripslashes($ab->set_option), true);
+	};
+	
+	//depozite
+	
+	$an = $this->getRep("Gest","Depozite");
+	//print_r($an);
+	$depozite[0] = array('denumire'=>'');
+	foreach ($an as $dep){
+	    $depozite[$dep->catID] = array(
+	        'denumire' => $dep->denumire
+	    );
+	}
+	
+	if ($inv_id != "") {
+    	DboArticole::strictFields(true);	
+    	$str_sql = "SELECT i.*, a.* FROM inventar i LEFT JOIN articole a ON i.articolid=a.articolid WHERE i.inv_id = '".$inv_id."'";// articolid = '".$articolid."'";
+    	$art = DboArticole::finder()->findBySQL($str_sql);
+    	$depozit = !is_null($art->depozit) ? $depozite[$art->depozit]['denumire'] : '';
+    }
+    if($intrare_det_id != ""){
+        DboIntrari_det::strictFields(true);
+        $str_sql = "SELECT i.*, a.* FROM intrari_det i LEFT JOIN articole a ON i.articolid=a.articolid WHERE i.intrare_det_id = '".$intrare_det_id."'";// articolid = '".$articolid."'";
+        $art = DboIntrari_det::finder()->findBySQL($str_sql);
+        $depozit = !is_null($art->depozit) ? $depozite[$art->depozit]['denumire'] : '';
+    }
+    if($articolid != ""){
+        DboArticole::strictFields(true);
+        $str_sql = "SELECT articolid, denumire, cod_ext FROM articole WHERE articolid = '".$articolid."'";
+        $art = DboArticole::finder()->findBySQL($str_sql);
+        //$depozit = !is_null($art->depozit) ? $depozite[$art->depozit]['denumire'] : '';
+    }
+?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		//@page	{size: 58mm 44mm; margin: 1mm;}	
+		.label_panel{}
+		.label_content{width:58mm; height:42mm; border:0px solid #000;position:relative;margin:2px;page-break-after: always;padding-left:10px;}
+		.label_header{font-size:9px;font-family: Tahoma;line-height:1.5em;}
+		.label_product{font-size:11px; overflow:hidden; margin:5px 0 0 0; max-width:58mm; height:2em;font-family: Tahoma; line-height:1em;}
+		.label_barcode1{positions:absolute; bottoms:0px;line-height:1em;}
+		.label_barcode2{position:absolute; top:2px; right:-5px;z-index:-1;}
+		.label_code{font-size:12px;position:absolute;bottom:5px;}
+		@media print {
+			@page {
+		    size: 58mm 44mm;
+		    /*
+		    size: portrait;
+		    size: 0.5in 0.5in;
+		    */
+		    margin: 0;		    
+		  	}
+		  	/*
+		  	@page :left {margin-left: 0cm;}
+		  	@page :right {margin-right: 0cm;}
+		  	*/
+		  	.label_content{page-break-after: always;}
+		  	.label_body {border:1px solid #fff !important;}
+		}
+	</style>
+	<title><?php echo APP_NAME; ?> - Fisa service client</title>
+	<script src="<?php echo WEB_ROOT; ?>assets/jsbarcode/JsBarcode.all.min.js" type="text/javascript"></script>
+</head>
+
+	
+
+<body id="main" class="label_body" style="width:60mm; height:44mm;border:1px solid #000;border-radius:5px;">
+	<div class="label_panel">
+		<div class="label_content" style="">
+			<div class="label_header"><?php echo $firma['numefirma']; ?></div>
+			<div class="label_header"><?php echo $firma['localitate']; ?>, <?php echo $firma['adresa']; ?></div>
+			<div class="label_header">Tel./Fax: <?php echo $firma['telefon']; ?></div>
+			
+			<div class="label_product"><?php echo $art->denumire; ?></div>
+			<?php 
+			//$generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
+			//echo '<img src="data:image/png;base64,' . base64_encode($generator->getBarcode('081231723897', $generator::TYPE_CODE_128)) . '">';
+			?>
+			
+			<img id="barcode1" class="label_barcode1" style="widths:100%;"/>
+			<script>
+				JsBarcode("#barcode1", "<?php echo generateEAN($art->articolid);?>", {
+				  //format:"EAN13",			  
+				  //flat: true,
+				  width: 1,
+				  fontSize: 12,
+				  //font: "monospace",
+				  height: 60,
+				  marginBottom: -5,
+				  lineColor: "#000",
+				  displayValue: false,
+				});
+			</script>			
+			<div class="label_code"><?php echo generateEAN($art->articolid);?> / <?php echo $depozit; ?></div>
+			<div class="label_code" style="bottom:-10px;">Ref:<?php echo $art->cod_ext;?></div>
+		</div>
+	</div>
+		
+</body>
+</html>

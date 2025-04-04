@@ -1,0 +1,115 @@
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	$doc_type = $param['type'];
+	$serviceid = $param['data']['serviceid'];
+	//echo $serviceid;
+?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+	<style>	
+		@page	{size: portrait; margin: 2cm;}	
+		.row{width:100%; font-weight:normal;font-size:12px; display:inline-block;}
+		.cell{padding:5px 0; float:left}
+		.cell p {font-weight:bold; text-transform:uppercase;margin:5px 0 !important;}
+	</style>
+	<title><?php echo APP_NAME; ?> - Fisa service </title>
+</head>
+
+	
+
+<body class="portrait" id="main">
+
+	<table border="0" width="100%">
+	   	<tr>
+	   		<td><?php echo $this->printAntet(); ?></td>
+	   	</tr>
+	  
+	  <tbody id="content">
+	    <tr>
+	      <td width="100%">
+	      	<div id="download_content">
+	      	
+	      	<?php 
+	      	DboService::strictFields(true);
+		
+			$str_sql = "SELECT l.*, l.serviceid AS serviceid, 
+						c.nume AS nume, c.telefonF AS telefonF, c.telefonM AS telefonM, c.reprezentant AS reprezentant,
+						a.localitate AS localitate, a.adresa1 AS adresa1, a.adresa2 AS adresa2, a.localitate AS localitate, a.judet AS judet,
+						m.denumire AS echipament, 
+						ev.nume AS numefurnizor, ev.adresaid AS f_adresaid, ev.reprezentant AS f_reprezentant, ev.telefonF AS f_telefonF, ev.telefonM AS f_telefonM, 
+							DATE_FORMAT(l.data_intrare, '%d.%m.%Y') AS data_intrare, DATE_FORMAT(l.data_send_service, '%d.%m.%Y') AS data_send_service, DATE_FORMAT(l.data_receive_service, '%d.%m.%Y') AS data_receive_service,
+							DATE_FORMAT(l.data_send_client, '%d.%m.%Y') AS data_send_client  
+							FROM service l
+							LEFT JOIN clienti c ON l.clientid = c.clientid
+							LEFT JOIN adrese a ON l.adresaid = a.adresaid
+							LEFT JOIN furnizori ev ON l.furnizorid = ev.furnizorid
+							LEFT JOIN articole m ON l.articolid = m.articolid
+							WHERE l.serviceid = '" . $serviceid . "'";
+			
+			$ser = DboService::finder()->findBySQL($str_sql);
+			
+			//echo $ser->furnizorid;
+			DboAdrese::strictFields(true);
+			$p = DboAdrese::finder()->findByadresaid($ser->f_adresaid);			
+			
+			$alt_furnizor = ($ser->alt_furnizor == '1') ? 'da' : 'nu';
+			$accesory_sent = ($ser->accesory_sent == '1') ? 'da' : 'nu';
+			
+			echo "<div class='row' style='width:100%; font-size:16px; text-align:center;'>FISA SERVICeeeeE</div>";
+			echo "<div class='row' style='width:100%; margin-bottom:20px;text-align:center;'>Nr. ". $ser->serviceid ." / ". $ser->data_intrare ."</div>";
+			echo "<div class='row'><div class='cell' style='width:33%'><p>Nume solicitant</p>". $ser->nume ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Adresa</p>". $ser->adresa1 ." ". $ser->adresa2 ." ". $ser->localitate ." ". $ser->judet ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Contact</p>". $ser->reprezentant .", ". $ser->telefonF ." ". $ser->telefonM ."</div></div>";
+			echo "<div class='row'><div class='cell' style='width:50%'><p>Echipament</p>". $ser->echipament ."</div>";
+			echo "<div class='cell' style='width:50%'><p>Serie</p>". $ser->serie ."</div></div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:33%'><p>Nr.factura/data</p>". $ser->factura ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Garantie</p>". $ser->garantie ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Achizitionat de la alt furnizor</p>". $alt_furnizor ."</div>";
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:50%'><p>Defect reclamat</p>". $ser->defect ."</div>";
+			echo "<div class='cell' style='width:50%'><p>Accesorii</p>". $ser->accesorii ."</div>";			
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:33%'><p>Furnizor</p>". $ser->numefurnizor ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Adresa</p>". $p->adresa1 ." ". $p->adresa2 ." ". $p->localitate ." ". $p->judet ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Contact</p>". $ser->f_reprezentant ." ". $ser->f_telefonF ." ". $ser->f_telefonM ."</div>";
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:33%'><p>Data plecarii in service</p>". $ser->data_send_service ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Data sosirii din service</p>". $ser->data_receive_service ."</div>";
+			echo "<div class='cell' style='width:33%'><p>Trimis cu accesorii</p>". $accesory_sent ."</div>";
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:100%'><p>Rezolvare service</p>". $ser->rezolvare ."</div>";
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:100%'><p>Recomandari client</p>". $ser->recomandari ."</div>";
+			echo "</div>";
+			echo "<div class='row'>";
+			echo "<div class='cell' style='width:50%'><p>Data expeditiei catre client</p>". $ser->data_send_client ."</div>";
+			echo "<div class='cell' style='width:50%'><p>Cost reparatie / service</p>". number_format($ser->cost, 2) ." RON</div>";
+			echo "</div>";
+	      	
+	      	?>
+	      	
+	         	
+	        </div>
+	      </td>
+	   </tr>
+	 </tbody> 
+	  
+	  <tfoot>
+	   <tr>
+	    <td width="100%">
+	     </td>
+	  </tfoot>
+	</table>
+		
+</body>
+</html>

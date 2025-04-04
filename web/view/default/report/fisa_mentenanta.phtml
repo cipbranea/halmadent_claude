@@ -1,0 +1,294 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
+
+	<style>	
+		@page	{size: portrait;}	
+		/*@page rotated { size : landscape }*/
+		
+		@media all {
+	body { 
+	    width: 100%;
+        margin:0;
+        font-family: "Times New Roman";        
+	}
+	.page_content {
+		padding: 0 10mm;
+		//background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right no-repeat;
+		background-size: 100%;
+	}
+	.f10 {
+		font-size: 12px !important;
+		text-align: justify;
+	}
+	tr.f10 {
+		text-align: left;
+	}
+	thead.report-header {
+		display: table-header-group;
+		page-break-before:avoid;
+	}
+	tfoot.report-footer {
+		display: table-footer-group;
+	}
+	table.report-container {
+		min-height: 200mm;
+	}
+	.header-info {
+		//height: 40mm;
+		height: 10mm;
+	}
+	.footer-info {
+	   display:table;	
+	   padding-bottom: 10px;  
+	}
+	.footer-info p{
+	   display: block;
+	   vertical-align:bottom;
+	   font-size:10px;
+	   padding-bottom:10px;
+	   font-family:"Arial";
+	   margin:0px;
+	   padding:0px;
+	   line-height:12px;
+	}	
+}
+@media screen {	
+}
+@media print {	
+	@page {
+		size: A4 !important;
+		margin: 0 15mm;
+	}
+	.page_content {
+		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right repeat-y;
+	}
+}
+	</style>
+	<title>Proces verbal predare primire</title>	
+	 
+</head>
+<body class="portrait_" id="main" contenteditable="true">
+<?php 
+	$param = unserialize($this->getRep('global','PrintParams'));
+	$doc_type = $param['type'];		
+	$mentenanta_id = $param['data']['mentenanta_id'];
+	
+	DboDocumente_save::strictFields(true);
+	$sql = "SELECT * FROM documente_save WHERE doc_tip = '" . $doc_type . "' AND ref_tip = 'service' AND ref_id = '" . $mentenanta_id . "'";
+	$fp = DboDocumente_save::finder()->findBySql($sql);
+	
+	if (count($fp) > 0){
+	    echo '<input type="hidden" id="docsave_id" value="'. $fp->docsave_id.'">';
+	    echo html_entity_decode(htmlspecialchars_decode($fp->content));
+	    //echo urldecode($this->getPost('content'));
+	}
+	else {	
+	    echo '<input type="hidden" id="docsave_id">';
+?>	
+<div class="page_content" id="page_content">
+	<table class="report-container">
+       <thead class="report-header">
+         <tr>
+            <th class="report-header-cell">
+               <div class="header-info">
+                	<!-- <h1>header info</h1> -->
+               </div>
+             </th>
+          </tr>
+        </thead>
+        <tfoot class="report-footer">
+          <tr>
+             <td class="report-footer-cell">
+                <div class="footer-info">
+               		<div style="width:50%; display:table-cell;vertical-align:bottom;">
+               		<p>HALMADENT S.R.L.  - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
+					<p>Str. Banatului, Nr. 10, 500209 Brașov , Jud. Brașov</p>
+					<p>Tel.: 0268 414 157  /  0773 322 322  ●  E-mail: office@halmadent.ro</p>
+					<p>www.facebook.com/Halmadent  ●  www.halmadent.ro</p> 
+					<p></p>
+					</div>
+					<div style="width:50%; display:table-cell;vertical-align:bottom;text-align:right;">
+						<img src="<?php echo WEB_PATH . "/logo_footer.png ";?>" width=230px;>
+					</div> 
+               </div>
+              </td>
+          </tr>
+        </tfoot>
+        <tbody class="report-content">
+          <tr>
+             <td class="report-content-cell">
+                <div class="main">                
+                
+                <?php 
+    			DboMentenanta::strictFields(true);
+    			$sql = "SELECT o.*, a.*, c.*, c.nume AS client, DATE_FORMAT(o.data_service,'%d.%m.%Y') AS data, an.nume AS angajat, an.telefonservici,
+                DATE_FORMAT(o.time_start, '%H:%i') AS time_start, DATE_FORMAT(o.time_end, '%H:%i') AS time_end, DATE_FORMAT(TIMEDIFF(o.time_end, o.time_start),'%H:%i') AS time, o.distanta AS distanta
+    			FROM mentenanta o, adrese a, clienti c, angajati an
+    			WHERE a.adresaid = o.adresaid AND c.clientid = o.clientid AND o.angajatid = an.angajatid AND o.mentenanta_id = '" . $mentenanta_id . "'";
+    			$fp = DboMentenanta::finder()->findBySql($sql);    			
+    			//print_r($fp);
+			    ?>
+
+		<table border="0">
+		   	<tr>
+		   		<td><?php //echo $this->printAntet(); ?></td>
+		   	</tr>
+		  
+		  <tbody id="content">
+		    <tr>
+		      <td width="100%">		         		      
+    			<table style="border: solid 1px #000; padding:10px;">
+    				<tr><td style="text-align:left; "><span class='f16 normal-height' style="font-size:16px; font-weight:bold; font-family:Arial;">FIȘĂ SERVICE</span></td></tr>
+    				<tr><td style="text-align:left;font-size:12px;"><span class='f14 normal-height'>Număr: <?php echo $fp->mentenanta_id; ?> / Data: <?php echo $fp->data; ?></span></td></tr>
+    			</table>			
+			
+			
+			<div id="download_content" contenteditable="true">
+				<table style="font-size:12px;">
+					<tr>
+						<td colspan="2">Beneficiar: <strong><?php echo $fp->client;?><strong></td>
+					</tr>
+					<tr>
+						<td>Localitatea: <strong><?php echo $fp->localitate;?></strong>, Adresa: <strong><?php echo $fp->adresa1;?> <?php echo $fp->adresa2;?></strong></td>
+					</tr>
+					<tr>
+						<td>Reprezentant: <strong><?php echo $fp->reprezentant;?></strong>, Telefon: <strong><?php echo $fp->telefonM;?></strong></td>
+					</tr>
+					<tr>
+						<td>Nume tehnician: <strong><?php echo $fp->angajat;?></strong>, Telefon: <strong><?php echo $fp->telefonservici;?></strong></td>
+					</tr>
+				</table>
+				
+            		<?php             		
+            		DboComenzi_det::strictFields(true);		
+            		
+            		$select = "SELECT sd.*, a.denumire AS det_denumire, s.denumire AS echipament, s.serie AS serie_echipament, a.cod_ext                        
+                        FROM service_det sd
+                        LEFT JOIN articole a ON sd.det_articolid = a.articolid
+            		    LEFT JOIN service s ON sd.serviceid = s.serviceid AND sd.isActive = 1
+            		    LEFT JOIN mentenanta m ON m.mentenanta_id = s.mentenanta_id AND s.isActive = 1
+            		    WHERE m.mentenanta_id = '" . $mentenanta_id . "' ORDER BY serviceid";            		
+            		$p = DboComenzi_det::finder()->findAllBySQL($select);
+            		$allTreat = count($p);
+            				
+            		echo "<table class='f10 with-border' cellspacing='0' style='border: 1px solid #fff'>";
+            		echo "<thead><tr>";
+            		echo "<tr><td width='30' align='center'>Nr.</td>";
+            		echo "<td width='50'>Articolid</td>";
+            		echo "<td width=''>Denumire</td>";
+            		echo "<td width='100'>Serie</td>";
+            		echo "<td width='50' align='center'>Cant</td>";
+            		echo "<td width='50' align='center'>Pret</td>";
+            		echo "<td width='50' align='center'>Valoare</td>";
+            		//echo "<td width='100' align='center'>Garantie (luni)</td>";
+
+            		$total = 0;
+            		echo "</tr></thead>";
+            			if($allTreat>0){
+            			    $echip = 0;
+            			   
+            			    $tot = 0;
+            			    for($i=0; $i<count($p); $i++){
+            			        $j = $i+1;
+            			        $pret = ($p[$i]->det_pret == 0) ? $p[$i]->det_pretEuro * $this->getRep('global','CursEuro') : $p[$i]->det_pret;
+            			        
+            			        //if($p[$i]->det_articolid == '999999')
+            			        $denumire = ($p[$i]->det_articolid == '999999') ? cleantext($p[$i]->det_observatii) : $p[$i]->det_denumire;
+            			        $articol = ($p[$i]->det_articolid == '999999') ? 'MANOP' : $p[$i]->det_articolid;
+            			        
+            			        if($echip != $p[$i]->serviceid){
+            			            echo "<tr style='padding:10px'><td colspan=6>Echipament: " . $p[$i]->echipament . ", serie: " . $p[$i]->serie_echipament . "</td></tr>";
+            			        }
+            			        echo "<tr class='f10'><td align='right'>" . $j . "</td>";
+            			        echo "<td>" . $articol . "</td>";
+            			        echo "<td>" . $denumire . "</td>";
+            			        echo "<td align='center'>" . $p[$i]->det_serie . "</td>";
+            			        echo "<td align='center'>" . $p[$i]->det_cant . "</td>";
+            			        echo "<td align='right'>" . number_format($pret, 2) . "</td>";
+            			        echo "<td align='right'>" . number_format($pret * $p[$i]->det_cant, 2) . "</td>";
+            			        echo "</tr>";	
+            			        $echip = $p[$i]->serviceid;            			        
+            			        $tot += $p[$i]->det_cant * $pret; 
+            			        $total = number_format($tot, 2);
+            				}
+            				echo "<tr><td colspan=6></td><td align='right'>" . $total . "</td></tr>";
+            			}
+            			else {
+            				echo "<tr><td colspan='10'>Nu sunt articole executate.<br></td></tr>";	
+            			}
+            		echo "</table>";
+		         ?>
+		         
+		         <div class="f10" style="margin:20px 0;">
+    				<table style="border: 1px solid #000;" class="f10"><tr>
+    				<td>Ora începerii: <?php echo $fp->time_start;?></td>
+    				<td>Ora finalizării: <?php echo $fp->time_end;?></td>
+    				<td>Timp prestat: <?php echo $fp->time;?> ore</td>
+    				<td>Distanța: <?php echo $fp->distanta;?> km</td>
+    				</tr></table>
+    			</div>
+    			
+    			<div class="f10" style="margin:20px 0;">
+    				<table class="f10 with-border" style="border: 1px solid #000;" class="f10">
+    				<tr><td>Servicii prestate</td><td align='center'>UM</td><td align='center'>Cant.</td><td align='center'>Pret unitar</td><td align='center'>Valoare</td></tr>
+    				<tr><td>Piese de schimb</td><td align='center'>total</td><td align='center'>1</td><td align='right'><?php echo $total; ?></td><td align='right'><?php echo $total; ?></td></tr>
+    				<tr><td>Manopera</td><td align='center'>ore</td><td align='center'><?php echo $fp->time;?></td><td align='right'></td><td align='right'></td></tr>
+    				<tr><td>Distanta parcursa</td><td align='center'>km</td><td align='center'><?php echo $fp->distanta;?></td><td align='right'></td><td align='right'></td></tr>
+    				<tr><td align='center'>TOTAL</td><td align='center'></td><td></td><td></td><td></td></tr>
+    				</table>
+    			</div>
+    			
+    			<div class="f10" style="margin-bottom:50px;">
+    			Prezenta fișă de service reprezintă un deviz de lucru care va sta la baza întocmirii facturii fiscale și prin semnarea acestuia beneficiarul se obligă
+    			să achite contravaloarea în termen de șapte zile de la emitere. Factura fiscală va fi emisă de către prestatorul serviciilor efectuate sau de către 
+    			o societate agreată de prestator (la alegerea prestatorului), la cursul de vânzare Euro/Lei comunicat de ING Bank în ziua emiterii facturii.<br> 
+    			</div>
+                
+    			<div class="f10" style="margin:0 50px;">
+    			
+        			<div style="width:49%; display:inline-block; text-align:center;">
+        				<strong>Tehnician</strong><br>
+        				<?php if($fp->sign_angajat != "") {;?>
+        				<?php echo $fp->angajat;?><br>
+        				<img src="data:image/png;base64, <?php echo $fp->sign_angajat;?>" width="50%">
+        				<?php };?>
+        			</div>
+        			<div style="width:50%; text-align:center; display:inline-block; ">
+        				<strong>Beneficiar,</strong><br>
+        				<?php echo $fp->client;?><br>
+        				<?php if($fp->sign_client != "") {;?>
+        				<img src="data:image/png;base64, <?php echo $fp->sign_client;?> " width="50%">
+        				<?php };?>
+        			</div>
+			
+		       </div> 
+		       <div class="f10" style="margin:0 50px;"></div>		       
+		       
+		       
+		       
+		      </td>
+		   </tr>
+		 </tbody> 
+		  
+		  <tfoot>
+		   <tr>
+		    <td width="100%">
+		    	<?php //echo $this->PrintFooter();?>
+		     </td>
+		  </tfoot>
+		</table>
+		
+		</div>
+          </td>
+       </tr>
+     </tbody>
+</table>
+		
+</div>	
+<?php }?>	
+</body>
+</html>
+
+ 
