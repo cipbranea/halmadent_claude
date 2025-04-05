@@ -6,15 +6,15 @@ use \Fancourier\Request\CreateAwb;
 
 class AwbIntern
 {
-	// response fields only
-	protected $awb;
-	protected $details;
-	protected $errors;
-	protected $hasErrors = false;
-	
-    protected $service = 'Standard';			// info.service
-    protected $bank = '';	// optional						// info.bank
-    protected $iban = '';	// optional						// info.bankAccount
+    // Response fields only
+    protected $awb;
+    protected $details;
+    protected $errors;
+    protected $hasErrors = false;
+
+    protected $service = 'Standard'; // info.service
+    protected $bank = ''; // optional // info.bank
+    protected $iban = ''; // optional // info.bankAccount
     protected $envelopes = 0;	// optionalif parcels set	// info.packages.envelopes
     protected $parcels = 0;	// optional if envelopes set	// info.packages.parcel
     protected $weight = 0;									// info.weight
@@ -63,7 +63,7 @@ class AwbIntern
 		return false;
 		}
 */
-	public function pack(): array
+	public function pack()
 		{
 		
 		$arr = [
@@ -113,7 +113,7 @@ class AwbIntern
 								//"country" => "Romania" // optional
 								] 
 				]
-			];
+			];  
 		
 		return $arr;
 		}
@@ -781,29 +781,28 @@ class AwbIntern
 // ************** FUNCTII PT REZULTATE ********
 // ********************************************
 
-	public function setResult(array $data)
-		{
-		$this->hasErrors = false;
-		$this->errors = [];
-		$this->details = [];
-		
-		if ( (isset($data['success']) && ($data['success'] == false) ) || ( isset($data['errors']) && is_array($data['errors']) && (count($data['errors']) > 0) ) )
-			{
-			$this->hasErrors = true;
-			$this->errors = $data['errors'] ?? [];
-			}
-		
-		$this->awb = $data['awbNumber'];
-		$this->details = [
-				"tariff"		=> $data['tariff'] ?? '',
-				"packages"		=> $data['packages'] ?? '',
-				"letter"		=> $data['letter'] ?? '',
-				"routingCode"	=> $data['routingCode'] ?? '',
-				"office"		=> $data['office'] ?? '',
-				"visualCode"	=>  $data['visualCode'] ?? '',
-				];
+public function setResult(array $data)
+{
+    $this->hasErrors = false;
+    $this->errors = array();
+    $this->details = array();
 
-		}
+    if ((isset($data['success']) && $data['success'] == false) || (isset($data['errors']) && is_array($data['errors']) && count($data['errors']) > 0)) {
+        $this->hasErrors = true;
+        $this->errors = isset($data['errors']) ? $data['errors'] : array();
+    }
+
+    $this->awb = isset($data['awbNumber']) ? $data['awbNumber'] : '';
+
+    $this->details = array(
+        "tariff"        => isset($data['tariff']) ? $data['tariff'] : '',
+        "packages"      => isset($data['packages']) ? $data['packages'] : '',
+        "letter"        => isset($data['letter']) ? $data['letter'] : '',
+        "routingCode"   => isset($data['routingCode']) ? $data['routingCode'] : '',
+        "office"        => isset($data['office']) ? $data['office'] : '',
+        "visualCode"    => isset($data['visualCode']) ? $data['visualCode'] : '',
+    );
+}
 	
 	
     /**
@@ -819,7 +818,7 @@ class AwbIntern
      */
     public function getErrors()
     {
-        return $this->errors ?? [];
+        return isset($this->errors) ? $this->errors : [];
     }
 
     /**

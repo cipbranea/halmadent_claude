@@ -724,7 +724,7 @@ class PageBase extends Sw2aPage{
 	
 	
 	
-	public function saveAwb(){
+	public function saveAwb_dinserver(){
 	    
 	    // validez prima data drepturile pe CRUD
 	    DboAwb::strictFields(false);
@@ -809,6 +809,8 @@ class PageBase extends Sw2aPage{
 	    
 	    $fc = new Curier();
 	    $awbRes = $fc->generareAWB($params);
+	    
+	    
 	    
 	    //print_r($awbRes);
 	    
@@ -932,10 +934,10 @@ class PageBase extends Sw2aPage{
 	    //$this->response['awb_print_pdf'] = $awbDownPdf;
 	    $this->response['awb'] = $awbNo;
 	    return json_encode($this->response);
-	    
 	} 
 	
-	public function saveAwb_local(){
+	
+	public function saveAwb(){
 	    
 	    
 	    // validez prima data drepturile pe CRUD
@@ -955,7 +957,7 @@ class PageBase extends Sw2aPage{
 	    $ErrFields = array();
 	    $err_msg = "Va rugam completati informatiile obligatorii.";
 	    
-	    $this->valid->filled_out(array('awb_judet','awb_tip','awb_nr_plic','awb_nr_colet','awb_greutate','awb_plata_expeditii'));//
+	    $this->valid->filled_out(array('company','awb_judet','awb_tip','awb_nr_plic','awb_nr_colet','awb_greutate','awb_plata_expeditii'));//
 	    if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
 	    
 	    if ($ErrFields){
@@ -972,6 +974,7 @@ class PageBase extends Sw2aPage{
 
 	    
 	    $params = array(  
+	        "company" => $this->getPost('company'),
 	        "tip_serviciu" => $this->getPost('awb_tip'),
 	        "banca" => "", //se completeaza automat din setarile contului Fancurier
 	        "IBAN" => "",  //idem
@@ -1068,6 +1071,7 @@ class PageBase extends Sw2aPage{
 	    $pac->adresaid = $this->getPost('awb_adresaid');
 	    $pac->clientid = $this->getPost('clientid');
 	    $pac->data_awb = date('Y-m-d');
+	    $pac->company = $this->getPost('company');
 	    $pac->awb = $awbNo;
 	    
 	    $pac->strada = ucwords($this->getPost('awb_strada'));

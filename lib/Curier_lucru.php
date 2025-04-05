@@ -3,126 +3,133 @@
 include_once 'config.php';
 include_once 'functions.php';
 
-class Curier_working{
+class Curier{
     
    /*
     'FAN_USER', 'clienttest');
     'FAN_PASS', 'testing');
 	'FAN_CLIENTID', '7032158');
     */
+    
     private $fan;
-		
-	
-	/**
-	 * Constructor...
-	 */
+    private $companyCredentials = array(
+        'Halmadent' => array(
+            'clientId' => '7032158',
+            'username' => 'clienttest',
+            'password' => 'testing'
+        ),
+        'Halmadent Distribution' => array(
+            'clientId' => '7088921',
+            'username' => 'halmadent',
+            'password' => 'isujarozu'
+        )
+    );
+    
     function __construct() {
+        // Constructor can remain empty
+    }
+    
+    function auth($company) {
+        if (!isset($this->companyCredentials[$company])) {
+            throw new Exception("Invalid company specified");
+        }
+        
+        $data = array(
+            'username' => 'halmadent',
+            'client_id' => '7088921',
+            'password' => 'isujarozu'
+        );
+        
+        $data = array(
+            'username' => 'halmadentdist',
+            'password' => 'ahaxurupe'
+        );
+        
+        /*
+        // Inițializare cURL
+        $ch = curl_init('https://api.fancourier.ro/login');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/x-www-form-urlencoded'));
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
+        
+        // Execută cererea
+        $response = curl_exec($ch);
+        
+        // Verifică erori cURL
+        if (curl_errno($ch)) {
+            echo 'cURL error: ' . curl_error($ch);
+            exit;
+        }
+        curl_close($ch);
+        
+        // Decodifică răspunsul
+        $responseData = json_decode($response, true);
+        
+        // Afișează răspunsul
+        echo '<pre>';
+        print_r($responseData);
+        echo '</pre>';
+        */
+        
+        //unlink($tokenFile = './token_fancurier_' . md5($company) . '.txt');
         
         
-	}
-	
-	function auth(){	    
-	    
-	    // the bearer token has a life time of 24 hours so we delete it if it's too old to get a new one
-	    //if ( is_file('./token_fancurier.txt') && (filemtime('./token_fancurier.txt') < time()-86000) )
-	    //acum la 12 ore
-	    if ( is_file('./token_fancurier.txt') && (filemtime('./token_fancurier.txt') < time()-43000) )
-	    {
-	        unlink('./token_fancurier.txt');
-	    }
-	    
-	    // load the token if we have it, if not, we use an empty string to signify we don't have one
-	    $token = is_file('./token_fancurier.txt') ? file_get_contents('./token_fancurier.txt') : '';
-	    
-	    // create a test instance (username clienttest)
-	    $this->fan = Fancourier\Fancourier::testInstance($token);
-	    // to create a normal instance use this:
-	    // $fan = new Fancourier\Fancourier($clientId, $username, $password, $token);
-	    
-	    // disable curl's certificate validation (do it only if needed, in the examples it's activated by default in case the examples are run from local machine)
-	    $this->fan->setVerify(false, false);
-	    
-	    // if you don't cache the token (not recommended), you don't need to call the getToken() function as it's called automatically when needed
-	    if ($token == '')
-	    {
-	        $token = $this->fan->getToken(false);	// force refresh of token (if the param is not set or false, it will just return the existing token or empty string)
-	        if ($token)
-	        {
-	            // save the token
-	            file_put_contents('./token_fancurier.txt', $token);
-	        }
-	        else
-	        {
-	            // error when getting token, show error
-	            echo $this->fan->getTokenMessage();
-	            exit;
-	        }
-	    }
-	    
-	    // you can get the token at any time using
-	    $this->fan->getToken();
-	    
-	}
+        
+        $creds = $this->companyCredentials[$company];
+        $tokenFile = './token_fancurier_' . md5($company) . '.txt';
+        
+        // Token expires after 12 hours (43000 seconds)
+        if (is_file($tokenFile) && (filemtime($tokenFile) < time()-43000)) {
+            unlink($tokenFile);
+        }
+        //echo $creds['username'];
+        $token = is_file($tokenFile) ? file_get_contents($tokenFile) : '';
+        //echo $token;
+        
+        // Create instance with company-specific credentials
+        $this->fan = new Fancourier\Fancourier(
+            $creds['clientId'],
+            $creds['username'],
+            $creds['password'],
+            $token
+            );
+        //print_r($this->fan);
+
+        $this->fan->setVerify(false, false);
+        
+        if (empty($token)) {
+            $token = $this->fan->getToken(false);
+            if ($token) {
+                //echo "token";
+                file_put_contents($tokenFile, $token);
+            } else {
+                // Log the error message for debugging
+                //echo "eroare";
+                error_log("Fancourier Authentication Error: " . $this->fan->getTokenMessage());
+                throw new Exception("Failed to authenticate with Fancourier: " . $this->fan->getTokenMessage());
+            }
+        }
+
+        // Verify token validity
+        if (!$this->fan->getToken()) {
+            unlink($tokenFile); // Remove invalid token
+            throw new Exception("Invalid token. Please check your credentials.");
+        }
+    }
 	
 	
 	function generareAWB($param){
+
+	    if (!isset($param['company'])) {
+	        throw new Exception("Company not specified in parameters");
+	    }
 	    
-	    $this->auth();
-	    
-	    /*
-	    $params = array(
-	        "tip_serviciu" => $this->getPost('awb_tip'),
-	        "banca" => "", //se completeaza automat din setarile contului Fancurier
-	        "IBAN" => "",  //idem
-	        
-	        "nr_plic" => $this->getPost('awb_nr_plic'),    //obligatoriu daca colet nu e completat
-	        "nr_colet" => $this->getPost('awb_nr_colet'),  //obligatoriu daca plic nu e completat
-	        "greutate" => $this->getPost('awb_greutate'),  //obligatoriu
-	        
-	        "plata_expeditii" => $this->getPost('awb_plata_expeditii'),    //obligatoriu
-	        "valoare_ramburs" => $this->getPost('awb_ramburs'),    //max 50 chr
-	        //"ramburs" => $this->getPost('ramburs'),
-	        "plata_ramburs_la" => $this->getPost('awb_plata_ramburs_la'),   //obligatoriu la val_ramburs
-	        "val_decl" => $this->getPost('awb_valoare'),
-	        
-	        "pers_cont_exp" => "Contact expeditor",    //max 30 chr, optional
-	        
-	        "observatii" => ($this->getPost("awb_observatii")) ? implode(";", $this->getPost("awb_observatii")) : '',
-	        "continut" => $this->getPost('awb_continut'),
-	        
-	        "nume_dest" => $this->getPost('numeclient'),
-	        "pers_contact" => "Pers contact",
-	        "telefon" => $this->getPost('awb_telefon'),
-	        "fax" => "fax",
-	        "email" => "email",
-	        
-	        "judet" => convertJudet($this->getPost('awb_judet'), "long"),
-	        "localitate" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
-	        "strada" => ucwords($this->getPost('awb_strada')),
-	        "nr" => $this->getPost('awb_nr'),
-	        "zip" => $this->getPost('awb_codpost'),
-	        "bl" => $this->getPost('awb_bl'),
-	        "sc" => $this->getPost('awb_sc'),
-	        "etaj" => "",
-	        "ap" => $this->getPost('awb_ap'),
-	        
-	        "height" => '',//$this->getPost('height'),
-	        "width" => '',//$this->getPost('width'),
-	        "length" => '',//$this->getPost('length'),
-	        
-	        "restituire" => $this->getPost('awb_restituire'),
-	        "centru_cost" => "",
-	        "optiuni" => ($this->getPost("awb_optiuni")) ? implode("", $this->getPost("awb_optiuni")) : '',
-	        "packing" => "",
-	        "date_personale" =>""
-	    );*/
-	    
-	    //echo $param['tip_serviciu'];
-	    //echo $param['height'];
-	    
+	    $this->auth($param['company']);
+	    	    
 	    // create a new AWB object
 	    $awb = new Fancourier\Objects\AwbIntern();
-	    
+
 	    $awb
 	    ->setService($param['tip_serviciu'])
 	    ->setPaymentType(Fancourier\Request\CreateAwb::TYPE_SENDER)				// expeditor		(TYPE_RECIPIENT - destinatar)
@@ -147,74 +154,10 @@ class Curier_working{
 	    ->setEntrance($param['sc'])
 	    ->setApartment($param['ap'])
 	    ->setPostalCode($param['zip']);
-	    //->addOption('S')			// livrare sambata
-	    //->addOption('X');			// ePod
-	    
-	    /*
-	    $awb
-	    ->setService('Cont Colector')
-	    ->setPaymentType(Fancourier\Request\CreateAwb::TYPE_SENDER)				// expeditor		(TYPE_RECIPIENT - destinatar)
-	    ->setParcels(1)
-	    ->setWeight(1)	// in kg
-	    ->setReimbursement(199.99) // suma de incasat
-	    ->setDeclaredValue(1000)
-	    ->setSizes(10,5,1) // in cm // or use setLength(), setHeight(), setWidth()
-	    ->setNotes('testing notes')
-	    ->setContents('SKU-1, SKU-2')
-	    ->setRecipientName("John Ivy")
-	    ->setPhone('0723000000')
-	    ->setCounty('Arad')
-	    ->setCity('Aciuta')
-	    ->setStreet('Str Lunga')
-	    ->setNumber(1)
-	    ->addOption('S')			// livrare sambata
-	    ->addOption('X');			// ePod
-	    
-	    //all options
-	    ->setService($service)
-        ->setBank($bank)
-        ->setIban($iban)
-        ->setEnvelopes($envelopes)
-        ->setParcels($parcels)
-        ->setWeight($weight)
-        ->setReimbursement($cod)				// cash on delivery (ramburs)
-        ->setCurrency($currency)	// most likely not used in the api. field is set if you read the awb information, but doesn't appear to do anything when sent
-        ->setDeclaredValue($declaredValue)
-        ->setPaymentType($paymentType)		// expeditor/destinatar
-        ->setRefund($refund)				// restituire
-        ->setReturnPayment($reimbursementPaymentType)
-        ->setNotes($notes)
-        ->setContents($contents)
-        ->setSizes($length_cm, $height_cm, $width_cm)		// shortcut function for setHeight() setLength() and setWidth()
-        ->setHeight($height)
-        ->setLength($length)
-        ->setWidth($width)
-        ->setCostCenter($costCenter)
-        ->getOptions()					// get the set options (array)
-        ->addOption($option)			// add a option
-        ->resetOptions()				// clear options
-        ->setRecipientName($recipient)
-        ->setContactPerson($contactPerson)
-        ->setPhone($phone)
-        ->setAltPhone($phone)
-        ->setEmail($email)
-        ->setCounty($county)
-        ->setCity($city)
-        ->setStreet($street)
-        ->setNumber($number)
-        ->setPickupLocation($pudo)		// for PUDO deliveries
-        ->setPostalCode($postalCode)
-        ->setBuilding($building)
-        ->setEntrance($entrance)
-        ->setFloor($floor)
-        ->setApartment($apartment)
-        	    */
-	   
-	    
 	    // create a new request object
 	    $request = new Fancourier\Request\CreateAwb();
 	    $request->addAwb($awb);
-	    
+
 	    /*
 	     Functions in CreateAwb REQUEST (only the set* functions are shown, the get* functions simply return the set values)
 	     ->addAwb(AWBIntern $awb)	// add a new AWBIntern object to the request. You can add as many as you need
@@ -228,7 +171,7 @@ class Curier_working{
 	     ->getData() 		// returns the unprocessed response of the API as an array (available in all response objects)
 	     ->getAll() 			// returns an array with the updated AwbIntern objects
 	     */
-	    
+	    print_r($response);
 	    if ($response->isOk()) {
 	        //var_dump($response->getData());
 	        //	file_put_contents('awb.txt', json_encode($response->getData()) );
@@ -256,9 +199,10 @@ class Curier_working{
 	        }
 	        
 	    } else {
-	        //var_dump($response->getErrorMessage());
+	        var_dump($response->getErrorMessage());
 	        $result['err'] = true;
 	        $result['msg'] = $response->getErrorMessage();
+
 	        return $result;
 	    }
 
@@ -300,48 +244,6 @@ class Curier_working{
 	}
 	
 		
-    /*
-	function getHeader() {
-	    return [
-	        0 => 'Tip serviciu',
-	        1 => 'Banca',
-	        2 => 'IBAN',
-	        3 => 'Nr. Plicuri',
-	        4 => 'Nr. Colete',
-	        5 => 'Greutate',
-	        6 => 'Plata expeditie',
-	        7 => 'Ramburs(bani)',
-	        8 => 'Plata ramburs la',
-	        9 => 'Valoare declarata',
-	        10 => 'Persoana contact expeditor',
-	        11 => 'Observatii',
-	        12 => 'Continut',
-	        13 => 'Nume destinatar',
-	        14 => 'Persoana contact',
-	        15 => 'Telefon',
-	        16 => 'Fax',
-	        17 => 'Email',
-	        18 => 'Judet',
-	        19 => 'Localitatea',
-	        20 => 'Strada',
-	        21 => 'Nr',
-	        22 => 'Cod postal',
-	        23 => 'Bloc',
-	        24 => 'Scara',
-	        25 => 'Etaj',
-	        26 => 'Apartament',
-	        27 => 'Inaltime pachet',
-	        28 => 'Latime pachet',
-	        29 => 'Lungime pachet',
-	        30 => 'Restituire',
-	        31 => 'Centru Cost',
-	        32 => 'Optiuni',
-	        33 => 'Packing',
-	        34 => 'Date personale',
-	    ];
-	}
-	*/	
-	
 	function renderAWBFancurier(){	    
 	    $awb = '
 				<form role="form" method="post" action="" id="AwbForm" name="AwbForm" class="form form-group-sm" autocomplete="off">
@@ -357,7 +259,7 @@ class Curier_working{
         					<select name="company" id="company" class="form-control">
                                 <option></option>
 							    <option value="Halmadent">Halmadent</option>
-							    <option value="Halmadent">Halmadent Distribution</option>
+							    <option value="Halmadent Distribution">Halmadent Distribution</option>
                             </select>
         				</div>        							
 			         </div>
@@ -587,117 +489,6 @@ class Curier_working{
 					<div class="btn-set pull-right">
                         <button id="AwbPrint" type="button" class="btn blue btn-sm hidden">Tipareste AWB</button>
                         <button id="AwbSendSms" type="button" class="btn blue btn-sm" disabled="disabled">Trimite SMS</button>
-						<button id="AwbForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>
-					</div>
-				</div>
-				</form>
-		';
-	    echo $awb;
-	}
-	
-	
-	function renderAWBNemo(){
-	    
-	    $awb = '
-				<form role="form" method="post" id="AwbForm" name="AwbForm" class="form form-group-sm" autocomplete="off">
-				<div class="form-body">
-				<div class="row">
-					<input type="text" name="awb_id" id="awb_id" class="full-width hidden" />
-				    
-					<div class="form-group col-md-4">
-						<label for="service_type" class="control-label">Tip serviciu</label>
-						<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-						<select name="service_type" id="service_type" class="form-control">
-							<option value="NDD">NDD</option>
-							<option value="SMD">SMD</option>
-						</select>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-3">
-							<label for="envelope_nr" class="control-label">Nr. plicuri</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text" name="envelope_nr" id="envelope_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="package_nr" class="control-label">Nr. colete</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="package_nr" id="package_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="pallet_nr" class="control-label">Nr. paleti</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="pallet_nr" id="pallet_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="weight" class="control-label">Greutate</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="weight" id="weight" class="form-control"/>
-						</div>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-4">
-							<label for="payer" class="control-label">Plata expedierii</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="payer" id="payer" class="form-control">
-								<option value="EXP">Expeditor</option>
-								<option value="DEST">Destinatar</option>
-							</select>
-						</div>
-						<div class="form-group col-md-4">
-							<label for="cash_on_delivery_type" class="control-label">Tip ramburs</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="cash_on_delivery_type" id="cash_on_delivery_type" class="form-control">
-								<option value="">selectati</option>
-								<option value="CONT">Cont colector</option>
-								<option value="CASH">Numerar</option>
-								<option value="BO">BO</option>
-								<option value="CEC">CEC</option>
-								<option value="BOCEC">BO/CEC</option>
-							</select>
-						</div>
-						<div class="form-group col-md-4">
-							<label for="cash_on_delivery" class="control-label">Suma ramburs</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="cash_on_delivery" id="cash_on_delivery" class="form-control"/>
-						</div>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-6">
-							<label for="special_conditions" class="control-label">Conditii speciale</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="special_conditions" id="special_conditions" class="form-control">
-								<option value="">selectati</option>
-								<option value="SAT">Livrare sambata</option>
-							</select>
-						</div>
-						<div class="form-group col-md-6">
-							<label for="special_rdoc" class="control-label"></label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<div class="form-groups">
-								<label><input type="checkbox" value="RDOC" name="special_rdoc" id="special_rdoc"> retur documente </label>
-							</div>
-						</div>
-					</div>
-				    
-					<div class="rows col-md-12">
-						<div class="form-group">
-							<label for="observations" class="control-label">Observatii livrare</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<textarea name="observations" id="observations" class="form-control"></textarea>
-						</div>
-					</div>
-				</div>
-				</div>
-				<div class="form-actions">
-					<div id="msgAwbForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
-						<span class="message"></span>
-					</div>
-					<div class="btn-set pull-right">
 						<button id="AwbForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>
 					</div>

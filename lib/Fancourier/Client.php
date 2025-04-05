@@ -204,7 +204,7 @@ class Client {
 		return false;
 		}
 	
-	public function post_json($url, $data, $con_timeout = 60, int $timeout = 600)//: string|false
+	public function post_json($url, $data, $con_timeout = 60, $timeout = 600)//: string|false
 		{
 		$this->headers_add('Content-Type', 'application/json'); // add content-type to headers
 		$this->init($con_timeout, $timeout);
@@ -252,7 +252,7 @@ class Client {
 		return $this;
 		}
 
-	public function get_error(): string
+	public function get_error()
 		{
 		return $this->error;
 		}
@@ -263,7 +263,7 @@ class Client {
 		return $this;
 		}
 
-	public function get_error_no(): int
+	public function get_error_no()
 		{
 		return $this->error_no;
 		}

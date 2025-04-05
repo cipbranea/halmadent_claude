@@ -25,8 +25,7 @@ class CreateAwb extends AbstractRequest implements RequestInterface
 
     public function pack()
     {
-		$this->response->setAwbList($this->awbList);
-		
+		$this->response->setAwbList($this->awbList);		
 		
 		$arr = [
 				"clientId" => $this->auth->getClientId(), //obligatoriu 

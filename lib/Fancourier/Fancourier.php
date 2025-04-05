@@ -35,11 +35,11 @@ use Fancourier\Request\GetBranches;
 
 class Fancourier
 {
-    const TEST_CLIENT_ID = 7032158;
-    const TEST_USERNAME = 'clienttest';
-    const TEST_PASSWORD = 'testing';
+    const TEST_CLIENT_ID = '';//'7032158';
+    const TEST_USERNAME = '';//'clienttest';
+    const TEST_PASSWORD = '';//'testing';
 
-    const API_URL			= 'https://api.fancourier.ro/';
+    const API_URL = 'https://api.fancourier.ro/';
 
     /** @var Auth */
     protected $auth;
@@ -306,6 +306,7 @@ class Fancourier
      */
     protected function send(RequestInterface $request)
     {
+        print_r($request->send());
         return $request
             ->authenticate($this->auth)
             ->setVerify($this->verifyHost, $this->verifyPeer)

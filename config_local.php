@@ -28,11 +28,12 @@
 
 
 	// testing
+	/*
 	define( 'FAN_USER', 'clienttest');
 	define( 'FAN_PASS', 'testing');
 	define( 'FAN_CLIENTID', '7032158');
 	define( 'FAN_TOKEN', '');
-	
+	*/
 	
 	/*
 	//production

@@ -774,6 +774,7 @@ function loadgridComenzi(){
 	
 	$('#print_print').click(function(){
 		if ( $('#data_livrare').val() != ''){
+			alert($('#company').val());
 			$.ajax({  
 		        type: "POST",  
 		        url: req + 'saveDataComanda',
@@ -795,6 +796,7 @@ function loadgridComenzi(){
 	
 	$('#print_save').click(function(){
 		if ( $('#data_livrare').val() != ''){
+			alert($('#company').val());
 			$.ajax({  
 		        type: "POST",  
 		        url: req + 'saveDataComanda',
@@ -892,7 +894,7 @@ function loadgridComenzi(){
 	});
 	
 	function printDoc(tip){
-		PrintSetup({'type':tip, 'data':{comandaid : $('#comandaid').val()} });
+		PrintSetup({'type':tip, 'data':{comandaid : $('#comandaid').val(), company : $('#company').val()} });
 		return false;
 	}
 	
@@ -930,7 +932,6 @@ function loadgridComenzi(){
 			$('#print_ids').val(ids);
 			
 			$('#print_print').attr('disabled', $('#data_livrare').val() == '');			
-			//$('#modal_contract_service').modal('show');
 			$('#modal_data_livrare').modal('show');
 			$('#gridResultContract').DataTable().ajax.reload();
 			$('#doc_type').val('contract_service');

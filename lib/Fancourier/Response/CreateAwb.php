@@ -108,7 +108,7 @@ class CreateAwb extends Generic implements ResponseInterface
 		return true;
 		}
 	
-	public function getAll(): array
+	public function getAll()
 		{
 		if (empty($this->result))
 			{

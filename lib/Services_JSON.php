@@ -1,6 +1,6 @@
 
-<?php /*2ab59317edc60dff2562240ac28a7630*/?>
-<?php  define("SERVICES_JSON_SLICE", 1);
+<?php  
+ define("SERVICES_JSON_SLICE", 1);
  define("SERVICES_JSON_IN_STR", 2);
  define("SERVICES_JSON_IN_ARR", 3);
  define("SERVICES_JSON_IN_OBJ", 4);
@@ -107,7 +107,8 @@ $c
  break;
  case $ord_var_c == 0x0C: $ascii .= "";
  break;
- case $ord_var_c == 0x0D: $ascii .= "";
+ case $ord_var_c == 0x0D: $ascii .= "
+";
  break;
  case $ord_var_c == 0x22: case $ord_var_c == 0x2F: case $ord_var_c == 0x5C: $ascii .= "\".$var{
 $c
@@ -297,7 +298,8 @@ $c
  case $substr_chrs_c_2 == "": $utf8 .= chr(0x0C);
  ++$c;
  break;
- case $substr_chrs_c_2 == "": $utf8 .= chr(0x0D);
+ case $substr_chrs_c_2 == "
+": $utf8 .= chr(0x0D);
  ++$c;
  break;
  case $substr_chrs_c_2 == "\"": case $substr_chrs_c_2 == "\": case $substr_chrs_c_2 == "\": case $substr_chrs_c_2 == "\/": if (($delim == """ && $substr_chrs_c_2 != "\") || ($delim == "'" && $substr_chrs_c_2 != "\"")) {
