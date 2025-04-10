@@ -724,222 +724,9 @@ class PageBase extends Sw2aPage{
 	
 	
 	
-	public function saveAwb_dinserver(){
-	    
-	    // validez prima data drepturile pe CRUD
-	    DboAwb::strictFields(false);
-	    if ($this->getPost("awb_id")) {
-	        //$this->userPerm( $this->getPost("serviceid") );
-	        //$this->operationPerm(PERM_FISASERVICE, 'U');
-	        //DboService_schimb::strictFields(false);
-	        $pac = DboAwb::finder()->findByawb_id($this->getPost("awb_id"));
-	    }
-	    else {
-	        //$this->operationPerm(PERM_FISASERVICE, 'C');
-	        $pac = new DboAwb();
-	    }
-	    
-	    //validez campurile
-	    $ErrFields = array();
-	    $err_msg = "Va rugam completati informatiile obligatorii.";
-	    
-	    $this->valid->filled_out(array('company','awb_judet','awb_tip','awb_nr_plic','awb_nr_colet','awb_greutate','awb_plata_expeditii'));//
-	    if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
-	    
-	    if ($ErrFields){
-	        $this->response['err'] = TRUE;
-	        $this->response['msg'] = $err_msg;
-	        $this->response['errFields'] = $ErrFields;
-	        return json_encode($this->response);
-	    }
-	    
-	    /*
-	     * "Livrare urgenta" "Livrare Luni" "Livrare Luni-Apel telefonic inainte" "A se contacta telefonic" "Atentie-FRAGIL" "Livrare cu stampila si semnatura" "Livrare dupa ora 16:00" "Livrare in intervalul 09:00 - 17:00" "Livrare personala cu CNP/serie CI"
-	     */
-	    
-	    
-	    
-	    $params = array(
-	        "company" => $this->getPost('company'),
-	        "tip_serviciu" => $this->getPost('awb_tip'),
-	        "banca" => "", //se completeaza automat din setarile contului Fancurier
-	        "IBAN" => "",  //idem
-	        
-	        "nr_plic" => $this->getPost('awb_nr_plic'),    //obligatoriu daca colet nu e completat
-	        "nr_colet" => $this->getPost('awb_nr_colet'),  //obligatoriu daca plic nu e completat
-	        "greutate" => $this->getPost('awb_greutate'),  //obligatoriu
-	        
-	        "plata_expeditii" => $this->getPost('awb_plata_expeditii'),    //obligatoriu
-	        "valoare_ramburs" => $this->getPost('awb_ramburs'),    //max 50 chr
-	        //"ramburs" => $this->getPost('ramburs'),
-	        "plata_ramburs_la" => $this->getPost('awb_plata_ramburs_la'),   //obligatoriu la val_ramburs
-	        "val_decl" => $this->getPost('awb_valoare'),
-	        
-	        "pers_cont_exp" => "Contact expeditor",    //max 30 chr, optional
-	        
-	        "observatii" => ($this->getPost("awb_observatii")) ? implode(";", $this->getPost("awb_observatii")) : '',
-	        "continut" => $this->getPost('awb_continut'),
-	        
-	        "nume_dest" => $this->getPost('numeclient'),
-	        "pers_contact" => "Pers contact",
-	        "telefon" => $this->getPost('awb_telefon'),
-	        "fax" => "fax",
-	        "email" => "email",
-	        
-	        "judet" => convertJudet($this->getPost('awb_judet'), "long"),
-	        "localitate" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
-	        "strada" => ucwords($this->getPost('awb_strada')),
-	        "nr" => $this->getPost('awb_nr'),
-	        "zip" => $this->getPost('awb_codpost'),
-	        "bl" => $this->getPost('awb_bl'),
-	        "sc" => $this->getPost('awb_sc'),
-	        "etaj" => "",
-	        "ap" => $this->getPost('awb_ap'),
-	        
-	        "height" => '',//$this->getPost('height'),
-	        "width" => '',//$this->getPost('width'),
-	        "length" => '',//$this->getPost('length'),
-	        
-	        "restituire" => $this->getPost('awb_restituire'),
-	        "centru_cost" => "",
-	        "optiuni" => ($this->getPost("awb_optiuni")) ? implode("", $this->getPost("awb_optiuni")) : '',
-	        "packing" => "",
-	        "date_personale" =>""
-	    );
-	    
-	    $fc = new Curier();
-	    $awbRes = $fc->generareAWB($params);
-	    
-	    
-	    
-	    //print_r($awbRes);
-	    
-	    if ($awbRes[1] == 0){
-	        //eroare generare AWB
-	        $this->response['err'] = TRUE;
-	        $this->response['msg'] = "AWB - " . $awbRes[2] . " " . $awbRes[3];
-	        return json_encode($this->response);
-	    }
-	    
-	    //generare reusita a AWB-ului
-	    $awbNo = $awbRes[2];
-	    
-	    //modific si adresa pentru a fi inregistrata corect
-	    DboAdrese::strictFields(false);
-	    if ($this->getPost("awb_adresaid")) {
-	        $adr = DboAdrese::finder()->findByadresaid($this->getPost("awb_adresaid"));
-	        $adr->strada = ucwords($this->getPost('awb_strada'));
-	        $adr->nr = $this->getPost('awb_nr');
-	        $adr->bl = ucwords($this->getPost('awb_bl'));
-	        $adr->sc = ucwords($this->getPost('awb_sc'));
-	        $adr->ap = $this->getPost('awb_ap');
-	        $adr->localitate = ucwords($this->getPost('awb_localitate'));
-	        $adr->judet = $this->getPost('awb_judet');
-	        $adr->telefon = $this->getPost('awb_telefon');
-	        $adr->codpost = $this->getPost('awb_codpost');
-	        $adr->save();
-	    }
-	    
-	    $pac->angajatid = $this->getRep('user','UserID');
-	    $pac->adresaid = $this->getPost('awb_adresaid');
-	    $pac->clientid = $this->getPost('clientid');
-	    $pac->data_awb = date('Y-m-d');
-	    $pac->company = $this->getPost('company');
-	    $pac->awb = $awbNo;
-	    
-	    $pac->strada = ucwords($this->getPost('awb_strada'));
-	    $pac->nr = $this->getPost('awb_nr');
-	    $pac->bloc = ucwords($this->getPost('awb_bl'));
-	    $pac->scara = ucwords($this->getPost('awb_sc'));
-	    $pac->ap = $this->getPost('awb_ap');
-	    $pac->localitate = ucwords($this->getPost('awb_localitate'));
-	    $pac->judet = $this->getPost('awb_judet');
-	    $pac->zip = $this->getPost('awb_codpost');
-	    
-	    $pac->telefon = $this->getPost('awb_telefon');
-	    
-	    $pac->tip = $this->getPost('awb_tip');
-	    $pac->nr_plic = $this->getPost('awb_nr_plic');
-	    $pac->nr_colet = $this->getPost('awb_nr_colet');
-	    $pac->greutate = $this->getPost('awb_greutate');
-	    $pac->height = $this->getPost('awb_height');
-	    $pac->width = $this->getPost('awb_width');
-	    $pac->length = $this->getPost('awb_length');
-	    $pac->plata_expeditii = $this->getPost('awb_plata_expeditii');
-	    //$pac->valoare_ramburs = $this->getPost('valoare_ramburs');
-	    $pac->ramburs = $this->getPost('awb_ramburs');
-	    $pac->restituire = $this->getPost('awb_restituire');
-	    $pac->plata_ramburs_la = $this->getPost('awb_plata_ramburs_la');
-	    $pac->valoare = $this->getPost('awb_valoare');
-	    $pac->continut = $this->getPost('awb_continut');
-	    $pac->observatii = ($this->getPost("awb_observatii")) ? implode(",",$this->getPost("awb_observatii")) : '';//$this->getPost('awb_observatii');
-	    $pac->optiuni = ($this->getPost("awb_optiuni")) ? implode(",",$this->getPost("awb_optiuni")) : '';
-	    
-	    $pac->isActive = 1;
-	    $pac->save();
-	    
-	    // din comenzi
-	    if ($this->getPost('comandaid')){
-	        $sql = "UPDATE comenzi SET awb = '" . $awbNo . "' WHERE comandaid = '" . $this->getPost('comandaid') . "'";
-	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
-	        
-	        // verific daca vine din reclamatii client si update fisa service cu nr. AWB si data_preluare_client
-	        DboService::strictFields(true);
-	        $com = DboService::finder()->findBycomandaid($this->getPost('comandaid'));
-	        
-	        if (isset($com->serviceid)){
-	            $sql = "UPDATE service SET awb = '" . $awbNo . "' WHERE serviceid = '" . $com->serviceid . "'";
-	            $fp = DboComenzi_det::finder()->findAllBySql($sql);
-	        }
-	    }
-	    
-	    // din fisa service -> piesa la schimb
-	    if ($this->getPost('schimb_id')){
-	        $sql = "UPDATE service_schimb SET awb = '" . $awbNo . "', data_out = '" . date('Y-m-d') . "' WHERE schimb_id = '" . $this->getPost('schimb_id') . "'";
-	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
-	    }
-	    else{
-	        // din fisa service
-	        if ($this->getPost('serviceid')){
-	            $sql = "UPDATE service SET awb = '" . $awbNo . "' WHERE serviceid = '" . $this->getPost('serviceid') . "'";
-	            $fp = DboComenzi_det::finder()->findAllBySql($sql);
-	        }
-	    }
-	    
-	    $awbDownHtml = $fc->downloadAWBHtml($awbNo);
-	    //$awbDownPdf = $fc->downloadAWBPdf($awbNo);
-	    $awbPrintLink = $fc->generateDownloadLink($awbNo);
-	    
-	    //trimit si sms
-	    
-	    $tools = new Tools();
-	    
-	    $data = array (
-	        'Awb' => $awbNo,
-	        'Valoare' => $this->getPost('valoare_ramburs'),
-	        'Telefon' => $this->getPost('awb_telefon'),
-	        'Template' => 'predare_fancurier'
-	    );
-	    
-	    //disable automatic send sms
-	    //$send = $tools->sendSMS($data);
-	    
-	    
-	    
-	    $this->response['err'] = FALSE;
-	    $this->response['msg'] = "Inregistrare reusita !";
-	    $this->response['awb_id'] = $pac->awb_id;
-	    $this->response['awb_print_link'] = $awbPrintLink;
-	    $this->response['awb_print_html'] = $awbDownHtml;
-	    //$this->response['awb_print_pdf'] = $awbDownPdf;
-	    $this->response['awb'] = $awbNo;
-	    return json_encode($this->response);
-	} 
-	
 	
 	public function saveAwb(){
 	    
-	    
 	    // validez prima data drepturile pe CRUD
 	    DboAwb::strictFields(false);
 	    if ($this->getPost("awb_id")) {
@@ -957,7 +744,7 @@ class PageBase extends Sw2aPage{
 	    $ErrFields = array();
 	    $err_msg = "Va rugam completati informatiile obligatorii.";
 	    
-	    $this->valid->filled_out(array('company','awb_judet','awb_tip','awb_nr_plic','awb_nr_colet','awb_greutate','awb_plata_expeditii'));//
+	    $this->valid->filled_out(array('awb_judet','awb_tip','awb_nr_plic','awb_nr_colet','awb_greutate','awb_plata_expeditii'));//
 	    if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
 	    
 	    if ($ErrFields){
@@ -965,92 +752,177 @@ class PageBase extends Sw2aPage{
 	        $this->response['msg'] = $err_msg;
 	        $this->response['errFields'] = $ErrFields;
 	        return json_encode($this->response);
+	    }	    
+	  
+	    
+	    if($this->getPost('curier') == 'fancurier'){
+	        
+	        //validare campuri
+            $this->valid->filled_out(array('company'));//
+            if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+            
+            if ($ErrFields){
+                $this->response['err'] = TRUE;
+                $this->response['msg'] = $err_msg;
+                $this->response['errFields'] = $ErrFields;
+                return json_encode($this->response);
+            }
+	        
+    	    // Exemplu de utilizare pentru o societate:
+    	    require_once APP_PATH . 'lib/curier/FancurierAPI.php';
+    	   
+	        // Configurare client 1
+	        $client1 = new FancurierAPI($this->getPost('company'));
+	        
+	        // Generare AWB
+	        $awbData = array(
+	            array(
+	                "info"=> array(
+	                    "service" => $this->getPost('awb_tip'),    	                    
+	                    //"bank" => "",
+	                    //"bankAccount" => "",
+	                    "packages" => array(
+	                        "envelope" => intval($this->getPost('awb_nr_plic')),
+	                        "parcel" => intval($this->getPost('awb_nr_colet'))    	                        
+    	                ),            	            
+	                    "weight" => $this->getPost('awb_greutate'),
+        	            "cod" => 0,
+	                    "declaredValue" => $this->getPost('awb_valoare'),
+	                    "payment" => $this->getPost('awb_plata_expeditii'),
+	                    "refund" => $this->getPost('awb_restituire'),
+	                    "returnPayment" => $this->getPost('awb_plata_expeditii'),
+	                    "observation" => ($this->getPost("awb_observatii")) ? implode(";", $this->getPost("awb_observatii")) : '',
+	                    "content" => $this->getPost('awb_continut'),
+        	            "dimensions" => array(
+        	                "length" => $this->getPost('awb_length'),
+        	                "height" => $this->getPost('awb_height'),
+        	                "width" => $this->getPost('awb_width')
+        	            ),
+        	            //"costCenter" => "DEP IT",
+	                    "options" => ($this->getPost("awb_optiuni")) ? $this->getPost("awb_optiuni") : []
+    	            ),
+	                "sender" => array(
+	                    "name" => "FAN COURIERUL",
+	                ),
+    	            "recipient" => array(
+    	                "name" => $this->getPost('numeclient'),
+    	                "phone" => $this->getPost('awb_telefon'),
+    	                //"email" => "adresa@email.com",
+    	                "address" => array(
+    	                    "county" => convertJudet($this->getPost('awb_judet'), "long"),
+    	                    "locality" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
+    	                    "street" => ucwords($this->getPost('awb_strada')),
+    	                    "streetNo" => $this->getPost('awb_nr'),
+    	                    "building" => $this->getPost('awb_bl'),
+    	                    "entrance" => $this->getPost('awb_sc'),
+    	                    //"floor" => $this->getPost('awb_sc'),
+    	                    "apartment" => $this->getPost('awb_ap'),
+    	                    "zipCode" => $this->getPost('awb_codpost'),
+    	                )
+    	            )    	            
+	            )
+	        );
+	        $generatedAWB = $client1->generateAWB($awbData);
+	        //$generatedAWB = $client1->generateAWB($params);	        
+	        
+	        if($generatedAWB['err']){
+	            $this->response['err'] = true;
+	            $this->response['msg'] = ($generatedAWB['msg']) ? $generatedAWB['msg'] : "Eroare la generare AWB.";
+	            return json_encode($this->response);
+	        }
+	        
+	        $awbNumber = $generatedAWB['response'][0]['awbNumber'];
+	        
+	        // Printare AWB
+	        //$awbPdf = $client1->printAWB(array($awbNumber), 1); //pdf
+	        $awbHtml = $client1->printAWB(array($awbNumber), 1); //html   	        
+    	    
 	    }
 	    
-	    /*
-	     * "Livrare urgenta" "Livrare Luni" "Livrare Luni-Apel telefonic inainte" "A se contacta telefonic" "Atentie-FRAGIL" "Livrare cu stampila si semnatura" "Livrare dupa ora 16:00" "Livrare in intervalul 09:00 - 17:00" "Livrare personala cu CNP/serie CI"
-	     */
-	    
+	    if($this->getPost('curier') == 'cargus'){
+	        
+	        //validare campuri
+            $this->valid->filled_out(array('awb_codpost'));//
+            if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+            
+            if ($ErrFields){
+                $this->response['err'] = TRUE;
+                $this->response['msg'] = $err_msg;
+                $this->response['errFields'] = $ErrFields;
+                return json_encode($this->response);
+            }
 
-	    
-	    $params = array(  
-	        "company" => $this->getPost('company'),
-	        "tip_serviciu" => $this->getPost('awb_tip'),
-	        "banca" => "", //se completeaza automat din setarile contului Fancurier
-	        "IBAN" => "",  //idem
-	        
-	        "nr_plic" => $this->getPost('awb_nr_plic'),    //obligatoriu daca colet nu e completat
-	        "nr_colet" => $this->getPost('awb_nr_colet'),  //obligatoriu daca plic nu e completat
-	        "greutate" => $this->getPost('awb_greutate'),  //obligatoriu
-	        
-	        "plata_expeditii" => $this->getPost('awb_plata_expeditii'),    //obligatoriu
-	        "valoare_ramburs" => $this->getPost('awb_ramburs'),    //max 50 chr
-	        //"ramburs" => $this->getPost('ramburs'),
-	        "plata_ramburs_la" => $this->getPost('awb_plata_ramburs_la'),   //obligatoriu la val_ramburs
-	        "val_decl" => $this->getPost('awb_valoare'),        
-	        
-	        "pers_cont_exp" => "Contact expeditor",    //max 30 chr, optional
-	        
-	        "observatii" => ($this->getPost("awb_observatii")) ? implode(";", $this->getPost("awb_observatii")) : '',
-	        "continut" => $this->getPost('awb_continut'),
-	        
-	        "nume_dest" => $this->getPost('numeclient'),
-	        "pers_contact" => "Pers contact",
-	        "telefon" => $this->getPost('awb_telefon'),
-	        "fax" => "fax",
-	        "email" => "email",
-	        
-	        "judet" => convertJudet($this->getPost('awb_judet'), "long"),
-	        "localitate" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),	        
-	        "strada" => ucwords($this->getPost('awb_strada')),
-	        "nr" => $this->getPost('awb_nr'),
-	        "zip" => $this->getPost('awb_codpost'),
-	        "bl" => $this->getPost('awb_bl'),
-	        "sc" => $this->getPost('awb_sc'),
-	        "etaj" => "",
-	        "ap" => $this->getPost('awb_ap'),
-	        
-	        "height" => $this->getPost('awb_height'),
-	        "width" => $this->getPost('awb_width'),
-	        "length" => $this->getPost('awb_length'),
-	        
-	        "restituire" => $this->getPost('awb_restituire'),
-	        "centru_cost" => "",
-	        "optiuni" => ($this->getPost("awb_optiuni")) ? implode("", $this->getPost("awb_optiuni")) : '',
-	        "packing" => "",
-	        "date_personale" =>""
-	    );
-	    
+	        require_once APP_PATH . 'lib/curier/CargusAPI.php';
 
-        /*
-	    $fc = new Curier();
-	    $params = [
-	        'company' => $this->getPost('company')
-	    ];
-	    print_r($params);
-	    //$result = $courier->generareAWB($params);
-	     * 
-	     */
-	    $fc = new Curier();
-	    $awbRes = $fc->generareAWB($params);
-	    
-	    
-	    //print_r($awbRes);
+            // Configurare client 1
+            $client = new CargusAPI($this->getPost('company'));
+            $awbGenerator = new AWBGenerator($client);
+            
 
-	    if ($awbRes['err']){
-	        //eroare generare AWB
-	        $this->response['err'] = TRUE;
-	        $this->response['msg'] = "AWB - eroare" . $awbRes['msg'];
-	        return json_encode($this->response);
+            $awbData = array(
+                "ServiceId" => $this->getPost('awb_tip'),//*******
+                "Envelopes" => intval($this->getPost('awb_nr_plic')),
+                "Parcels" => intval($this->getPost('awb_nr_colet')),
+                "TotalWeight" => $this->getPost('awb_greutate'), 
+                "DeclaredValue" => $this->getPost('awb_valoare'),	                
+                "ShipmentPayer" => $this->getPost('awb_plata_expeditii'),//ShipmentPayer value must be 1 (for Sender), 2 (for Recipient) or 3 (for Third party)
+                //"refund" => $this->getPost('awb_restituire'),
+                //"returnPayment" => $this->getPost('awb_plata_expeditii'),
+                "Observations" => ($this->getPost("awb_observatii")),
+                //"content" => $this->getPost('awb_continut'),   
+                //"BarCode" => "",
+                "ParcelCodes" => array(
+                    0 => array(
+    	                "Code" => 0,
+    	                "Type" => 1,
+	                    "Weight" => $this->getPost('awb_greutate'),
+	                    "Length" => $this->getPost('awb_length'),
+	                    "Width" => $this->getPost('awb_width'),
+	                    "Height" => $this->getPost('awb_height'),
+    	                "ParcelContent" => "",
+    	                "NetAmount" => 0
+                    ),
+	            ),
+                "Sender" => array(
+                    "Name" => "FAN COURIERUL",
+                ),
+                "Recipient" => array(
+                    "Name" => $this->getPost('numeclient'),
+                    "PhoneNumber" => $this->getPost('awb_telefon'),
+                    "CountyName" => convertJudet($this->getPost('awb_judet'), "long"),
+                    "LocalityName" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
+                    "StreetName" => ucwords($this->getPost('awb_strada')),
+                    "BuildingNumber" => $this->getPost('awb_nr'),
+                    "AddressText" => ($this->getPost('awb_bl')) ? "Bl." . $this->getPost('awb_bl') : "" . ", " . ($this->getPost('awb_sc')) ? "Sc." . $this->getPost('awb_sc') : "" . ", " . ($this->getPost('awb_ap')) ? "Ap. " . $this->getPost('awb_ap') : "",
+                    "PostalCode" => $this->getPost('awb_codpost')
+                )
+            );
+            
+            $response = $awbGenerator->generateAWB($awbData);
+            //print_r($response);
+            if ($response['status'] == 200) {
+                $awbNumber = json_decode($response['message']);
+                //echo "AWB Created: $awbNumber";
+            } else {
+                //echo "Error: " . $response['message'];
+                $this->response['err'] = TRUE;
+                $this->response['msg'] = "AWB - eroare" . $response['message'];
+                return json_encode($this->response);
+            }
+            
+            if($awbNumber){
+                $awbPdf = $awbGenerator->printAWB($awbNumber);
+                //echo $awbPdf;
+                //file_put_contents('awb_label.pdf', base64_decode($awbPdf));
+                //$awbPdf = base64_decode($awbPdf);
+                //echo $awbPdf;
+            }
+	        
 	    }
-	    
+	    //echo $awbNumber;
 	    //generare reusita a AWB-ului
-	    $awbNo = $awbRes['awb'];
-	    //echo $awbNo;
-	    
-	    //$awbPdf = $fc->printAwb($awbNo, true);
-	    $awbHtml = $fc->printAwb($awbNo, false);//"https://api.fancourier.ro/awb/label?clientId=7032158&awbs[]=" . $awbNo;
-	    
+	    $awbNo = $awbNumber;	    
+	   
 	    //modific si adresa pentru a fi inregistrata corect
 	    DboAdrese::strictFields(false);
 	    if ($this->getPost("awb_adresaid")) {
@@ -1136,11 +1008,6 @@ class PageBase extends Sw2aPage{
 	        }
 	    }
 	    
-	    //$awbDownHtml = $fc->downloadAWBHtml($awbNo);
-	    //$awbPrintLink = $fc->generateDownloadLink($awbNo);
-	    
-
-	    
 	    //trimit si sms
 	    /*
          $tools = new Tools();
@@ -1162,7 +1029,7 @@ class PageBase extends Sw2aPage{
 	    $this->response['awb_id'] = $pac->awb_id;
 	    //$this->response['awb_print_link'] = $awbHtml;
 	    $this->response['awb_print_html'] = $awbHtml;
-	    //$this->response['awb_print_pdf'] = $awbPdf;
+	    $this->response['awb_print_pdf'] = $awbPdf;
 	    $this->response['awb'] = $awbNo;
 	    return json_encode($this->response);
 	    
@@ -1395,5 +1262,31 @@ class PageBase extends Sw2aPage{
 
 	}
 	
+	
+	public function getPostalCode($address)
+	{
+	    $addressEncoded = urlencode($address);
+	    $url = "https://maps.googleapis.com/maps/api/geocode/json?address={$addressEncoded}&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0";
+	    
+	    $response = @file_get_contents($url);
+	    if (!$response) {
+	        return null;
+	    }
+	    
+	    $data = json_decode($response, true);
+	    if (!isset($data['status']) || $data['status'] !== 'OK') {
+	        return null;
+	    }
+	    
+	    $components = isset($data['results'][0]['address_components']) ? $data['results'][0]['address_components'] : [];
+	    
+	    foreach ($components as $component) {
+	        if (in_array('postal_code', $component['types'])) {
+	            return $component['long_name'];
+	        }
+	    }
+	    
+	    return null;
+	}
 		
 }

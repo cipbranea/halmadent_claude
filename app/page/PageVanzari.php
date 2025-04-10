@@ -781,11 +781,12 @@ class PageVanzari extends PageBase implements PageModel{
 	        DboComenzi::strictFields(true);
 	        $str_sql = "SELECT o.*, an.nume AS angajat, DATE_FORMAT(o.data, '%d.%m.%Y') AS data, DATE_FORMAT(o.valabil, '%d.%m.%Y') AS valabil, 
                         DATE_FORMAT(o.data_factura, '%d.%m.%Y') AS data_factura, c.nume AS numeclient,
-                        o.tehn_v_id, o.tehn_v_tip, tv.nume AS tehnician_v, o.tehn_s_id, o.tehn_s_tip, ts.nume AS tehnician_s
+                        o.tehn_v_id, o.tehn_v_tip, tv.nume AS tehnician_v, o.tehn_s_id, o.tehn_s_tip, ts.nume AS tehnician_s, ds.company AS compania
 						FROM comenzi o
 						LEFT JOIN clienti c ON o.clientid = c.clientid
 						LEFT JOIN adrese a ON o.adresaid = a.adresaid
                         LEFT JOIN angajati an ON o.angajatid = an.angajatid
+                        LEFT JOIN documente_save ds ON o.comandaid = ds.ref_id AND ds.ref_tip = 'comanda'
                         LEFT JOIN
                           (SELECT furnizorid AS tehn_id, nume, 0 AS tehn_tip FROM furnizori
                             UNION

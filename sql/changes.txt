@@ -400,4 +400,4 @@ ALTER TABLE intrari ADD COLUMN gestiune TEXT NOT NULL DEFAULT 'H' AFTER data_rec
 
 /* 04.02.2025 - se introduce generare awb-uri cu selectie companie */
 ALTER TABLE awb ADD COLUMN company TEXT AFTER data_awb;
-
+ALTER TABLE documente_save ADD COLUMN company TEXT AFTER ref_id;

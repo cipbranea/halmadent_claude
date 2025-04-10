@@ -3,288 +3,222 @@
 include_once 'config.php';
 include_once 'functions.php';
 
-class Curier_oldfan{
-    
-    /**
-     * Name of the temporary CSV file.
-     *
-     * @var string
-     */
-    private $tmpfname;
-    
-    /**
-     * The csv file.
-     *
-     * @var file
-     */
-    private $csv;
-    
-    private $companyCredentials = array(
-        'Halmadent' => array(
-            'clientId' => '7032158',
-            'username' => 'clienttest',
-            'password' => 'testing'
-        ),
-        'Halmadent Distribution' => array(
-            'clientId' => '7088921',
-            'username' => 'halmadent',
-            'password' => 'isujarozu'
-        )
-    );
-
+class Curier{
     
    /*
     'FAN_USER', 'clienttest');
     'FAN_PASS', 'testing');
 	'FAN_CLIENTID', '7032158');
     */
-		
-	
-	/**
-	 * Constructor...
-	 */
+    
+    private $fan;
+    private $companyCredentials = array(
+        'Halmadent' => array(
+            'clientId' => '7088921',
+            'username' => 'halmadent',
+            'password' => 'isujarozu'
+        ),
+        'Halmadent_Distribution' => array(
+            'clientId' => '7032158',
+            'username' => 'clienttest',
+            'password' => 'testing'
+        ),
+        'Halmadent_Distribution___' => array(
+            'clientId' => '7088921',
+            'username' => 'halmadentdist',
+            'password' => 'ahaxurupe'
+        ),
+        'test' => array(
+            'clientId' => '7032158',
+            'username' => 'clienttest',
+            'password' => 'testing'
+        ),
+    );
+    
     function __construct() {
-        /*
-        $this->api_url = 'http://www.selfawb.ro/';
-        $this->Curl = curl_init();
-        curl_setopt($this->Curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($this->Curl, CURLOPT_CONNECTTIMEOUT, 500);
-        curl_setopt($this->Curl, CURLOPT_TIMEOUT, 500);
-		*/
-	}
+        // Constructor can remain empty
+    }
+    
+    function auth($company) {
+        if (!isset($this->companyCredentials[$company])) {
+            throw new Exception("Invalid company specified");
+        }
+        
+        $creds = $this->companyCredentials[$company];
+        $tokenFile = './token_fancurier_' . md5($company) . '.txt';
+        //echo $tokenFile;
+        
+        // Token expires after 12 hours (43000 seconds)
+        if (is_file($tokenFile) && (filemtime($tokenFile) < time()-43000)) {
+            unlink($tokenFile);
+        }
+        
+        $token = is_file($tokenFile) ? file_get_contents($tokenFile) : '';
+        
+        // Create instance with company-specific credentials
+        $this->fan = new Fancourier\Fancourier(
+            $creds['clientId'],
+            $creds['username'],
+            $creds['password'],
+            $token
+            );
+        
+        $this->fan->setVerify(false, false);
+        
+        if (empty($token)) {
+            $token = $this->fan->getToken(false);
+            if ($token) {
+                file_put_contents($tokenFile, $token);
+            } else {
+                throw new Exception("Failed to get token: " . $this->fan->getTokenMessage());
+            }
+        }
+        
+        $this->fan->getToken();
+    }
 	
-	/*
-	function getOptions($option){
-	    
-	    switch ($option) {
-	        case 'observatii':
-	            $ch = curl_init('https://www.selfawb.ro/export_observatii_integrat.php');
-	            break;
-	        case 'servicii':
-	            $ch = curl_init('https://www.selfawb.ro/export_servicii_integrat.php');
-	            break;	
-	        case 'erori':
-	            $ch = curl_init('https://www.selfawb.ro/export_lista_erori_imp_awb_integrat.php');
-	            break;
-	    }
-	    
-	    
-	    curl_setopt($ch, CURLOPT_POST, 1);	    
-	    curl_setopt($ch, CURLOPT_HTTPHEADER,array('Content-Type: multipart/form-data'));	    
-	    //curl_setopt($ch, CURLOPT_POSTFIELDS, array('username'=>'mariusi','client_id'=>'7024738','user_pass' => 'pwd^test$123' ));	    
-	    curl_setopt($ch, CURLOPT_POSTFIELDS, array('username'=>$FAN_USER,'client_id'=>$FAN_CLIENTID,'user_pass'=>$FAN_PASS));
-	    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);	    
-	    curl_setopt($ch,CURLOPT_FAILONERROR,true);	    
-	    $postResult = curl_exec($ch);   
-	    
-	    curl_close($ch);
-	    
-	    print "<br><br>$postResult"; 
-	}
-	*/
-
-	function generareAWB_getoptions($param){
-	    $company = $param['company'];
-	    if (!isset($this->companyCredentials[$company])) {
-	        throw new Exception("Invalid company specified");
-	    }
-	    
-	    $creds = $this->companyCredentials[$company];
-	    
-	    $FAN_CLIENTID = $creds['clientId'];
-	    $FAN_USER = $creds['username'];
-	    $FAN_PASS = $creds['password'];
-	    //echo FAN_PASS;
-	    // creez fisierul in memorie
-	    //$this->tmpfname = tempnam("/tmp", "FanCourier");
-	    
-	    $this->csv = fopen('D:\modelfile1.csv', 'w');
-	    fputcsv($this->csv, $this->getHeader(), ',', chr(0));
-	    fputcsv($this->csv, $param, ',', '"');
-	    
-	    //exit();
-	    if (function_exists('curl_file_create')) { // php 5.5+
-	        $cFile = curl_file_create('D:\modelfile1.csv');
-	    } else { //
-	        $cFile = '@' . realpath('D:\modelfile1.csv');
-	    }
-	    
-	    $ch = curl_init('https://www.selfawb.ro/export_observatii_integrat.php');
-	    curl_setopt($ch, CURLOPT_POST, 1);
-	    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
-	    curl_setopt($ch, CURLOPT_POSTFIELDS, array('username'=>$FAN_USER,'client_id'=>$FAN_CLIENTID,'user_pass'=>$FAN_PASS));
-	    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-	    curl_setopt($ch, CURLOPT_FAILONERROR, false);
-	    $postResult = curl_exec($ch);
-	    $info = curl_getinfo($ch);
-	    $error = curl_error($ch);
-	    curl_close($ch);
-	    fclose($this->csv);
-	    print "<br><br>$postResult";
-	    print_r($error);
-	    return explode(',', $postResult);
-	    
-	}
 	
 	function generareAWB($param){
-	    $company = $param['company'];
-	    if (!isset($this->companyCredentials[$company])) {
-	        throw new Exception("Invalid company specified");
+	    
+	    if (!isset($param['company'])) {
+	        throw new Exception("Company not specified in parameters");
 	    }
 	    
-	    $creds = $this->companyCredentials[$company];
-	    
-	    $FAN_CLIENTID = $creds['clientId'];
-	    $FAN_USER = $creds['username'];
-	    $FAN_PASS = $creds['password'];
-	    //echo FAN_PASS;	       
-	    // creez fisierul in memorie
-	    //$this->tmpfname = tempnam("/tmp", "FanCourier");
-	    
-	    $this->csv = fopen('D:\modelfile1.csv', 'w');
-	    fputcsv($this->csv, $this->getHeader(), ',', '"');
-	    fputcsv($this->csv, $param, ',', '"');
-	    
+	    $this->auth($param['company']);
+	    // Create an Auth object
+		$auth = new \Fancourier\Auth(
+			$this->companyCredentials[$param['company']]['clientId'],
+			$this->companyCredentials[$param['company']]['username'],
+			$this->companyCredentials[$param['company']]['password'],
+			$this->fan->getToken() // Assuming `getToken()` retrieves the token
+		);
 
-	    if (function_exists('curl_file_create')) { // php 5.5+
-	        $cFile = curl_file_create('D:\modelfile1.csv');
-	    } else { //
-	        $cFile = '@' . realpath('D:\modelfile1.csv');
+		// Create a new CreateAwb object with the Auth instance
+		$request = new \Fancourier\Request\CreateAwb($auth);
+	   
+	    	    
+	    // create a new AWB object
+	    $awb = new Fancourier\Objects\AwbIntern();
+	    
+	    $awb
+	    ->setService($param['tip_serviciu'])
+	    ->setPaymentType(Fancourier\Request\CreateAwb::TYPE_SENDER)				// expeditor		(TYPE_RECIPIENT - destinatar)
+	    ->setEnvelopes($param['nr_plic'])
+	    ->setParcels($param['nr_colet'])
+	    ->setWeight($param['greutate']);	// in kg
+	    if($param['length'] > 0 && $param['height'] > 0 && $param['width'] > 0) $awb->setSizes($param['length'], $param['height'], $param['width']); // in cm // or use setLength(), setHeight(), setWidth()
+	   
+	    $awb
+	    ->setReimbursement($param['valoare_ramburs']) // suma de incasat
+	    //>setDeclaredValue(1000)
+
+	    ->setNotes($param['observatii'])
+	    ->setContents($param['continut'])
+	    ->setRecipientName($param['nume_dest'])
+	    ->setPhone($param['telefon'])
+	    ->setCounty($param['judet'])
+	    ->setCity($param['localitate'])
+	    ->setStreet($param['strada'])
+	    ->setNumber($param['nr'])
+	    ->setBuilding($param['bl'])
+	    ->setEntrance($param['sc'])
+	    ->setApartment($param['ap'])
+	    ->setPostalCode($param['zip']);
+	    // create a new request object
+	    $request = new Fancourier\Request\CreateAwb($auth);
+	    $request->addAwb($awb);
+	    
+	    /*
+	     Functions in CreateAwb REQUEST (only the set* functions are shown, the get* functions simply return the set values)
+	     ->addAwb(AWBIntern $awb)	// add a new AWBIntern object to the request. You can add as many as you need
+	     ->resetAwbs()				// clears the added AWBIntern objects from the request
+	     */
+	    
+	    $response = $this->fan->createAwb($request);
+	    //print_r($response);
+	    /*
+	     Functions in GetCities RESPONSE (only get* functions are available)
+	     ->getData() 		// returns the unprocessed response of the API as an array (available in all response objects)
+	     ->getAll() 			// returns an array with the updated AwbIntern objects
+	     */
+	    //print_r($response);
+	    if ($response->isOk()) {
+	        //var_dump($response->getData());
+	        //	file_put_contents('awb.txt', json_encode($response->getData()) );
+	        
+	        $al = $response->getAll();
+	        //echo "Count: ".count($al)."<br />";
+	        foreach ($al as $awbr)
+	        {
+	            if ($awbr->hasErrors())
+	            {
+	                //print_r($awbr->getErrors());
+	                $result['err'] = true;
+	                $result['msg'] = $awbr->getErrors();
+	                return $result;
+	            }
+	            else
+	            {
+	                $result['err'] = false;
+	                $result['awb'] = $awbr->getAwb();
+	                return $result;
+	            }
+	        }
+	        
+	    } else {
+	        //var_dump($response->getErrorMessage());
+	        $result['err'] = true;
+	        $result['msg'] = $response->getErrorMessage();
+	        return $result;
 	    }
 
-    	$ch = curl_init('https://www.selfawb.ro/import_awb_integrat.php');	
-    	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    	curl_setopt($ch, CURLOPT_POST, 1);	
-    	curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));	
-    	curl_setopt($ch, CURLOPT_POSTFIELDS, array('fisier'=>$cFile,'username'=>$FAN_USER,'client_id'=>$FAN_CLIENTID,'user_pass'=>$FAN_PASS));
-    	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);	
-    	curl_setopt($ch, CURLOPT_FAILONERROR, false);	
-    	$postResult = curl_exec($ch);	
-    	//$info = curl_getinfo($ch);
-    	//$error = curl_error($ch);
-    	curl_close($ch);	
-    	fclose($this->csv);
-    	print "<br><br>$postResult"; 
-    	print_r($error); 
-    	return explode(',', $postResult);
-	
+	    /*
+	     The AwbIntern object is used both in the request as well as in the response (the objects are updated with the response data).
+	     The AwbIntern object has the following functions:
+	     */
 	}
 	
-	function downloadAWBHtml($awb){	   
-	    $company = $param['company'];
-	    if (!isset($this->companyCredentials[$company])) {
-	        throw new Exception("Invalid company specified");
-	    }
-	    
-	    $creds = $this->companyCredentials[$company];
-	    
-	    $FAN_CLIENTID = $creds['clientId'];
-	    $FAN_USER = $creds['username'];
-	    $FAN_PASS = $creds['password'];
-	    
-	    $ch = curl_init('https://www.selfawb.ro/view_awb_integrat.php');
-	    curl_setopt($ch, CURLOPT_POST, 1);
-	    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
-	    curl_setopt($ch, CURLOPT_POSTFIELDS, array('nr'=>$awb,'username'=>$FAN_USER,'client_id'=>$FAN_CLIENTID,'user_pass'=>$FAN_PASS));
-	    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-	    curl_setopt($ch, CURLOPT_FAILONERROR, true);
-	    $postResult = curl_exec($ch);
-	    curl_close($ch);
-	    //print "<br><br>$postResult";
-	    //return chunk_split(base64_encode(file_get_contents('YOUR PDF FILE'))) //for pdf
-	    return $postResult;
-	}
-	
-	function downloadAWBPdf($awb){
-	    $company = $param['company'];
-	    if (!isset($this->companyCredentials[$company])) {
-	        throw new Exception("Invalid company specified");
-	    }
-	    
-	    $creds = $this->companyCredentials[$company];
-	    
-	    $FAN_CLIENTID = $creds['clientId'];
-	    $FAN_USER = $creds['username'];
-	    $FAN_PASS = $creds['password'];
-	    
-	    $ch = curl_init('https://www.selfawb.ro/view_awb_integrat_pdf.php');
-	    curl_setopt($ch, CURLOPT_POST, 1);
-	    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: multipart/form-data'));
-	    curl_setopt($ch, CURLOPT_POSTFIELDS, array('nr'=>$awb,'username'=>$FAN_USER,'client_id'=>$FAN_CLIENTID,'user_pass'=>$FAN_PASS));
-	    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-	    curl_setopt($ch, CURLOPT_FAILONERROR, true);
-	    $postResult = curl_exec($ch);
-	    curl_close($ch);
-	    //print "<br><br>$postResult";
-	    return chunk_split(base64_encode($postResult)); //for pdf
-	    //return $postResult;
-	}
-	
-	function generateDownloadLink($awb){
-	    $company = $param['company'];
-	    if (!isset($this->companyCredentials[$company])) {
-	        throw new Exception("Invalid company specified");
-	    }
-	    
-	    $creds = $this->companyCredentials[$company];
-	    
-	    $FAN_CLIENTID = $creds['clientId'];
-	    $FAN_USER = $creds['username'];
-	    $FAN_PASS = $creds['password'];
-	    
-	    $url = 'https://www.selfawb.ro/view_awb_integrat.php?nr=' . $awb . '&username='.$FAN_USER.'&client_id='.$FAN_CLIENTID.'&user_pass='.$FAN_PASS;
-	    return $url;
-	}
-	
-	function createFile() {
-	    $this->tmpfname = tempnam("/tmp", "FanCourier");
-	    $this->csv = fopen($this->tmpfname, 'a');
-	    fputcsv($this->csv, $this->getHeader(), ',', chr(0));
-	    
-	    fputcsv($this->csv, $item->getItem(), ',', chr(0));
-	}
-	
-	function getHeader() {
-	    return [
-	        0 => 'Tip serviciu',
-	        1 => 'Banca',
-	        2 => 'IBAN',
-	        3 => 'Nr. Plicuri',
-	        4 => 'Nr. Colete',
-	        5 => 'Greutate',
-	        6 => 'Plata expeditie',
-	        7 => 'Ramburs(bani)',
-	        8 => 'Plata ramburs la',
-	        9 => 'Valoare declarata',
-	        10 => 'Persoana contact expeditor',
-	        11 => 'Observatii',
-	        12 => 'Continut',
-	        13 => 'Nume destinatar',
-	        14 => 'Persoana contact',
-	        15 => 'Telefon',
-	        16 => 'Fax',
-	        17 => 'Email',
-	        18 => 'Judet',
-	        19 => 'Localitatea',
-	        20 => 'Strada',
-	        21 => 'Nr',
-	        22 => 'Cod postal',
-	        23 => 'Bloc',
-	        24 => 'Scara',
-	        25 => 'Etaj',
-	        26 => 'Apartament',
-	        27 => 'Inaltime pachet',
-	        28 => 'Latime pachet',
-	        29 => 'Lungime pachet',
-	        30 => 'Restituire',
-	        31 => 'Centru Cost',
-	        32 => 'Optiuni',
-	        33 => 'Packing',
-	        34 => 'Date personale',
-	    ];
-	}
+	function printAwb($awb, $pdf = true){
+	    //$this->fan = Fancourier\Fancourier::printAWB($params);
+		// Create an Auth object
+		$auth = new \Fancourier\Auth(
+			$this->companyCredentials['Halmadent']['clientId'],
+			$this->companyCredentials['Halmadent']['username'],
+			$this->companyCredentials['Halmadent']['password'],
+			$this->fan->getToken() // Assuming `getToken()` retrieves the token
+		);
 		
+		//$request1 = new \Fancourier\Request\CreateAwb($auth);
+	    $request = new Fancourier\Request\PrintAwb($auth);
+	    $request
+	    //	->setPdf(false)
+	    //   ->addAwb('2326300120201')
+	    ->setPdf($pdf)
+	    ->addAwb($awb);
+	    /*
+	     Functions in PrintAwb REQUEST (only the set* functions are shown, the get* functions simply return the set values)
+	     ->addAwb($awb)				// add an AWB number to print
+	     ->setAwb($awb)				// alias for addAwb()
+	     ->setPdf($wantPdf)			// set this as true if you want to get a PDF for printing instead of HTML
+	     ->setLang($language)		// "ro" or "en". The language to use for the generated AWB
+	     */
+	    
+	    $response = $this->fan->PrintAwb($request);	    
+	    /*
+	     Functions in PrintAwb RESPONSE (only get* functions are available)
+	     ->getData() 		// returns the HTML/PDF file contents
+	     */
+	    
+	    if ($response->isOk()) {
+	        //echo($response->getData());
+	        return $response->getData();
+	    } else {
+	        //var_dump($response->getErrorMessage());
+	        //print_r($response->getAllErrors());
+	    }
+	}
 	
+		
 	function renderAWBFancurier(){	    
 	    $awb = '
 				<form role="form" method="post" action="" id="AwbForm" name="AwbForm" class="form form-group-sm" autocomplete="off">
@@ -293,18 +227,17 @@ class Curier_oldfan{
 					<input type="text" name="awb_id" id="awb_id" class="full-width hidden" />
                     <input type="text" name="awbNo" id="awbNo" class="full-width hidden" />
 
-                    <div class="row col-md-12">
-						<div class="form-group col-md-6">
-							<label for="company" class="control-label">Expeditor</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="company" id="company" class="form-control">
+                     <div class="row col-md-12">
+                       <div class="form-group col-md-6">
+        					<label for="awb_expeditor" class="control-label">Expeditor</label>
+        					<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        					<select name="company" id="company" class="form-control">
                                 <option></option>
 							    <option value="Halmadent">Halmadent</option>
-							    <option value="Halmadent Distribution">Halmadent Distribution</option>
+							    <option value="Halmadent_Distribution">Halmadent Distribution</option>
                             </select>
-						</div>
-						
-					</div>
+        				</div>        							
+			         </div>
 
                     <div class="row col-md-12">
 						<div class="form-group col-md-12">
@@ -314,7 +247,6 @@ class Curier_oldfan{
 
                             </select>
 						</div>
-						
 					</div>
 
                     <div class="row col-md-12">
@@ -542,117 +474,6 @@ class Curier_oldfan{
 	}
 	
 	
-	function renderAWBNemo(){
-	    
-	    $awb = '
-				<form role="form" method="post" id="AwbForm" name="AwbForm" class="form form-group-sm" autocomplete="off">
-				<div class="form-body">
-				<div class="row">
-					<input type="text" name="awb_id" id="awb_id" class="full-width hidden" />
-				    
-					<div class="form-group col-md-4">
-						<label for="service_type" class="control-label">Tip serviciu</label>
-						<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-						<select name="service_type" id="service_type" class="form-control">
-							<option value="NDD">NDD</option>
-							<option value="SMD">SMD</option>
-						</select>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-3">
-							<label for="envelope_nr" class="control-label">Nr. plicuri</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text" name="envelope_nr" id="envelope_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="package_nr" class="control-label">Nr. colete</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="package_nr" id="package_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="pallet_nr" class="control-label">Nr. paleti</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="pallet_nr" id="pallet_nr" class="form-control"/>
-						</div>
-						<div class="form-group col-md-3">
-							<label for="weight" class="control-label">Greutate</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="weight" id="weight" class="form-control"/>
-						</div>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-4">
-							<label for="payer" class="control-label">Plata expedierii</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="payer" id="payer" class="form-control">
-								<option value="EXP">Expeditor</option>
-								<option value="DEST">Destinatar</option>
-							</select>
-						</div>
-						<div class="form-group col-md-4">
-							<label for="cash_on_delivery_type" class="control-label">Tip ramburs</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="cash_on_delivery_type" id="cash_on_delivery_type" class="form-control">
-								<option value="">selectati</option>
-								<option value="CONT">Cont colector</option>
-								<option value="CASH">Numerar</option>
-								<option value="BO">BO</option>
-								<option value="CEC">CEC</option>
-								<option value="BOCEC">BO/CEC</option>
-							</select>
-						</div>
-						<div class="form-group col-md-4">
-							<label for="cash_on_delivery" class="control-label">Suma ramburs</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<input type="text"  name="cash_on_delivery" id="cash_on_delivery" class="form-control"/>
-						</div>
-					</div>
-				    
-					<div class="row col-md-12">
-						<div class="form-group col-md-6">
-							<label for="special_conditions" class="control-label">Conditii speciale</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<select name="special_conditions" id="special_conditions" class="form-control">
-								<option value="">selectati</option>
-								<option value="SAT">Livrare sambata</option>
-							</select>
-						</div>
-						<div class="form-group col-md-6">
-							<label for="special_rdoc" class="control-label"></label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<div class="form-groups">
-								<label><input type="checkbox" value="RDOC" name="special_rdoc" id="special_rdoc"> retur documente </label>
-							</div>
-						</div>
-					</div>
-				    
-					<div class="rows col-md-12">
-						<div class="form-group">
-							<label for="observations" class="control-label">Observatii livrare</label>
-							<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-							<textarea name="observations" id="observations" class="form-control"></textarea>
-						</div>
-					</div>
-				</div>
-				</div>
-				<div class="form-actions">
-					<div id="msgAwbForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
-						<span class="message"></span>
-					</div>
-					<div class="btn-set pull-right">
-						<button id="AwbForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>
-					</div>
-				</div>
-				</form>
-		';
-	    echo $awb;
-	}
-	
-	
 	function DrawJudet($name, $id, $class){
 	    echo '<select name="' . $name . '" id="' . $id . '" class="' . $class . '">';
 	    $judete = array('Alba','Arad','Arges','Bacau','Bihor','Bistrita-Nasaud','Botosani','Braila','Brasov','Bucuresti','Buzau','Calarasi','Caras-Severin',
@@ -667,14 +488,6 @@ class Curier_oldfan{
 	    echo '</select>';
 	}
 
-	/*
-	$short = array('AB','AR','AG','BC','BH','BN','BT','BR','BV','B','BZ','CL','CS','CJ','CT','CV','DB','DJ','GL','GR','GJ','HG','HD','IL','IS','IF','MM','MH','MS','NT','OT','PH','SJ','SM','SB','SV','TR','TM','TL','VL','VS','VN');
-	$long = array('Alba','Arad','Arges','Bacau','Bihor','Bistrita-Nasaud','Botosani','Braila','Brasov','Bucuresti','Buzau','Calarasi','Caras-Severin',
-	    'Cluj','Constanta','Covasna','Dambovita','Dolj','Galati','Giurgiu','Gorj','Harghita','Hunedoara','Ialomita','Iasi','Ilfov','Maramures',
-	    'Mehedinti','Mures','Neamt','Olt','Prahova','Salaj','Satu Mare','Sibiu','Suceava','Teleorman','Timis','Tulcea','Valcea',
-	    'Vaslui','Vrancea');
-	*/
-	
 	
         
 }

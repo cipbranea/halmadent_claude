@@ -774,11 +774,10 @@ function loadgridComenzi(){
 	
 	$('#print_print').click(function(){
 		if ( $('#data_livrare').val() != ''){
-			alert($('#company').val());
 			$.ajax({  
 		        type: "POST",  
 		        url: req + 'saveDataComanda',
-		        data: 'data_livrare='+$('#data_livrare').val()+'&comandaid=' + $('#comandaid').val()+'&print_ids=' + $('#print_ids').val() +'&doc_type=' + $('#doc_type').val()+'&company=' + $('#company').val(),
+		        data: 'data_livrare='+$('#data_livrare').val()+'&comandaid=' + $('#comandaid').val()+'&print_ids=' + $('#print_ids').val() +'&doc_type=' + $('#doc_type').val()+'&compania=' + $('#compania').val(),
 		        context: this,
 		        success: function (responseText){		        	
 		        	if(responseText.err != true) {
@@ -795,12 +794,11 @@ function loadgridComenzi(){
 	
 	
 	$('#print_save').click(function(){
-		if ( $('#data_livrare').val() != ''){
-			alert($('#company').val());
+		if ( $('#data_livrare').val() != ''){			
 			$.ajax({  
 		        type: "POST",  
 		        url: req + 'saveDataComanda',
-		        data: 'data_livrare='+$('#data_livrare').val()+'&comandaid=' + $('#comandaid').val()+'&print_ids=' + $('#print_ids').val() +'&doc_type=' + $('#doc_type').val()+'&company=' + $('#company').val(),
+		        data: 'data_livrare='+$('#data_livrare').val()+'&comandaid=' + $('#comandaid').val()+'&print_ids=' + $('#print_ids').val() +'&doc_type=' + $('#doc_type').val()+'&compania=' + $('#compania').val(),
 		        context: this,
 		        success: function (responseText){		        	
 		        	if(responseText.err != true) {
@@ -825,9 +823,6 @@ function loadgridComenzi(){
 			$('#print_print').attr('disabled', $('#data_livrare').val() == '');
 			$('#modal_data_livrare').modal('show');
 			$('#doc_type').val('pv_punere_functiune');
-			//PrintSetup({'type':'pv_punere_functiune', 'data':{comandaid : $('#comandaid').val()} }); 
-			//return false;
-			//printDoc('pv_punere_functiune');
 		} else {
 			alert('Nu ati selectat nici o comanda pentru tiparire.');
 		}
@@ -835,9 +830,6 @@ function loadgridComenzi(){
 	
 	$('#PrintPV_predare_primire').click(function(){
 		if ( $('#comandaid').val() != ''){
-			//PrintSetup({'type':'pv_predare_primire', 'data':{comandaid : $('#comandaid').val()} });
-			//return false;
-			//printDoc('pv_predare_primire');
 			var ids = [];
 			var dataTableCD = $('#gridDetComenzi').DataTable();
 			var rows = $( dataTableCD.$('tr').map(function () {
@@ -873,9 +865,6 @@ function loadgridComenzi(){
 	
 	$('#PrintPV_predare_primire_intern').click(function(){
 		if ( $('#comandaid').val() != ''){
-			//PrintSetup({'type':'pv_predare_primire_intern', 'data':{comandaid : $('#comandaid').val()} });
-			//return false;
-			//printDoc('pv_predare_primire_intern');
 			$('#print_print').attr('disabled', $('#data_livrare').val() == '');
 			$('#modal_data_livrare').modal('show');
 			$('#doc_type').val('pv_predare_primire_intern');
@@ -894,7 +883,7 @@ function loadgridComenzi(){
 	});
 	
 	function printDoc(tip){
-		PrintSetup({'type':tip, 'data':{comandaid : $('#comandaid').val(), company : $('#company').val()} });
+		PrintSetup({'type':tip, 'data':{comandaid : $('#comandaid').val(), compania : $('#compania').val()} });
 		return false;
 	}
 	

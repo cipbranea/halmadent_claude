@@ -75,6 +75,15 @@
 	$param = unserialize($this->getRep('global','PrintParams'));
 	$doc_type = $param['type'];		
 	$comandaid = $param['data']['comandaid'];
+
+	if($param['data']['compania'] == ''){
+	    $compania = 'Halmadent SRL';
+	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/2101/2004, CUI: RO16749799, reprezentată de Halmaghi Szabolcs - administrator';
+	}
+	else{
+	    $compania = $param['data']['compania'] . ' SRL';
+	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/215/2011, CUI: RO28068472, reprezentată de Halmaghi Szabolcs - administrator';
+	}
 	
 	DboDocumente_save::strictFields(true);
 	$sql = "SELECT * FROM documente_save WHERE doc_tip = '" . $doc_type . "' AND ref_tip = 'comanda' AND ref_id = '" . $comandaid . "'";
@@ -106,7 +115,7 @@
 
                    <div class="footer-info">
                    		<div style="width:50%; display:table-cell;vertical-align:bottom;">
-                   		<p>HALMADENT S.R.L.  - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
+                   		<p><?php echo $compania; ?> - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
 						<p>Str. Banatului, Nr. 10, 500209 Brașov , Jud. Brașov</p>
 						<p>Tel.: 0268 414 157  /  0773 322 322  ●  E-mail: office@halmadent.ro</p>
 						<p>www.facebook.com/Halmadent  ●  www.halmadent.ro</p> 
@@ -217,7 +226,7 @@
                     			
                         			<div style="width:50%; float:left;text-align:center;">
                         				<strong>Am predat,</strong><br>
-                        				SC HALMADENT SRL
+                        				<?php echo $compania; ?>
                         			</div>
                         			<div style="width:50%; text-align:center; display:inline-block; ">
                         				<strong>Am primit,</strong><br>

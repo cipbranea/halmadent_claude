@@ -192,6 +192,7 @@ class PageClient extends PageBase implements PageModel{
 		$address = str_replace(' ','', $address);
 		$url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address.'&sensor=false&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0';
 		//echo $url;	
+		//$url = "https://maps.googleapis.com/maps/api/geocode/json?address={$addressEncoded}&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0";
 		
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_PORT , 443);
@@ -206,7 +207,7 @@ class PageClient extends PageBase implements PageModel{
 		//echo "status " . curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		
 		$json = json_decode($geoloc);
-		//print_r($geoloc);
+		print_r($geoloc);
 		//print_r(curl_getinfo($ch));
 		
 		//echo $json->results->status;
@@ -419,7 +420,18 @@ class PageClient extends PageBase implements PageModel{
 			$sql = "SELECT * FROM adrese WHERE adresaid = '" . $adresaid . "' AND isActive = 1";
 			//$adr = DboAdrese::finder()->findByadresaid($adresaid);
 			$adr = DboAdrese::finder()->findBySql($sql);
-				
+			
+			if(count($adr) > 0){
+			    $codpost = $adr->codpost;
+			    if($codpost == ''){
+			        //actualizez codul postal
+			        // compun adresa de ex: Strada Moților 1, Cluj-Napoca, Romania
+			        $codpostal = $this->getPostalCode($adr->adresa1);
+			        //echo $codpostal;
+			        $adr->codpost = $codpostal;
+			    }
+			}
+			//print_r($adr);
 			$this->response['err'] = FALSE;
 			$this->response['success'] = TRUE;
 			$this->response['rows'] = $adr;

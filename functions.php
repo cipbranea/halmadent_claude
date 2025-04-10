@@ -959,10 +959,15 @@ function __autoload($class_name) {
         	foreach ($judete as $key => $value) {
         	    if ($type == "long") {
         	        if ($key == $judet) return $value;
-        	    };
+        	    }
+        	    else{
+        	        return $key;
+        	    }
+        	    /*
         	    if ($type == "short"){
         	        if ($value == $judet) return $key;
         	    }
+        	    */
         	}
 	    }
     	

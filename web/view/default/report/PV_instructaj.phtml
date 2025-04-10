@@ -4,11 +4,11 @@
 	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
 
 	<style>
-@page {
-	size: portrait;
-}
-/*@page rotated { size : landscape }*/
-@media all {
+<style>	
+		@page	{size: portrait;}	
+		/*@page rotated { size : landscape }*/
+		
+		@media all {
 	body { 
 	    width: 100%;
         margin:0;
@@ -31,17 +31,17 @@
 		page-break-before:avoid;
 	}
 	tfoot.report-footer {
-		display: table-footer-group;   
+		display: table-footer-group;
 	}
 	table.report-container {
 		min-height: 200mm;
 	}
 	.header-info {
-		height: 30mm;
+		height: 40mm;
 	}
 	.footer-info {
-	   display:table;	   
-	   padding-bottom: 10px;
+	   display:table;	 
+	   padding-bottom: 10px; 
 	   height:100px; 
 	}
 	.footer-info p{
@@ -53,18 +53,19 @@
 	   margin:0px;
 	   padding:0px;
 	   line-height:12px;
+
 	}	
 }
 @media screen {	
 }
-@media print {
+@media print {	
 	@page {
 		size: A4 !important;
+		margin: 0 15mm;
 	}
 	.page_content {
 		background: url("<?php echo WEB_PATH . "/bg_halmadent.png ";?>") top right repeat-y;
-	}	
-
+	}
 }
 </style>
 	<title>Proces verbal de instructaj</title>	
@@ -72,10 +73,21 @@
 </head>
 <body class="portrait_" id="main" contenteditable="true">
 <?php 
+    
 	$param = unserialize($this->getRep('global','PrintParams'));
 	$doc_type = $param['type'];		
 	$comandaid = $param['data']['comandaid'];
+	$compania = ($param['data']['compania'] != '') ? $param['data']['compania'] . ' SRL' : 'Halmadent SRL';
+	if($param['data']['compania'] == ''){
+	    $compania = 'Halmadent SRL';
+	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/2101/2004, CUI: RO16749799, reprezentată de Halmaghi Szabolcs - administrator';
+	}
+	else{
+	    $compania = $param['data']['compania'] . ' SRL';
+	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/215/2011, CUI: RO28068472, reprezentată de Halmaghi Szabolcs - administrator';
+	}
 	
+		
 	DboDocumente_save::strictFields(true);
 	$sql = "SELECT * FROM documente_save WHERE doc_tip = '" . $doc_type . "' AND ref_tip = 'comanda' AND ref_id = '" . $comandaid . "'";
 	$fp = DboDocumente_save::finder()->findBySql($sql);
@@ -106,7 +118,7 @@
 
                    <div class="footer-info">
                    		<div style="width:50%; display:table-cell;vertical-align:bottom;">
-                   		<p>HALMADENT S.R.L.  - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
+                   		<p><?php echo $compania; ?> - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
 						<p>Str. Banatului, Nr. 10, 500209 Brașov , Jud. Brașov</p>
 						<p>Tel.: 0268 414 157  /  0773 322 322  ●  E-mail: office@halmadent.ro</p>
 						<p>www.facebook.com/Halmadent  ●  www.halmadent.ro</p> 
@@ -145,7 +157,7 @@
                 				Incheiat astăzi <strong><u><?php echo $fp->valabil; ?></u></strong> intre:
                 			</div>
                 			<div class="f12" style="margin:20px 0;" contenteditable="false">
-                				<strong>SC HALMADENT SRL</strong>,  cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/2101/2004, CUI: RO16749799, reprezentată de Halmaghi Szabolcs - administrator, în calitate de <strong>VÂNZĂTOR</strong>
+                				<strong><?php echo $compania; ?></strong>,  <?php echo $date_compania; ?>, în calitate de <strong>VÂNZĂTOR</strong>
                 			</div>
                 			<div class="f12" style="margin:0px 0;text-align:center" contenteditable="false">
                 				și
@@ -208,7 +220,7 @@
                     			</div>
                     			
                     			<div class="f12" style="margin-bottom:20px;" contenteditable="true">
-								1 exemplar la <strong>SC Halmadent SRL</strong> - vanzator<br>
+								1 exemplar la <strong><?php echo $compania; ?></strong> - vanzator<br>
 								1 exemplar la <strong><?php echo $fp->client;?></strong> - cumparator<br>
                     			</div>
                     			
@@ -219,7 +231,7 @@
                     			
                         			<div style="width:50%; float:left;text-align:center;">
                         				<strong>Am instruit,</strong><br>
-                        				SC HALMADENT SRL
+                        				<?php echo $compania; ?>
                         			</div>
                         			<div style="width:50%; text-align:center; display:inline-block; ">
                         				<strong>Instruit ,</strong><br>

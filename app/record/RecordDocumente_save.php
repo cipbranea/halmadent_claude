@@ -12,6 +12,7 @@ class RecordDocumente_save extends ModelActiveRecord{
 	
 	public $docsave_id;
 	public $ref_id;
+	public $company;
 	public $ref_tip;
 	public $doc_tip;
 	public $content;

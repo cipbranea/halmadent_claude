@@ -1,11 +1,17 @@
-$(document).ready(function(){
+var curier;
+$(document).ready(function(){	
 
 	$('#exportAWB, .exportAWB').on('click', (function(event){
+		
 		if ( $('#comandaid').val() != ''){
-			$('#modal_awb').modal('show');
 			
-			loadSpecificForm('AwbForm');
-			resetareForm('AwbForm');
+			curier = $(this).data('page');			
+			const url = web_path + 'web/view/default/frm/awb_'+curier+'.php';
+			$('#modal_awb').find('.modal-title').text('Editare AWB ' + curier.charAt(0).toUpperCase() + curier.slice(1) );
+	
+			$('#modal_body_awb').load(url, function(){
+		        $('#modal_awb').modal({show:true});
+		    });			
 			
 			if($('#awb').val()){
 				$.ajax({
@@ -41,44 +47,7 @@ $(document).ready(function(){
 		    	getAWBAddress($(this).val());
 		    })
 			
-			$('#AwbForm_save').off('click').on('click', (function(){
-				var Form = $('#AwbForm');
-				$.ajax({  
-			        type: "POST",  
-			        url: req + 'saveAwb',
-			        data: Form.serialize() + '&serviceid='+$('#serviceid').val() + '&comandaid='+$('#comandaid').val() + '&schimb_id='+$('#schimb_id').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val(),
-			        context: this,
-			        //contentType: "application/octet-stream",
-			        success: function (responseText){
-			        	var obj = jQuery.parseJSON(responseText);
-			        	if(obj.err != true) {
-			        		//$('#modal_awb').modal('hide');
-			        		$('#awb_id').val(obj.awb_id).trigger("change");
-			        		$('#awb').val(obj.awb);
-			        		$('#awbNo').val(obj.awb);
-			        		$('#data_send_client').datepicker({dateFormat: 'dd.mm.yy'}).datepicker('setDate', (new Date()) );
-
-			        		//window.open(obj.awb_print_link, 'window name');
-			        		//return false;
-			        		
-			        		var WinId = window.open('', 'newwin');
-			                WinId.document.open();
-			                WinId.document.write(obj.awb_print_html);
-			        		
-			        		/*
-			        		window.open("data:application/pdf," + obj.awb_print_pdf);
-			        		
-			        		var a = document.createElement('a');
-			        		a.href= "data:application/octet-stream;base64,"+ obj.awb_print_pdf;
-			        		a.target = '_blank';
-			        		//a.download = 'filename.pdf';
-			        		a.click();
-			        		*/
-			        		
-			        	}
-			        }
-			    }); 
-			}))
+			
 		} else {
 			alert('Nu ati selectat nici o comanda.');
 		}
@@ -127,8 +96,8 @@ $(document).ready(function(){
     	});
 	}
 	
-	
-	$('#AwbSendSms').off('click').on('click', (function(){
+	$('#modal_awb').on('click', '#AwbSendSms', function() {
+	//$('#AwbSendSms').off('click').on('click', (function(){
 		if ( $('#awb').val() != ''){
 			var Form = $('#AwbForm');
 			$.ajax({  
@@ -138,25 +107,78 @@ $(document).ready(function(){
 		        context: this,
 		        success: function (responseText){
 		        	var obj = jQuery.parseJSON(responseText);
-		        	if(obj.err != true) {
+		        	if(obj.err !== true) {
 		        		$('#modal_awb').modal('hide');
-		        		/*
-		        		//$('#awb_id').val(obj.awb_id).trigger("change");
-		        		//$('#awb').val(obj.awb);
-		        		//$('#awbNo').val(obj.awb);
-		        		//_log(obj.awbPrintLink);
-		        		//window.open(obj.awb_print_link, 'window name');
-		        		*/
-		        		//return false;
 		        	}
 		        }
 		    }); 
 		} else {
 			alert('Nici un AWB generat pentru trimitere SMS.');
 		}
-	}))
+	});
 	
+	
+	$('#modal_awb').on('click', '#AwbForm_save', function() {
+	//$('#AwbForm_save').off('click').on('click', (function(){
+		var Form = $('#AwbForm');
+		$.ajax({  
+	        type: "POST",  
+	        url: req + 'saveAwb',
+	        data: Form.serialize() + '&serviceid='+$('#serviceid').val() + '&comandaid='+$('#comandaid').val() + '&schimb_id='+$('#schimb_id').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val() + '&curier='+curier,
+	        context: this,
+	        //contentType: "application/octet-stream",
+	        success: function (responseText){
+	        	var obj = jQuery.parseJSON(responseText);
+	        	//var obj = JSON.parse(responseText);
+	        	if(obj.err !== true) {
+	        		//$('#modal_awb').modal('hide');
+	        		$('#awb_id').val(obj.awb_id).trigger("change");
+	        		$('#awb').val(obj.awb);
+	        		$('#awbNo').val(obj.awb);
+	        		$('#data_send_client').datepicker({dateFormat: 'dd.mm.yy'}).datepicker('setDate', (new Date()) );
+	        		
+	        		if(obj.awb_print_html !== null){
+						_log('html');
+		        		var WinId = window.open('', 'newwin');
+		                WinId.document.open();
+		                WinId.document.write(obj.awb_print_html);
+	        		}
+	        		
+	        		if(obj.awb_print_pdf !== null){
+						_log('pdf');
+		        		var pdf = obj.awb_print_pdf.replace(/"/g, "");
+		        		var WinId = window.open('', 'newwin');
+		                WinId.document.open();
+		                WinId.document.write(atob(pdf));
+					}	        		
+	        		
+	        		/*
+	        		var pdf = obj.awb_print_pdf.replace(/"/g, "");
+	        		// Crearea unui URL de tip data:
+					var dataUrl = "data:application/pdf;base64," + pdf;
+					
+					// Deschiderea într-o fereastră nouă
+					var w = window.open(dataUrl, '_blank');
+					//w.document.write(dataUrl); // Această linie nu este necesară dacă folosești window.open cu URL-ul direct
+	        		*/
+	        		
+	        		//window.open("data:application/pdf," + pdf);
+	        		
+	        		/*
+	        		var a = document.createElement('a');
+	        		a.href= "data:application/octet-stream;base64," + pdf;
+	        		a.target = '_blank';
+	        		//a.download = 'filename.pdf';
+	        		a.click();
+	        		*/
+	        		
+	        		
+	        	}
+	        }
+	    }); 
+	});
 	
 });	
 
-	
+
+

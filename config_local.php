@@ -41,3 +41,9 @@
 	define( 'FAN_PASS', 'isujarozu');
 	define( 'FAN_CLIENTID', '7088921');
 	*/
+	
+	/*
+	$subscriptionKey = 'c2bef0d1930f49919cf9cee3c75e6a64';
+	$secondary = 'b8f189000b8f4bdc8b98c16487e4986d';
+	    $client->login('halmadent', 'Halmadent2025@');
+	*/

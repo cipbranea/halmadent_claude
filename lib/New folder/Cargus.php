@@ -3,7 +3,7 @@
 include_once 'config.php';
 include_once 'functions.php';
 
-class Curier{
+class Cargus_none{
     
    /*
     'FAN_USER', 'clienttest');
@@ -14,19 +14,8 @@ class Curier{
     private $fan;
     private $companyCredentials = array(
         'Halmadent' => array(
-            'clientId' => '7088921',
             'username' => 'halmadent',
-            'password' => 'isujarozu'
-        ),
-        'Halmadent_Distribution' => array(
-            'clientId' => '7032158',
-            'username' => 'clienttest',
-            'password' => 'testing'
-        ),
-        'Halmadent_Distribution___' => array(
-            'clientId' => '7088921',
-            'username' => 'halmadentdist',
-            'password' => 'ahaxurupe'
+            'password' => 'Halmadent2025@'
         ),
         'test' => array(
             'clientId' => '7032158',
@@ -45,39 +34,52 @@ class Curier{
         }
         
         $creds = $this->companyCredentials[$company];
-        $tokenFile = './token_fancurier_' . md5($company) . '.txt';
         
-        // Token expires after 12 hours (43000 seconds)
-        if (is_file($tokenFile) && (filemtime($tokenFile) < time()-43000)) {
-            unlink($tokenFile);
-        }
+        $client = new \MNIB\UrgentCargus\Client($apiKey, $apiUri);
+        $client->createAccessToken($creds['username'], $creds['password']);
         
-        $token = is_file($tokenFile) ? file_get_contents($tokenFile) : '';
-        
-        // Create instance with company-specific credentials
-        $this->fan = new Fancourier\Fancourier(
-            $creds['clientId'],
-            $creds['username'],
-            $creds['password'],
-            $token
-            );
-        
-        $this->fan->setVerify(false, false);
+        print_r($client);
         
         if (empty($token)) {
-            $token = $this->fan->getToken(false);
+           
             if ($token) {
                 file_put_contents($tokenFile, $token);
             } else {
                 throw new Exception("Failed to get token: " . $this->fan->getTokenMessage());
             }
         }
+
+    }
+    function generareAWB($param){
         
-        $this->fan->getToken();
+        if (!isset($param['company'])) {
+            throw new Exception("Company not specified in parameters");
+        }
+        
+        $client = new \MNIB\UrgentCargus\Client($apiKey, $apiUri);
+        $client->createAccessToken('username', 'password');
+        
+        $result = $client->get('PickupLocations');
+        
+        $params = [
+            'Sender' => [],
+            'Recipient' => [],
+            'Parcels' => 1,
+            'TotalWeight' => 1,
+            'DeclaredValue' => 1000,
+            'CashRepayment' => 1000,
+            'BankRepayment' => 0,
+            'OpenPackage' => true,
+            'SaturdayDelivery' => false,
+            'PackageContent' => 'awb content',
+            'CustomString' => $orderId,
+        ];
+        $awbId = $client->post('Awbs', $params);
     }
 	
-	
-	function generareAWB($param){
+    
+    
+	function generareAWB1($param){
 	    
 	    if (!isset($param['company'])) {
 	        throw new Exception("Company not specified in parameters");
@@ -123,7 +125,7 @@ class Curier{
 	     */
 	    
 	    $response = $this->fan->createAwb($request);
-	    print_r($response);
+
 	    /*
 	     Functions in GetCities RESPONSE (only get* functions are available)
 	     ->getData() 		// returns the unprocessed response of the API as an array (available in all response objects)

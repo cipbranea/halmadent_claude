@@ -4,6 +4,7 @@
 	<link rel="stylesheet" type="text/css" href="<?php echo WEB_ROOT . "skin/" . SKIN_NAME . "/css/print.css"; ?>" />
 
 	<style>	
+		<style>	
 		@page	{size: portrait;}	
 		/*@page rotated { size : landscape }*/
 		
@@ -39,8 +40,9 @@
 		height: 40mm;
 	}
 	.footer-info {
-	   display:table;	
-	   padding-bottom: 10px;  
+	   display:table;	 
+	   padding-bottom: 10px; 
+	   height:100px; 
 	}
 	.footer-info p{
 	   display: block;
@@ -51,6 +53,7 @@
 	   margin:0px;
 	   padding:0px;
 	   line-height:12px;
+
 	}	
 }
 @media screen {	
@@ -73,6 +76,7 @@
 	$param = unserialize($this->getRep('global','PrintParams'));
 	$doc_type = $param['type'];		
 	$comandaid = $param['data']['comandaid'];
+	$compania = $param['compania'] ? $param['compania'] . ' SRL' : 'Halmadent SRL';
 	
 	DboDocumente_save::strictFields(true);
 	$sql = "SELECT * FROM documente_save WHERE doc_tip = '" . $doc_type . "' AND ref_tip = 'comanda' AND ref_id = '" . $comandaid . "'";
@@ -102,7 +106,7 @@
              <td class="report-footer-cell">
                 <div class="footer-info">
                		<div style="width:50%; display:table-cell;vertical-align:bottom;">
-               		<p>HALMADENT S.R.L.  - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
+               		<p><?php echo $compania; ?> - ECHIPAMENTE STOMATOLOGICE ȘI SERVICE </p>
 					<p>Str. Banatului, Nr. 10, 500209 Brașov , Jud. Brașov</p>
 					<p>Tel.: 0268 414 157  /  0773 322 322  ●  E-mail: office@halmadent.ro</p>
 					<p>www.facebook.com/Halmadent  ●  www.halmadent.ro</p> 

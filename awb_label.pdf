@@ -1,0 +1,606 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0016)http://localhost -->
+<html>
+<head>
+	<title>UrgentCargus</title>
+	<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8"/>
+	<style type="text/css">
+		.csA9B094A0 {color:#000000;background-color:#000000;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:'Times New Roman'; font-size:13px; font-weight:normal; font-style:normal; }
+		.csAEB76552 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Arial; font-size:13px; font-weight:bold; font-style:normal; }
+		.csE5947C6A {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:11px; font-weight:bold; font-style:normal; }
+		.cs9EEF9653 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:11px; font-weight:normal; font-style:normal; }
+		.cs86FFE6E3 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:11px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs4C86CA3B {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:11px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs435C7853 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:12px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs9A580790 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:12px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs60355FC8 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:13px; font-weight:bold; font-style:normal; padding-left:1px;}
+		.cs60355FC7 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:13px; font-weight:bold; font-style:normal; padding-left:2px;}
+		.cs3262E375 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:13px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs196BF2C {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:13px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs8BDB453A {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:13px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs23D906E8 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:15px; font-weight:bold; font-style:normal; padding-left:2px;}
+		.cs5ED800E9 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:15px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs71029FCA {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:15px; font-weight:normal; font-style:normal; padding-left:1px;}
+		.cs58F8FD9B {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:15px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs32C8FD4E {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:16px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs357F7394 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:17px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.csE418735B {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:24px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.csA02DE582 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:7px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.csBFC33E2 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:8px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs971E5AA9 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:8px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs85F53069 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:9px; font-weight:bold; font-style:normal; padding-left:2px;}
+		.csF8B67046 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:9px; font-weight:bold; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs2E78B821 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:Calibri; font-size:9px; font-weight:normal; font-style:normal; padding-left:2px;}
+		.cs42967DF5 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:'Times New Roman'; font-size:13px; font-weight:normal; font-style:normal; }
+		.csB508AB66 {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:'Times New Roman'; font-size:27px; font-weight:bold; font-style:normal; }
+		.cs7F1DA2AF {color:#000000;background-color:transparent;border-left-style: none;border-top-style: none;border-right-style: none;border-bottom-style: none;font-family:'Times New Roman'; font-size:9px; font-weight:normal; font-style:normal; padding-left:2px;padding-right:2px;}
+		.cs85AB1640 {color:#000000;background-color:transparent;font-family:Calibri;font-size:13px;font-weight:bold;font-style:normal;}
+		.csA4CD9A0B {color:#000000;background-color:transparent;font-family:Calibri;font-size:13px;font-weight:normal;font-style:normal;}
+		.cs23E6482C {color:#000000;background-color:transparent;font-family:Calibri;font-size:15px;font-weight:bold;font-style:normal;}
+		.csC0303025 {color:#000000;background-color:transparent;font-family:Calibri;font-size:15px;font-weight:normal;font-style:normal;}
+		.csF7D3565D {height:0px;width:0px;overflow:hidden;font-size:0px;line-height:0px;}
+		.csD15347B9 {text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;line-height:1.2}
+	</style>
+</head>
+<body leftMargin=10 topMargin=10 rightMargin=10 bottomMargin=10>
+<div style="border-left:#FFFFFF 1px solid;border-top:#FFFFFF 1px solid;border-right:#FFFFFF 1px solid;border-bottom:#FFFFFF 1px solid;background-color:#FFFFFF;width:397px;height:559px;">
+	<table cellpadding="0" cellspacing="0" border="0" style="border-width:0px;empty-cells:show;width:385px;height:534px;position:relative;">
+		<tr>
+			<td style="position:absolute;"><div class="cs5ED800E9" style="width:44px;height:15px;line-height:18px;margin-top:209px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>0</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs32C8FD4E" style="width:44px;height:20px;line-height:20px;margin-top:33px;margin-left:150px;position:absolute;text-align:center;vertical-align:top;">
+				<nobr>Colet</nobr></div>
+			<div class="cs3262E375" style="width:147px;height:40px;line-height:16px;margin-top:62px;margin-left:233px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>C1-Timisoara</nobr><br/><nobr>300&nbsp;-&nbsp;5&nbsp;&nbsp;1-1-08</nobr></div>
+			<div class="csE418735B" style="width:27px;height:40px;line-height:31px;margin-top:62px;margin-left:200px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>A</nobr></div>
+			<div class="cs971E5AA9" style="width:43px;height:31px;margin-top:444px;margin-left:336px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:13px;height:15px;margin-top:460px;margin-left:282px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:43px;height:15px;margin-top:477px;margin-left:336px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:14px;margin-top:394px;margin-left:336px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:14px;margin-top:411px;margin-left:336px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:15px;margin-top:377px;margin-left:336px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:14px;line-height:18px;margin-top:344px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>2</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:41px;height:15px;margin-top:377px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:42px;height:15px;margin-top:377px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs357F7394" style="width:44px;height:25px;line-height:22px;margin-top:8px;margin-left:150px;position:absolute;text-align:center;vertical-align:top;">
+				<nobr>1/1</nobr></div>
+			<div class="cs196BF2C" style="width:216px;height:15px;line-height:16px;margin-top:454px;margin-left:21px;position:absolute;text-align:left;vertical-align:middle;">
+				<div style="overflow:hidden;width:214px;height:14px;">
+					<div style="width:214px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Platitor:&nbsp;Expeditor</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs8BDB453A" style="width:44px;height:15px;line-height:16px;margin-top:327px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>0,00</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:41px;height:15px;line-height:18px;margin-top:260px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>20</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:15px;line-height:18px;margin-top:260px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>20</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:42px;height:15px;line-height:18px;margin-top:260px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>20</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:15px;line-height:18px;margin-top:277px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>2</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:15px;line-height:18px;margin-top:310px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>2</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:44px;height:15px;line-height:18px;margin-top:294px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>2</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs5ED800E9" style="width:42px;height:15px;line-height:18px;margin-top:209px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>0</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs435C7853" style="width:91px;height:15px;line-height:15px;margin-top:277px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Greutate&nbsp;vol.</nobr></div>
+			<div class="cs435C7853" style="width:91px;height:15px;line-height:15px;margin-top:294px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Greutate&nbsp;fizica</nobr></div>
+			<div class="cs8BDB453A" style="width:44px;height:14px;line-height:16px;margin-top:193px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:44px;height:15px;">
+					<div style="width:44px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Palet</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs8BDB453A" style="width:41px;height:14px;line-height:16px;margin-top:193px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Colet</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs8BDB453A" style="width:42px;height:14px;line-height:16px;margin-top:193px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Plic</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs9EEF9653" style="width:93px;height:15px;line-height:13px;margin-top:477px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Deschidere&nbsp;la&nbsp;livrare</nobr></div>
+			<div class="cs435C7853" style="width:91px;height:15px;line-height:15px;margin-top:327px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Valoare&nbsp;declarata</nobr></div>
+			<div class="csE5947C6A" style="width:46px;height:48px;line-height:14px;margin-top:394px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Ramburs</nobr><br/><nobr>RON</nobr></div>
+			<div class="cs58F8FD9B" style="width:216px;height:18px;line-height:18px;margin-top:304px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Contact:&nbsp;Halmaghi&nbsp;Szabolcs</nobr></div>
+			<div class="cs71029FCA" style="width:217px;height:18px;line-height:18px;margin-top:230px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Cod&nbsp;postal:&nbsp;500209</nobr></div>
+			<div class="cs9A580790" style="width:44px;height:15px;line-height:15px;margin-top:360px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>L.S.</nobr></div>
+			<div class="cs435C7853" style="width:91px;height:14px;line-height:15px;margin-top:344px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Incercari&nbsp;permise</nobr></div>
+			<div class="cs435C7853" style="width:43px;height:15px;line-height:15px;margin-top:360px;margin-left:289px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Pre&nbsp;12</nobr></div>
+			<div class="cs435C7853" style="width:44px;height:15px;line-height:15px;margin-top:360px;margin-left:241px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Pre&nbsp;10</nobr></div>
+			<div class="cs60355FC7" style="width:83px;height:16px;line-height:16px;margin-top:175px;margin-left:70px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Standard</nobr></div>
+			<div class="cs196BF2C" style="width:47px;height:16px;margin-top:175px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs86FFE6E3" style="width:143px;height:15px;line-height:13px;margin-top:175px;margin-left:239px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Data:&nbsp;10.04.2025</nobr></div>
+			<div class="cs85F53069" style="width:60px;height:22px;line-height:10px;margin-top:5px;margin-left:86px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Tel.:&nbsp;0219330</nobr><br/><nobr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0219282</nobr></div>
+			<div class="cs42967DF5" style="width:65px;height:55px;margin-top:5px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:65px;height:55px;">
+					<img alt="" src="data:image/png;base64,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" style="width:65px;height:50px;margin-top:2px;" /></div>
+			</div>
+			<div class="cs71029FCA" style="width:217px;height:56px;text-decoration:none;margin-top:247px;margin-left:21px;position:absolute;">
+				<div style="overflow:hidden;width:217px;height:56px;">
+					<div>
+						<p class="csD15347B9"><span class="csC0303025">Adresa: </span><span class="cs23E6482C">BRASOV (BV)</span><span class="csC0303025">, Strada Banatului 10, Str. Banatului &nbsp;NR 10 &nbsp;&nbsp;</span></p></div>
+				</div>
+			</div>
+			<div class="cs196BF2C" style="width:216px;height:47px;text-decoration:none;margin-top:487px;margin-left:21px;position:absolute;">
+				<div style="overflow:hidden;width:216px;height:47px;">
+					<div>
+						<p class="csD15347B9"><span class="cs85AB1640">Observatii: </span><span class="csA4CD9A0B"> &nbsp;</span></p></div>
+				</div>
+			</div>
+			<div class="csF8B67046" style="width:91px;height:15px;margin-top:427px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="cs2E78B821" style="width:175px;height:22px;line-height:10px;margin-top:62px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Str.&nbsp;11&nbsp;Iunie,&nbsp;nr.&nbsp;14,&nbsp;Bucuresti,&nbsp;Sector&nbsp;4,&nbsp;040172</nobr><br/><nobr>CIF:&nbsp;RO3541906;&nbsp;Nr.R.Com.:&nbsp;J2022004892407</nobr></div>
+			<div class="csA9B094A0" style="width:177px;height:1px;margin-top:84px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:177px;height:1px;margin-top:85px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:53px;margin-top:4px;margin-left:148px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:53px;margin-top:4px;margin-left:149px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:96px;margin-top:5px;margin-left:198px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:96px;margin-top:5px;margin-left:199px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:363px;height:1px;margin-top:102px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:363px;height:1px;margin-top:103px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:40px;margin-top:61px;margin-left:231px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:40px;margin-top:61px;margin-left:232px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:363px;height:1px;margin-top:173px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:363px;height:1px;margin-top:174px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:363px;height:1px;margin-top:191px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:363px;height:1px;margin-top:192px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:341px;margin-top:193px;margin-left:239px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:341px;margin-top:193px;margin-left:240px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:207px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:208px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:14px;margin-top:193px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:14px;margin-top:193px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:14px;margin-top:193px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:14px;margin-top:193px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:225px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:226px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:16px;margin-top:209px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:16px;margin-top:209px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:16px;margin-top:209px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:16px;margin-top:209px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:242px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:243px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs8BDB453A" style="width:139px;height:15px;line-height:16px;margin-top:227px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:139px;height:15px;">
+					<div style="width:139px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Dimensiuni&nbsp;piesa&nbsp;(cm)</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:244px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:244px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="cs4C86CA3B" style="width:42px;height:15px;line-height:13px;margin-top:244px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Lungime</nobr></div>
+			<div class="cs4C86CA3B" style="width:41px;height:15px;line-height:13px;margin-top:244px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Latime</nobr></div>
+			<div class="cs4C86CA3B" style="width:44px;height:15px;line-height:13px;margin-top:244px;margin-left:336px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Inaltime</nobr></div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:244px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:244px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:259px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:260px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:260px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:260px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:260px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:275px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:276px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:292px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:293px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:309px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:325px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:326px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs435C7853" style="width:91px;height:15px;line-height:15px;margin-top:310px;margin-left:241px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Greutate&nbsp;totala</nobr></div>
+			<div class="csA9B094A0" style="width:218px;height:1px;margin-top:336px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:218px;height:1px;margin-top:337px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:342px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:343px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:358px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:359px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:375px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:376px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:392px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:393px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:95px;height:1px;margin-top:425px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:95px;height:1px;margin-top:426px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:442px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:443px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:31px;margin-top:444px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:31px;margin-top:444px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:475px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:476px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:143px;height:1px;margin-top:492px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:143px;height:1px;margin-top:493px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:37px;margin-top:494px;margin-left:315px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:37px;margin-top:494px;margin-left:316px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:48px;margin-top:394px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:48px;margin-top:394px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:95px;height:1px;margin-top:408px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:95px;height:1px;margin-top:409px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:95px;height:1px;margin-top:410px;margin-left:289px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:74px;height:1px;margin-top:512px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:74px;height:1px;margin-top:513px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="csA02DE582" style="width:41px;height:14px;line-height:7px;margin-top:394px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Cont&nbsp;colector</nobr></div>
+			<div class="csA02DE582" style="width:41px;height:14px;line-height:7px;margin-top:411px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Numerar</nobr></div>
+			<div class="csA9B094A0" style="width:1px;height:14px;margin-top:394px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:14px;margin-top:394px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:16px;margin-top:410px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:16px;margin-top:410px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:93px;height:1px;margin-top:459px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:93px;height:1px;margin-top:460px;margin-left:241px;position:absolute;">
+			</div>
+			<div class="cs9EEF9653" style="width:93px;height:16px;line-height:14px;margin-top:444px;margin-left:241px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Retur&nbsp;doc.&nbsp;sau&nbsp;colet</nobr></div>
+			<div class="csA9B094A0" style="width:67px;height:1px;margin-top:512px;margin-left:317px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:67px;height:1px;margin-top:513px;margin-left:317px;position:absolute;">
+			</div>
+			<div class="csBFC33E2" style="width:44px;height:14px;line-height:9px;margin-top:494px;margin-left:241px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Nume&nbsp;curier</nobr></div>
+			<div class="csBFC33E2" style="width:44px;height:15px;line-height:9px;margin-top:514px;margin-left:241px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Nume&nbsp;curier</nobr></div>
+			<div class="csBFC33E2" style="width:64px;height:14px;line-height:9px;margin-top:494px;margin-left:317px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Motiv&nbsp;nelivrare</nobr></div>
+			<div class="csBFC33E2" style="width:64px;height:15px;line-height:9px;margin-top:514px;margin-left:317px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Motiv&nbsp;nelivrare</nobr></div>
+			<div class="csA9B094A0" style="width:218px;height:1px;margin-top:452px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:218px;height:1px;margin-top:453px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs58F8FD9B" style="width:103px;height:16px;line-height:18px;margin-top:320px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:101px;height:17px;">
+					<div style="width:101px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:top;display:table-cell;">
+							<nobr>0733322046</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:277px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:277px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="cs58F8FD9B" style="width:216px;height:15px;line-height:18px;margin-top:437px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:214px;height:15px;">
+					<div style="width:214px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:top;display:table-cell;">
+							<nobr>0746091084</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs58F8FD9B" style="width:216px;height:17px;line-height:18px;margin-top:421px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Contact:</nobr></div>
+			<div class="cs58F8FD9B" style="width:216px;height:55px;text-decoration:none;margin-top:371px;margin-left:21px;position:absolute;">
+				<div style="overflow:hidden;width:216px;height:55px;">
+					<div>
+						<p class="csD15347B9"><span class="csC0303025">Adresa: </span><span class="cs23E6482C">TIMISOARA (TM) </span><span class="csC0303025">19, Ap. &nbsp;Cluj</span></p></div>
+				</div>
+			</div>
+			<div class="cs58F8FD9B" style="width:216px;height:16px;line-height:18px;margin-top:355px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:214px;height:17px;">
+					<div style="width:214px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:top;display:table-cell;">
+							<nobr>Cod&nbsp;postal:&nbsp;500193</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="csA9B094A0" style="width:218px;height:1px;margin-top:469px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:218px;height:1px;margin-top:470px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:218px;height:1px;margin-top:485px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:218px;height:1px;margin-top:486px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="cs196BF2C" style="width:216px;height:14px;line-height:16px;margin-top:471px;margin-left:21px;position:absolute;text-align:left;vertical-align:middle;">
+				<div style="overflow:hidden;width:214px;height:14px;">
+					<div style="width:214px;height:16px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>Referinta&nbsp;fact.:</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:294px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:294px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:310px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:310px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:327px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:327px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:14px;margin-top:344px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:14px;margin-top:344px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:360px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:360px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:377px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:377px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:360px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:360px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:377px;margin-left:287px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:377px;margin-left:288px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:15px;margin-top:477px;margin-left:334px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:15px;margin-top:477px;margin-left:335px;position:absolute;">
+			</div>
+			<div class="cs5ED800E9" style="width:41px;height:15px;line-height:18px;margin-top:209px;margin-left:289px;position:absolute;text-align:center;vertical-align:middle;">
+				<div style="overflow:hidden;width:41px;height:15px;">
+					<div style="width:41px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:middle;display:table-cell;">
+							<nobr>1</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="cs42967DF5" style="width:236px;height:1px;margin-top:59px;margin-left:148px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:236px;height:1px;margin-top:60px;margin-left:148px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:236px;height:1px;margin-top:61px;margin-left:148px;position:absolute;">
+			</div>
+			<div class="cs196BF2C" style="width:35px;height:16px;line-height:16px;margin-top:86px;margin-left:21px;position:absolute;text-align:left;vertical-align:middle;">
+				<nobr>Nota:</nobr></div>
+			<div class="cs85F53069" style="width:60px;height:11px;line-height:10px;margin-top:27px;margin-left:86px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Cargus&nbsp;SRL</nobr></div>
+			<div class="csAEB76552" style="width:301px;height:60px;margin-top:109px;margin-left:52px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:301px;height:60px;">
+					<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS0AAAA7CAYAAAAuG9zcAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAOwwAADsMBx2+oZAAADTpJREFUeF6tjVGqGEEQAnP/S7+EDRsKo+IwW1A/rdK//vCTVFpG2GsmXPd1Zd180WNGV9w2SVzuXGkbZlRJGe8nknRvcKOSljVuN2rD9Z2J1tOMrritk5xk0B4flZYR9poJ131dWTdf9JjRFbdNEpc7V9qGGVVSxvuJJN0b3KikZY3bjdpwfWei9TSjK27rJCcZtMdHpWWEvWbCdV9X1s0XPWZ0xW2TxOXOlbZhRpWU8X4iSfcGNyppWeN2ozZc35loPc3oits6yUkG7fFRaRlhr5lw3deVdfNFjxldcdskcblzpW2YUSVlvJ9I0r3BjUpa1rjdqA3XdyZaTzO64rZOcpJBe3xUWkbYayZc93Vl3XzRY0ZX3DZJXO5caRtmVEkZ7yeSdG9wo5KWNW43asP1nYnW04yuuK2TnGTQHh+VlhH2mgnXfV1ZN1/0mNEVt00SlztX2oYZVVLG+4kk3RvcqKRljduN2nB9Z6L1NKMrbuskJxm0x0elZYS9ZsJ1X1fWzRc9ZnTFbZPE5c6VtmFGlZTxfiJJ9wY3KmlZ43ajNlzfmWg9zeiK2zrJSQbt8VFpGWGvmXDd15V180WPGV1x2yRxuXOlbZhRJWW8n0jSvcGNSlrWuN2oDdd3JlpPM7ritk5ykkF7fFRaRthrJlz3dWXdfNFjRlfcNklc7lxpG2ZUSRnvJ5J0b3CjkpY1bjdqw/WdidbTjK64rZOcZNAeH5WWEfaaCdd9XVk3X/SY0RW3TRKXO1fahhlVUsb7iSTdG9yopGWN243acH1novU0oytu6yQnGbTHR6VlhL1mwnVfV9bNFz1mdMVtk8TlzpW2YUaVlPF+Ikn3BjcqaVnjdqM2XN+ZaD3N6IrbOslJBu3xUWkZYa+ZcN3XlXXzRY8ZXXHbJHG5c6VtmFElZbyfSNK9wY1KWta43agN13cmWk8zuuK2TnKSQXt8VFpG2GsmXPd1Zd180WNGV9w2SVzuXGkbZlRJGe8nknRvcKOSljVuN2rD9Z2J1tOMrritk5xk0B4flZYR9poJ131dWTdf9JjRFbdNEpc7V9qGGVVSxvuJJN0b3KikZY3bjdpwfWei9TSjK27rJCcZtMdHpWWEvWbCdV9X1s0XPWZ0xW2TxOXOlbZhRpWU8X4iSfcGNyppWeN2ozZc35loPc3oits6yUkG7fFRaRlhr5lw3deVdfNFjxldcdskcblzpW2YUSVlvJ9I0r3BjUpa1rjdqA3XdyZaTzO64rZOcpJBe3xUWkbYayZc93Vl3XzRY0ZX3DZJXO5caRtmVEkZ7yeSdG9wo5KWNW43asP1nYnW04yuuK2TnGTQHh+VlhH2mgnXfV1ZN1/0mNEVt00SlztX2oYZVVLG+4kk3RvcqKRljduN2nB9Z6L1NKMrbuskJxm0x0elZYS9ZsJ1X1fWzRc9ZnTFbZPE5c6VtmFGlZTxfiJJ9wY3KmlZ43ajNlzfmWg9zeiK2zrJSQbt8VFpGWGvmXDd15V180WPGV1x2yRxuXOlbZhRJWW8n0jSvcGNSlrWuN2oDdd3JlpPM7ritk5ykkF7fFRaRthrJlz3dWXdfNFjRlfcNklc7lxpG2ZUSRnvJ5J0b3CjkpY1bjdqw/WdidbTjK64rZOcZNAeH5WWEfaaCdd9XVk3X/SY0RW3TRKXO1fahhlVUsb7iSTdG9yopGWN243acH1novU0oytu6yQnGbTHR6VlhL1mwnVfV9bNFz1mdMVtk8TlzpW2YUaVlPF+Ikn3BjcqaVnjdqM2XN+ZaD3N6IrbOslJBu3xUWkZYa+ZcN3XlXXzRY8ZXXHbJHG5c6VtmFElZbyfSNK9wY1KWta43agN13cmWk8zuuK2TnKSQXt8VFpG2GsmXPd1Zd180WNGV9w2SVzuXGkbZlRJGe8nknRvcKOSljVuN2rD9Z2J1tOMrritk5xk0B4flZYR9poJ131dWTdf9JjRFbdNEpc7V9qGGVVSxvuJJN0b3KikZY3bjdpwfWei9TSjK27rJCcZtMdHpWWEvWbCdV9X1s0XPWZ0xW2TxOXOlbZhRpWU8X4iSfcGNyppWeN2ozZc35loPc3oits6yUkG/zv8U2kZYa+ZcN3XlXXzRY+/6IrbJonLnSttw4wqKeP9RJLuDW5U0rLG7UZtuL4z0Xqa0RW3dZKTDNrjo9Iywl4z4bqvK+vmix4zuuK2SeJy50rbMKNKyng/kaR7gxuVtKxxu1Ebru9MtJ5mdMVtneQkg/b4qLSMsNdMuO7ryrr5oseMrrhtkrjcudI2zKiSMt5PJOne4EYlLWvcbtSG6zsTracZXXFbJznJoD0+Ki0j7DUTrvu6sm6+6DGjK26bJC53rrQNM6qkjPcTSbo3uFFJyxq3G7Xh+s5E62lGV9zWSU4yaI+PSssIe82E676urJsveszoitsmicudK23DjCop4/1Eku4NblTSssbtRm24vjPReprRFbd1kpMM2uOj0jLCXjPhuq8r6+aLHjO64rZJ4nLnStswo0rKeD+RpHuDG5W0rHG7URuu70y0nmZ0xW2d5CSD9viotIyw10y47uvKuvmix4yuuG2SuNy50jbMqJIy3k8k6d7gRiUta9xu1IbrOxOtpxldcVsnOcmgPT4qLSPsNROu+7qybr7oMaMrbpskLneutA0zqqSM9xNJuje4UUnLGrcbteH6zkTraUZX3NZJTjJoj49Kywh7zYTrvq6smy96zOiK2yaJy50rbcOMKinj/USS7g1uVNKyxu1Gbbi+M9F6mtEVt3WSkwza46PSMsJeM+G6ryvr5oseM7ritknicudK2zCjSsp4P5Gke4MblbSscbtRG67vTLSeZnTFbZ3kJIP2+Ki0jLDXTLju68q6+aLHjK64bZK43LnSNsyokjLeTyTp3uBGJS1r3G7Uhus7E62nGV1xWyc5yaA9PiotI+w1E677urJuvugxoytumyQud660DTOqpIz3E0m6N7hRScsatxu14frOROtpRlfc1klOMmiPj0rLCHvNhOu+rqybL3rM6IrbJonLnSttw4wqKeP9RJLuDW5U0rLG7UZtuL4z0Xqa0RW3dZKTDNrjo9Iywl4z4bqvK+vmix4zuuK2SeJy50rbMKNKyng/kaR7gxuVtKxxu1Ebru9MtJ5mdMVtneQkg/b4qLSMsNdMuO7ryrr5oseMrrhtkrjcudI2zKiSMt5PJOne4EYlLWvcbtSG6zsTracZXXFbJznJoD0+Ki0j7DUTrvu6sm6+6DGjK26bJC53rrQNM6qkjPcTSbo3uFFJyxq3G7Xh+s5E62lGV9zWSU4yaI+PSssIe82E676urJsveszoitsmicudK23DjCop4/1Eku4NblTSssbtRm24vjPReprRFbd1kpMM2uOj0jLCXjPhuq8r6+aLHjO64rZJ4nLnStswo0rKeD+RpHuDG5W0rHG7URuu70y0nmZ0xW2d5CSD9viotIyw10y47uvKuvmix4yuuG2SuNy50jbMqJIy3k8k6d7gRiUta9xu1IbrOxOtpxldcVsnOcmgPT4qLSPsNROu+7qybr7oMaMrbpskLneutA0zqqSM9xNJuje4UUnLGrcbteH6zkTraUZX3NZJTjJoj49Kywh7zYTrvq6smy96zOiK2yaJy50rbcOMKinj/USS7g1uVNKyxu1Gbbi+M9F6mtEVt3WSkwza46PSMsJeM+G6ryvr5oseM7ritknicudK2zCjSsp4P5Gke4MblbSscbtRG67vTLSeZnTFbZ3kJIP2+Ki0jLDXTLju68q6+aLHjK64bZK43LnSNsyokjLeTyTp3uBGJS1r3G7Uhus7E62nGV1xWyc5yaA9PiotI+w1E677urJuvugxoytumyQud660DTOqpIz3E0m6N7hRScsatxu14frOROtpRlfc1klOMmiPj0rLCHvNhOu+rqybL3rM6IrbJonLnSttw4wqKeP9RJLuDW5U0rLG7UZtuL4z0Xqa0RW3dZKTDNrjo9Iywl4z4bqvK+vmix4zuuK2SeJy50rbMKNKyng/kaR7gxuVtKxxu1Ebru9MtJ5mdMVtneQkg/b4qLSMsNdMuO7ryrr5oseMrrhtkrjcudI2zKiSMt5PJOne4EYlLWvcbtSG6zsTracZXXFbJznJoD0+Ki0j7DUTrvu6sm6+6PEXXXHbJHG5c6VtmFElZbyfSNK9wY1KWta43agN13cmWk8zuuK2TnKSQXt8VFpG2GsmXPd1Zd180WNGV9w2SVzuXGkbZlRJGe8nknRvcKOSljVuN2rD9Z2J1tOMrritk5xk0B4flZYR9poJ131dWTdf9JjRFbdNEpc7V9qGGVVSxvuJJN0b3KikZY3bjdpwfWei9TSjK27rJCcZtMdHpWWEvWbCdV9X1s0XPWZ0xW2TxOXOlbZhRpWU8X4iSfcGNyppWeN2ozZc35loPc3oits6yUkG7fFRaRlhr5lw3deVdfNFjxldcdskcblzpW2YUSVlvJ9I0r3BjUpa1rjdqA3XdyZaTzO64rZOcpL99dfPb9a+YPWtuVW7AAAAAElFTkSuQmCC" style="width:301px;height:60px;" /></div>
+			</div>
+			<div class="cs58F8FD9B" style="width:111px;height:16px;line-height:18px;margin-top:320px;margin-left:126px;position:absolute;text-align:left;vertical-align:top;">
+				<div style="overflow:hidden;width:110px;height:17px;">
+					<div style="width:110px;height:18px;overflow:hidden;display:table;">
+						<div style="vertical-align:top;display:table-cell;">
+							<nobr>Ruta:&nbsp;02-40-02</nobr></div>
+					</div>
+				</div>
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:53px;margin-top:5px;margin-left:260px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:53px;margin-top:5px;margin-left:261px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:53px;margin-top:5px;margin-left:322px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:53px;margin-top:5px;margin-left:323px;position:absolute;">
+			</div>
+			<div class="cs7F1DA2AF" style="width:56px;height:22px;line-height:10px;margin-top:4px;margin-left:200px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>Brasov</nobr></div>
+			<div class="csB508AB66" style="width:60px;height:31px;line-height:31px;margin-top:28px;margin-left:200px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>3</nobr></div>
+			<div class="cs7F1DA2AF" style="width:56px;height:22px;margin-top:4px;margin-left:262px;position:absolute;">
+			</div>
+			<div class="csB508AB66" style="width:60px;height:29px;margin-top:28px;margin-left:262px;position:absolute;">
+			</div>
+			<div class="cs7F1DA2AF" style="width:56px;height:22px;margin-top:4px;margin-left:324px;position:absolute;">
+			</div>
+			<div class="csB508AB66" style="width:60px;height:29px;margin-top:28px;margin-left:324px;position:absolute;">
+			</div>
+			<div class="cs60355FC8" style="width:217px;height:39px;line-height:16px;margin-top:193px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Expeditor:&nbsp;HALMADENT&nbsp;SRL</nobr><br/><nobr>Abonament</nobr></div>
+			<div class="cs23D906E8" style="width:216px;height:22px;line-height:18px;margin-top:338px;margin-left:21px;position:absolute;text-align:left;vertical-align:top;">
+				<nobr>Destinatar:&nbsp;CABINET&nbsp;STOMATOLO</nobr></div>
+			<div class="csA9B094A0" style="width:184px;height:1px;margin-top:26px;margin-left:200px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:184px;height:1px;margin-top:27px;margin-left:200px;position:absolute;">
+			</div>
+			<div class="cs9A580790" style="width:142px;height:16px;line-height:15px;margin-top:86px;margin-left:52px;position:absolute;text-align:center;vertical-align:middle;">
+				<nobr>1143569539</nobr></div>
+			<div class="csA9B094A0" style="width:1px;height:16px;margin-top:175px;margin-left:155px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:16px;margin-top:175px;margin-left:156px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:16px;margin-top:175px;margin-left:233px;position:absolute;">
+			</div>
+			<div class="cs42967DF5" style="width:1px;height:16px;margin-top:175px;margin-left:234px;position:absolute;">
+			</div>
+			<div class="cs3262E375" style="width:72px;height:16px;line-height:16px;margin-top:175px;margin-left:157px;position:absolute;text-align:center;vertical-align:top;">
+				<nobr>Zona&nbsp;0</nobr></div>
+			<div class="csA9B094A0" style="width:363px;height:1px;margin-top:4px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:363px;height:1px;margin-top:531px;margin-left:21px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:528px;margin-top:4px;margin-left:384px;position:absolute;">
+			</div>
+			<div class="csA9B094A0" style="width:1px;height:528px;margin-top:4px;margin-left:20px;position:absolute;">
+			</div>
+			</td>
+		</tr>
+	</table>
+</div>
+</body>
+</html>

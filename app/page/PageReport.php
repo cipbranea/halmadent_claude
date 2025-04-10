@@ -173,7 +173,9 @@ class PageReport extends PageBase implements PageModel{
 	    //print_r($param);
 	    $doc_tip = $param['type'];
 	    $comandaid = $param['data']['comandaid'];
+	    $compania = $param['data']['compania'];
 	    $docsave_id = $this->getPost('docsave_id');
+	    $docsave_id = $this->getPost('docsave_id');	    
 	    
 	    $content = str_replace(array("\r", "\n"), '', $this->getPost('content'));
 	    
@@ -192,6 +194,7 @@ class PageReport extends PageBase implements PageModel{
 	    
 	    $ds->ref_id = $comandaid;
 	    $ds->ref_tip = 'comanda';
+	    $ds->company = ($compania) ? $compania : 'Halmadent';
 	    $ds->doc_tip = $doc_tip;
 	    $ds->content = htmlentities($content);
 	    $ds->data = date('Y-m-d');
