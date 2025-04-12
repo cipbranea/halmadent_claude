@@ -2258,22 +2258,20 @@ class PageService extends PageBase implements PageModel{
                     $data[] = array (
                         'No' => $p->serviceid,
                         'Arrival date of product' => $p->data_in_service,
-                        //'Customer reference' => 'Halmadent',
-                        //'Tracking' => 'RO',
                         'Return date of product' => $p->trimis_client,
                         'Product reference' => $p->cod_ext,
                         'Serial number (SN)' => $p->serie,
                         'Product name' => cleanText($p->denumire, true),  
                         'Date of purchase by the customer' => $p->data_facturii,
                         'Defect code' => cleanText($p->defect, true),
-                        'Repair type code' => 'warranty', //0-free, 1-under warranty, 2-invoiced
+                        //'Repair type code' => '', //0-free, 1-under warranty, 2-invoiced
                         //'Under warranty / Free of charge / Invoiced' => 'Under warranty',
-                        'Time in minutes for repair' => '60',
-                        'Reference item replaced1' => $p->cod_ext_replace1,
-                        'Reference item replaced2' => $p->cod_ext_replace2,
-                        'Reference item replaced3' => $p->cod_ext_replace3,                                               
-                        'Initial of the technician' =>$v,
-                        'Comment' => '',       
+                        //'Time in minutes for repair' => '60',
+                        'Replaced item reference1' => $p->cod_ext_replace1,
+                        'Replaced item reference2' => $p->cod_ext_replace2,
+                        'Replaced item reference3' => $p->cod_ext_replace3,                                               
+                        'Technician name' =>$v,
+                        'Comment' => cleanText($p->defect),       
                     );
                 }
             };
@@ -2345,7 +2343,7 @@ class PageService extends PageBase implements PageModel{
         }
         else if($furnizorid == '412'){
             //bienair
-            $xlsData = $this->exportClaimFromTemplate($data, 'raport.xlsx', 'bienair.xls', $furnizorid);
+            $xlsData = $this->exportClaimFromTemplate($data, 'raport.xlsx', 'bienair.xlsx', $furnizorid);
         }
         else{
             $xlsData = $this->exportExcel($data, 'raport.xlsx', $furnizor);    
@@ -2434,7 +2432,6 @@ class PageService extends PageBase implements PageModel{
         else{
             $objReader = PHPExcel_IOFactory::createReader('Excel2007'); //pt xlsx
         }        
-
         $objPHPExcel = $objReader->load(APP_PATH . UPLOAD_PATH . "/claims/" . $template);
         
         if ($furnizorid == '97'){
@@ -2458,7 +2455,7 @@ class PageService extends PageBase implements PageModel{
         }
         else if ($furnizorid == '412'){
             //bienair
-            $baseRow = 4;
+            $baseRow = 3;
             foreach($data as $r => $dataRow) {
                 $row = $baseRow + $r;
                 
@@ -2470,14 +2467,12 @@ class PageService extends PageBase implements PageModel{
                 ->setCellValue('D'.$row, $dataRow['Serial number (SN)'])
                 ->setCellValue('E'.$row, $dataRow['Product name'])
                 ->setCellValue('F'.$row, $dataRow['Date of purchase by the customer'])
-                ->setCellValue('G'.$row, '')
-                ->setCellValue('H'.$row, '1')
-                ->setCellValue('I'.$row, $dataRow['Time in minutes for repair'])
-                ->setCellValue('J'.$row, $dataRow['Reference item replaced1'])
-                ->setCellValue('K'.$row, $dataRow['Reference item replaced2'])
-                ->setCellValue('L'.$row, $dataRow['Reference item replaced3'])
-                ->setCellValue('M'.$row, $dataRow['Initial of the technician'])
-                ->setCellValue('N'.$row, $dataRow['Defect code']);                
+                ->setCellValue('G'.$row, $dataRow['Defect code'])
+                ->setCellValue('H'.$row, $dataRow['Replaced item reference1'])
+                ->setCellValue('I'.$row, $dataRow['Reference item replaced2'])
+                ->setCellValue('J'.$row, $dataRow['Reference item replaced3'])
+                ->setCellValue('K'.$row, $dataRow['Technician name'])
+                ->setCellValue('L'.$row, $dataRow['Comment']);
             }
         }
         else{}
