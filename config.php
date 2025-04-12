@@ -25,7 +25,8 @@
 //echo WEB_PATH;
 	define( 'WEB_ROOT', WEB_PATH. 'web/' );
 	define( 'APP_NAME', 'ON-SERVICE' );
-	define( 'APP_VERSION', '3.3.10' );
+	//define( 'APP_VERSION', '3.3.10' );
+	define( 'APP_VERSION', time() );
 	define( 'CURRENT_VERSION', '8' );
 	define( 'MAINTENANCE', '0' );
 	define( 'APP_DEV', 'NEO SENSE SRL' );

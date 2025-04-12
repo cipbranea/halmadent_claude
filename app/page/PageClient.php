@@ -169,12 +169,15 @@ class PageClient extends PageBase implements PageModel{
 		
 		if( count( $fp ) > 1 ){
 			foreach($fp as $p){
+			    
+			    $locatie = $this->getLatLong($address);
+			    $gps = $locatie['gps'];
+			    $codpost = $locatie['codpost'];
 				
 				$address = $p->adresa1 . $p->localitate;				
 				$adresaid = $p->adresaid;				
-				$gps = $this->getLatLong($address);
 
-				$sql1 = "UPDATE adrese SET gps = '" . $gps . "' WHERE adresaid = '" . $adresaid . "'";
+				$sql1 = "UPDATE adrese SET gps = '" . $gps . "', codpost = '" . $codpost . "' WHERE adresaid = '" . $adresaid . "'";
 				
 				echo $sql1 . "<br>";
 				
@@ -185,46 +188,6 @@ class PageClient extends PageBase implements PageModel{
 			//$fp = DboClienti::finder()->findBySql($sql);
 		};
 		
-	}
-	
-	public function getLatLong($address) {		
-		//$address = str_replace(' ', '+', $address);
-		$address = str_replace(' ','', $address);
-		$url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address.'&sensor=false&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0';
-		//echo $url;	
-		//$url = "https://maps.googleapis.com/maps/api/geocode/json?address={$addressEncoded}&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0";
-		
-		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_PORT , 443);
-		curl_setopt($ch, CURLOPT_URL, $url);
-		curl_setopt($ch, CURLOPT_TIMEOUT, 400);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);//1
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);//
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-		
-		$geoloc = curl_exec($ch);	
-		
-		//echo "status " . curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		
-		$json = json_decode($geoloc);
-		print_r($geoloc);
-		//print_r(curl_getinfo($ch));
-		
-		//echo $json->results->status;
-		
-		$coord = "0,0";
-		$lat = 0;
-		$long = 0;
-		
-		//echo $json->results[0]->geometry->location->lat;
-		
-		if (count($json->results) > 0){
-			//if ($json->results[0]->status != 'ZERO_RESULTS')
-			$lat = $json->results[0]->geometry->location->lat;
-			$long = $json->results[0]->geometry->location->lng;
-		}
-		
-		return $lat . ',' . $long;		
 	}
 	
 	
@@ -252,23 +215,14 @@ class PageClient extends PageBase implements PageModel{
 		//echo $ceva;
 	
 		if( count( (array)$sp ) > 1 ){
-			//$sql = '';
-			//$sql .= "INSERT INTO clienti (extID, nume, cif, regcom, cont, banca, telefonM, email) VALUES ";
+		        
 			foreach($sp as $p){
-				/*
-				$sql .= sprintf('("%s", "%s", "%s", "%s", "%s", "%s", "%s", "%s"), ', 
-				mysqli_real_escape_string($lk, $p->cod), 
-				mysqli_real_escape_string($lk, $p->denumire), 
-				mysqli_real_escape_string($lk, $p->cod_fiscal), 
-				mysqli_real_escape_string($lk, $p->reg_com),
-				mysqli_real_escape_string($lk, $p->banca),
-				mysqli_real_escape_string($lk, $p->cont_banca),
-				mysqli_real_escape_string($lk, $p->tel),
-				mysqli_real_escape_string($lk, $p->email));
-				*/
-				
 				$cl = new DboClienti();
-				$adr = new DboAdrese();			
+				$adr = new DboAdrese();		
+				
+				$locatie = $this->getLatLong($p->adresa);
+				$gps = $locatie['gps'];
+				$codpost = $locatie['codpost'];
 				
 				$cl->extID = $p->cod;
 				$cl->nume = cleanText($p->denumire);
@@ -286,7 +240,8 @@ class PageClient extends PageBase implements PageModel{
 				$adr->sediu = 1;
 				$adr->adresa1 = cleanText($p->adresa);
 				$adr->judet = $p->judet;
-				$adr->gps = $this->getLatLong($p->adresa);
+				$adr->gps = $gps; //$this->getLatLong($p->adresa);
+				$adr->codpost = $codpost; //$this->getLatLong($p->adresa);
 				$adr->save();
 				
 			}
@@ -425,8 +380,9 @@ class PageClient extends PageBase implements PageModel{
 			    $codpost = $adr->codpost;
 			    if($codpost == ''){
 			        //actualizez codul postal
-			        // compun adresa de ex: Strada Moților 1, Cluj-Napoca, Romania
-			        $codpostal = $this->getPostalCode($adr->adresa1);
+			        // compun adresa de ex: Strada Moților 1, Cluj-Napoca, Romania			        
+			        $location = $this->getLatLong( $adr->adresa1 . ' ' . $adr->localitate. ',jud.' . convertJudet($adr->judet,'long') );			        
+			        $codpostal = $location['codpost'];
 			        //echo $codpostal;
 			        $adr->codpost = $codpostal;
 			    }
@@ -514,7 +470,13 @@ class PageClient extends PageBase implements PageModel{
 			$reprezentant = $this->getPost('cli_nume');
 		}		
 		
-
+		if($this->getPost('cli_gps') != '' || $this->getPost('cli_codpost') != ''){
+    		$locatie = $this->getLatLong($this->getPost('cli_adresa1') . '' . $this->getPost('cli_localitate'). ',jud.' . convertJudet($this->getPost('cli_judet'),'long'));
+    		//print_r($locatie);
+    		$gps = (!$this->getPost('cli_gps')) ? $this->getPost('cli_gps') : $locatie['gps'];
+    		$codpost = ($this->getPost('cli_codpost') != '') ? $this->getPost('cli_codpost') : $locatie['codpost'];
+		}
+		
 		$pac->nume = strtoupper(stripslashes($this->getPost('cli_nume')));// strtoupper($this->getPost('cli_nume'));
 		$pac->cif = $this->getPost('cli_cif');
 		$pac->regcom = $this->getPost('cli_regcom');
@@ -547,7 +509,8 @@ class PageClient extends PageBase implements PageModel{
 		$adr->judet = $this->getPost('cli_judet');//ucwords(strtolower(stripDiacritics($this->getPost('cli_judet'))));//$this->getPost('cli_judet');
 		$adr->codpost = $this->getPost('cli_codpost');
 		$adr->telefon = $this->getPost('cli_telefon');
-		$adr->gps = $this->getLatLong($this->getPost('cli_adresa1') . '' . $this->getPost('cli_localitate'). ',jud.' . convertJudet($this->getPost('cli_judet'),'long'));//1;//$this->getPost('cli_gps');
+		$adr->codpost = $codpost;
+		$adr->gps = $gps;//$this->getLatLong($this->getPost('cli_adresa1') . '' . $this->getPost('cli_localitate'). ',jud.' . convertJudet($this->getPost('cli_judet'),'long'));//1;//$this->getPost('cli_gps');
 		$adr->distanta = 1;//$this->getPost('cli_distanta');
 		$adr->save();
 
@@ -571,6 +534,7 @@ class PageClient extends PageBase implements PageModel{
 		$this->response['clientid'] = $pac->clientid;
 		$this->response['adresaid'] = $adr->adresaid;
 		$this->response['gps'] = $adr->gps;
+		$this->response['codpost'] = $adr->codpost;
 		//$this->response['pacientname'] = $pac->nume;
 		return json_encode($this->response);
 	}
@@ -579,8 +543,16 @@ class PageClient extends PageBase implements PageModel{
 	
 	protected function saveAdresa(){
 	    
-	    $gps = $this->getLatLong($this->getPost('ad_adresa1') . '' . $this->getPost('ad_localitate') . ',jud.' . convertJudet($this->getPost('ad_judet'),'long',true));
-
+	    $locatie = $this->getLatLong($this->getPost('ad_adresa1') . '' . $this->getPost('ad_localitate') . ',jud.' . convertJudet($this->getPost('ad_judet'),'long',true));
+        $gps = $locatie['gps'];
+        $codpost = $locatie['cod_postal'];
+        
+        if($this->getPost('ad_gps') || $this->getPost('ad_codpost')){
+            $locatie = $this->getLatLong($this->getPost('ad_adresa1') . '' . $this->getPost('ad_localitate'). ',jud.' . convertJudet($this->getPost('ad_judet'),'long'));
+            $gps = (!$this->getPost('ad_gps')) ? $this->getPost('ad_gps') : $locatie['gps'];
+            $codpost = (!$this->getPost('ad_codpost')) ? $this->getPost('ad_codpost') : $locatie['codpost'];
+        }
+	    
 		$this->valid->filled_out(array('ad_adresa1', 'ad_localitate', 'ad_judet'));
 		if(!$this->valid->isValid()){
 			$this->response['err'] = TRUE;
@@ -609,6 +581,7 @@ class PageClient extends PageBase implements PageModel{
 		$adr->judet = $this->getPost('ad_judet');//ucwords(strtolower(stripDiacritics($this->getPost('ad_judet'))));//$this->getPost('ad_judet');//iconv("UTF-8", "ISO-8859-2", $this->getPost('ad_judet'));//
 		$adr->codpost = $this->getPost('ad_codpost');
 		$adr->telefon = $this->getPost('ad_telefon');
+		$adr->codpost = $codpost;//$this->getPost('ad_gps');
 		$adr->gps = $gps;//$this->getPost('ad_gps');
 		$adr->distanta = 1;//$this->getPost('cli_distanta');
 		$adr->save();
@@ -619,6 +592,7 @@ class PageClient extends PageBase implements PageModel{
 		$this->response['msg'] = "Inregistrare reusita !";
 		$this->response['adresaid'] = $adr->adresaid;
 		$this->response['gps'] = $adr->gps;
+		$this->response['codpost'] = $adr->codpost;
 
 		return json_encode($this->response);
 	}

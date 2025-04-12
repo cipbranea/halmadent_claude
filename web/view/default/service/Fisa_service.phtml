@@ -110,7 +110,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                             <li><a href="#generate_claim" id="generate_claim_popup" data-toggle="modal" data-target="#generate_claim"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
 							 -->							
 							<li class="divider"> </li>
-							<li><a href="#" id="exportAWB"><i class="fa fa-truck"></i> Generare AWB </a></li>
+							<li><a href="#" id="exportAWBs" onclick="" data-page="fancurier" class="exportAWB"><i class="fa fa-truck"></i> AWB Fancurier</a></li>
+        					<li><a href="#" id="exportAWBs" onclick="" data-page="cargus" class="exportAWB"><i class="fa fa-truck"></i> AWB Cargus</a></li>
 							
 						</ul>
 					</div>
@@ -987,7 +988,6 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	</div>
 </div>
 
-
 <div class="modal fade draggable-modal bs-modal-lg1" id="modal_awb" tabindex="-1" role="dialog" aria-hidden="true">
 	<div class="modal-dialog modal-sm" style="width:600px;">
     	<div class="modal-content">
@@ -996,10 +996,11 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
             	<h4 class="modal-title">Editeaza AWB</h4>
         	</div>
         	
-            <div class="modal-body"> 		
+            <div class="modal-body" id="modal_body_awb"> 		
 				<?php 
-				$fc = new Curier();
-				echo $fc->renderAWBFancurier(); 
+				//require_once APP_PATH . 'lib/Curier.php';
+				//$fc = new FANCourierAPI('test');
+				//echo $fc->renderAWBFancurier(); 
 				?>				
 			</div>
 			
@@ -1007,7 +1008,6 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 
 	</div>
 </div>
-
 
 <div class="modal fade draggable-modal bs-modal-lg" id="modal_cauta_tehnician" tabindex="-1" role="dialog" aria-hidden="true">
 	<div class="modal-dialog modal-lg">

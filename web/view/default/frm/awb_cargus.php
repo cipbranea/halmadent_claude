@@ -231,7 +231,3 @@
 	</div>
 </div>
 </form>
-<script>
-	loadSpecificForm('AwbForm');
-	resetareForm('AwbForm');
-</script>

@@ -11,47 +11,54 @@ $(document).ready(function(){
 	
 			$('#modal_body_awb').load(url, function(){
 		        $('#modal_awb').modal({show:true});
-		    });			
-			
-			if($('#awb').val()){
-				$.ajax({
-					type: "POST",
-					url: req + 'getAWB',
-					dataType: "json",
-					data: {awb: $("#awb").val()},
-					context: this,
-					success: function(obj) {
-						//var obj = jQuery.parseJSON(responseText);
-			        	if(obj.err != true) {
-			        		if (obj.awb != null) {
-								$.each(obj.awb, function(field, value) {
-									$('#awb_' + field).val( value );
-									if (field == 'observatii') $('#awb_' + field).selectpicker('val', value.split(','));
-									if (field == 'optiuni') $('#awb_' + field).selectpicker('val', value.split(','));
-									if (field == 'zip') $('#awb_codpost').val(value); 
-						        });
-							};
-			        	}
-					}
-				});
-			}
-			
-			$('#awb').trigger("change");
-			
-		    var $options = $("#adresaid > option").clone();
-		    $('#awb_adresaid').find('option').remove();
-		    $('#awb_adresaid').append($options);
-		    getAWBAddress($('#adresaid').val());
-		    		    
-		    $('#awb_adresaid').change(function () {
-		    	getAWBAddress($(this).val());
-		    })
-			
+		        
+		        loadAwbForm();
+		    });	
 			
 		} else {
 			alert('Nu ati selectat nici o comanda.');
 		}
 	}));
+	
+	function loadAwbForm(){
+		//_log('loadForm');
+		loadSpecificForm('AwbForm');
+		resetareForm('AwbForm');
+	
+		if($('#awb').val()){
+			$.ajax({
+				type: "POST",
+				url: req + 'getAWB',
+				dataType: "json",
+				data: {awb: $("#awb").val()},
+				context: this,
+				success: function(obj) {
+					//var obj = jQuery.parseJSON(responseText);
+		        	if(obj.err != true) {
+		        		if (obj.awb != null) {
+							$.each(obj.awb, function(field, value) {
+								$('#awb_' + field).val( value );
+								if (field == 'observatii') $('#awb_' + field).selectpicker('val', value.split(','));
+								if (field == 'optiuni') $('#awb_' + field).selectpicker('val', value.split(','));
+								if (field == 'zip') $('#awb_codpost').val(value); 
+					        });
+						};
+		        	}
+				}
+			});
+		}
+		
+		$('#awb').trigger("change");
+		
+	    var $options = $("#adresaid > option").clone();
+	    $('#awb_adresaid').find('option').remove();
+	    $('#awb_adresaid').append($options);
+	    getAWBAddress($('#adresaid').val());
+	    		    
+	    $('#awb_adresaid').change(function () {
+	    	getAWBAddress($(this).val());
+	    })
+	}
 
 	
 	$('#awb').on('change', (function(){
@@ -138,14 +145,12 @@ $(document).ready(function(){
 	        		$('#data_send_client').datepicker({dateFormat: 'dd.mm.yy'}).datepicker('setDate', (new Date()) );
 	        		
 	        		if(obj.awb_print_html !== null){
-						_log('html');
 		        		var WinId = window.open('', 'newwin');
 		                WinId.document.open();
 		                WinId.document.write(obj.awb_print_html);
 	        		}
 	        		
 	        		if(obj.awb_print_pdf !== null){
-						_log('pdf');
 		        		var pdf = obj.awb_print_pdf.replace(/"/g, "");
 		        		var WinId = window.open('', 'newwin');
 		                WinId.document.open();

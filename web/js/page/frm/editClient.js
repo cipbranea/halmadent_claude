@@ -131,6 +131,7 @@ $(document).ready(function(){
 	        		$('#cli_adresaid').val(obj.adresaid);
 	        		$('#cli_clientid').val(obj.clientid);
 	        		$('#cli_gps').val(obj.gps);
+	        		$('#cli_codpost').val(obj.codpost);
 	        		$('#adresaid').val(obj.adresaid);
 	        		$('#clientid').val(obj.clientid);
 	        		$('#numeclient').val( $('#cli_nume').val() );

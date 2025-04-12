@@ -12,6 +12,8 @@
                 <option></option>
 			    <option value="Halmadent">Halmadent</option>
 			    <option value="Halmadent_Distribution">Halmadent Distribution</option>
+			    <option value="HD_Dental_Repair">HD Dental Repair</option>
+			    <option value="HD_Dental_Service">HD Dental Service</option>
 			    <option value="test">test</option>
             </select>
 		</div>
@@ -247,7 +249,3 @@
 	</div>
 </div>
 </form>
-<script>
-	loadSpecificForm('AwbForm');
-	resetareForm('AwbForm');
-</script>

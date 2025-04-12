@@ -14,7 +14,17 @@ class FancurierAPI {
         'Halmadent_Distribution' => array(
             'username' => 'halmadentdist',
             'password' => 'ahaxurupe',
-            'clientId' => '7253417'
+            'clientId' => '7181134'
+        ),
+        'HD_Dental_Repair' => array(
+            'username' => 'hddentalrepair',
+            'password' => 'abamohire',
+            'clientId' => '7163322'
+        ),
+        'HD_Dental_Service' => array(
+            'username' => 'hddentalserv',
+            'password' => 'exusuxiga',
+            'clientId' => '7163323'
         ),
         'test' => array(
             'username' => 'clienttest',
@@ -56,8 +66,8 @@ class FancurierAPI {
             'shipments' => $shipments
         );
         //echo $this->clientId;
-        $response = $this->callAPI('POST', $url, $data, true);
-        //print_r($response);
+        //print_r($data);
+        $response = $this->callAPI('POST', $url, $data, true);        
         return $response;
     }
     
@@ -86,6 +96,87 @@ class FancurierAPI {
     }
     
     // Metodă generică pentru apeluri API
+    
+    private function callAPI1($method, $url, $params = array(), $isJson = false, $rawResponse = false) {
+        $ch = curl_init();
+        
+        $headers = array('Authorization: Bearer ' . $this->authToken);
+        //echo "tokenul este " . $this->authToken;
+        if ($method === 'GET') {
+            $url .= '?' . http_build_query($params);
+        } else {
+            if ($isJson) {
+                //print_r(json_encode($params));
+                $headers[] = 'Content-Type: application/json';
+                //curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($params));
+                $curl_options[CURLOPT_POSTFIELDS] = json_encode($params);
+            } else {
+                $curl_options[CURLOPT_POSTFIELDS] = http_build_query($params);
+            }
+        }
+        
+        $curl_options[CURLOPT_URL] = $url;
+        $curl_options[CURLOPT_RETURNTRANSFER] = true;
+        $curl_options[CURLOPT_CUSTOMREQUEST] = $method;
+        $curl_options[CURLOPT_HTTPHEADER] = $headers;
+        $curl_options[CURLOPT_SSL_VERIFYPEER] = false;
+       
+        
+        foreach ($curl_options as $key => $value) {
+            echo $this->curlOptionName($key) . " => ";
+            print_r($value);
+            echo "\n";
+        }
+        
+        //print_r($curl_options);        
+        //print_r($headers);
+        //print_r($params);
+        //print_r($tracker);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        //print_r($httpCode);
+        
+        
+        //print_r($response);
+        
+        // Obținem doar header-ele
+        $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+        $headers = substr($response, 0, $header_size);
+        //echo "\n\nHeaders:\n" . $headers;
+        
+        curl_close($ch);
+        //print_r($response);
+        if ($rawResponse) {
+            return $response; // Pentru PDF/HTML
+        }
+        
+        $jsonResponse = json_decode($response, true);
+        //print_r($jsonResponse['response'][0]['errors']);
+        //if ($httpCode != 200 || isset($jsonResponse['status']) && $jsonResponse['status'] === 'fail' && isset($jsonResponse['errors'])) {
+        if ($httpCode != 200 || isset($jsonResponse['response'][0]['errors'])) {
+            //throw new Exception("Eroare API: " . print_r($jsonResponse['response'][0]['errors']));
+            //echo "returneaza eroarea";
+            //print_r($jsonResponse[0]['errors']);
+            $response = array(
+                'err' => true,
+                'msg' => $this->flattenErrors($jsonResponse['response'][0]['errors'])
+            );
+            //echo $this->flattenErrors($jsonResponse['response'][0]['errors']);
+            return $response;
+        }
+        else{
+            return $jsonResponse;
+        }
+    }
+    
+    private function curlOptionName($const)
+    {
+        $consts = get_defined_constants(true)['curl'];
+        $result = array_search($const, $consts);
+        return $result !== false ? $result : $const;
+    }
+    
     private function callAPI($method, $url, $params = array(), $isJson = false, $rawResponse = false) {        
         $ch = curl_init();
         $headers = array('Authorization: Bearer ' . $this->authToken);
@@ -101,7 +192,7 @@ class FancurierAPI {
                 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
             }
         }
-        
+        //echo $url;
         curl_setopt_array($ch, array(
             CURLOPT_URL => $url,
             CURLOPT_RETURNTRANSFER => true,
@@ -109,13 +200,17 @@ class FancurierAPI {
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_SSL_VERIFYPEER => false,
             //CURLOPT_HEADER => true, // Include răspunsul header în output
-            //CURLOPT_VERBOSE => true // Activează logul cURL
+            //CURLOPT_VERBOSE => true, // Activează logul cURL
+            //CURLOPT_STDERR, fopen('stdout.txt', 'w')
         ));
         
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         
-        //print_r(curl_getinfo($ch));
+        // Obținem doar header-ele
+        $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+        $headers = substr($response, 0, $header_size);
+        //echo "\n\nHeaders:\n" . $headers;
         
         curl_close($ch);
         //print_r($response);
@@ -200,4 +295,3 @@ try {
     echo "Eroare: " . $e->getMessage();
 }
 */
-?>

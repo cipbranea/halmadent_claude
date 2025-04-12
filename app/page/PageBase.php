@@ -801,9 +801,11 @@ class PageBase extends Sw2aPage{
         	            //"costCenter" => "DEP IT",
 	                    "options" => ($this->getPost("awb_optiuni")) ? $this->getPost("awb_optiuni") : []
     	            ),
+	                /*
 	                "sender" => array(
 	                    "name" => "FAN COURIERUL",
 	                ),
+	                */
     	            "recipient" => array(
     	                "name" => $this->getPost('numeclient'),
     	                "phone" => $this->getPost('awb_telefon'),
@@ -822,8 +824,7 @@ class PageBase extends Sw2aPage{
     	            )    	            
 	            )
 	        );
-	        $generatedAWB = $client1->generateAWB($awbData);
-	        //$generatedAWB = $client1->generateAWB($params);	        
+	        $generatedAWB = $client1->generateAWB($awbData);	        
 	        
 	        if($generatedAWB['err']){
 	            $this->response['err'] = true;
@@ -1262,7 +1263,7 @@ class PageBase extends Sw2aPage{
 
 	}
 	
-	
+	/*
 	public function getPostalCode($address)
 	{
 	    $addressEncoded = urlencode($address);
@@ -1277,7 +1278,12 @@ class PageBase extends Sw2aPage{
 	    if (!isset($data['status']) || $data['status'] !== 'OK') {
 	        return null;
 	    }
+	    $lat = $data->results[0]->geometry->location->lat;
+	    $long = $data->results[0]->geometry->location->lng;
+	    //echo $lat;
+	    //echo $long;
 	    
+	    //print_r($data);
 	    $components = isset($data['results'][0]['address_components']) ? $data['results'][0]['address_components'] : [];
 	    
 	    foreach ($components as $component) {
@@ -1287,6 +1293,54 @@ class PageBase extends Sw2aPage{
 	    }
 	    
 	    return null;
+	}
+	*/
+	
+	public function getLatLong($address) {
+	    //$address = str_replace(' ', '+', $address);
+	    $address = str_replace(' ','', $address);
+	    $url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address.'&sensor=false&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0';
+	    //echo $url;
+	    //$url = "https://maps.googleapis.com/maps/api/geocode/json?address={$addressEncoded}&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0";
+	    
+	    $ch = curl_init();
+	    curl_setopt($ch, CURLOPT_PORT , 443);
+	    curl_setopt($ch, CURLOPT_URL, $url);
+	    curl_setopt($ch, CURLOPT_TIMEOUT, 400);
+	    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);//1
+	    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);//
+	    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+	    
+	    $geoloc = curl_exec($ch);
+	    $json = json_decode($geoloc);
+	    
+	    $coord = "0,0";
+	    $lat = 0;
+	    $long = 0;
+	    $cod_postal = '';
+	    
+	    //echo $json->results[0]->geometry->location->lat;
+	    
+	    if (count($json->results) > 0){
+	        //if ($json->results[0]->status != 'ZERO_RESULTS')
+	        $lat = $json->results[0]->geometry->location->lat;
+	        $long = $json->results[0]->geometry->location->lng;
+	        
+	        //print_r($data);
+	        $components = isset($json->results[0]->address_components) ? $json->results[0]->address_components : '';
+	        
+	        foreach ($components as $component) {
+	            if (in_array('postal_code', $component->types)) {
+	                $cod_postal = $component->long_name;
+	            }
+	        }
+	    }
+	    //echo $cod_postal;
+	    $location = array(
+	        'gps' => $lat . ',' . $long,
+	        'codpost' => $cod_postal
+	    );
+	    return $location;
 	}
 		
 }
