@@ -844,7 +844,16 @@ class PageBase extends Sw2aPage{
 	        
 	        //validare campuri
             $this->valid->filled_out(array('awb_codpost'));//
-            if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+            if( !$this->valid->isValid() )	{
+                $ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+            }
+            
+            if($this->getPost('awb_nr_colet') > 0) {
+                if( intval($this->getPost('awb_length')) == 0 || intval($this->getPost('awb_height')) == 0 || intval($this->getPost('awb_width')) == 0 ){                    
+                    $this->response['err'] = TRUE;
+                    $ErrFields = array_merge($ErrFields, array('awb_width', 'awb_height', 'awb_length'));
+                }
+            }
             
             if ($ErrFields){
                 $this->response['err'] = TRUE;
@@ -865,13 +874,14 @@ class PageBase extends Sw2aPage{
                 "Envelopes" => intval($this->getPost('awb_nr_plic')),
                 "Parcels" => intval($this->getPost('awb_nr_colet')),
                 "TotalWeight" => $this->getPost('awb_greutate'), 
-                "DeclaredValue" => $this->getPost('awb_valoare'),	                
+                "DeclaredValue" => intval($this->getPost('awb_valoare')),	                
                 "ShipmentPayer" => $this->getPost('awb_plata_expeditii'),//ShipmentPayer value must be 1 (for Sender), 2 (for Recipient) or 3 (for Third party)
                 //"refund" => $this->getPost('awb_restituire'),
                 //"returnPayment" => $this->getPost('awb_plata_expeditii'),
                 "Observations" => ($this->getPost("awb_observatii")),
                 //"content" => $this->getPost('awb_continut'),   
                 //"BarCode" => "",
+                /*
                 "ParcelCodes" => array(
                     0 => array(
     	                "Code" => 0,
@@ -884,6 +894,7 @@ class PageBase extends Sw2aPage{
     	                "NetAmount" => 0
                     ),
 	            ),
+	            */
                 "Sender" => array(
                     "Name" => "FAN COURIERUL",
                 ),
@@ -898,6 +909,38 @@ class PageBase extends Sw2aPage{
                     "PostalCode" => $this->getPost('awb_codpost')
                 )
             );
+            
+            if(intval($this->getPost('awb_nr_plic')) > 0) {
+                //sunt plicuri                
+                $awbData['Length'] = $this->getPost('awb_length');
+                $awbData['Width'] = $this->getPost('awb_width');
+                $awbData['Height'] = $this->getPost('awb_heigth');
+                $awbData['ParcelCodes'][0] = array(
+                    "Code" => "0",
+                    "Type" => "0",
+                    "Weight" => $this->getPost('awb_greutate'),
+                    "Length" => $this->getPost('awb_length'),
+                    "Width" => $this->getPost('awb_width'),
+                    "Height" => $this->getPost('awb_height'),
+                    "ParcelContent" => "",
+                    "NetAmount" => 0
+                );
+            }
+            if(intval($this->getPost('awb_nr_colet')) > 0){
+                $awbData['ParcelCodes'][0] = array(
+                    "Code" => "0",
+                    "Type" => "1",
+                    "Weight" => $this->getPost('awb_greutate'),
+                    "Length" => $this->getPost('awb_length'),
+                    "Width" => $this->getPost('awb_width'),
+                    "Height" => $this->getPost('awb_height'),
+                    "ParcelContent" => "",
+                    "NetAmount" => 0
+                );
+            }
+            
+            
+            //print_r($awbData);
             
             $response = $awbGenerator->generateAWB($awbData);
             //print_r($response);
@@ -1298,8 +1341,11 @@ class PageBase extends Sw2aPage{
 	
 	public function getLatLong($address) {
 	    //$address = str_replace(' ', '+', $address);
-	    $address = str_replace(' ','', $address);
-	    $url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address.'&sensor=false&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0';
+	    //$address = str_replace(' ','', $address);
+	    $address = urlencode($address);
+	    //echo $address;
+	    //$address = urlencode("Str. Mircea cel Batran, nr.45, Brasov,");
+	    $url = 'https://maps.googleapis.com/maps/api/geocode/json?address='.$address.'&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0';
 	    //echo $url;
 	    //$url = "https://maps.googleapis.com/maps/api/geocode/json?address={$addressEncoded}&region=ro&key=AIzaSyCcsRnubFWtub-pz17_BsvvYohZk6U2fV0";
 	    

@@ -8651,7 +8651,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	            $adr->sediu = 1;
 	            $adr->adresa1 = cleanText($p->adresa);
 	            $adr->judet = $p->judet;
-	            $adr->gps = '0,0';//$this->getLatLong($p->adresa);
+	            $adr->gps = '0,0';
 	            $adr->save();
 	            
 	        }
@@ -8694,7 +8694,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	            $adr->sediu = 1;
 	            $adr->adresa1 = cleanText($p->adresa);
 	            $adr->judet = $p->judet;
-	            $adr->gps = '0,0';//$this->getLatLong($p->adresa);
+	            $adr->gps = '0,0';
 	            $adr->save();
 	            
 	        }

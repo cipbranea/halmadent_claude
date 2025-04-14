@@ -88,6 +88,7 @@ $(document).ready(function(){
 					
 					$('#' + adresa_field).val(obj.adresaid);
 	        		$('#ad_gps').val(obj.gps);
+	        		$('#ad_codpost').val(obj.codpost);
 	        		//$("#editAdresa").modal('hide');
 	        	}
 	        }
