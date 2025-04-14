@@ -778,52 +778,53 @@ class PageBase extends Sw2aPage{
 	        $awbData = array(
 	            array(
 	                "info"=> array(
-	                    "service" => $this->getPost('awb_tip'),    	                    
+	                    "service" => $this->getPost('awb_tip'),
 	                    //"bank" => "",
 	                    //"bankAccount" => "",
 	                    "packages" => array(
 	                        "envelope" => intval($this->getPost('awb_nr_plic')),
-	                        "parcel" => intval($this->getPost('awb_nr_colet'))    	                        
-    	                ),            	            
+	                        "parcel" => intval($this->getPost('awb_nr_colet'))
+	                    ),
 	                    "weight" => $this->getPost('awb_greutate'),
-        	            "cod" => 0,
+	                    "cod" => $this->getPost('awb_ramburs'),
 	                    "declaredValue" => $this->getPost('awb_valoare'),
 	                    "payment" => $this->getPost('awb_plata_expeditii'),
 	                    "refund" => $this->getPost('awb_restituire'),
 	                    "returnPayment" => $this->getPost('awb_plata_expeditii'),
 	                    "observation" => ($this->getPost("awb_observatii")) ? implode(";", $this->getPost("awb_observatii")) : '',
 	                    "content" => $this->getPost('awb_continut'),
-        	            "dimensions" => array(
-        	                "length" => $this->getPost('awb_length'),
-        	                "height" => $this->getPost('awb_height'),
-        	                "width" => $this->getPost('awb_width')
-        	            ),
-        	            //"costCenter" => "DEP IT",
+	                    "dimensions" => array(
+	                        "length" => $this->getPost('awb_length'),
+	                        "height" => $this->getPost('awb_height'),
+	                        "width" => $this->getPost('awb_width')
+	                    ),
+	                    //"costCenter" => "DEP IT",
 	                    "options" => ($this->getPost("awb_optiuni")) ? $this->getPost("awb_optiuni") : []
-    	            ),
-	                /*
-	                "sender" => array(
-	                    "name" => "FAN COURIERUL",
 	                ),
-	                */
-    	            "recipient" => array(
-    	                "name" => $this->getPost('numeclient'),
-    	                "phone" => $this->getPost('awb_telefon'),
-    	                //"email" => "adresa@email.com",
-    	                "address" => array(
-    	                    "county" => convertJudet($this->getPost('awb_judet'), "long"),
-    	                    "locality" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
-    	                    "street" => ucwords($this->getPost('awb_strada')),
-    	                    "streetNo" => $this->getPost('awb_nr'),
-    	                    "building" => $this->getPost('awb_bl'),
-    	                    "entrance" => $this->getPost('awb_sc'),
-    	                    //"floor" => $this->getPost('awb_sc'),
-    	                    "apartment" => $this->getPost('awb_ap'),
-    	                    "zipCode" => $this->getPost('awb_codpost'),
-    	                )
-    	            )    	            
+	                /*
+	                 "sender" => array(
+	                 "name" => "FAN COURIERUL",
+	                 ),
+	                 */
+	                "recipient" => array(
+	                    "name" => $this->getPost('numeclient'),
+	                    "phone" => $this->getPost('awb_telefon'),
+	                    //"email" => "adresa@email.com",
+	                    "address" => array(
+	                        "county" => convertJudet($this->getPost('awb_judet'), "long"),
+	                        "locality" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
+	                        "street" => ucwords($this->getPost('awb_strada')),
+	                        "streetNo" => $this->getPost('awb_nr'),
+	                        "building" => $this->getPost('awb_bl'),
+	                        "entrance" => $this->getPost('awb_sc'),
+	                        //"floor" => $this->getPost('awb_sc'),
+	                        "apartment" => $this->getPost('awb_ap'),
+	                        "zipCode" => $this->getPost('awb_codpost'),
+	                    )
+	                )
 	            )
 	        );
+	        
 	        $generatedAWB = $client1->generateAWB($awbData);	        
 	        
 	        if($generatedAWB['err']){

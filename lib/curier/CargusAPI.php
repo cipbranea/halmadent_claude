@@ -77,7 +77,7 @@ class CargusAPI {
         $params = [
             'barCodes' => json_encode($awbNumbers),
             'type' => 'HTML',
-            'format' => ($format == 'label') ? 1 : 0,
+            'format' => 0,//($format == 'label') ? 1 : 0,
             'printMainOnce' => 1
         ];
         
