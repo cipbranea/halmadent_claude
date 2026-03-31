@@ -55,8 +55,8 @@
             				<li id="expProf"><a href="#" id="2" class="proforma"><i class="fa fa-mail-forward"></i> Proforma HD Repair</a>
             				</li> 
             				<li class="divider"> </li>
-        					<li><a href="#" id="exportAWBs" onclick="" data-page="fancurier" class="exportAWB"><i class="fa fa-truck"></i> AWB Fancurier</a></li>
-        					<li><a href="#" id="exportAWBs" onclick="" data-page="cargus" class="exportAWB"><i class="fa fa-truck"></i> AWB Cargus</a></li>
+        					<li><a href="#" id="exportAWBs" onclick="AWB('fancurier', 'comanda', $('#comandaid').val())" data-page="fancurier" class="exportAWB"><i class="fa fa-truck"></i> AWB Fancurier</a></li>
+        					<li><a href="#" id="exportAWBs" onclick="AWB('cargus', 'comanda', $('#comandaid').val())" data-page="cargus" class="exportAWB"><i class="fa fa-truck"></i> AWB Cargus</a></li>
         					<!-- <li><a href="#" id="validare"><i class="fa fa-truck"></i> Validare </a></li> -->	
         					<li class="divider"> </li>
         					<li><a href="#" id="exportComenzi"><i class="fa fa-file-excel-o"></i> Export comenzi </a></li>
@@ -337,18 +337,25 @@
                     						<label for="data_factura" class="control-label">Data fact.</label>
                     						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
                     						<input type="text" class="form-control date-picker" name="data_factura" id="data_factura" />
-                    					</div>				
+                    					</div>	
                     					<div class="form-group col-md-3">
+                    						<label for="finalizat_angajat" class="control-label">Finalizata de</label>
+                    						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+                    						<input type="text" class="form-control" name="finalizat_angajat" id="finalizat_angajat" />
+                    					</div>	
+		
+                    					<div class="form-group col-md-3 <?php if($this->getRep('user','Acces') > 0) echo "hidden"?>
                     						<label for="status" class="control-label">Status</label>
                     						<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
                     						<select name="status" id="status" class="form-control">
                     							<option value="0">-selectati-</option>
-                    							<option value="1">in curs</option>	
-                    							<option value="2">facturare</option>	
-                    							<option value="3">finalizata</option>	
+                    							<option value="1" readonly>in curs</option>	
+                    							<option value="2" readonly>facturare</option>	
+                    							<option value="3" readonly>finalizata</option>	
                     							<option value="4">anulata</option>						
                     						</select>	
                     					</div>
+
                     				</div>
                     			
                     			</div>

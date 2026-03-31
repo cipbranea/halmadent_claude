@@ -14,6 +14,7 @@ $(document).ready(function(){
 		    $(inputElem).css('z-index',zi+1);
 		}
 	}).datepicker();
+	$("#data_programare").datepicker({dateFormat: 'dd.mm.yy'});	
 	$.datepicker.setDefaults($.datepicker.regional["ro"]);
 	
 	$('.selectpicker').selectpicker({
@@ -68,18 +69,19 @@ $(document).ready(function(){
 	        //"fnDrawCallback": tableDrawn(),
 	        //"sScrollX": "100%",
 	        "columns": [
-	            {data: "solicitareid", width : 150},
-	            {data: "status"},
-	            {data: "solData", width : "50px"},
-	            {data: "urgenta"},
-	            {data: "client", width : "250px"},
-	            {data: "localitate"},
-	            {data: "adresa", width : "250px"},
-	            {data: "deranjament", width : "250px"},
-	            {data: "solicitant", width : "250px"},
-	            {data: "tel_solicitant", width : "250px"},	            
-	            {data: "remediere", width : "250px"},
-	            {data: "observatii", width : "250px"}
+	            {title:"Id", data: "solicitareid", width : 150},
+	            {title:"Status", data: "status"},
+	            {title:"Directionat", data: "angajatOut", bSearchable: false},
+	            {title:"Data", data: "solData", width : "50px"},
+	            {title:"Urgent", data: "urgenta"},
+	            {title:"Client", data: "client", width : "250px"},
+	            {title:"Localitate", data: "localitate"},
+	            {title:"Adresa", data: "adresa", width : "250px"},
+	            {title:"Deranjament", data: "deranjament", width : "250px"},
+	            {title:"Solicitant", data: "solicitant", width : "250px"},
+	            {title:"Telefon", data: "tel_solicitant", width : "250px"},	            
+	            {title:"Solutie", data: "remediere", width : "250px"},
+	            {title:"Observatii", data: "observatii", width : "250px"}
 	        ],
 	        "aoColumnDefs": [
 				{ "bAutoWidth": false, "aTargets": [8]},
@@ -115,6 +117,11 @@ $(document).ready(function(){
 	                }
 
 	            },
+	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+		    	  filename: 'Solicitari OnService',
+		    	  title: '*',
+		    	  action: newExportAction
+		        }
 	        ],	
 	        "drawCallback": function( settings ) {
 	        	$(function () { $('div.rateit, span.rateit').rateit(); });
@@ -239,12 +246,13 @@ $(document).ready(function(){
 	        	if(obj.err != true) {
 	        		$('#gridSolicitari').DataTable().ajax.reload();
 	        		$("#solicitareid").val(obj.solicitareid);	        		
-	        		
+	        		/*
 	        		if (nou){
 		        		if(confirm('Doriti trimitere SMS tehnician ?')){
 		        			sendSMS();
 		        		}
 	        		}
+	        		*/
 	        		$('#editSolicitare').modal('hide');
 	        	}
 	        }
@@ -273,10 +281,8 @@ $(document).ready(function(){
 	    }); 
 	}
 	
-	$('#sendSMS').click(function(){	
-		
-		sendSMS();	
-		
+	$('#sendSMS').click(function(){		
+		sendSMS();		
 	})
 	
 	
@@ -319,7 +325,10 @@ $(document).ready(function(){
 							};        		
 			        		
 				            $.each(obj.rows, function (field, value) {				            	
-				            	if ( value ){value = '' + value.replace(/\\n|\\r\\n/g, '\n')};
+				            	if ( value ){
+									value = br2nl(value);
+									value = '' + value.replace(/\\n|\\r\\n/g, '\n')
+								};
 				            	$('#' + field).val( value );
 				                if (field == 'urgenta') $('#star').rateit('value', value);
 				                //if (field == 'solData') $("#solData").datetimepicker('setDate', (new Date(value)) );

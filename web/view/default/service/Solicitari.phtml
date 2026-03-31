@@ -11,7 +11,9 @@
     				<select class="form-control" name="search_status" id="search_status">
     					<option value="">toate fazele</option>
     					<option value="0">in lucru</option>
-    					<option value="1">programat</option>
+    					<option value="1">de programat</option>
+    					<option value="2">programat</option>
+    					<option value="3">finalizat</option>
     				</select>
 				</div>
     			<div class="form-group col-md-4">
@@ -36,22 +38,7 @@
 	<div class="col-md-12">
 		<div class="table-container">
 			<table id="gridSolicitari" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column">
-				<thead>
-					<tr>
-						<th>Id</th>
-						<th>Status</th>
-						<th>Data</th>
-						<th>Urgent</th>
-						<th>Client</th>
-						<th>Localitate</th>
-						<th>Adresa</th>
-						<th>Deranjament</th>
-						<th>Solicitant</th>
-						<th>Telefon</th>						
-						<th>Solutie</th>
-						<th>Observatii</th>
-					</tr>
-				</thead>
+				
 			</table>
 		</div>
 	</div>
@@ -182,6 +169,14 @@
         									<?php }?>
         	    						</div>
         							</div>	
+        						</div>
+        						
+        						<div class="row">
+        							<div class="form-group col-md-12">
+        								<label for="sol_online" class="control-label">Solicitare online</label>
+        								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        								<textarea name="sol_online" id="sol_online" class="form-control"></textarea>
+        							</div>
         						</div>				
         										
         					</div>
@@ -204,13 +199,13 @@
         							<div class="form-group col-md-12">
         								<label for="deranjament" class="control-label">Avarie/defect/deranjament reclamat</label>
         								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
-        								<textarea name="deranjament" id="deranjament" class="form-control"></textarea>
+        								<textarea name="deranjament" id="deranjament" class="form-control" style="height:120px;"></textarea>
         							</div>
         						</div>
         						
         						<div class="row">
         							<div class="form-group col-md-12">
-        								<label for="observatii" class="control-label">Observatii</label>
+        								<label for="observatii" class="control-label">Observatii tehnician dupa contact client</label>
         								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
         								<textarea name="observatii" id="observatii" class="form-control"></textarea>
         							</div>
@@ -228,13 +223,14 @@
         								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
         								<select id="status" name="status" class="form-control">
         									<option value="0">in lucru</option>
-        									<option value="1">programat</option>	
-        									<option value="2">finalizat</option>										
+        									<option value="1">de programat</option>	
+        									<option value="2">programat</option>	
+        									<option value="3">finalizat</option>										
         								</select>							
         							</div>
         							<div class="form-group col-md-3">
         								<label class="control-label">Directionat catre</label>
-        								<div class="input-group input-group-sm">
+        								<div class="input-groups input-group-sms">
         									<select class="form-control selectpicker" name="angajatOut[]" id="angajatOut" multiple>
         										<?php
         										$an = json_decode($this->getRep('user','Users'));
@@ -244,12 +240,19 @@
         										}
         										?>
         									</select>
+        									<!-- 
             								<span class="input-group-btn">
             									<button class="btn green" type="button" data-title="Trimite SMS" id="sendSMS">
             										SMS
             									</button>
             								</span>
+            								 -->
         								</div>
+        							</div>	
+        							<div class="form-group col-md-3">
+        								<label for="data_programare" class="control-label">Data programare</label>
+        								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        								<input type="text" class="form-control date-picker" name="data_programare" id="data_programare" />
         							</div>							
         						</div>					
         						
@@ -264,6 +267,14 @@
         								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
         								<textarea name="remediere" id="remediere" class="form-control"></textarea>								
         							</div>
+        						</div>
+        						
+        						<div class="row">
+        							<div class="form-group col-md-12">
+        								<label for="istoric" class="control-label">Istoric</label>
+        								<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
+        								<textarea name="istoric" id="istoric" class="form-control"></textarea>
+        							</div>        							
         						</div>
         					</div>
         				</div>

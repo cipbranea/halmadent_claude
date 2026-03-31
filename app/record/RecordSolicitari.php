@@ -18,12 +18,16 @@ class RecordSolicitari extends ModelActiveRecord{
 	public $deranjament;
 	public $solicitant;
 	public $tel_solicitant;	
+	public $sol_online;
 	public $urgenta;
 	public $solData;
 	public $status;
 	public $observatii;
 	public $constatare;
+	public $data_programare;
 	public $remediere;
+	public $finalizat;
+	public $istoric;
 	public $isActive;
 
 	public static function finder( $fields = '*', $className = __CLASS__ ){

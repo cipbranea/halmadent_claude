@@ -40,7 +40,8 @@ $app->storeSetting(
 			        'sms',
 			        'facturi',
 			        'liste_pret',
-			        'jurnal_vanzari'
+			        'jurnal_vanzari',
+			        'comision_vanzari'
 			),
 			'maps' => array(
 					'rute_service'

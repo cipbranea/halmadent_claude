@@ -684,8 +684,8 @@ function loadgridComenzi(){
 	
 	
 	function editDetComanda(mode){
-		if($('#status').val() > 2){
-			alert('Nu puteti modifica o comanda inchisa.');
+		if($('#status').val() > 1){
+			alert('Nu puteti modifica o comanda cu miscare inchisa.');
 			return false;
 		}
 		

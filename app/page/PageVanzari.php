@@ -352,7 +352,7 @@ class PageVanzari extends PageBase implements PageModel{
 	public function bulkUpdatePreturiinArticole(){
 	    
 	    DboArticole::strictFields(false);
-	    $sql = "UPDATE articole a JOIN liste_pret l ON a.cod_ext = l.cod_ext SET a.pretEuro = l.pretEuro WHERE a.cod_ext != '' ";
+	    $sql = "UPDATE articole a JOIN liste_pret l ON a.cod_ext = l.cod_ext SET a.pretEuro = l.pretEuro WHERE a.cod_ext != '' AND l.pretEuro > 0";
 	    $art = DboArticole::finder()->findAllBySql($sql);
 	    
 	}
@@ -781,11 +781,12 @@ class PageVanzari extends PageBase implements PageModel{
 	        DboComenzi::strictFields(true);
 	        $str_sql = "SELECT o.*, an.nume AS angajat, DATE_FORMAT(o.data, '%d.%m.%Y') AS data, DATE_FORMAT(o.valabil, '%d.%m.%Y') AS valabil, 
                         DATE_FORMAT(o.data_factura, '%d.%m.%Y') AS data_factura, c.nume AS numeclient,
-                        o.tehn_v_id, o.tehn_v_tip, tv.nume AS tehnician_v, o.tehn_s_id, o.tehn_s_tip, ts.nume AS tehnician_s, ds.company AS compania
+                        o.tehn_v_id, o.tehn_v_tip, tv.nume AS tehnician_v, o.tehn_s_id, o.tehn_s_tip, ts.nume AS tehnician_s, ds.company AS compania, ac.nume AS finalizat_angajat
 						FROM comenzi o
 						LEFT JOIN clienti c ON o.clientid = c.clientid
 						LEFT JOIN adrese a ON o.adresaid = a.adresaid
                         LEFT JOIN angajati an ON o.angajatid = an.angajatid
+                        LEFT JOIN angajati ac ON o.finalizat_angajatid = ac.angajatid
                         LEFT JOIN documente_save ds ON o.comandaid = ds.ref_id AND ds.ref_tip = 'comanda'
                         LEFT JOIN
                           (SELECT furnizorid AS tehn_id, nume, 0 AS tehn_tip FROM furnizori
@@ -838,6 +839,13 @@ class PageVanzari extends PageBase implements PageModel{
 	        $this->response['msg'] = 'Nu aveti drepturi pentru a initia comenzi.';
 	        $this->response['errFields'] = array();
 	        return json_encode($this->response);
+	    }
+	    
+	    if ($this->getPost("tip") == "CI") {
+	        //daca este instalare este obligatorie completarea adresei de livrare
+	        $this->valid->filled_out(array('livrare_adresaid'));//
+	        if(!$this->valid->isValid())	
+	        $ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
 	    }
 	    
 	    if ($ErrFields){
@@ -907,7 +915,7 @@ class PageVanzari extends PageBase implements PageModel{
 	    $pac->solicitare = $this->getPost('solicitare');
 	    $pac->valoare = $this->getPost('valoare');
 	    $pac->plata = $this->getPost('plata');
-	    $pac->status = $this->getPost('status');
+	    if($this->getPost('status')) $pac->status = $this->getPost('status');
 	    $pac->isActive = 1;
 	    
 	    $pac->save();
@@ -2126,7 +2134,7 @@ class PageVanzari extends PageBase implements PageModel{
 	            //echo floatval($p->det_pretEuro) .";";
 	            $pret = ($p->pEuro != 0) ? $this->getRep('global','CursEuro') * $p->pEuro : $p->pRon;
 	            //echo $pret . ";";
-	            $pret_fTVA = $pret / 1.19;
+	            $pret_fTVA = $pret / 1.21;
 	            $val_fTVA = $pret_fTVA * $p->cantitate;
 	            
 	            $continut[] = array(
@@ -2143,12 +2151,12 @@ class PageVanzari extends PageBase implements PageModel{
 	                    "Cantitate" => number_format($p->cantitate, 3, '.', ''),
 	                    "Pret" => number_format($pret_fTVA, 2, '.', ''),
 	                    "Valoare" => number_format($val_fTVA, 2, '.', ''),
-	                    "ProcTVA" => "19",
-	                    "TVA" => number_format($val_fTVA * 19 /100, 2, '.', '')
+	                    "ProcTVA" => "21",
+	                    "TVA" => number_format($val_fTVA * 21 /100, 2, '.', '')
 	                )
 	            );
 	            $tot_factFTVA += $val_fTVA;
-	            $tot_factTVA += $val_fTVA * 19 /100;
+	            $tot_factTVA += $val_fTVA * 21 /100;
 	            $tot_fact += $pret * $p->cantitate;//$tot_factFTVA + $tot_factTVA;
 	            $i++;
 	        }
@@ -2181,7 +2189,7 @@ class PageVanzari extends PageBase implements PageModel{
 	                "FacturaTVAIncasare" => "Nu",
 	                "FacturaInformatiiSuplimentare" => "CO" . $s->comandaid,
 	                "FacturaMoneda" => "RON",
-	                "FacturaCotaTVA" => "19",
+	                "FacturaCotaTVA" => "21",
 	                "FacturaGreutate" => "0.000",
 	            ),
 	            "Detalii" => array(
@@ -2227,7 +2235,7 @@ class PageVanzari extends PageBase implements PageModel{
 	            //echo floatval($p->det_pretEuro) .";";
 	            $pret = ($p->pEuro != 0) ? $this->getRep('global','CursEuro') * $p->pEuro : $p->pRon;
 	            //echo $pret . ";";
-	            $pret_fTVA = $pret / 1.19;
+	            $pret_fTVA = $pret / 1.21;
 	            $val_fTVA = $pret_fTVA * $p->cantitate;
 	            
 	            $continut_dist[] = array(
@@ -2244,12 +2252,12 @@ class PageVanzari extends PageBase implements PageModel{
 	                    "Cantitate" => number_format($p->cantitate, 3, '.', ''),
 	                    "Pret" => number_format($pret_fTVA, 2, '.', ''),
 	                    "Valoare" => number_format($val_fTVA, 2, '.', ''),
-	                    "ProcTVA" => "19",
-	                    "TVA" => number_format($val_fTVA * 19 /100, 2, '.', '')
+	                    "ProcTVA" => "21",
+	                    "TVA" => number_format($val_fTVA * 21 /100, 2, '.', '')
 	                )
 	            );
 	            $tot_factFTVA += $val_fTVA;
-	            $tot_factTVA += $val_fTVA * 19 /100;
+	            $tot_factTVA += $val_fTVA * 21 /100;
 	            $tot_fact += $pret * $p->cantitate;//$tot_factFTVA + $tot_factTVA;
 	            $i++;
 	        }
@@ -2282,7 +2290,7 @@ class PageVanzari extends PageBase implements PageModel{
 	                "FacturaTVAIncasare" => "Nu",
 	                "FacturaInformatiiSuplimentare" => "CO" . $s->comandaid,
 	                "FacturaMoneda" => "RON",
-	                "FacturaCotaTVA" => "19",
+	                "FacturaCotaTVA" => "21",
 	                "FacturaGreutate" => "0.000",
 	            ),
 	            "Detalii" => array(
@@ -2311,7 +2319,7 @@ class PageVanzari extends PageBase implements PageModel{
 	    if($xml_file){
 	        $err = false;	        
 	        DboComenzi::strictFields(false);
-	        $com = DboComenzi::finder()->findBySql("UPDATE comenzi SET status = '3', valoare = '" . $tot_fact . "' WHERE comandaid = '" . $this->getPost("comandaid") . "'");
+	        $com = DboComenzi::finder()->findBySql("UPDATE comenzi SET status = '3', finalizat = '".date('Y-m-d')."', finalizat_angajatid = '" . $this->getRep('user','UserID') . "', valoare = '" . $tot_fact . "', data_factura = '".date('Y-m-d H:i')."' WHERE comandaid = '" . $this->getPost("comandaid") . "'");
 	        //DboMiscari::strictFields(false);
 	        //$com = DboMiscari::finder()->findBySql("UPDATE miscari SET status = '1' WHERE tip_id = '" . $this->getPost("comandaid") . "' AND tip = 'CO'");
 
@@ -3537,6 +3545,542 @@ class PageVanzari extends PageBase implements PageModel{
 	    $this->response['valoare_euro'] = number_format($valoare_euro, 2);
 	    return json_encode($this->response, JSON_UNESCAPED_UNICODE);
 	}
+	
+	
+	
+	/*
+	 * 
+	 * 
+	 * CALCUL COMISION
+	 * 
+	 * 
+	 */
+	protected function loadGridComenzi_comision(){
+	    
+	    $draw = $this->getPost('draw'); //counter used by DataTables to ensure that the Ajax returns from server-side processing requests are drawn in sequence by DataTables
+	    $orderByColumnIndex  = $_POST['order'][0]['column'];	// index of the sorting column (0 index based - i.e. 0 is the first record)
+	    $orderBy = $_POST['columns'][$orderByColumnIndex]['data'];	//Get name of the sorting column from its index
+	    $orderType = $_POST['order'][0]['dir']; // ASC or DESC
+	    $start = $this->getPost('start'); //Paging first record indicator.
+	    $length = $this->getPost('length'); //Number of records that the table can display in the current draw
+	    
+	    $finalizate = "";//($this->getPost('finalizate') == "true") ? "AND o.status < '3' " : "";
+	    $tipul_search = ($this->getPost('tipul_search') != "") ? " AND o.tip = '" . $this->getPost('tipul_search') . "'" : "";
+	    $angajat_search = ($this->getPost('angajat_search') != "") ? " AND o.angajatid = '" . $this->getPost('angajat_search') . "'" : "";
+	    $tehnicianid_search = ($this->getPost('tehnicianid_search') != "") ? " AND o.tehn_v_id = '" . $this->getPost('tehnicianid_search') . "'" : "";
+	    //echo $search_serie;
+	    //DboComenzi::strictFields(true);
+
+	    $select ="SELECT DISTINCT(o.comandaid),
+                   o.status, o.urgent, o.solicitare, o.valoare, o.tip AS tipul,
+                   a.adresaid AS adresaid, a.adresa1 AS adresa, a.localitate AS localitate,
+                   c.*, c.nume AS client,
+                   DATE_FORMAT(o.data,'%d.%m.%Y') AS data1, o.data, '' AS stat,
+                   f.nume AS tehnician,
+                   
+                   CASE 
+                     WHEN cd_all.num_total IS NOT NULL AND cd_all.num_total = cd_valid.num_valid 
+                     THEN 1 
+                     ELSE 0 
+                   END AS finalizat
+
+                FROM comenzi o
+                LEFT JOIN adrese a ON a.adresaid = o.adresaid
+                LEFT JOIN clienti c ON c.clientid = o.clientid
+                LEFT JOIN furnizori f ON f.furnizorid = o.tehn_v_id ";
+                
+                //-- Total rânduri comenzi_det per comandaid
+	    $select .= "LEFT JOIN (
+                    SELECT comandaid, COUNT(*) AS num_total
+                    FROM comenzi_det
+                    GROUP BY comandaid
+                ) cd_all ON cd_all.comandaid = o.comandaid ";
+                
+                /// Total rânduri comenzi_det cu comision > 0 per comandaid
+        $select .= "LEFT JOIN (
+                    SELECT comandaid, COUNT(*) AS num_valid
+                    FROM comenzi_det
+                    WHERE comision > 0
+                    GROUP BY comandaid
+                ) cd_valid ON cd_valid.comandaid = o.comandaid
+                
+                WHERE o.isActive = 1 " . $finalizate . $tipul_search . $angajat_search . $tehnicianid_search . " AND a.isClient = 1 AND o.status = 3";
+	    
+        $select = "SELECT o.comandaid, o.status, o.solicitare, o.valoare, o.tip AS tipul, a.adresaid,
+                   a.adresa1 AS adresa, a.localitate, c.nume AS client, DATE_FORMAT(o.data,'%d.%m.%Y') AS data1, o.data, f.nume AS tehnician, ";
+
+        //-- câmpul calculat finalizat
+        $select .= "CASE 
+                        WHEN total_linii.num_total IS NOT NULL 
+                             AND total_linii.num_total = total_valid.num_valid
+                        THEN 1
+                        ELSE 0
+                    END AS finalizat
+                
+                FROM comenzi o
+                JOIN adrese a ON a.adresaid = o.adresaid
+                JOIN clienti c ON c.clientid = o.clientid
+                LEFT JOIN furnizori f ON f.furnizorid = o.tehn_v_id ";
+        
+        //-- comenzi care au cel puțin o linie în ziua 2025-07-01
+        $select .= "JOIN (
+                        SELECT DISTINCT comandaid
+                        FROM comenzi_det
+                        WHERE 1=1 ";
+        if($this->getPost('date_from') != "" && $this->getPost('date_to') != ""){
+        $select .= "AND data_comision BETWEEN '" . datefmt($this->getPost('date_from'), "Y-m-d") . " 00:00:00' AND '" . datefmt($this->getPost('date_to'), "Y-m-d") . " 23:59:59' ";
+        }
+        $select .= ") cd_filtru ON cd_filtru.comandaid = o.comandaid ";
+            
+        //-- total linii pentru fiecare comanda (toate datele, nu doar filtrate)
+        $select .= "LEFT JOIN (
+                SELECT comandaid, COUNT(*) AS num_total
+                FROM comenzi_det WHERE isActive = 1
+                GROUP BY comandaid
+            ) total_linii ON total_linii.comandaid = o.comandaid ";
+            
+        //-- total linii cu comision > 0 pentru fiecare comanda
+        $select .= "LEFT JOIN (
+                SELECT comandaid, COUNT(*) AS num_valid
+                FROM comenzi_det
+                WHERE comision > 0 AND isActive = 1
+                GROUP BY comandaid
+            ) total_valid ON total_valid.comandaid = o.comandaid
+            
+            WHERE o.isActive = 1 " . $finalizate . $tipul_search . $angajat_search . $tehnicianid_search . " 
+              AND o.status = 3
+              AND a.isClient = 1";
+        
+	    
+	    //echo $select;
+	    DboComenzi::strictFields(true);
+	    $fp = DboComenzi::finder()->findAllBySql($select);
+	    $recordsTotal = count($fp);
+	    
+	    /*
+	     $select = "SELECT DISTINCT(o.comandaid), o.status, o.urgent, o.solicitare, o.valoare, o.tip AS tipul, a.adresaid AS adresaid, a.adresa1 AS adresa,
+	     a.localitate AS localitate, c.*, c.nume AS client,
+	     DATE_FORMAT(o.data,'%d.%m.%Y') AS data, '' AS stat, cd.serie as serie
+	     FROM comenzi o LEFT JOIN comenzi_det cd ON o.comandaid = cd.comandaid, adrese a, clienti c
+	     WHERE o.adresaid = a.adresaid AND o.clientid = c.clientid " . $finalizate . $tipul_search . "AND o.isActive = 1 ";
+	     */
+	    /* SEARCH CASE : Filtered data */
+	    if(!empty($_POST['search']['value'])){
+	        
+	        /* WHERE Clause for searching */
+	        for($i=0 ; $i<count($_POST['columns']);$i++){
+	            $column = $_POST['columns'][$i]['data'];//we get the name of each column using its index from POST request
+	            if ($_POST['columns'][$i]['searchable'] == 'true') {
+	                $where[]="$column like '%".$_POST['search']['value']."%'";
+	            }
+	        }
+	        //adaug si cautare dupa serie
+	        //$where[] = "serie LIKE '%".$_POST['search']['value']."%'";
+	        $where = "HAVING ".implode(" OR " , $where);// id like '%searchValue%' or name like '%searchValue%' ....
+	        /* End WHERE */
+	        
+	        $sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
+	        
+	        $fp = DboComenzi::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
+	        $recordsFiltered = count($fp);
+	        
+	        /* SQL Query for search with limit and orderBy clauses*/
+	        $sql = sprintf("%s %s ORDER BY %s %s limit %d , %d ", $select, $where, $orderBy, $orderType, $start, $length );
+	        
+	    }
+	    /* END SEARCH */
+	    /*
+	     else {
+	     $sql = sprintf("%s GROUP BY comandaid ORDER BY %s %s limit %d , %d ", $select, $orderBy, $orderType, $start, $length);
+	     $fp = DboContracte::finder()->findAllBySql($sql);
+	     $recordsFiltered = $recordsTotal;
+	     }*/
+	    
+	    else {
+	        $sql = sprintf("%s ORDER BY %s %s limit %d , %d ", $select, $orderBy, $orderType, $start, $length);
+	        $recordsFiltered = $recordsTotal;
+	    }
+	    //echo $sql;
+	    $fp = DboComenzi::finder()->findAllBySql($sql);
+	    //echo $select;
+	    
+	    $data = array();
+	    $id = 0;
+	    if( count($fp) > 0 ){
+	        
+	        foreach($fp as $p){
+	            if($id != $p->comandaid){
+	                //if ($p->status == 0) $stat = '<span class="icon-speech font-blue large-icons with-tip status to-miscari" title="Trimite in lucru"></span>';
+	                
+	                $stat = '<a class="dt-button btn green btn-outlines btn-sm with-tip to-miscari" title="Trimite in lucru">depozit</a>';
+	                if ($p->status == 0) $stat = '<a class="dt-button btn green btn-outlines btn-sm with-tip to-miscari" title="Trimite in lucru">depozit</a>';
+	                if ($p->status == 1) $stat = '<span class="icon-basket font-red large-icons with-tip status" title="Pregatire"></span>';
+	                if ($p->status == 2) $stat = '<span class="icon-speech font-blue large-icons with-tip status" title="Facturare"></span>';
+	                if ($p->status == 3) $stat = '<span class="icon-check font-green large-icons with-tip status" title="Finalizata"></span>';
+	                if ($p->status == 4) $stat = '<span class="icon-close font-red large-icons with-tip status" title="Anulata"></span>';
+	                //echo $p->tipul;
+	                $comanda = 'color:black;';
+	                $tip = "";
+	                switch ($p->tipul) {
+	                    case 'CO':
+	                        $tip = "comanda";
+	                        break;
+	                    case 'CI':
+	                        $tip = "instalare";
+	                        break;
+	                    case 'IN':
+	                        $tip = "interventie";
+	                        break;
+	                    case 'RZ':
+	                        $tip = "revizie";
+	                        break;
+	                    case 'RC':
+	                        $tip = "reclamatie";
+	                        break;
+	                }
+	                
+	                switch ($p->finalizat) {
+	                    case '0':
+	                        $comanda = 'color:red;';
+	                        break;
+	                    case '1':
+	                        $comanda = 'color:black;';
+	                        break;
+	                }
+	                
+	                
+	                $data[] = array (
+	                    'comandaid' => $p->comandaid,
+	                    'status' => $stat,
+	                    'data' => date_format(date_create($p->data),"d.m.Y"),//$p->data,
+	                    'tipul' => $tip,
+	                    'urgent' => '<div class="rateit" data-rateit-value="'.$p->urgent.'" data-rateit-ispreset="true" data-rateit-readonly="true" data-rateit-min="0" data-rateit-max="3" data-rateit-mode="font" style="font-size:20px"></div>',
+	                    'client' => '<span style="'.$comanda.'">' . cleanText($p->client) . '</span>',
+	                    'localitate' => $p->localitate,
+	                    'adresa' => $p->adresa,
+	                    'solicitare' => cleanText($p->solicitare),//$p->solicitare,
+	                    'valoare' => $p->valoare,
+	                    'clientid' => $p->clientid,
+	                    'adresaid' => $p->adresaid,
+	                    'tehnician' => '<span style="'.$comanda.'">' . $p->tehnician . '</span>',
+	                    //'urgent' => $p->urgent
+	                );
+	                $id = $p->comandaid;
+	            }
+	        }
+	    };
+	    
+	    $this->response['err'] = FALSE;
+	    $this->response['draw'] = intval($draw);
+	    $this->response['recordsTotal'] = $recordsTotal;
+	    $this->response['recordsFiltered'] = $recordsFiltered;
+	    $this->response['data'] = $data;
+	    return json_encode($this->response);
+	}
+	
+	
+	protected function exportArticoleComisioane(){
+	    
+	    $finalizate = "";//($this->getPost('finalizate') == "true") ? "AND o.status < '3' " : "";
+	    $tipul_search = ($this->getPost('tipul_search') != "") ? " AND o.tip = '" . $this->getPost('tipul_search') . "'" : "";
+	    $angajat_search = ($this->getPost('angajat_search') != "") ? " AND o.angajatid = '" . $this->getPost('angajat_search') . "'" : "";
+	    $tehnicianid_search = ($this->getPost('tehnicianid_search') != "") ? " AND o.tehn_v_id = '" . $this->getPost('tehnicianid_search') . "'" : "";
+	    	    
+	    $select = "SELECT o.comandaid, cd.denumire, cd.cant, cd.pret, cd.pretEuro, cd.comision, o.status, 
+                    o.tip AS tipul, a.adresa1 AS adresa, a.localitate, c.nume AS client, 
+                    DATE_FORMAT(o.data,'%d.%m.%Y') AS data, f.nume AS tehnician, ";
+	    
+	    //-- câmpul calculat finalizat
+	    $select .= "CASE
+                        WHEN total_linii.num_total IS NOT NULL
+                             AND total_linii.num_total = total_valid.num_valid
+                        THEN 1
+                        ELSE 0
+                    END AS finalizat
+	        
+                FROM comenzi o
+                JOIN adrese a ON a.adresaid = o.adresaid
+                JOIN clienti c ON c.clientid = o.clientid
+                LEFT JOIN comenzi_det cd ON cd.comandaid = o.comandaid
+                LEFT JOIN furnizori f ON f.furnizorid = o.tehn_v_id ";
+	    
+	    //-- comenzi care au cel puțin o linie în ziua 2025-07-01
+	    $select .= "JOIN (
+                        SELECT DISTINCT comandaid
+                        FROM comenzi_det
+                        WHERE 1=1 ";
+	    if($this->getPost('date_from') != "" && $this->getPost('date_to') != ""){
+	        $select .= "AND data_comision BETWEEN '" . datefmt($this->getPost('date_from'), "Y-m-d") . " 00:00:00' AND '" . datefmt($this->getPost('date_to'), "Y-m-d") . " 23:59:59' ";
+	    }
+	    $select .= ") cd_filtru ON cd_filtru.comandaid = o.comandaid ";
+	    
+	    //-- total linii pentru fiecare comanda (toate datele, nu doar filtrate)
+	    $select .= "LEFT JOIN (
+                SELECT comandaid, COUNT(*) AS num_total
+                FROM comenzi_det WHERE isActive = 1
+                GROUP BY comandaid
+            ) total_linii ON total_linii.comandaid = o.comandaid ";
+	    
+	    //-- total linii cu comision > 0 pentru fiecare comanda
+	    $select .= "LEFT JOIN (
+                SELECT comandaid, COUNT(*) AS num_valid
+                FROM comenzi_det
+                WHERE comision > 0 AND isActive = 1
+                GROUP BY comandaid
+            ) total_valid ON total_valid.comandaid = o.comandaid
+	        
+            WHERE o.isActive = 1 " . $finalizate . $tipul_search . $angajat_search . $tehnicianid_search . "
+              AND o.status = 3
+              AND a.isClient = 1";
+	    
+	    DboComenzi::strictFields(true);
+	    $fp = DboComenzi::finder()->findAllBySql($select);
+	    //$data = $fp;
+	    
+	    //echo $select;
+	    //exit();
+	    
+	    //$data = array();
+	    $id = 0;
+	    if( count((array)$fp) > 0 ){
+	        foreach($fp as $p){
+	            
+	            //if ($p->status == 0) $stat = '<span class="icon-speech font-blue large-icons with-tip status to-miscari" title="Trimite in lucru"></span>';
+	            
+	            $stat = 'depozit';
+	            if ($p->status == 0) $stat = "";
+	            if ($p->status == 1) $stat = "Pregatire";
+	            if ($p->status == 2) $stat = "Facturare";
+	            if ($p->status == 3) $stat = "Finalizata";
+	            if ($p->status == 4) $stat = "Anulata";
+	            //echo $p->tipul;
+	            $comanda = 'color:black;';
+	            $tip = "";
+	            switch ($p->tipul) {
+	                case 'CO':
+	                    $tip = "comanda";
+	                    $comanda = 'color:red;';
+	                    break;
+	                case 'CI':
+	                    $tip = "instalare";
+	                    break;
+	                case 'IN':
+	                    $tip = "interventie";
+	                    break;
+	                case 'RZ':
+	                    $tip = "revizie";
+	                    break;
+	                case 'RC':
+	                    $tip = "reclamatie";
+	                    break;
+	            }
+	            $pret = ($p->pret > 0) ? $p->pret : $p->pretEuro * $this->getRep('global','CursEuro');
+	            $data[] = array (
+	                'comandaid' => $p->comandaid,
+	                'data' => $p->data,//date_format(date_create($p->data),"d.m.Y"),
+	                'tehnician' => $p->tehnician,
+	                //'status' => $p->status,//$stat,
+	                'tipul' => $tip,
+	                'client' => cleanText($p->client),	                
+	                //'adresa' => $p->adresa,
+	                'produs' => cleanText($p->denumire),
+	                'cant' => $p->cant,
+	                'pret' => number_format($p->pret, 2, '.', ''),
+	                'valoare' => number_format($pret * $p->cant, 2, '.', ''),
+	                'comision' => number_format($p->comision, 2, '.', ''),
+	                'finalizat' => $p->finalizat
+	            );
+	            
+	        };
+	    };
+	    
+	    
+	    //print_r($data);
+	    //exit();
+	    
+	    require_once APP_PATH . 'lib/phpexcel/Classes/PHPExcel.php';
+	    
+	    // Create new PHPExcel object
+	    $objPHPExcel = new PHPExcel();
+	    
+	    $objPHPExcel->getActiveSheet()->fromArray(array_keys(current($data)), null, 'A1'); // Header
+	    $objPHPExcel->getActiveSheet()->fromArray($data, NULL, 'A2'); // Data
+	    
+	    // Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	    $objPHPExcel->setActiveSheetIndex(0);
+	    
+	    $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+	    ob_end_clean();
+	    ob_start();
+	    $objWriter->save('php://output');
+	    
+	    $xlsData = ob_get_contents();
+	    ob_end_clean();
+	    
+	    $this->response['file'] = "data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,".base64_encode($xlsData);
+	    return json_encode($this->response);
+	    
+	    /*
+	     $this->response['err'] = FALSE;
+	     $this->response['draw'] = intval($draw);
+	     $this->response['recordsTotal'] = $recordsTotal;
+	     $this->response['recordsFiltered'] = $recordsFiltered;
+	     $this->response['data'] = $data;
+	     return json_encode($this->response);
+	     */
+	    
+	}
+	
+	
+	/*** detalii comanda ****/
+	
+	protected function loadGridDetComenzi_comision(){
+	    
+	    $comandaid = $this->getPost('comandaid');
+	    
+	    $draw = $this->getPost('draw'); //counter used by DataTables to ensure that the Ajax returns from server-side processing requests are drawn in sequence by DataTables
+	    $orderByColumnIndex  = $_POST['order'][0]['column'];	// index of the sorting column (0 index based - i.e. 0 is the first record)
+	    $orderBy = $_POST['columns'][$orderByColumnIndex]['data'];	//Get name of the sorting column from its index
+	    $orderType = $_POST['order'][0]['dir']; // ASC or DESC
+	    $start = $this->getPost('start'); //Paging first record indicator.
+	    $length = $this->getPost('length'); //Number of records that the table can display in the current draw
+	    	    
+	    $select = "SELECT DISTINCT(od.comanda_det_id), od.comandaid, od.articolid, od.ext_articolid, od.parent, od.serie, od.serie_pv, od.cant, od.pret,
+                od.pretEuro, IF(od.comanda > 0, 1, 0) AS comanda, od.observatii, od.observatii_client, od.art_sn_id, od.iesireid, od.pv,
+                a.cod_ext, a.denumire, IF(od.iesireid > 0, 'checked', '') AS checked, IF(od.pv > 0, 'checked', '') AS pv, DATE_FORMAT(od.data_comision, '%d.%m.%Y') AS data_comision
+                FROM comenzi_det od
+                LEFT JOIN articole a ON od.articolid = a.articolid
+				WHERE od.isActive = 1 AND od.comandaid = '" . $comandaid ."'";
+	    
+	    //echo $select;
+	    
+	    DboComenzi_det::strictFields(true);
+	    $fp = DboComenzi_det::finder()->findAllBySql($select);
+	    $recordsTotal = count($fp);
+	    
+	    /* SEARCH CASE : Filtered data */
+	    if(!empty($_POST['search']['value'])){
+	        
+	        /* WHERE Clause for searching */
+	        for($i=0 ; $i<count($_POST['columns']);$i++){
+	            $column = $_POST['columns'][$i]['data'];//we get the name of each column using its index from POST request
+	            if ($_POST['columns'][$i]['searchable'] == 'true') {
+	                $where[]="$column like '%".$_POST['search']['value']."%'";
+	            }
+	        }
+	        //$where = "WHERE ".implode(" OR " , $where);// id like '%searchValue%' or name like '%searchValue%' ....
+	        $where = "HAVING ".implode(" OR " , $where);// id like '%searchValue%' or name like '%searchValue%' ....
+	        /* End WHERE */
+	        
+	        $sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
+	        
+	        
+	        $fp = DboOferte_det::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
+	        $recordsFiltered = count($fp);
+	        
+	        /* SQL Query for search with limit and orderBy clauses*/
+	        $sql = sprintf("%s %s ORDER BY %s %s limit %d , %d ", $select, $where, $orderBy, $orderType, $start, $length );
+	    }
+	    /* END SEARCH */
+	    else {
+	        $sql = sprintf("%s ORDER BY %s %s limit %d , %d ", $select, $orderBy, $orderType, $start, $length);
+	        $recordsFiltered = $recordsTotal;
+	        
+	        //$fp = DboComenzi_det::finder()->findAllBySql($sql);
+	        //$recordsFiltered = $recordsTotal;
+	    }
+	    //echo $sql;
+	    
+	    $fp = DboComenzi_det::finder()->findAllBySql($sql);
+	    $data = array();
+	    
+	    $totalRon = 0;
+	    $totalEuro = 0;
+	    $total = 0;
+	    
+	    if( count($fp) > 0 ){
+	        
+	        foreach($fp as $p){
+	            
+	            $pret = ($p->pret > 0) ? $p->pret : $p->pretEuro * $this->getRep('global','CursEuro');
+	            $denumire = $p->denumire;
+	            $data[] = array (
+	                'validat' => '<input type="checkbox" class="dt-checkboxes validat" '.$p->checked.'>',//$p->validat,
+	                'pv' => '<input type="checkbox" class="dt-checkboxes pv" '.$p->pv.'>',//$p->validat,
+	                'comanda_det_id' => $p->comanda_det_id,
+	                'articolid' => $p->articolid,
+	                'denumire' => cleanText($denumire),
+	                'cant' => $p->cant,
+	                'comandat' => '',
+	                'pret' => number_format($pret, 2, ',', ''),
+	                'valoare' => number_format($pret * $p->cant, 2, ',', ''),
+	                'comision' => number_format($p->comision, 2, ',', ''),
+	                'data_comision' => $p->data_comision
+	                
+	            );
+	            $totalRon += $p->cant * $p->pret;
+	            $totalEuro += $p->cant * $p->pretEuro;// * $this->getRep('global','CursEuro');
+	            //$total += $totalRon + ($totalEuro * $this->getRep('global','CursEuro'));
+	            //echo $totalEuro * $this->getRep('global','CursEuro') . ", " . $total;
+	        }
+	        $total = $totalRon + ($totalEuro * $this->getRep('global','CursEuro'));
+	    };
+	    
+	    $this->response['err'] = FALSE;
+	    $this->response['draw'] = intval($draw);
+	    $this->response['recordsTotal'] = $recordsTotal;
+	    $this->response['recordsFiltered'] = $recordsFiltered;
+	    $this->response['data'] = $data;
+	    $this->response['totalRON'] = number_format($totalRon, 2, ',', '');
+	    $this->response['totalEuro'] = number_format($totalEuro, 2, ',', '');
+	    $this->response['total'] = number_format($total, 2, ',', '');
+	    
+	    return json_encode($this->response);
+	}
+	
+	
+	protected function saveDetComenzi_comision(){
+	    
+	    
+	    //validez campurile
+	    $ErrFields = array();
+	    $err_msg = "Va rugam completati informatiile obligatorii.";    
+	    
+	    
+	    $this->valid->filled_out(array('comision'));
+	    if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+	    
+	    // validez prima data drepturile pe CRUD
+	    DboComenzi_det::strictFields(false);
+	    if ($this->getPost("comanda_det_id")) {
+	        $this->operationPerm(PERM_VANZARI, 'U');
+	        $this->userPerm("comenzi", $this->getPost("comandaid") );
+	        $pac = DboComenzi_det::finder()->findBycomanda_det_id($this->getPost("comanda_det_id"));
+	    }
+	    else {
+	        //$this->operationPerm(PERM_FISASERVICE, 'C');
+	        $pac = new DboComenzi_det();	        
+	    }
+	    
+	    if ($ErrFields){
+	        $this->response['err'] = TRUE;
+	        $this->response['msg'] = $err_msg;
+	        $this->response['errFields'] = $ErrFields;
+	        return json_encode($this->response);
+	    }
+
+
+        $pac->comision = $this->getPost('comision');
+        $pac->data_comision = date('Y-m-d');
+        $pac->save();
+	    
+	    
+	    $this->response['err'] = FALSE;
+	    $this->response['msg'] = "Inregistrare reusita !";
+	    $this->response['comanda_det_id'] = $pac->comanda_det_id;
+	    return json_encode($this->response);
+	}
+	
 	
 
 }

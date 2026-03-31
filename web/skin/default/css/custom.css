@@ -132,12 +132,12 @@ body.print {background-color: transparent !important;}
 body.print h1{font-size:12px;font-family:Arial;}
 table.dataTable.compact tbody th, table.dataTable.compact tbody td {font-size:10px !important;}
 table.dataTable tbody td {
-    word-break: break-word !important;
+    //word-break: break-word !important;
 }
 /*tr.inactive, tr.inactive td.sorting_1 {background-color:#ededed !important};*/
 
 table.table-bordered.dataTable tbody th.dt-body-wrap, table.table-bordered.dataTable tbody td.dt-body-wrap{
-	word-break: break-word !important;
+	//word-break: break-word !important;
 	width: 200px;
 	word-wrap: break-word;
 }

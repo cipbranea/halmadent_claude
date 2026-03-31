@@ -1,10 +1,11 @@
 var curier;
 $(document).ready(function(){	
 
+	/*
 	$('#exportAWB, .exportAWB').on('click', (function(event){
+		//_log('comanda' + $('#comandaid').val() + ', service' + $('#serviceid').val() + ', schimb' + $('#schimb_id').val());
 		
-		if ( $('#comandaid').val() != ''){
-			
+		if ( $('#comandaid').val() > 0 || $('#serviceid').val() > 0 || $('#schimb_id').val() > 0){
 			curier = $(this).data('page');			
 			const url = web_path + 'web/view/default/frm/awb_'+curier+'.php';
 			$('#modal_awb').find('.modal-title').text('Editare AWB ' + curier.charAt(0).toUpperCase() + curier.slice(1) );
@@ -16,15 +17,15 @@ $(document).ready(function(){
 		    });	
 			
 		} else {
-			alert('Nu ati selectat nici o comanda.');
+			alert('Nu ati selectat nici o inregistrare.');
 		}
 	}));
+	*/
+});		
+	
 	
 	function loadAwbForm(){
-		//_log('loadForm');
-		loadSpecificForm('AwbForm');
-		resetareForm('AwbForm');
-	
+		//_log('loadForm');	
 		if($('#awb').val()){
 			$.ajax({
 				type: "POST",
@@ -61,8 +62,8 @@ $(document).ready(function(){
 	}
 
 	
-	$('#awb').on('change', (function(){
-		if( $(this).val() == '' ) {
+	$('#awbNo').on('change', (function(){
+		if( $(this).val() > 0 ) {
 			$('#AwbSendSms').prop('disabled', true);//.addClass('disabled');
 		}
 		else {
@@ -105,12 +106,12 @@ $(document).ready(function(){
 	
 	$('#modal_awb').on('click', '#AwbSendSms', function() {
 	//$('#AwbSendSms').off('click').on('click', (function(){
-		if ( $('#awb').val() != ''){
+		if ( $('#awbNo').val() != ''){
 			var Form = $('#AwbForm');
 			$.ajax({  
 		        type: "POST",  
 		        url: req + 'AwbSendSms',
-		        data: Form.serialize() + '&comandaid='+$('#comandaid').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val() + '&awb='+$('#awb').val(),
+		        data: Form.serialize() + '&comandaid='+$('#comandaid').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val() + '&awb='+$('#awbNo').val(),
 		        context: this,
 		        success: function (responseText){
 		        	var obj = jQuery.parseJSON(responseText);
@@ -131,7 +132,7 @@ $(document).ready(function(){
 		$.ajax({  
 	        type: "POST",  
 	        url: req + 'saveAwb',
-	        data: Form.serialize() + '&serviceid='+$('#serviceid').val() + '&comandaid='+$('#comandaid').val() + '&schimb_id='+$('#schimb_id').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val() + '&curier='+curier,
+	        data: Form.serialize() + '&serviceid='+$('#serviceid').val() + '&comandaid='+$('#comandaid').val() + '&schimb_id='+$('#schimb_id').val() + '&clientid='+$('#clientid').val() + '&adresaid='+$('#adresaid').val() + '&numeclient='+$('#numeclient').val(),
 	        context: this,
 	        //contentType: "application/octet-stream",
 	        success: function (responseText){
@@ -183,7 +184,27 @@ $(document).ready(function(){
 	    }); 
 	});
 	
-});	
 
 
 
+	function AWB(curier, subiect_tip, subiect_id){
+		//_log(subiect_id);
+		if ( subiect_id > 0){
+			//curier = $(this).data('page');			
+			const url = web_path + 'web/view/default/frm/awb_'+curier+'.php';
+			$('#modal_awb').find('.modal-title').text('Editare AWB ' + curier.charAt(0).toUpperCase() + curier.slice(1) );
+	
+			$('#modal_body_awb').load(url, function(){
+		        $('#modal_awb').modal({show:true});	
+		        loadSpecificForm('AwbForm');
+		        resetareForm('AwbForm');	        
+		        loadAwbForm();
+		        $('#curier').val(curier);
+		        $('#subiect_tip').val(subiect_tip);
+		        $('#subiect_id').val(subiect_id);
+		    });	
+		}
+		else{
+			alert('Nu ati selectat nici o inregistrare.');
+		}	
+	}

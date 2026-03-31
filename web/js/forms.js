@@ -102,7 +102,7 @@
 			// settings.data += "&";
 			// settings.data += "pacientid=" + $('#mainpacientid').val();
 		}
-		// console.log(settings.data);
+		//console.log(settings.context);
 		if (settings.context) {
 			var form = $(settings.context).closest("form").attr('id');
 			// $('#' + form).find('button').attr('disabled','disabled');

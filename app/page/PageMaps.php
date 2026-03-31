@@ -126,8 +126,59 @@ class PageMaps extends PageBase implements PageModel{
 	    return json_encode($this->response);
 	}
 	
-	
 	protected function loadServiceLocations(){
+	    
+	    //$date_start = ($this->getPost('date_start')) ? $this->getPost('date_start') : date("d.m.Y");
+	    //$date_end = ($this->getPost('date_end')) ? $this->getPost('date_end') : date('d.m.Y', strtotime('+30 days', time()));
+	    
+	    //alerte sesizari
+	    DboSolicitari::strictFields(true);
+	    $sql = "SELECT DISTINCT(s.solicitareid), s.*,  s.solicitareid AS solicitareid, s.clientid AS clientid, c.nume AS nume,
+				an.nume AS angajat, a.adresa1, a.adresa2, a.localitate, a.judet, a.gps, DATE_FORMAT(s.solData,'%d.%m.%Y') AS solData
+		FROM solicitari s
+		LEFT JOIN clienti c ON s.clientid = c.clientid
+		LEFT JOIN adrese a ON s.adresaid = a.adresaid
+		LEFT JOIN angajati an ON s.angajatOut = an.angajatid
+		WHERE s.isActive = 1 AND status < 3 AND a.isClient=1";
+	    //WHERE l.isActive = 1 AND data_intrare < DATE(DATE_ADD(data_intrare, INTERVAL 10 DAY)) AND data_send_client IS NULL";
+	    //echo $sql;
+	    $fp = DboSolicitari::finder()->findAllBySql($sql);
+	    
+	    if (count($fp) > 0) {
+	        foreach($fp as $p){
+	            
+	            $color = 'blue';
+	            //$color = ($p->status > 0) ? 'green' : 'blue';
+	            if ($p->status < 1) $color = 'blue';
+	            if ($p->status == 1) $color = 'red';
+	            if ($p->status == 2) $color = 'green';
+	            
+	            $latlong = explode(',', $p->gps);
+	            if (count($latlong)>1){
+	                $lat = $latlong[0];
+	                $long = $latlong[1];
+	                $data[] = array (
+	                    'solicitareid' => $p->solicitareid,
+	                    'lat' => $lat,
+	                    'long' => $long,
+	                    'client' => $p->nume,
+	                    'color' => $color,
+	                    'data' => $p->solData,
+	                    'angajat' => $p->angajat,
+	                    'adresa' => $p->adresa1 .' ' . $p->adresa2 . ' ' . $p->localitate . ' ' . $p->judet . '<br>' . $p->tel_solicitant,
+	                    'details' => str_replace(array('\r\n','\r','\n'), '<br/>', $p->deranjament),
+	                    'observatii' => str_replace(array('\r\n','\r','\n'), '<br/>', $p->observatii),
+	                );
+	            }
+	        }
+	    }
+	    
+	    $this->response['err'] = FALSE;
+	    $this->response['data'] = $data;
+	    return json_encode($this->response);
+	}
+	
+	protected function loadServiceLocations_cucontract(){
 	    
 	    //$date_start = ($this->getPost('date_start')) ? $this->getPost('date_start') : date("d.m.Y");
 	    //$date_end = ($this->getPost('date_end')) ? $this->getPost('date_end') : date('d.m.Y', strtotime('+30 days', time()));

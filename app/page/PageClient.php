@@ -301,7 +301,7 @@ class PageClient extends PageBase implements PageModel{
 		$response = json_decode($resp);
 		$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 	
-		//print_r($response);
+		print_r($response);
 		
 		if ($status == 200){
 			$address = explode(', ', $response->adresa);
@@ -561,6 +561,7 @@ class PageClient extends PageBase implements PageModel{
 		if($this->getPost('ad_gps') == '' || $this->getPost('ad_codpost') == ''){
 		    $adresa_locatie = $this->getPost('ad_adresa1') . ',' . $this->getPost('ad_localitate'). ',jud.' . convertJudet($this->getPost('ad_judet'),'long');
 		    $locatie = $this->getLatLong($adresa_locatie);
+		    //print_r($locatie);
 		    $gps = ($this->getPost('ad_gps') !== '') ? $this->getPost('ad_gps') : $locatie['gps'];
 		    $codpost = ($this->getPost('ad_codpost') !== '') ? $this->getPost('ad_codpost') : $locatie['codpost'];
 		}
@@ -702,8 +703,8 @@ class PageClient extends PageBase implements PageModel{
 		
 		$select = "SELECT c.clientid AS clientid, c.nume AS nume, cif, tipclient, reprezentant, telefonM AS telefon,
 					a.adresa1 AS adresa, a.localitate AS localitate
-					FROM clienti c LEFT JOIN adrese a ON c.clientid = a.clientid AND a.isclient = 1 AND a.sediu = 1
-					WHERE c.isActive = 1";
+					FROM clienti c LEFT JOIN adrese a ON c.clientid = a.clientid 
+					WHERE c.isActive = 1 AND a.isclient = 1 AND a.sediu = 1";
 		$select = trim(preg_replace('/\s\s+/', ' ', $select));
 
 		if(!empty($_POST['search']['value'])){	
@@ -792,7 +793,7 @@ class PageClient extends PageBase implements PageModel{
 	    //echo $recordsTotal;
 	    
 	    $select = "SELECT * FROM adrese a
-					WHERE a.clientid = '" . $clientid . "' AND a.sediu = 0 AND a.isActive = 1 AND a.clientid > 0";
+					WHERE a.clientid = '" . $clientid . "' AND a.isActive = 1 AND a.clientid > 0"; //AND a.sediu = 0 ;
 	    $select = trim(preg_replace('/\s\s+/', ' ', $select));
 	    
 	    if(!empty($_POST['search']['value'])){
@@ -820,7 +821,7 @@ class PageClient extends PageBase implements PageModel{
 	        DboAdrese::strictFields(true);
 	        $fp = DboAdrese::finder()->findAllBySql($sql);
 	    }
-	    
+	    //echo $sql;
 	    //$recordsFiltered = count($fp);
 	    $data = array();
 	    $data = $fp;

@@ -89,7 +89,7 @@ class PageBase extends Sw2aPage{
 			'GL'=>'Galați',
 			'GR'=>'Giurgiu',
 			'GJ'=>'Gorj',
-			'HG'=>'Harghita',
+			'HR'=>'Harghita',
 			'HD'=>'Hunedoara',
 			'IL'=>'Ialomița',
 			'IS'=>'Iași',
@@ -824,9 +824,9 @@ class PageBase extends Sw2aPage{
 	                )
 	            )
 	        );
-	        
+
 	        $generatedAWB = $client1->generateAWB($awbData);	        
-	        
+	        //print_r($generatedAWB);
 	        if($generatedAWB['err']){
 	            $this->response['err'] = true;
 	            $this->response['msg'] = ($generatedAWB['msg']) ? $generatedAWB['msg'] : "Eroare la generare AWB.";
@@ -871,7 +871,8 @@ class PageBase extends Sw2aPage{
             
 
             $awbData = array(
-                "ServiceId" => $this->getPost('awb_tip'),//*******
+                "ServiceId" => 39,//$this->getPost('awb_tip'),//34 for totalweight 0 ≤ 31 kg ; 35 for 31 kg < totalweight ≤ 50 ; 36 for totalweitght > 50 kg
+                "PriceTableId"=> 273912, //adaugat ulterior
                 "Envelopes" => intval($this->getPost('awb_nr_plic')),
                 "Parcels" => intval($this->getPost('awb_nr_colet')),
                 "TotalWeight" => $this->getPost('awb_greutate'), 
@@ -880,6 +881,7 @@ class PageBase extends Sw2aPage{
                 //"refund" => $this->getPost('awb_restituire'),
                 //"returnPayment" => $this->getPost('awb_plata_expeditii'),
                 "Observations" => ($this->getPost("awb_observatii")),
+                "OtherRepayment" => ($this->getPost("awb_restituire")),
                 //"content" => $this->getPost('awb_continut'),   
                 //"BarCode" => "",
                 /*
@@ -910,6 +912,14 @@ class PageBase extends Sw2aPage{
                     "PostalCode" => $this->getPost('awb_codpost')
                 )
             );
+            
+            if(intval($this->getPost('awb_tip')) == 34){
+                //este ramburs
+                $awbData['cashRepayment'] = $this->getPost('awb_ramburs');
+            }
+            else{
+                $awbData['bankRepayment'] = $this->getPost('awb_ramburs');
+            }
             
             if(intval($this->getPost('awb_nr_plic')) > 0) {
                 //sunt plicuri                
@@ -1025,8 +1035,9 @@ class PageBase extends Sw2aPage{
 	    
 	    //exit();
 	    
+	    /*
 	    // din comenzi
-	    if ($this->getPost('comandaid')){
+	    if ($this->getPost('comandaid') > 0){
 	        $sql = "UPDATE comenzi SET awb = '" . $awbNo . "' WHERE comandaid = '" . $this->getPost('comandaid') . "'";
 	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
 	        
@@ -1041,17 +1052,47 @@ class PageBase extends Sw2aPage{
 	    }
 	    
 	    // din fisa service -> piesa la schimb
-	    if ($this->getPost('schimb_id')){
+	    if ($this->getPost('schimb_id') > 0){
 	        $sql = "UPDATE service_schimb SET awb = '" . $awbNo . "', data_out = '" . date('Y-m-d') . "' WHERE schimb_id = '" . $this->getPost('schimb_id') . "'";
 	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
 	    }
 	    else{
 	        // din fisa service
-	        if ($this->getPost('serviceid')){
+	        if ($this->getPost('serviceid') > 0){
 	            $sql = "UPDATE service SET awb = '" . $awbNo . "' WHERE serviceid = '" . $this->getPost('serviceid') . "'";
 	            $fp = DboComenzi_det::finder()->findAllBySql($sql);
 	        }
 	    }
+	    */
+	    
+	    
+	    // din comenzi
+	    if ($this->getPost('subiect_tip') == 'comanda'){
+	        $sql = "UPDATE comenzi SET awb = '" . $awbNo . "' WHERE comandaid = '" . $this->getPost('subiect_id') . "'";
+	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
+	        
+	        // verific daca vine din reclamatii client si update fisa service cu nr. AWB si data_preluare_client
+	        DboService::strictFields(true);
+	        $com = DboService::finder()->findBycomandaid($this->getPost('subiect_id'));
+	        
+	        if (isset($com->serviceid)){
+	            $sql = "UPDATE service SET awb = '" . $awbNo . "' WHERE serviceid = '" . $com->serviceid . "'";
+	            $fp = DboComenzi_det::finder()->findAllBySql($sql);
+	        }
+	    }
+	    
+	    // din fisa service -> piesa la schimb
+	    if ($this->getPost('subiect_tip') == 'service_schimb'){
+	        $sql = "UPDATE service_schimb SET awb = '" . $awbNo . "', data_out = '" . date('Y-m-d') . "' WHERE schimb_id = '" . $this->getPost('subiect_id') . "'";
+	        $fp = DboComenzi_det::finder()->findAllBySql($sql);
+	    }
+
+        // din fisa service
+        if ($this->getPost('subiect_tip') == 'service'){
+            $sql = "UPDATE service SET awb = '" . $awbNo . "' WHERE serviceid = '" . $this->getPost('subiect_id') . "'";
+            $fp = DboComenzi_det::finder()->findAllBySql($sql);
+        }
+
 	    
 	    //trimit si sms
 	    /*

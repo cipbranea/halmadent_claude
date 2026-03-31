@@ -1061,6 +1061,9 @@ function loadGridMiscari(){
 	        		$('#gridMiscariDet').DataTable().ajax.reload();
 	        		//$("#service_man_id").val(obj.service_man_id);
 	        		$('#modal_Transfer').modal('hide');
+	        		$('#existente').empty();
+					$('#depozit_out').remove( "#existente" );
+					$('#depozit_out').selectpicker('refresh');
 	        	}
 	        }
 	    }); 
@@ -1612,6 +1615,25 @@ function loadGridMiscari(){
 	        type: "POST",  
 	        url: req + 'saveDezmembrari',
 	        data: Form.serialize() +  '&addArticol=' + addArticol,// + '&miscari_id=' + $("#miscari_id").val() +,
+	        context: this,
+	        success: function (responseText){
+	        	var obj = jQuery.parseJSON(responseText);
+	        	if(obj.err != true) {
+	        		$('#gridDez').DataTable().ajax.reload();
+	        		$('#gridDezDet').DataTable().ajax.reload();
+	        		$('#modal_Dezmembrari').modal('hide');
+	        	}
+	        }
+	    }); 
+	});
+	
+	$('#DezmembrariForm_rezolvat').click(function(){
+		var addArticol = false;		
+		var Form = $("#DezmembrariForm");
+		$.ajax({  
+	        type: "POST",  
+	        url: req + 'rezolvatDezmembrari',
+	        data: Form.serialize() +  '&addArticol=' + addArticol,
 	        context: this,
 	        success: function (responseText){
 	        	var obj = jQuery.parseJSON(responseText);

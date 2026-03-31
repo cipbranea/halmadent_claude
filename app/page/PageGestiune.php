@@ -895,6 +895,129 @@ class PageGestiune extends PageBase implements PageModel{
 	}
 	
 	
+	protected function exportArticole(){
+	    
+	    //pentru inventarele procesate, inchise
+	    
+	    $dep = $this->getRep("Gest","Depozite");
+	    for($i=0; $i<count($dep); $i++){
+	        $depozit_name[$dep[$i]->catID] = $dep[$i]->denumire;
+	    }
+	    //'depozit' => (strtr($p->depozit, $depozit_name) != '0') ? strtr($p->depozit, $depozit_name) : '',
+	    
+	    //$finalizate = ($this->getPost('finalizate') == "true" || $this->getRep('user','Acces') > 1) ? "AND data_send_client IS NULL " : "";
+	    $where_furnizor = ($this->getPost('furnizorid') != "") ? " AND a.furnizorid = '" . $this->getPost('furnizorid') . "'" : "";
+	    
+	    $select = "SELECT s.articolid, a.denumire, s.cant, s.depozit, a.*, f.nume AS furnizor 
+                    FROM v_stocuri s
+                    LEFT JOIN articole a ON s.articolid = a.articolid
+                    LEFT JOIN category_value c ON s.depozit = c.catID
+                    LEFT JOIN furnizori f ON a.furnizorid = f.furnizorid
+                    WHERE s.cant != 0 " . $where_furnizor . " 
+                    ORDER BY s.articolid asc";   
+	    
+	    //echo $select;
+	    DboArticole::strictFields(true);
+	    $fp = DboArticole::finder()->findAllBySql($select);
+	    $recordsTotal = count($fp);//$fp->total;
+	    
+	    $data = array();
+	    $articolid = '';
+	    $show_total = false;
+	    
+	    if( count($fp) > 0 ){
+	        $i = 0;
+	        foreach($fp as $p){
+	            $i++;
+	            
+	            if ($articolid != $p->articolid){
+	                //produs nou
+	                
+	                //afisez totalul de la produsele anterioare
+	                if($show_total == true){
+	                    $data[] = array (
+	                        //'inv_id' => '',
+	                        'articolid' => '',
+	                        'SAGA' => '',
+	                        'Cod furnizor' => '',
+	                        'Denumire' => 'TOTAL',
+	                        'Cant' => number_format($total, 2, '.', ''),
+	                        'Depozit' => '',
+	                        'Furnizor' => ''
+	                    );
+	                    $show_total = false;
+	                }
+	                
+	                //initializez totalul
+	                $total = 0;
+	                
+	                $data[] = array (
+	                    //'inv_id' => $p->inv_id,
+	                    'articolid' => $p->articolid,
+	                    'SAGA' => $p->ext_articolid,
+	                    'Cod furnizor' => $p->cod_ext,
+	                    'Denumire' => cleanText($p->denumire),
+	                    'Cant' => number_format($p->cant, 2, '.', ''),//number_format($p->cant, 2),
+	                    'Depozit' => (strtr($p->depozit, $depozit_name) != '0') ? strtr($p->depozit, $depozit_name) : '',
+	                    'Furnizor' => $p->furnizor
+	                );
+	                
+	                $articolid = $p->articolid;
+	                $inv_id = $p->inv_id;
+	                $total = $p->cant;
+	                
+	            }
+	            else{
+                    //echo $articolid . '-' . $inv_id . ';';
+                    // este pozitie noua in inventar
+                    $inv_id = $p->inv_id;
+                    $total = $total + $p->cant;
+                    $show_total = true;
+                    
+                    $data[] = array (
+                        //'inv_id' => $p->inv_id,
+                        'articolid' => $p->articolid,
+                        'SAGA' => $p->ext_articolid,
+                        'Cod furnizor' => $p->cod_ext,
+                        'Denumire' => cleanText($p->denumire),
+                        'Cant' => number_format($p->cant, 2, '.', ''),//number_format($p->cant, 2),
+                        'Depozit' => (strtr($p->depozit, $depozit_name) != '0') ? strtr($p->depozit, $depozit_name) : '',
+                        'Furnizor' => $p->furnizor
+                    );
+	            }
+	        }
+	    }
+	    else{
+	        $this->response['err'] = TRUE;
+	        $this->response['msg'] = "Nu exista date despre inventarul precedent.";
+	        return json_encode($this->response);
+	    }
+	    
+	    
+	    require_once APP_PATH . 'lib/phpexcel/Classes/PHPExcel.php';
+	    
+	    // Create new PHPExcel object
+	    $objPHPExcel = new PHPExcel();
+	    
+	    $objPHPExcel->getActiveSheet()->fromArray(array_keys(current($data)), null, 'A1'); // Header
+	    $objPHPExcel->getActiveSheet()->fromArray($data, NULL, 'A2'); // Data
+	    
+	    // Set active sheet index to the first sheet, so Excel opens this as the first sheet
+	    $objPHPExcel->setActiveSheetIndex(0);
+	    
+	    $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+	    ob_end_clean();
+	    ob_start();
+	    $objWriter->save('php://output');
+	    
+	    $xlsData = ob_get_contents();
+	    ob_end_clean();
+	    
+	    $this->response['file'] = "data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,".base64_encode($xlsData);
+	    return json_encode($this->response);
+	}
+	
+	
 	protected function searchArticol(){
 		$this->response['date'] = $this->searchMatMan($this->getPost("search_key"));
 		return json_encode($this->response);
@@ -3855,8 +3978,8 @@ class PageGestiune extends PageBase implements PageModel{
                 $cmd->articolid = $m->articolid;
                 $cmd->cant = $m->comandat - $m->iesit + $m->intrat;
                 
-                $cmd->serie = $m->serie;
-                $cmd->serie_pv = $m->serie_pv;
+                //$cmd->serie = $m->serie;
+                //$cmd->serie_pv = $m->serie_pv;
                 $cmd->observatii = $m->observatii;
                 $cmd->art_sn_id = $m->art_sn_id;
                 $cmd->garantie = $garantie;
@@ -4433,8 +4556,12 @@ class PageGestiune extends PageBase implements PageModel{
 	    
 	    $det_id = 0;
 	    
+	    DboMiscari::strictFields(false);
+	    $st = DboMiscari::finder(array('status'))->findBymiscari_id( $this->getpost('miscari_id') );
+	    $status = $st->status;
+	    
 	    //if($this->getPost('status') == 1 && $this->getPost('miscari_det_id') != ''){
-	    if($this->getPost('status') == 1 && $this->getPost('miscari_det_id') != '' && $this->getRep('user','Acces') > 0){
+	    if($status == 1 && $this->getPost('miscari_det_id') != '' && $this->getRep('user','Acces') > 0){
 	        //echo "nu este admin, modific seria";
 
 	        if($this->getPost('serie') != '' && $this->getPost('iesit') > 0){
@@ -4985,6 +5112,18 @@ class PageGestiune extends PageBase implements PageModel{
 	    
 	    // validez prima data drepturile pe CRUD
 	    //DboMiscari_det::strictFields(FALSE);
+	    
+	    DboMiscari::strictFields(false);
+	    $st = DboMiscari::finder(array('status', 'tip'))->findBymiscari_id( $this->getpost('miscari_id') );
+	    $status = $st->status;
+	    $tip = $st->tip;
+	    
+	    if($status == 1 && $tip != 'TR'){
+	        $this->response['err'] = TRUE;
+	        $this->response['msg'] = "Nu puteti adauga transferuri decat in miscare de transfer";
+	        $this->response['errFields'] = array();
+	        return json_encode($this->response);
+	    }
 	    
 	    DboClienti::strictFields(true);
 	    $sql = "SELECT cant FROM v_stocuri WHERE articolid = '" . $this->getPost('articolid') . "'";
@@ -6096,7 +6235,7 @@ class PageGestiune extends PageBase implements PageModel{
 
 	    $sel_SAGA1 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE 
                     FROM INTRARI i LEFT JOIN INTR_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.ID_INTRARE > ".$max_id_intrare_lei." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";	    
+                    WHERE i.ID_INTRARE > ".$max_id_intrare_lei." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";	    
 	    $saga1 = new Saga(SAGA_HOST1);
 	    $sp1 = $saga1->getSaga($sel_SAGA1, false);
 	    //echo $sel_SAGA1;
@@ -6109,7 +6248,7 @@ class PageGestiune extends PageBase implements PageModel{
 	    
 	    $sel_SAGA2 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRD i LEFT JOIN INTRD_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.ID_INTRARE > ".$max_id_intrare_valuta." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.ID_INTRARE > ".$max_id_intrare_valuta." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	    $saga2 = new Saga(SAGA_HOST1);
 	    $sp2 = $saga2->getSaga($sel_SAGA2, false);
 	    //echo $sel_SAGA2;
@@ -6246,7 +6385,7 @@ class PageGestiune extends PageBase implements PageModel{
 	    
 	    $sel_SAGA1 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRARI i LEFT JOIN INTR_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.ID_INTRARE > ".$max_id_intrare_lei." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.ID_INTRARE > ".$max_id_intrare_lei." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	    $saga1 = new Saga(SAGA_DISTRIB);
 	    $sp1 = $saga1->getSaga($sel_SAGA1, false);
 	    //echo $sel_SAGA1;
@@ -6261,7 +6400,7 @@ class PageGestiune extends PageBase implements PageModel{
 	    
 	    $sel_SAGA2 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRD i LEFT JOIN INTRD_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.ID_INTRARE > ".$max_id_intrare_valuta." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.ID_INTRARE > ".$max_id_intrare_valuta." AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	    $saga2 = new Saga(SAGA_DISTRIB);
 	    $sp2 = $saga2->getSaga($sel_SAGA2, false);
 	    //echo $sel_SAGA2;
@@ -6413,7 +6552,7 @@ class PageGestiune extends PageBase implements PageModel{
 	        //saga1 intrari lei
 	        $sel_SAGA1 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRARI i LEFT JOIN INTR_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	        $saga1 = new Saga(SAGA_HOST1);
 	        $sp1 = $saga1->getSaga($sel_SAGA1, false);
 	        //echo $sel_SAGA1;
@@ -6421,7 +6560,7 @@ class PageGestiune extends PageBase implements PageModel{
 	        //saga2 intrari valuta
 	        $sel_SAGA2 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRD i LEFT JOIN INTRD_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	        $saga2 = new Saga(SAGA_HOST1);
 	        $sp2 = $saga2->getSaga($sel_SAGA2, false);
 	        //print_r($sp2);
@@ -6541,7 +6680,7 @@ class PageGestiune extends PageBase implements PageModel{
 	        //saga1 intrari lei
 	        $sel_SAGA1 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRARI i LEFT JOIN INTR_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	        $saga1 = new Saga(SAGA_DISTRIB);
 	        $sp1 = $saga1->getSaga($sel_SAGA1, false);
 	        //print_r($sp1);
@@ -6550,7 +6689,7 @@ class PageGestiune extends PageBase implements PageModel{
 	        //saga2 intrari valuta
 	        $sel_SAGA2 = "SELECT i.ID_INTRARE, i.NR_NIR, i.NR_INTRARE AS factura, i.DENUMIRE AS furnizor, f.COD as extid, i.DATA, id.COD, id.DENUMIRE AS denumire, id.CANTITATE
                     FROM INTRD i LEFT JOIN INTRD_DET id ON id.ID_INTRARE = i.ID_INTRARE LEFT JOIN FURNIZORI f ON i.COD = f.COD
-                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' ORDER BY i.ID_INTRARE asc";
+                    WHERE i.NR_NIR = '".$nr_nir."' AND id.DEN_TIP = 'Marfuri' AND i.VALIDAT = 'V' AND i.INF_SUPLM != 'transfer' ORDER BY i.ID_INTRARE asc";
 	        $saga2 = new Saga(SAGA_DISTRIB);
 	        $sp2 = $saga2->getSaga($sel_SAGA2, false);
 	        //print_r($sp2);
@@ -7946,6 +8085,81 @@ class PageGestiune extends PageBase implements PageModel{
 	}
 	
 	
+	protected function rezolvatDezmembrari(){
+	    
+	    //validez campurile
+	    $ErrFields = array();
+	    $err_msg = "Va rugam completati informatiile obligatorii.";
+	    
+	    $this->valid->filled_out(array('from_articolid', 'dez_dep_out', 'dez_dep_in'));
+	    if(!$this->valid->isValid()) {
+	        $this->response['err'] = TRUE;
+	        $this->response['msg'] = $err_msg;
+	        $this->response['errFields'] = array_unique($this->valid->getErrFields());
+	        return json_encode($this->response);
+	    }
+	    $this->valid->valid_number(array('dez_dep_out', 'dez_dep_in'));
+	    
+	    if(!$this->valid->isValid()){
+	        $this->response['err'] = TRUE;
+	        $this->response['msg'] = "Campul trebuie sa fie numeric.";
+	        $this->response['errFields'] = array_unique($this->valid->getErrFields());
+	        return json_encode($this->response);
+	    }
+	    
+	    // obtin datele din inregistarea curent sau adaug alta noua
+	    $dez_id = $this->getPost('dez_id');
+	    DboDezmembrari::strictFields(FALSE);
+	    //e din dezasamblari
+	    if ($this->getPost("dez_id") > 0){
+	        $dez = DboDezmembrari::finder()->findBydez_id($this->getPost("dez_id"));
+	    }
+	    
+	    $art_sn_id = (trim($this->getPost('from_serie')) != '') ? trim($this->getPost('from_serie')) : '';	    
+	    
+	    //introduc si in transfer produsul dezmembrat pe depozitul initial
+	    DboMiscari_det::strictFields(true);
+        $sql = "INSERT INTO miscari_det (miscari_id, articolid, denumire, serie, iesit, intrat, depozit, comandat) VALUES ";
+        //scot produsul dezmembrat din depozitul initial
+        $sql .= "('".$dez->miscari_id."', '".$this->getPost('from_articolid')."', '".$this->getPost('from_denumire')."',  '".$this->getPost('from_serie')."',  '1', 0,  '".$this->getPost('dez_dep_in')."', 0), ";
+        //bag produsul dezmembrat in depozitul de dezmembrate
+        $sql .= "('".$dez->miscari_id."', '".$this->getPost('from_articolid')."', '".$this->getPost('from_denumire')."',  '".$this->getPost('from_serie')."',  0, '1', '".$this->getPost('dez_dep_out')."', 0); ";
+        $fp = DboMiscari_det::finder()->findBySql($sql);	    
+	    
+	    //modificare in art_sn
+	    //update la art_sn cu noua locatie a depozitului daca este cazul
+	    DboArt_sn::strictFields(true);
+	    $sn_sql = "UPDATE art_sn SET art_sn_depozit = '" . $this->getPost('dez_dep_out') . "' WHERE
+                art_sn_articolid = '" . $this->getPost('from_articolid') . "' AND art_sn_serie = '" . $this->getPost('from_serie') . "'";
+	    $art_sn = DboArt_sn::finder()->findBySql($sn_sql);
+
+	    
+	    //acum fac updateul in dezmembrari cu toate datele disponibile
+	    $dez->miscari_id = $dez_miscari_id;
+	    $dez->angajatid = $this->getRep('user','UserID');
+	    $dez->articolid = $this->getPost('from_articolid');
+	    $dez->denumire = $this->getPost('from_denumire');
+	    $dez->serie = strtoupper($this->getPost('from_serie'));
+	    $dez->art_sn_id = $art_sn_id;
+	    $dez->depozit_out = $this->getPost('dez_dep_in'); //$this->getPost('dez_dep_out'); 
+	    $dez->depozit_in = $this->getPost('dez_dep_out');//$this->getPost('dez_dep_in');
+	    $dez->save();
+	    
+	    /*
+	    $dez_id = $dez->dez_id;
+	    $data_dez = $dez->data_dez;	    
+	    $sql = "UPDATE miscari SET tip_id = '" . $dez_id . "' WHERE miscari_id = '" . $dez_miscari_id . "'";
+	    $msc = DboArt_sn::finder()->findBySql($sql);
+	    */
+	    
+	    $this->response['err'] = FALSE;
+	    $this->response['msg'] = "Inregistrare reusita !";
+	    $this->response['dez_id'] = $dez_id;
+	    $this->response['miscari_id'] = $dez_miscari_id;
+	    return json_encode($this->response);
+	}
+	
+	
 	protected function deleteDezmembrari()	{  
 	    
 	    $pac = DboDezmembrari::finder()->findBydez_id($this->getPost("dez_id"));
@@ -8760,6 +8974,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 					WHERE a.isClient = 0 AND c.isActive = 1";
 	    $select = trim(preg_replace('/\s\s+/', ' ', $select));
 	    
+	    /*
 	    if(!empty($_POST['search']['value'])){
 	        
 	        for($i=0 ; $i<count($_POST['columns']);$i++){
@@ -8784,8 +8999,29 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	        DboFurnizori::strictFields(true);
 	        $fp = DboFurnizori::finder()->findAllBySql($sql);
 	    }
-	    
-	    
+	    */
+	    /* SEARCH CASE : Filtered data */
+	    if(!empty($_POST['search']['value']) && strlen($_POST['search']['value']) > 2){
+	        for($i=0 ; $i<count($_POST['columns']);$i++){
+	            $column = $_POST['columns'][$i]['data'];//we get the name of each column using its index from POST request
+	            if ($_POST['columns'][$i]['searchable'] == 'true') {
+	                $where[]="$column like '%".$_POST['search']['value']."%'";
+	            }
+	        }
+	        //$where = "WHERE ".implode(" OR " , $where);// id like '%searchValue%' or name like '%searchValue%' ....
+	        $where = "HAVING ".implode(" OR " , $where);// id like '%searchValue%' or name like '%searchValue%' ....
+	        $sql = sprintf("%s %s ORDER BY %s %s limit %d , %d ", $select, $where, $orderBy, $orderType, $start, $length );	   
+	        
+	        $fp = DboArticole::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
+	        $recordsFiltered = count($fp);        
+	        
+	    }
+	    else {
+	        $sql = sprintf("%s ORDER BY %s %s limit %d , %d ", $select, $orderBy, $orderType, $start, $length);
+	        $fp = DboArticole::finder()->findAllBySql($sql);
+	        $recordsFiltered = $recordsTotal;
+	    }
+	    //echo $sql;
 	    $data = array();
 	    
 	    //print_r($sp1);
@@ -8875,6 +9111,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	    
 	    $pac->nume = strtoupper(stripslashes($this->getPost('nume')));// strtoupper($this->getPost('cli_nume'));
 	    $pac->short_name = stripslashes($this->getPost('short_name'));
+	    $pac->extID = $this->getPost('extID');
 	    $pac->cif = $this->getPost('cif');
 	    $pac->regcom = $this->getPost('regcom');
 	    $pac->banca = $this->getPost('banca');
@@ -9271,7 +9508,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	                'denumire' => cleanText($p->denumire),
 	                'cant' => number_format($p->cant,2),
 	                //'pentru' => ($p->pentru != '0') ? $p->pentru : 'update stoc',
-	                'pentru' => ($p->comenzi != '') ? $p->comenzi : 'update stoc',
+	                'pentru' => ($p->comenzi != '') ? cleanText($p->comenzi) : 'update stoc',
 	                'observatii' => cleanText($p->observatii),
 	            );
 	        }
@@ -9322,6 +9559,7 @@ LEFT JOIN comenzi co ON m.tip_id = co.comandaid AND m.tip = 'CO'
 	    $pac->furnizorid = $this->getPost('furnizorid');
 	    $pac->cant = $this->getPost('cant');
 	    $pac->observatii = $this->getPost('observatii');
+	    $pac->comenzi = cleanText($this->getPost('pentru'));
 	    $pac->save();
 	    
 	    $this->response['err'] = FALSE;

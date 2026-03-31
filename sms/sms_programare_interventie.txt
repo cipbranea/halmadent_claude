@@ -1,0 +1,3 @@
+Solicitarea de interventie cu ID [Solicitareid] transmisa catre Halmadent a fost programata in data de [Data_programare].
+Tehnician: [Date_tehnician].
+De aici totul merge pe pilot automat, ne vedem la data stabilită!

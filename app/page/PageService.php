@@ -86,7 +86,7 @@ class PageService extends PageBase implements PageModel{
 		$start = $this->getPost('start'); //Paging first record indicator.
 		$length = $this->getPost('length'); //Number of records that the table can display in the current draw
 		
-		$finalizate = ($this->getPost('finalizate') == "true") ? " AND s.status < 2 " : "";
+		$finalizate = ($this->getPost('finalizate') == "true") ? " AND s.status < 3 " : "";
 		$status = ($this->getPost('search_status') != '') ? " AND status = '" . $this->getPost('search_status') . "' " : "";
 		//$angajat = ($this->getPost('search_angajat') > 0) ? " AND angajat = '" . $this->getPost('search_angajat') . "' " : "";
 
@@ -104,9 +104,17 @@ class PageService extends PageBase implements PageModel{
 		$select = "SELECT s.solicitareid AS solicitareid, s.solData, "; 
 		//if ($this->getPost('search_angajat')) $select .= "FIND_IN_SET('".$this->getPost('search_angajat')."',s.angajatOut) AS atribuit, ";
         $select .= "s.deranjament, s.urgenta AS urgenta, s.status AS status, c.nume AS client, s.solicitant, s.tel_solicitant, s.remediere,
-		a.adresa1 AS adresa, a.localitate AS localitate, s.observatii   
+		a.adresa1 AS adresa, a.localitate AS localitate, s.observatii, s.sol_online    
 		FROM solicitari s, adrese a, clienti c 
 		WHERE a.adresaid = s.adresaid AND c.clientid = s.clientid AND s.isActive = 1 AND a.isClient=1" . $finalizate . $status;
+        
+        $select = "SELECT s.solicitareid AS solicitareid, s.solData, s.deranjament, s.urgenta AS urgenta, s.status AS status, c.nume AS client, s.solicitant, s.tel_solicitant, 
+        s.remediere, a.adresa1 AS adresa, a.localitate AS localitate, s.observatii, s.sol_online, s.angajatOut
+        FROM solicitari s
+        LEFT JOIN clienti c ON s.clientid = c.clientid
+        LEFT JOIN adrese a ON a.adresaid = s.adresaid AND a.isClient=1
+        WHERE s.isActive = 1" . $finalizate . $status;  
+        
         if ($this->getPost('search_angajat')) $select .= " AND FIND_IN_SET('".$this->getPost('search_angajat')."',s.angajatOut) > 0 ";
 	
 		//echo $select;
@@ -128,7 +136,7 @@ class PageService extends PageBase implements PageModel{
 			$sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
 	
 	
-			$fp = DboContracte::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
+			$fp = DboSolicitari::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
 			$recordsFiltered = count($fp);
 	
 			/* SQL Query for search with limit and orderBy clauses*/
@@ -140,7 +148,7 @@ class PageService extends PageBase implements PageModel{
 			$recordsFiltered = $recordsTotal;
 		}
 	
-		$fp = DboContract::finder()->findAllBySql($sql);
+		$fp = DboSolicitari::finder()->findAllBySql($sql);
 		$data = array();
 	
 		if( count($fp) > 0 ){
@@ -151,8 +159,10 @@ class PageService extends PageBase implements PageModel{
 			    $status = ($p->status == 1) ? '<span class="icon-clock font-red" title="Programata" style="font-size:14px;"></span>' : '';
 			    $status = ($p->status == 2) ? '<span class="icon-check font-green" title="Finalizata" style="font-size:14px;"></span>' : '';
 			    $status = "";
-			    if ($p->status == 1) $status = '<span class="icon-clock font-red" title="Programata" style="font-size:14px;"></span>';
-			    if ($p->status == 2) $status = '<span class="icon-check font-green" title="Finalizata" style="font-size:14px;"></span>';
+			    if ($p->status == 1) $status = 'de programat';//'<span class="icon-clock font-red" title="Programata" style="font-size:14px;"></span>';
+			    if ($p->status == 2) $status = 'programat';//'<span class="icon-check font-green" title="Finalizata" style="font-size:14px;"></span>';
+			    if ($p->status == 3) $status = 'finalizat';
+			    //if ($p->sol_online != '') $status = 'online';
 				/*
 				if ($p->status == 1) {
 					//finalizat
@@ -163,14 +173,16 @@ class PageService extends PageBase implements PageModel{
 					$status = ($p->programat != 0) ? '<span class="icon-clock with-tip font-red large-icons" title="Programata" style="font-size:14px;"></span>' : '';
 				}
 				*/
-	
-				//$solData = (!strtotime($p->solData))? '' : date("d.m.Y H:i:s", strtotime($p->solData));
 				$solData = (!strtotime($p->solData))? '' : date("d.m.Y", strtotime($p->solData));
+				
+				$angajati = json_decode($this->getRep('user','Users'), true);
+
 				
 				$data[] = array (						
 						'solicitareid' => $p->solicitareid,
 						//'lucrareid' => $p->lucrareid,
 						'solData' => $solData,
+				        'angajatOut' => getNumeById($angajati, $p->angajatOut),
 						//'urgenta' => '<span class="star-' . $p->urgenta . '-red"></span>',
 						'urgenta' => '<div class="rateit" data-rateit-value="'.$p->urgenta.'" data-rateit-ispreset="true" data-rateit-readonly="true" data-rateit-min="0" data-rateit-max="3" data-rateit-mode="font" style="font-size:20px"></div>',
 						'client' => $p->client,
@@ -200,9 +212,9 @@ class PageService extends PageBase implements PageModel{
 		$solicitareid = ($this->getPost('solicitareid'));
 		DboSolicitari::strictFields(true);
 		$sql = "SELECT s.*, l.lucrareid,  
-		DATE_FORMAT(s.solData,'%d.%m.%Y %H:%i') AS solData,
-		a.adresa1 AS locatie, c.nume AS numeclient, s.constatare AS constatare,  s.remediere AS remediere, s.observatii AS observatii
-		 FROM solicitari s LEFT JOIN lucrari l USING(solicitareid), clienti c, adrese a 
+		DATE_FORMAT(s.solData,'%d.%m.%Y %H:%i') AS solData, DATE_FORMAT(s.data_programare,'%d.%m.%Y') AS data_programare,
+		a.adresa1 AS locatie, c.nume AS numeclient, s.constatare AS constatare,  s.remediere AS remediere, s.observatii AS observatii, s.sol_online 
+		 FROM solicitari s LEFT JOIN lucrari l USING(solicitareid), clienti c, adrese a
 		 WHERE s.solicitareid = '" . $solicitareid . "' 
 		 AND a.adresaid = s.adresaid AND c.clientid = s.clientid";			
 		$pac = DboSolicitari::finder()->findBySQL($sql);
@@ -211,20 +223,25 @@ class PageService extends PageBase implements PageModel{
 		$p = DboAdrese::finder(array('adresaid' => 'adresaid', 'adresa1' => 'adresa', 'sediu' => 'sediu' ))->findAll("clientid = '?' AND isActive=1 AND isClient=1 ORDER BY sediu DESC, adresa1 ASC", $pac->clientid);			
 		
 		if (!empty($p)) {
-			$this->response['date'] = $p;
+		    $this->response['date'] = cleanText($p);
 		}
 		
-		$this->response['rows'] = $pac;
+		$this->response['rows'] = cleanText($pac);
 		return json_encode($this->response);
 	}
 	
 		
 	
 	protected function saveSolicitare(){
+	    
+	    //statusuri: 0-in lucru, default, 1-de programat, 2-programat, 3-finalizat
 		
 		$solicitareid = $this->getPost('solicitareid');
 		$data = $this->getPost('data_contract');
 		$insert = FALSE;
+		$tip_sms = '';
+		$log = '';
+		$operatiune = 0;
 		
 		if (!is_array($this->getPost("angajatOut"))) {
 			$angajatOut = $this->getPost("angajatOut");
@@ -233,12 +250,37 @@ class PageService extends PageBase implements PageModel{
 			$angajatOut = implode(",",$this->getPost("angajatOut"));
 		}
 
+		//print_r($this->getRep('user','Users'));
 		
 		DboSolicitari::strictFields(false);
 		//$cont = ($solicitareid) ? DboSolicitari::finder()->findBysolicitareid($solicitareid) : new DboSolicitari();
 		if($solicitareid) {
 			$this->operationPerm(PERM_SOLICITARE, 'U');
-			$cont = DboSolicitari::finder()->findBysolicitareid($solicitareid);
+			$cont = DboSolicitari::finder()->findBysolicitareid($solicitareid);			
+			
+			// daca schimb statusul in programat, trebuie sa aiba tehnician si data_programare
+			if ($cont->status < 2 && $this->getPost("status") == 2){
+			    $this->valid->filled_out(array('angajatOut', 'data_programare'));
+			    if(!$this->valid->isValid()){
+			        $this->response['err'] = TRUE;
+			        $this->response['msg'] = "Va rugam completati informatiile obligatorii.";
+			        $this->response['errFields'] = array_unique($this->valid->getErrFields());
+			        return json_encode($this->response);
+			    }
+			}
+			
+			// daca schimb statusul in finalizat trebuie sa aiba obligatoriu tehnician si dau finalizat cu data de azi
+			if ($cont->status < 3 && $this->getPost("status") == 3){
+			    $this->valid->filled_out(array('angajatOut'));
+			    if(!$this->valid->isValid()){
+			        $this->response['err'] = TRUE;
+			        $this->response['msg'] = "Va rugam completati informatiile obligatorii.";
+			        $this->response['errFields'] = array_unique($this->valid->getErrFields());
+			        return json_encode($this->response);
+			    }
+			    $cont->finalizat = date('Y-m-d');
+			}
+			
 		}
 		else {
 			$this->operationPerm(PERM_SOLICITARE, 'C');
@@ -247,7 +289,7 @@ class PageService extends PageBase implements PageModel{
 			$insert = TRUE;
 		}		
 
-		$this->valid->filled_out(array('solData', 'clientid', 'adresaid', 'numeclient', 'deranjament', 'solicitant'));
+		$this->valid->filled_out(array('solData', 'clientid', 'adresaid', 'numeclient', 'deranjament', 'solicitant', 'tel_solicitant'));
 		if(!$this->valid->isValid()){
 			$this->response['err'] = TRUE;
 			$this->response['msg'] = "Va rugam completati informatiile obligatorii.";
@@ -255,6 +297,50 @@ class PageService extends PageBase implements PageModel{
 			return json_encode($this->response);
 		}
 		
+		$this->valid->valid_phone('tel_solicitant');
+		if(!$this->valid->isValid()){
+		    $this->response['err'] = TRUE;
+		    $this->response['msg'] = "Corectati numarul de telefon";
+		    $this->response['errFields'] = array_unique($this->valid->getErrFields());
+		    return json_encode($this->response);
+		}
+		
+		$angajati = json_decode($this->getRep('user','Users'), true);
+		
+		//fac verificari la ce stadiu suntem si ce loghez in istoric		
+		if($insert) {
+		    $log = date('Y-m-d H:i') . " - adaugat: " . getNumeById($angajati, $this->getRep('user','UserID')) . "; ";
+		    $tip_sms = 'preluare_manuala';
+		}
+		
+		// fac prima atribuire de tehnician
+		if($cont->angajatOut == '' && $this->getPost("angajatOut") != ''){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - directionat catre: " . getNumeById($angajati, $angajatOut) . "; ";
+		    $tip_sms = 'alocare_prim_tehnician';
+		}
+		
+		if(is_null($cont->data_programare) && $this->getPost("data_programare") != ''){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - programat in: " . $this->getPost("data_programare") . "; ";
+		    $tip_sms = 'programare_interventie';
+		}
+		
+		if(($cont->observatii == '' && $this->getPost("observatii") != '') || ($cont->observatii != $this->getPost("observatii"))){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - discutie client: " . $this->getPost("observatii") . "; ";
+		}
+		
+		if(($cont->constatare == '' && $this->getPost("constatare") != '') || ($cont->constatare != $this->getPost("constatare"))){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - constatare: " . $this->getPost("constatare") . "; ";
+		}
+		
+		if(($cont->remediere == '' && $this->getPost("remediere") != '') || ($cont->remediere != $this->getPost("remediere"))){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - remediere: " . $this->getPost("remediere") . "; ";
+		}
+		
+		If($cont->status != $this->getPost('status')){
+		    $log = date('Y-m-d H:i') . " (".getNumeById($angajati, $this->getRep('user','UserID')).") - schimbat status: " . $cont->status . " -> " . $this->getPost("status") . "; ";
+		}
+		
+		// fac salvarea propriu-zisa
 		if ($insert) $cont->angajatIn = $this->getRep('user','UserID');//$this->getPost('angajatIn');
 		$cont->angajatOut = $angajatOut;
 		$cont->clientid = $this->getPost('clientid');
@@ -267,28 +353,46 @@ class PageService extends PageBase implements PageModel{
 		$cont->urgenta = $this->getPost('urgenta');
 		$cont->status = $this->getPost('status');
 		$cont->observatii = $this->getPost('observatii');
+		if($this->getPost('data_programare') != ''){
+		   $cont->data_programare = datefmt($this->getPost('data_programare'), "Y-m-d");
+		}
 		$cont->constatare = $this->getPost('constatare');
 		$cont->remediere = $this->getPost('remediere');
+		$cont->istoric = ($cont->istoric != '') ? str_replace("\\\\", "\\", $cont->istoric) . "\n" . $log : $log;
 		$cont->isActive = 1;		
-		$cont->save();		
+		$cont->save();	
 		
+		if($this->getPost('data_programare') == '') $art = DboSolicitari::finder()->findBySql("UPDATE solicitari SET data_programare = null WHERE solicitareid = '". $cont->solicitareid . "'");
+		
+		/*
+		if($insert) {
+		    $this->sendSMSSolicitari('preluare_manuala', $cont->solicitareid);
+		}
+		
+		if($prima_atribuire){
+		    //trimit sms catre medic cu tehnicienii si catre tehnicieni
+		    $this->sendSMSSolicitari('alocare_prim_tehnician', $cont->solicitareid);
+		}
+		*/
+		
+		if($tip_sms != '' && $this->getPost('status') < 3) $this->sendSMSSolicitari($tip_sms, $cont->solicitareid);
+		
+		
+		/*
 		if($insert && $this->getPost('angajatIn') != '' && $this->getPost("angajatOut")){
 		    //trimis sms angajatilor
 		    $tools = new Tools();
 		    
-		    DboAngajati::strictFields(false);
-		    $sql = "SELECT nume FROM angajati WHERE angajatid = '" . $this->getPost('angajatIn') . "'";
-		    $atr = DboAngajati::finder()->findBySql($sql);
-		    
-		    DboAngajati::strictFields(false);
-		    $sql = "SELECT telefonservici FROM angajati WHERE angajatid IN (" . $angajatOut . ")";
-		    $ang = DboAngajati::finder()->findAllBySql($sql);
-		    
 		    DboClienti::strictFields(true);
 		    $sql = "SELECT c.nume, a.adresa1, a.adresa2, a.localitate FROM clienti c LEFT JOIN adrese a ON c.clientid = a.clientid
                     WHERE c.clientid = '". $this->getPost('clientid') ."' AND a.adresaid = '". $this->getPost('adresaid') ."' AND a.isClient=1";
-            $sol = DboClienti::finder()->findBySql($sql);
+		    $sol = DboClienti::finder()->findBySql($sql);
 		    
+		    DboAngajati::strictFields(false);
+		    $sql = "SELECT nume, telefonservici FROM angajati WHERE angajatid IN (" . $angajatOut . ")";
+		    $ang = DboAngajati::finder()->findAllBySql($sql);
+		                
+		    //trimit sms angajati
 		    foreach($ang as $p){
 		        $data = array (
 		            'Solicitareid' => $cont->solicitareid,
@@ -297,12 +401,15 @@ class PageService extends PageBase implements PageModel{
 		            'Tel_client' => $this->getPost('tel_solicitant'),
 		            'Urgenta' => $this->getPost('urgenta'). "*",
 		            'Deranjament' => $this->getPost('deranjament'),
-		            'Atribuit' => $atr->nume,
+		            'Atribuit' => $p->nume,
 		            'Telefon' => $p->telefonservici,
 		            'Template' => 'sms_solicitare'
 		        );
+		        //$send = $tools->sendSMS($data);
 		    }		    
+		    
 		}
+		*/
 		
 		$this->response['err'] = FALSE;
 		$this->response['msg'] = "Inregistrare reusita !";
@@ -351,51 +458,85 @@ class PageService extends PageBase implements PageModel{
 	}
 	
 	
-	protected function sendSolicitariSMS(){
+	protected function sendSMSSolicitari($tip, $solicitareid){
 	    
-	    if(!$this->getPost("angajatOut")){
-	        $this->response['err'] = TRUE;
-	        $this->response['msg'] = "Nici un utilizator selectat pentru trimitere SMS!";
-	        return json_encode($this->response);
+	    DboSolicitari::strictFields(false);
+	    $sql = "SELECT * FROM solicitari WHERE solicitareid = '" . $solicitareid . "'";
+	    $sol = DboSolicitari::finder()->findBySql($sql);
+        
+        
+        //$angajati = json_decode($this->getRep('user','Users'), true);
+	    $date_tehnician = '';
+	    if($sol->angajatOut > 0){
+            DboAngajati::strictFields(false);
+            $sql = "SELECT nume, telefonservici FROM angajati WHERE angajatid IN (" . $sol->angajatOut . ")";
+            $ang = DboAngajati::finder()->findAllBySql($sql);
+            
+            //compun text date tehnicieni            
+            foreach($ang as $p){
+                $date_tehnician .= $p->nume . ', telefon: ' . $p->telefonservici . ' ';            
+            }
+            //echo $date_tehnician;
 	    }
-	    
-	    $solicitareid = $this->getPost('solicitareid');
-	    
-	    if (!is_array($this->getPost("angajatOut"))) {
-	        $angajatOut = $this->getPost("angajatOut");
-	    }
-	    else {
-	        $angajatOut = implode(",",$this->getPost("angajatOut"));
-	    }
-
+        
         $tools = new Tools();
         
-        DboAngajati::strictFields(false);
-        $sql = "SELECT nume FROM angajati WHERE angajatid = '" . $this->getPost('angajatIn') . "'";
-        $atr = DboAngajati::finder()->findBySql($sql);
-        
-        DboAngajati::strictFields(false);
-        $sql = "SELECT telefonservici FROM angajati WHERE angajatid IN (" . $angajatOut . ")";
-        $ang = DboAngajati::finder()->findAllBySql($sql);
-        
-        DboClienti::strictFields(true);
-        $sql = "SELECT c.nume, a.adresa1, a.adresa2, a.localitate FROM clienti c LEFT JOIN adrese a ON c.clientid = a.clientid
-                WHERE c.clientid = '". $this->getPost('clientid') ."' AND a.adresaid = '". $this->getPost('adresaid') ."' AND a.isClient=1";
-        $sol = DboClienti::finder()->findBySql($sql);
-        
-        foreach($ang as $p){
-            $data = array (
-                'Solicitareid' => $solicitareid,
-                'Client' => trim($sol->nume),
-                'Adresa' => utf8_encode(trim($sol->adresa1) . ' ' . trim($sol->adresa2) . ' ' . trim($sol->localitate)),
-                'Tel_client' => $this->getPost('tel_solicitant'),
-                'Urgenta' => $this->getPost('urgenta'). "*",
-                'Deranjament' => $this->getPost('deranjament'),
-                'Atribuit' => $atr->nume,
-                'Telefon' => $p->telefonservici,
-                'Template' => 'sms_solicitare'
-            );
-            $send = $tools->sendSMS($data);
+        switch ($tip) {
+            case 'preluare_manuala':
+                //trimite la medic
+                $data1 = array (
+                    'Solicitareid' => $sol->solicitareid,
+                    'Telefon' => '0722322370',//$sol->tel_solicitant,
+                    'Template' => 'sms_preluare_solicitare_online_medic'
+                );
+                $send1 = $tools->sendSMS($data1);
+                
+                //trimit SMS Georgianei
+                $data2 = array (
+                    'Solicitareid' => $sol->solicitareid,
+                    'Telefon' => '0722322370',//'0721750807', //telefon Tepes
+                    'Body' => 'Ai primit o solicitare de interventie inregistrata in OnService cu ID ' . $sol->solicitareid . '. Aloca cu prioritate un coleg prezent in Service.'
+                );
+                $send2 = $tools->sendSMS($data2);                 
+                break;
+                
+            case 'alocare_prim_tehnician':
+                //trimit sms medic
+                $data1 = array (
+                    'Solicitareid' => $sol->solicitareid,
+                    'Telefon' => '0722322370',//$sol->tel_solicitant,
+                    'Date_tehnician' => $date_tehnician,
+                    'Template' => 'sms_alocare_tehnician_medic'
+                );
+                $send1 = $tools->sendSMS($data1);
+                
+                //trimit sms tehnician alocat
+                foreach($ang as $p){
+                    $data2 = array (
+                        'Solicitareid' => $sol->solicitareid,
+                        'Telefon' => '0722322370',//$p->telefonservici,
+                        'Body' => 'Ai primit o solicitare de interventie inregistrata in OnService cu ID ' . $sol->solicitareid . '. Analizeaza cu prioritate situatia semnalata si contacteaza clientul la nevoie.',
+                    );
+                    $send2 = $tools->sendSMS($data2);  
+                }                
+                break;
+                
+                
+            case 'programare_interventie':  
+                //trimit sms medic
+                $data1 = array (
+                    'Solicitareid' => $sol->solicitareid,
+                    'Data_programare' => date("d.m.Y", strtotime($sol->data_programare)),
+                    'Date_tehnician' => $date_tehnician,
+                    'Telefon' => '0722322370',//$sol->tel_solicitant,
+                    'Template' => 'sms_programare_interventie'
+                );
+                $send1 = $tools->sendSMS($data1);
+                break;
+                
+            default:
+                $this->response['error'] = true;
+                $this->response['msg'] = 'No valid action provided.';
         }
 
 	    
@@ -1216,7 +1357,8 @@ class PageService extends PageBase implements PageModel{
 					'serviceid' => $p->serviceid,
 					'det_serviceid' => $p->det_serviceid,
 					'det_data' => $p->data,
-					'det_articolid' => $p->det_articolid,
+					'det_ext_articolid' => $p->det_ext_articolid,
+				    'det_articolid' => $p->det_articolid,
 					'det_denumire' => ($p->det_articolid == '999999') ? 'MANOPERA' : $p->det_denumire,
 					'det_cant' => $p->det_cant,
 					'det_pret' => number_format($p->det_pret, 2),
@@ -2589,7 +2731,7 @@ class PageService extends PageBase implements PageModel{
 			    if ($p->det_articolid != '999999'){
 			        // este piesa
     				$pret1 = ($p->det_pretEuro != 0) ? $this->getRep('global','CursEuro') * $p->det_pretEuro : $p->det_pret;
-    				$pret_fTVA1 = $pret1 / 1.19;
+    				$pret_fTVA1 = $pret1 / 1.21;
     				$val_fTVA1 = $pret_fTVA1 * $p->det_cant;
     				
     				$garantial = ($p->garantial > 0) ? true : $p->garantial;
@@ -2612,12 +2754,12 @@ class PageService extends PageBase implements PageModel{
     				            "Cantitate" => number_format($p->det_cant, 3, '.', ''),
     				            "Pret" => number_format($pret_fTVA1, 2, '.', ''),
     				            "Valoare" => number_format($val_fTVA1, 2, '.', ''),
-    				            "ProcTVA" => 19,
-    				            "TVA" => number_format($val_fTVA1 * 19 /100, 2, '.', '')
+    				            "ProcTVA" => 21,
+    				            "TVA" => number_format($val_fTVA1 * 21 /100, 2, '.', '')
     				        )
     				    );
     				    $tot_factFTVA1 += $val_fTVA1;
-    				    $tot_factTVA1 += $val_fTVA1 * 19 /100;
+    				    $tot_factTVA1 += $val_fTVA1 * 21 /100;
     				    $tot_fact1 += $tot_factFTVA1 + $tot_factTVA1;
     				}
     				
@@ -2635,16 +2777,16 @@ class PageService extends PageBase implements PageModel{
         					       "Cantitate" => number_format($p->det_cant, 3, '.', ''),
         					       "Pret" => number_format($pret_fTVA1, 2, '.', ''),
         					       "Valoare" => number_format($val_fTVA1, 2, '.', ''),
-        							"ProcTVA" => 19,
-        					       "TVA" => number_format($val_fTVA1 * 19 /100, 2, '.', '')
+        							"ProcTVA" => 21,
+        					       "TVA" => number_format($val_fTVA1 * 21 /100, 2, '.', '')
         					)
         				);
         				$tot_factFTVA1 += $val_fTVA1;
-        				$tot_factTVA1 += $val_fTVA1 * 19 /100;
+        				$tot_factTVA1 += $val_fTVA1 * 21 /100;
         				$tot_fact1 += $tot_factFTVA1 + $tot_factTVA1;
         				
         				$gar_tot_factFTVA1 += $val_fTVA1;
-        				$gar_tot_factTVA1 += $val_fTVA1 * 19 /100;
+        				$gar_tot_factTVA1 += $val_fTVA1 * 21 /100;
         				$gar_tot_fact1 += $gar_tot_factFTVA1 + $gar_tot_factTVA1;
   
     				}
@@ -2728,7 +2870,7 @@ class PageService extends PageBase implements PageModel{
 			            "Cantitate" => "1.00",
 			            "Pret" => number_format($gar_tot_factFTVA1 * -1, 2, '.', ''),
 			            "Valoare" => number_format($gar_tot_factFTVA1 * -1, 2, '.', ''),
-			            "ProcTVA" => 19,
+			            "ProcTVA" => 21,
 			            "TVA" => number_format(($gar_tot_factTVA1) * -1, 2, '.', '')
 			        )
 			    );
@@ -2766,7 +2908,7 @@ class PageService extends PageBase implements PageModel{
 					"FacturaTVAIncasare" => "Nu",
 					"FacturaInformatiiSuplimentare" => "FS" . $s->serviceid,
 					"FacturaMoneda" => "RON",
-					"FacturaCotaTVA" => "TVA (19%)",
+					"FacturaCotaTVA" => "TVA (21%)",
 					"FacturaGreutate" => "0.000",
 				),
 				"Detalii" => array(
@@ -2830,7 +2972,7 @@ class PageService extends PageBase implements PageModel{
     		            "FacturaTVAIncasare" => "Nu",
     		            "FacturaInformatiiSuplimentare" => "FS" . $s->serviceid,
     		            "FacturaMoneda" => "RON",
-    		            "FacturaCotaTVA" => "TVA (19%)",
+    		            "FacturaCotaTVA" => "TVA (21%)",
     		            "FacturaGreutate" => "0.000",
     		        ),
     		        "Detalii" => array(
@@ -2920,45 +3062,65 @@ class PageService extends PageBase implements PageModel{
 				$imageUrl = WEB_PATH . '/' . $p[$i]->image_path;
 				$imageID = $p[$i]->image_id;
 				$imageThumb = WEB_PATH . '/' . $p[$i]->image_thumb;
-	
-				if ( in_array( $ext, array('pdf','doc','docx','xls','xlsx','zip','rar') ) ) {
+				
+				if($p[$i]->image_type == 'Google Drive'){
 				    ?>
 		    		<li class="albums" id="<?php echo $imageID;?>">
-	            		<a class="" href="<?php echo $imageUrl;?>" target="_blank" rel="2">
+	            		<a class="" href="<?php echo $p[$i]->image_path;?>" target="_blank" rel="2">
 	            			<div class="image_wrapper">
 			            		<div class="file_icon <?php echo $ext; ?>"></div>
-			            		<div class="img_title"><?php echo $p[$i]->image_name;?></div>
+			            		<div class="img_title"><?php echo 'Google Drive'?></div>
 			            	</div>
-	            		</a>		            		            
+	            		</a>
+	            		            
 			            <div class="pic_menu">			            	
-			            	<!-- <div id="pic_edit" class="pic_button"><span class="icon-call-end font-white" onClicks="EditPic('<?php echo $imageID;?>')" title="Editeaza imagine"></span></div> -->
+    						<div id="pic_ceva" class="pic_button"><a href="<?php echo $p[$i]->image_path;?>" target="blank" title="Descarca imagine"><span class="icon-arrow-down font-white" title="Descarca imagine"></a></div>
+			            </div>
+			        </li>			  
+		    	<?php 	
+				}
+				else{
+	
+    				if ( in_array( $ext, array('pdf','doc','docx','xls','xlsx','zip','rar') ) ) {
+    				    ?>
+    		    		<li class="albums" id="<?php echo $imageID;?>">
+    	            		<a class="" href="<?php echo $imageUrl;?>" target="_blank" rel="2">
+    	            			<div class="image_wrapper">
+    			            		<div class="file_icon <?php echo $ext; ?>"></div>
+    			            		<div class="img_title"><?php echo $p[$i]->image_name;?></div>
+    			            	</div>
+    	            		</a>		            		            
+    			            <div class="pic_menu">			            	
+    			            	<!-- <div id="pic_edit" class="pic_button"><span class="icon-call-end font-white" onClicks="EditPic('<?php echo $imageID;?>')" title="Editeaza imagine"></span></div> -->
+        						<div id="pic_ceva" class="pic_button"><a href="<?php echo $imageUrl;?>" target="blank" title="Descarca imagine"><span class="icon-arrow-down font-white" title="Descarca imagine"></a></div>
+        			            <?php if ($this->hasPerm(PERM_FISASERVICE, 'U')){?>
+        		            		<div id="pic_delete" class="pic_button"><a href="#" onClick="DeletePic('<?php echo $imageID;?>')" title="Sterge imagine"><span class="icon-close font-white"></span></a></div>
+        		            	<?php } ?>
+    			            </div>
+    			        </li>			  
+    		    	<?php 	
+    		    	}
+    		    	else {
+    				?>	
+    	            <li class="albums" id="<?php echo $imageID;?>">
+                		<a class="fancy" href="<?php echo $imageUrl;?>">
+                			<div class="image_wrapper">
+    		            		<img class="thumb" src="<?php echo $imageThumb;?>" width="130px"/>
+    		            		<div class="img_title"><?php echo $p[$i]->data;?></div>
+    		            	</div>
+                		</a>		            		            
+    		            <div class="pic_menu">
+    						<!-- <div id="pic_edit" class="pic_button"><span class="icon-call-end font-white" onClicks="EditPic('<?php echo $imageID;?>')" title="Editeaza imagine"></span></div> -->
     						<div id="pic_ceva" class="pic_button"><a href="<?php echo $imageUrl;?>" target="blank" title="Descarca imagine"><span class="icon-arrow-down font-white" title="Descarca imagine"></a></div>
     			            <?php if ($this->hasPerm(PERM_FISASERVICE, 'U')){?>
     		            		<div id="pic_delete" class="pic_button"><a href="#" onClick="DeletePic('<?php echo $imageID;?>')" title="Sterge imagine"><span class="icon-close font-white"></span></a></div>
     		            	<?php } ?>
-			            </div>
-			        </li>			  
-		    	<?php 	
-		    	}
-		    	else {
-				?>	
-	            <li class="albums" id="<?php echo $imageID;?>">
-            		<a class="fancy" href="<?php echo $imageUrl;?>">
-            			<div class="image_wrapper">
-		            		<img class="thumb" src="<?php echo $imageThumb;?>" width="130px"/>
-		            		<div class="img_title"><?php echo $p[$i]->data;?></div>
-		            	</div>
-            		</a>		            		            
-		            <div class="pic_menu">
-						<!-- <div id="pic_edit" class="pic_button"><span class="icon-call-end font-white" onClicks="EditPic('<?php echo $imageID;?>')" title="Editeaza imagine"></span></div> -->
-						<div id="pic_ceva" class="pic_button"><a href="<?php echo $imageUrl;?>" target="blank" title="Descarca imagine"><span class="icon-arrow-down font-white" title="Descarca imagine"></a></div>
-			            <?php if ($this->hasPerm(PERM_FISASERVICE, 'U')){?>
-		            		<div id="pic_delete" class="pic_button"><a href="#" onClick="DeletePic('<?php echo $imageID;?>')" title="Sterge imagine"><span class="icon-close font-white"></span></a></div>
-		            	<?php } ?>
-		            </div>
-		        </li>			            
-	            <?php 
-		    	}            
+    		            </div>
+    		        </li>			            
+    	            <?php 
+    		    	} 
+    		    	
+				}
 	
 			    }
 			    echo "</ul><br />\n";

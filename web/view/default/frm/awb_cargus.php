@@ -2,7 +2,11 @@
 <div class="form-body">
 <div class="row">
 	<input type="text" name="awb_id" id="awb_id" class="full-width hidden" />
-    <input type="text" name="awbNo" id="awbNo" class="full-width hidden" />
+    <input type="text" name="awbNo" id="awbNo" class="full-width hiddens" />
+    <input type="text" name="subiect_id" id="subiect_id" class="full-width hidden" />
+    <input type="text" name="subiect_tip" id="subiect_tip" class="full-width hidden" />
+    <input type="text" name="curier" id="curier" class="full-width hidden" />
+    
 
      <div class="row col-md-12">
      
@@ -72,7 +76,7 @@
 		<div class="form-group col-md-6">
 			<label for="awb_judet" class="control-label">Judet</label>
 			<i class="fa fa-warning tooltips error"	data-original-title=""></i>
-            <select name="awb_judet" id="awb_judet" class="form-control"><option value="">-selectati-</option><option value="AB">Alba</option><option value="AR">Arad</option><option value="AG">Arges</option><option value="BC">Bacau</option><option value="BH">Bihor</option><option value="BN">Bistrita-Nasaud</option><option value="BT">Botosani</option><option value="BR">Braila</option><option value="BV">Brasov</option><option value="B">Bucuresti</option><option value="BZ">Buzau</option><option value="CL">Calarasi</option><option value="CS">Caras-Severin</option><option value="CJ">Cluj</option><option value="CT">Constanta</option><option value="CV">Covasna</option><option value="DB">Dambovita</option><option value="DJ">Dolj</option><option value="GL">Galati</option><option value="GR">Giurgiu</option><option value="GJ">Gorj</option><option value="HG">Harghita</option><option value="HD">Hunedoara</option><option value="IL">Ialomita</option><option value="IS">Iasi</option><option value="IF">Ilfov</option><option value="MM">Maramures</option><option value="MH">Mehedinti</option><option value="MS">Mures</option><option value="NT">Neamt</option><option value="OT">Olt</option><option value="PH">Prahova</option><option value="SJ">Salaj</option><option value="SM">Satu Mare</option><option value="SB">Sibiu</option><option value="SV">Suceava</option><option value="TR">Teleorman</option><option value="TM">Timis</option><option value="TL">Tulcea</option><option value="VL">Valcea</option><option value="VS">Vaslui</option><option value="VN">Vrancea</option></select>
+            <select name="awb_judet" id="awb_judet" class="form-control"><option value="">-selectati-</option><option value="AB">Alba</option><option value="AR">Arad</option><option value="AG">Arges</option><option value="BC">Bacau</option><option value="BH">Bihor</option><option value="BN">Bistrita-Nasaud</option><option value="BT">Botosani</option><option value="BR">Braila</option><option value="BV">Brasov</option><option value="B">Bucuresti</option><option value="BZ">Buzau</option><option value="CL">Calarasi</option><option value="CS">Caras-Severin</option><option value="CJ">Cluj</option><option value="CT">Constanta</option><option value="CV">Covasna</option><option value="DB">Dambovita</option><option value="DJ">Dolj</option><option value="GL">Galati</option><option value="GR">Giurgiu</option><option value="GJ">Gorj</option><option value="HR">Harghita</option><option value="HD">Hunedoara</option><option value="IL">Ialomita</option><option value="IS">Iasi</option><option value="IF">Ilfov</option><option value="MM">Maramures</option><option value="MH">Mehedinti</option><option value="MS">Mures</option><option value="NT">Neamt</option><option value="OT">Olt</option><option value="PH">Prahova</option><option value="SJ">Salaj</option><option value="SM">Satu Mare</option><option value="SB">Sibiu</option><option value="SV">Suceava</option><option value="TR">Teleorman</option><option value="TM">Timis</option><option value="TL">Tulcea</option><option value="VL">Valcea</option><option value="VS">Vaslui</option><option value="VN">Vrancea</option></select>
 		</div>
      </div>
 
@@ -96,6 +100,7 @@
 		<i class="fa fa-warning tooltips error"	data-original-title=""></i>
 		<select name="awb_tip" id="awb_tip" class="form-control" data-default-value="34">
 			<option value="34">Standard</option>
+			<option value="Cont Colector">Cont Colector</option>
 		</select>
 	</div>
 

@@ -147,6 +147,7 @@ class Validator {
 			}
 		}
 	}
+		
 	
 	/**
 	 * Validate integer
@@ -199,6 +200,21 @@ class Validator {
 			$this->errFields[] = $field;
 			$this->valid = FALSE;
 		}
+	}
+	
+	/**
+	 * Validate Phone
+	 *
+	 * @param String/Array $address
+	 * @return bool
+	 */
+	public function valid_phone($field){	  
+	    $phone = $this->caller->getPost($field);
+	    $result = (bool)preg_match('/^07[0-9]{8}$/', $phone);	   
+	    if (!$result) {
+	        $this->errFields[] = $field;
+	        $this->valid = FALSE;
+	    }
 	}
 
 

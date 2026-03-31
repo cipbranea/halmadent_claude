@@ -29,6 +29,8 @@ class RecordComenzi_det extends ModelActiveRecord{
 	public $miscari_det_id;
 	public $iesireid;
 	public $pv;
+	public $comision;
+	public $data_comision;
 	public $isActive;
 	
 	public static function finder( $fields = '*', $className = __CLASS__ ){

@@ -239,8 +239,13 @@ function loadGridArticole(){
 			action: newExportAction
         },
         */
-        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
-    	  filename: 'Articole OnService',
+        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole cu depozite',
+    	  filename: 'Export Articole cu depozite',
+    	  title: '*',
+    	  action: exportArticole //newExportAction
+        },
+        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole',
+    	  filename: 'Export Articole',
     	  title: '*',
     	  action: newExportAction
         }],
@@ -791,7 +796,7 @@ function loadGridArticole(){
 		$.ajax({  
 	        type: "POST",  
 	        url: req + 'saveArtSn',
-	        data: Form.serialize(),// + '&art_sn_denumire='+$('#denumire').val() + '&art_sn_articolid='+$('#articolid').val() + '&inv_id='+$('#inv_id').val() + '&art_sn_depozit= ' + $('#depozit').val(),
+	        data: Form.serialize() + '&art_sn_denumire='+$('#denumire').val() + '&art_sn_articolid='+$('#articolid').val() + '&inv_id='+$('#inv_id').val(),
 	        context: this,
 	        success: function (responseText){
 	        	var obj = jQuery.parseJSON(responseText);
@@ -1242,6 +1247,34 @@ function loadGridArticole(){
 	$("#importSaga").click(function(){
 		importArticoleSaga();
 	});
+	
+	function exportArticole(){
+		$.ajax({
+	  		type : "POST",
+	  		url: req +'exportArticole',
+	  		data: {
+	  				furnizorid : $("#search_furnizorid").val()
+	  			},
+	  		success : function(data) {
+	  			var obj = jQuery.parseJSON(data);
+	  			if(obj.err){
+	  				alert(obj.msg);
+	  			}
+	  			else{		  						  			
+		  			var $a = $("<a>");
+		  		    $a.attr("href",obj.file);
+		  		    $("body").append($a);
+		  		    $a.attr("download","export_articole.xlsx");
+		  		    $a[0].click();
+		  		    $a.remove();
+	  			}
+	  		}
+	  	});
+	};
+	
+	$('#exportArticole').click(function(){
+		exportArticole();
+	})
 	
 	
 	$("#changeCode").click(function(){

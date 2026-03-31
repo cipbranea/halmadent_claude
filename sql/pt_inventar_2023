@@ -18,3 +18,31 @@ SET h.inv_id = ht.inv_id, h.art_sn_serie = ht.art_sn_serie, h.art_sn_cant = ht.a
 h.art_sn_explicatii = ht.art_sn_explicatii, h.isActive = ht.isActive;
 // inserez inventarul pentru a calcula diferentele (trigger insert inventar)
 INSERT INTO halmadent.inventar SELECT * FROM halmadent_test.inventar;
+
+
+//diferentele de inventar verificate cu miscari
+SELECT
+    m.articolid,
+    MIN(a.denumire)         AS denumire,
+    MIN(a.cod_ext)          AS cod_ext,
+    SUM(m.stoc_scriptic)    AS scriptic,
+    SUM(m.stoc_inventar)    AS inventar,
+    SUM(m.diferente)        AS diferente_inventar,
+    COALESCE(MAX(md.miscare), 0) AS miscare,   -- mișcarea pentru miscari_id=31141
+    MIN(f.nume)             AS furnizor
+FROM halmadent.stoc m
+LEFT JOIN halmadent.articole a
+       ON a.articolid = m.articolid
+LEFT JOIN halmadent.furnizori f
+       ON f.furnizorid = a.furnizorid
+LEFT JOIN (
+    SELECT articolid, SUM(intrat - iesit) AS miscare
+    FROM halmadent_lucru.miscari_det
+    WHERE miscari_id = '31141' AND isActive = 1
+    GROUP BY articolid
+) md
+       ON md.articolid = m.articolid
+
+GROUP BY m.articolid
+HAVING diferente_inventar != 0 AND miscare != 0
+ORDER BY m.articolid ASC

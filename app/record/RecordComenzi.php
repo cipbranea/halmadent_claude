@@ -22,6 +22,8 @@ class RecordComenzi extends ModelActiveRecord{
 	public $tehn_s_tip;
 	public $data;
 	public $valabil;
+	public $finalizat;
+	public $finalizat_angajatid;
 	public $solicitare;
 	public $valoare;
 	public $plata;

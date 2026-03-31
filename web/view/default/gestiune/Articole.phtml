@@ -388,13 +388,13 @@
 							
 							<div class="form-body">
 								<div class="row">		
-									<input type="text" id="art_sn_articolid" name="art_sn_articolid" class="hidden"/>	
-									<input type="text" id="art_sn_id" name="art_sn_id" class="hidden"/>
-									<input type="text" id="art_sn_depozit" name="art_sn_depozit" class="hidden"/>
+									<input type="text" id="art_sn_articolid" name="art_sn_articolid" class="hiddens"/>	
+									<input type="text" id="art_sn_id" name="art_sn_id" class="hiddens"/>
+									<!--  --><input type="text" id="art_sn_depozit" name="art_sn_depozit" class="hiddens"/>
 									<div class="col-md-6">	
 												
 										<div class="row">											
-											<div class="form-group col-md-9">
+											<div class="form-group col-md-6">
 												<label for="art_sn_serie" class="control-label">Serie produs</label>
 												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
 												<input type="text" name="art_sn_serie" id="art_sn_serie" class="form-control"/>
@@ -403,7 +403,21 @@
 												<label for="art_sn_serie" class="control-label">Cant.</label>
 												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
 												<input type="text" name="art_sn_cant" id="art_sn_cant" class="form-control text-right"/>
-											</div>														
+											</div>	
+											<div class="form-group col-md-3">
+												<label for="art_sn_depozit" class="control-label">Depozit</label>
+												<i class="fa fa-warning tooltips error"	data-original-title=""></i>
+												<select name="art_sn_depozit" id="art_sn_depozit" class="form-control selectpicker input-sm" data-live-search="true"  title="">
+													<option value=""></option>
+													<option value="0">fara depozit</option>
+													<?php							
+														$an = $this->getRep("Gest","Depozite");
+														foreach ($an as $dep){
+															echo '<option value="'.$dep->catID.'">'.$dep->denumire.'</option>';
+														}	
+													?>
+												</select>
+											</div>													
 										</div>
 										
 										<div class="row">

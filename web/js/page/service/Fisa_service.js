@@ -652,6 +652,8 @@ function loadGridService(){
 	        "autoWidth": false,
 	        "columns": [
 	            {"data": "det_serviceid"},
+	            {"data": "det_articolid"}, 
+				{"data": "det_ext_articolid"}, 
 	            {"data": "det_denumire"},            
 	            {"data": "det_cant"},
 	            {"data": "det_pret"},
@@ -670,8 +672,8 @@ function loadGridService(){
 				{ "bSortable": false, "aTargets": [0,1,2,3,4,5,6,7,8,9,10,12] },
 				{ "bSearchable": false, "aTargets": [0,1,2,3,4,5,6,7,8,9,10,11,12] },
 				//{ "bAutoWidth": false, "aTargets": [1]},
-				{ "className": "dt-body-center", "targets": [2]},
-				{ "className": "dt-body-right", "targets": [3,4]},
+				//{ "className": "dt-body-center", "targets": [2]},
+				//{ "className": "dt-body-right", "targets": [3,4]},
 				//{"width": "50px", "targets": [0]},
 				{"bVisible": false, "aTargets": [7,8,9,10,11,13]}, 
 				//{"sWidth": "10px", "aTargets": [ 0,1,2,3,6 ]}, 
@@ -1025,10 +1027,16 @@ function loadGridService(){
 				        editFisaServiceSchimb('delete');
 				    }				
 				},
-				{ className: 'btn blue btn-outlines btn-sm exportAWB', text:'<i class="fa fa-truck fa-lg"></i>', titleAttr: 'Genereaza AWB',
+				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-truck fa-lg"></i> Fancurier', titleAttr: 'Genereaza AWB',
 					action: function ( e, dt, node, config ) {
-						$('#exportAWB').trigger('click');
-						
+						//$('.exportAWB_fan').trigger('click');
+						AWB('fancurier', 'service_schimb', $('#schimb_id').val());
+				    }				
+				},
+				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-truck fa-lg"></i> Cargus', titleAttr: 'Genereaza AWB',
+					action: function ( e, dt, node, config ) {
+						//$('.exportAWB_cargus').trigger('click');
+						AWB('cargus', 'service_schimb', $('#schimb_id').val());
 				    }				
 				},
 				/*

@@ -110,8 +110,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                             <li><a href="#generate_claim" id="generate_claim_popup" data-toggle="modal" data-target="#generate_claim"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
 							 -->							
 							<li class="divider"> </li>
-							<li><a href="#" id="exportAWBs" onclick="" data-page="fancurier" class="exportAWB"><i class="fa fa-truck"></i> AWB Fancurier</a></li>
-        					<li><a href="#" id="exportAWBs" onclick="" data-page="cargus" class="exportAWB"><i class="fa fa-truck"></i> AWB Cargus</a></li>
+							<li><a href="#" id="exportAWBs" onclick="AWB('fancurier', 'service', $('#serviceid').val())" data-page="fancurier" class=""><i class="fa fa-truck"></i> AWB Fancurier</a></li>
+        					<li><a href="#" id="exportAWBs" onclick="AWB('cargus', 'service', $('#serviceid').val())" data-page="cargus" class=""><i class="fa fa-truck"></i> AWB Cargus</a></li>
 							
 						</ul>
 					</div>
@@ -394,6 +394,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 								<thead>
 									<tr>
 										<th>Nr.</th>
+										<th>Articolid</th>
+										<th>Saga</th>
 										<th>Denumire</th>
 										<th>Cant</th>
 										<th>Pret lei</th>

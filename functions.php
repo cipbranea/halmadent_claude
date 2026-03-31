@@ -836,7 +836,7 @@ function __autoload($class_name) {
     	    'GL'=>'Galați',
     	    'GR'=>'Giurgiu',
     	    'GJ'=>'Gorj',
-    	    'HG'=>'Harghita',
+    	    'HR'=>'Harghita',
     	    'HD'=>'Hunedoara',
     	    'IL'=>'Ialomița',
     	    'IS'=>'Iași',
@@ -880,7 +880,7 @@ function __autoload($class_name) {
     	    'GL'=>'Galati',
     	    'GR'=>'Giurgiu',
     	    'GJ'=>'Gorj',
-    	    'HG'=>'Harghita',
+    	    'HR'=>'Harghita',
     	    'HD'=>'Hunedoara',
     	    'IL'=>'Ialomita',
     	    'IS'=>'Iasi',
@@ -930,7 +930,7 @@ function __autoload($class_name) {
 	        'GL'=>'Galati',
 	        'GR'=>'Giurgiu',
 	        'GJ'=>'Gorj',
-	        'HG'=>'Harghita',
+	        'HR'=>'Harghita',
 	        'HD'=>'Hunedoara',
 	        'IL'=>'Ialomita',
 	        'IS'=>'Iasi',
@@ -990,4 +990,32 @@ function __autoload($class_name) {
         $normalized = strtr($string, $table);
         return $normalized;
     }
-	
+    
+    function getNumeById(array $angajati, $id_cautat) {
+        // Separă ID-urile dacă sunt furnizate ca șir separat prin virgulă
+        $id_list = is_string($id_cautat) ? explode(',', $id_cautat) : [$id_cautat];
+        
+        $nume_list = [];
+        
+        // Caută fiecare ID în array-ul de angajați
+        foreach ($id_list as $id) {
+            $id = trim($id); // Elimină spațiile albe
+            $found = false;
+            foreach ($angajati as $a) {
+                if ($a['angajatid'] === $id) {
+                    $nume_list[] = $a['nume'];
+                    $found = true;
+                    break;
+                }
+            }
+            // Dacă ID-ul nu este găsit, adaugă null
+            if (!$found) {
+                $nume_list[] = null;
+            }
+        }
+        
+        // Elimină valorile null și unește numele cu virgulă
+        $nume_list = array_filter($nume_list, function($value) { return $value !== null; });
+        return !empty($nume_list) ? implode(',', $nume_list) : null;
+    }
+    

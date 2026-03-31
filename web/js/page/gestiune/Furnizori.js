@@ -44,7 +44,7 @@ $(document).ready(function(){
 	        ],
 	        "aoColumnDefs": [
 				{ "bSortable": false, "aTargets": [] },
-				{ "bSearchable": false, "aTargets": [0] },
+				//{ "bSearchable": false, "aTargets": [0] },
 				{ "bVisible": false, "aTargets": [] },
 				//{ "bAutoWidth": false, "aTargets": [1]},
 				//{ "className": "dt-body-center", "targets": [2, 3]},

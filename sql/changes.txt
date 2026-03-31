@@ -401,3 +401,22 @@ ALTER TABLE intrari ADD COLUMN gestiune TEXT NOT NULL DEFAULT 'H' AFTER data_rec
 /* 04.02.2025 - se introduce generare awb-uri cu selectie companie */
 ALTER TABLE awb ADD COLUMN company TEXT AFTER data_awb;
 ALTER TABLE documente_save ADD COLUMN company TEXT AFTER ref_id;
+
+/* modificare cod_ext in detalii service - nu se mai executa dupa update */
+ALTER TABLE service_det MODIFY COLUMN det_ext_articolid TEXT;
+UPDATE service_det sd LEFT JOIN articole a ON sd.det_articolid = a.articolid AND a.isActive = 1 SET sd.det_ext_articolid = a.ext_articolid;
+
+/* se introduc mesaje sms de evaluare tehnicieni, memorez data finalizarii comenzilor si a solicitarilor de service */
+ALTER TABLE comenzi ADD COLUMN finalizat datetime DEFAULT NULL AFTER valabil;
+ALTER TABLE solicitari ADD COLUMN finalizat datetime DEFAULT NULL AFTER remediere;
+
+/* se introduce comision tehnicieni parteneri */
+ALTER TABLE comenzi_det ADD COLUMN comision DOUBLE NOT NULL DEFAULT 0 AFTER pv, ADD COLUMN data_comision DATETIME AFTER comision;
+
+/* solicitari online */
+ALTER TABLE solicitari ADD COLUMN sol_online TEXT NOT NULL AFTER tel_solicitant;
+ALTER TABLE solicitari ADD COLUMN data_programare datetime DEFAULT NULL AFTER constatare;
+ALTER TABLE solicitari ADD COLUMN istoric TEXT NOT NULL AFTER finalizat;
+
+/*se introduce cine a exportat comanda*/
+ALTER TABLE comenzi ADD COLUMN finalizat_angajatid INTEGER UNSIGNED NOT NULL AFTER finalizat;

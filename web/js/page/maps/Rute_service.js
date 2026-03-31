@@ -64,7 +64,7 @@ function loadServiceLocations(){
 						content += '<div class="gm-pop-details">'+item.details+'</div>';
 						content += '<div class="gm-pop-details">'+item.observatii+'</div>';
 						content += '<div class="gm-pop-angajat"><b>Angajat:</b> '+item.angajat+'</div>';
-						content += '<div class="gm-pop-angajatid"><select id="angajat_'+item.contractid+'"><option>Angajat1</option><option>Angajat1</option><option>Angajat1</option></select></div>';
+						//content += '<div class="gm-pop-angajatid"><select id="angajat_'+item.contractid+'"><option>Angajat1</option><option>Angajat1</option><option>Angajat1</option></select></div>';
 						content += '<div class="gm-pop-angajat"><button class="atribuie" type="button" class="btn green btn-sm" id="'+item.contractid+'">Atribuie</button></div>';
 						content += '</div></div>';
 						

@@ -99,6 +99,16 @@ class PageApi extends PageBase implements PageModel{
 	                    $search_key = $this->getPost('search_key');
 	                    $this->searchArticol($search_type, $search_key);
 	                    break;
+	                case 'site_stock':
+	                    //$search_type = $this->getPost('search_type');
+	                    //$search_key = $this->getPost('search_key');
+	                    //$this->searchArticol($search_type, $search_key);
+	                    $this->getSiteStock();
+	                    break;
+	                    // --- NEW: endpoint pentru POST cURL cu CIF/telefon/nume ---
+	                case 'receive_contact':
+	                    $this->receiveContact($cif, $telefon, $nume);
+	                    break;
 	            }
 	        }
 	        else {
@@ -274,6 +284,37 @@ class PageApi extends PageBase implements PageModel{
 	    }	    
 	}
 	
+	
+	protected function getSiteStock(){
+	    DboArticole::strictFields(true);	    
+	    $sql = "SELECT a.cod_ext AS sku, COALESCE(SUM(v.cant) + COALESCE(a.dif,0) - COALESCE(rez.rezervat,0), 0) AS stoc
+                    FROM articole a
+                    LEFT JOIN v_stocuri v ON a.articolid = v.articolid
+                    LEFT JOIN v_rezervari rez ON a.articolid = rez.articolid
+                WHERE a.catID = '124' AND a.isActive = 1 GROUP BY a.articolid";  	    
+	    $art = DboArticole::finder()->findAllBySql($sql);
+	    
+	    //echo $sql;
+	    
+	    $articol = array();
+	    if(count($art) > 0){
+	        foreach($art as $p){
+	            $articol[] = array (
+	                'stoc' => number_format($p->stoc, 2),//($p->stoc < 0 ) ? 0 : number_format($p->stoc, 2),
+	                'cod_ext' => strtoupper($p->sku),
+	            );
+	        }	        
+	        $this->response['error'] = false;
+	        $this->response['date'] = $art;
+	    }
+	    else{
+	        $this->response['error'] = true;
+	        $this->response['msg'] = "Eroare";
+	    }
+	    return json_encode($this->response);
+	}
+	
+	
 	protected function searchDepozit($articolid){
 	   
 	    DboArticole::strictFields(true);
@@ -335,93 +376,6 @@ class PageApi extends PageBase implements PageModel{
 	    return $data;
 	}
 	
-	protected function getStudies($angajatid, $patientid){
-	    
-	    $sql = sprintf("SELECT acces FROM users WHERE isActive = 1 AND angajatid = '%s'", $angajatid);
-	    $result = $this->db->query($sql);
-	    if($result){
-	        $row = $result->fetch_object();
-	        $acces = $row->acces;
-	    }
-	    
-	    $sql = sprintf("SELECT CONCAT(nume, '_', prenume) AS nume FROM pacienti WHERE pacientid = '%s'", $patientid);
-	    $result = $this->db->query($sql);
-	    if($result) {
-	        $row = $result->fetch_object();
-	        $pacient_name = $row->nume;
-	    };
-	    
-	    
-	    if ($acces == 2){
-	        $sql1 = "SELECT p.*, s.*, DATE_FORMAT(MAX(i.image_date),'%d.%m.%Y') AS last_date, t.denumire
-				FROM pacienti p, images i LEFT JOIN user_study s ON i.imageid = s.imageid
-				WHERE s.angajatid = '".$angajatid."' AND i.pacientid = p.pacientid AND i.pacientid = '".$patientid."' GROUP BY p.pacientid
-				ORDER BY p.nume, last_date DESC";
-	        $sql = "SELECT i.*, DATE_FORMAT(i.image_date,'%d.%m.%Y') AS date, t.denumire
-				FROM images i
-                LEFT JOIN user_study s ON i.imageid = s.imageid
-                LEFT JOIN tratamente t ON i.image_type = t.id
-				WHERE s.angajatid = '".$angajatid."' AND i.pacientid = '".$patientid."'
-				ORDER BY date DESC";
-	    }
-	    else {
-	        $sql = "SELECT i.*, DATE_FORMAT(i.image_date,'%d.%m.%Y') AS date, t.denumire
-                FROM images i LEFT JOIN tratamente t ON i.image_type = t.id
-				WHERE i.pacientid = '" . $patientid . "' ORDER BY i.image_date DESC";
-	    }
-	    
-	    //echo $sql;
-	    
-	    $result = $this->db->query($sql);
-	    //print_r($result);
-	    if($result){
-	        //print_r($result);
-	        while ($row = $result->fetch_object()){
-	            $dbs[] = $row;
-	            $images[] = array(
-	                'study_uid' => $row->study_uid,
-	                'image_description' => $row->body_part_examined,
-	                'image_modality' => $row->image_modality,
-	                'image_date' => $row->date,
-	                'image_small' => $row->image_file . '_tn.jpg',
-	                'image_file' => $row->image_file,
-	                'instanceList' => array(
-	                    'imageId' => $row->sop_instance
-	                ),
-	                'image_type' => $row->denumire
-	            );
-	        }
-	        $this->response['error'] = false;
-	        $this->response['images'] = $images;
-	    }
-	    //'image_file' => WEB_PATH . 'dicom_data/' . str_replace(' ', '_', $pacient_name) . '/' . $img->study_uid .'/'.$img->image_file . '.jpg'
-	}
-	
-	
-	protected function getImages($patientid){
-	    
-	    //$sql = "select angajatid, nume FROM angajati WHERE acces < 3 AND isActive = 1";
-	    $sql = sprintf("SELECT * FROM images WHERE pacientid = '%s' ORDER BY image_date DESC", $patientid);
-	    
-	    $result = $this->db->query($sql);
-	    if($result){
-	        while ($row = $result->fetch_object()){
-	            $dbs[] = $row;
-	            $images[] = array(
-	                'seriesUid' => $row->sop_instance,
-	                'seriesDescription' => $row->body_part_examined,
-	                'studyDate' => $row->image_date,
-	                'seriesNumber' => '1',
-	                'instanceList' => array(
-	                    'imageId' => $row->sop_instance
-	                )
-	            );
-	        }
-	        $this->response['error'] = false;
-	        $this->response['images'] = $images;
-	    }
-	    
-	}
 	
 		
 	protected function getUserData($angajatid){
@@ -481,6 +435,80 @@ class PageApi extends PageBase implements PageModel{
 	    //$this->response['images'] = 'ceva';
 	    //$this->response['total'] = number_format($total, 2, ',', ' ');
 	    
+	}
+	
+	
+	// --- NEW: helper citire JSON body o singură dată ---
+	protected function getJsonBody() {
+	    if ($this->jsonBody !== null) return $this->jsonBody;
+	    $raw = file_get_contents('php://input');
+	    $data = json_decode($raw, true);
+	    $this->jsonBody = (json_last_error() === JSON_ERROR_NONE && is_array($data)) ? $data : [];
+	    return $this->jsonBody;
+	}
+	
+	// --- NEW: citește o cheie din $_POST / JSON (prima care există) ---
+	protected function getInputAny(array $keys, $default = '') {
+	    // încearcă PageBase::getPost / $_POST
+	    foreach ($keys as $k) {
+	        $v = $this->getPost($k);
+	        if ($v !== null && $v !== '') return trim($v);
+	    }
+	    // încearcă corpul JSON
+	    $json = $this->getJsonBody();
+	    foreach ($keys as $k) {
+	        if (isset($json[$k]) && $json[$k] !== '') return trim($json[$k]);
+	    }
+	    return $default;
+	}
+	
+	// --- NEW: handler pentru primirea datelor din cURL ---
+	protected function receiveContact($cifRaw, $telefonRaw, $numeRaw) {
+	    // normalizare
+	    $nume = trim((string)$numeRaw);
+	    
+	    $cif = strtoupper(trim((string)$cifRaw));
+	    // acceptă „RO12345678” sau doar cifre
+	    if (strpos($cif, 'RO') === 0) $cif = substr($cif, 2);
+	    $cifDigits = preg_replace('/\D+/', '', $cif);
+	    
+	    $telefon = trim((string)$telefonRaw);
+	    $telefonDigits = preg_replace('/\D+/', '', $telefon);
+	    // păstrează prefixul + dacă exista
+	    if (strlen($telefon) > 0 && $telefon[0] === '+') {
+	        $telefonDigits = '+' . $telefonDigits;
+	    }
+	    
+	    // validare minimă
+	    $missing = [];
+	    if ($nume === '')        $missing[] = 'nume';
+	    if ($cifDigits === '')   $missing[] = 'CIF';
+	    if ($telefonDigits === '') $missing[] = 'telefon';
+	    
+	    if (!empty($missing)) {
+	        $this->response = [
+	            'error' => true,
+	            'message' => 'Câmpuri lipsă: ' . implode(', ', $missing),
+	            'received' => [
+	                'CIF' => $cifRaw,
+	                'telefon' => $telefonRaw,
+	                'nume' => $numeRaw
+	            ]
+	        ];
+	        return;
+	    }
+	    
+	    // aici poți salva în DB dacă dorești (ex. tabel leads) — momentan doar returnăm
+	    $this->response = [
+	        'error' => false,
+	        'data' => [
+	            'nume' => $nume,
+	            'CIF' => 'RO' . $cifDigits,
+	            'CIF_digits' => $cifDigits,
+	            'telefon' => $telefonDigits
+	        ],
+	        'message' => 'Date primite cu succes.'
+	    ];
 	}
 
 	

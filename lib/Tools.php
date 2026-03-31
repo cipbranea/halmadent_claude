@@ -179,9 +179,10 @@ class Tools{
 	public function sendSMS($data = array()){
 	    $body = '';
 	    //$subject = $data['Subject'];
-	    $template = $data['Template'];
+	    $template = isset($data['Template']) ? $data['Template'] : '';
+	    $body = isset($data['Body']) ? $data['Body'] : '';
 	    $Telefon = $data['Telefon'];
-	    $date = date('Y-m-d H:i');//$data[SendDate];
+	    $date = date('Y-m-d H:i');//$data[SendDate];	    
 	    $response = false;
 	    
 	    $mailTplFile = APP_PATH . 'SMS/' . $template . '.txt';
@@ -203,7 +204,7 @@ class Tools{
 	     $url.= "&date=".urlencode($date);
 	     $url.= "&message=".urlencode($body);
 	     
-	    
+	     //echo $url . "<br>";
 	    
 	    // Trimiterea mesajului
 	    $trimite = file_get_contents($url);

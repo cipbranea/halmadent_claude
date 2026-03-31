@@ -86,6 +86,14 @@
 		                                <span class="title">Comenzi</span>
 		                            </a>
 		                        </li>
+		                        <?php if($this->getRep("user", "Acces") < 1){?>
+		                        <li class="nav-item sms">
+		                            <a href="<?php echo openPage('vanzari',7);?>" class="nav-link nav-toggle">
+		                                <i class="icon-layers"></i>
+		                                <span class="title">Comision vanzari</span>
+		                            </a>
+		                        </li>
+		                        <?php }?>
 		                        <li class="nav-item reclamatii_client">
 		                            <a href="<?php echo openPage('service',4);?>" class="nav-link nav-toggle">
 		                                <i class="icon-layers"></i>
