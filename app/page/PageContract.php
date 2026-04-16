@@ -29,7 +29,6 @@ class PageContract extends PageBase implements PageModel{
 			'js/page/'.ucfirst($this->pname),
 			'js/page/frm/editClient',
 			'js/page/frm/editAdresa',
-		    'js/page/'.ucfirst($this->pname),
 			//'assets/bootstrap-combobox/js/bootstrap-combobox'
 		);
 	}
@@ -668,10 +667,345 @@ class PageContract extends PageBase implements PageModel{
 	    //$this->response['contract_det_id'] = $pac->contract_det_id;
 	    return json_encode($this->response);
 	}
-	
-	
-	
-	
+
+
+	// ==========================================
+	// FACTURARE RECURENTA
+	// ==========================================
+
+	protected function LoadGridFacturare(){
+		$draw = $this->getPost('draw');
+		$orderByColumnIndex = $_POST['order'][0]['column'];
+		$orderBy = $_POST['columns'][$orderByColumnIndex]['data'];
+		$orderType = $_POST['order'][0]['dir'];
+		$start = $this->getPost('start');
+		$length = $this->getPost('length');
+
+		DboContract_facturare::strictFields(true);
+		$fp = DboContract_facturare::finder()->findBySql("SELECT COUNT(contract_facturare_id) AS total FROM contract_facturare WHERE isActive = 1");
+		$recordsTotal = $fp->total;
+
+		$select = "SELECT cf.*, c.nume AS client FROM contract_facturare cf LEFT JOIN clienti c ON cf.clientid = c.clientid WHERE cf.isActive = 1";
+
+		$statusFilter = $this->getPost('status_filter');
+		if(!empty($statusFilter)){
+			$select .= " AND cf.status_contract = '" . $statusFilter . "'";
+		}
+
+		if(!empty($_POST['search']['value'])){
+			for($i=0; $i<count($_POST['columns']); $i++){
+				$column = $_POST['columns'][$i]['data'];
+				if ($_POST['columns'][$i]['searchable'] == 'true') {
+					$where[] = "$column like '%".$_POST['search']['value']."%'";
+				}
+			}
+			$where = "HAVING ".implode(" OR ", $where);
+			$sql = sprintf("%s %s", $select, $where);
+			$fp = DboContract_facturare::finder()->findAllBySql($sql);
+			$recordsFiltered = count($fp);
+			$sql = sprintf("%s %s ORDER BY %s %s limit %d, %d", $select, $where, $orderBy, $orderType, $start, $length);
+		} else {
+			$sql = sprintf("%s ORDER BY %s %s limit %d, %d", $select, $orderBy, $orderType, $start, $length);
+			$recordsFiltered = $recordsTotal;
+		}
+
+		$fp = DboContract_facturare::finder()->findAllBySql($sql);
+		$data = array();
+		if(count($fp) > 0){
+			foreach($fp as $p){
+				$data[] = array(
+					'contract_facturare_id' => $p->contract_facturare_id,
+					'contractid' => $p->contractid,
+					'nrcontract' => $p->nrcontract,
+					'client' => $p->client,
+					'valoare_contract_eur' => number_format($p->valoare_contract_eur, 2, '.', ''),
+					'valoare_rata_eur' => number_format($p->valoare_rata_eur, 2, '.', ''),
+					'nr_rate_total' => $p->nr_rate_total,
+					'nr_rata_start' => $p->nr_rata_start,
+					'nr_rate_emise' => $p->nr_rate_emise,
+					'nr_rate_ramase' => $p->nr_rate_ramase,
+					'status_contract' => $p->status_contract,
+					'data_ultima_factura' => $p->data_ultima_factura ? date("d.m.Y", strtotime($p->data_ultima_factura)) : '-',
+					'cont_contabil' => $p->cont_contabil,
+					'observatii' => $p->observatii
+				);
+			}
+		}
+		$this->response['err'] = FALSE;
+		$this->response['draw'] = intval($draw);
+		$this->response['recordsTotal'] = $recordsTotal;
+		$this->response['recordsFiltered'] = $recordsFiltered;
+		$this->response['data'] = $data;
+		return json_encode($this->response);
+	}
+
+
+	protected function saveContractFacturare(){
+		$ErrFields = array();
+		$this->valid->filled_out(array('nrcontract_fact', 'clientid_fact', 'valoare_contract_eur', 'valoare_rata_eur', 'nr_rate_total'));
+		if(!$this->valid->isValid()) $ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
+		if($ErrFields){
+			$this->response['err'] = TRUE;
+			$this->response['msg'] = "Va rugam completati informatiile obligatorii.";
+			$this->response['errFields'] = $ErrFields;
+			return json_encode($this->response);
+		}
+
+		DboContract_facturare::strictFields(false);
+		if($this->getPost("contract_facturare_id")){
+			$this->operationPerm(PERM_CONTRACT, 'U');
+			$cf = DboContract_facturare::finder()->findBycontract_facturare_id($this->getPost("contract_facturare_id"));
+		} else {
+			$this->operationPerm(PERM_CONTRACT, 'C');
+			$cf = new DboContract_facturare();
+		}
+
+		$nr_rate_total = intval($this->getPost('nr_rate_total'));
+		$nr_rata_start = intval($this->getPost('nr_rata_start'));
+		$nr_rate_emise = intval($cf->nr_rate_emise);
+
+		$cf->contractid = intval($this->getPost('contractid_fact'));
+		$cf->clientid = intval($this->getPost('clientid_fact'));
+		$cf->nrcontract = $this->getPost('nrcontract_fact');
+		$cf->valoare_contract_eur = floatval($this->getPost('valoare_contract_eur'));
+		$cf->valoare_rata_eur = floatval($this->getPost('valoare_rata_eur'));
+		$cf->nr_rate_total = $nr_rate_total;
+		$cf->nr_rata_start = $nr_rata_start;
+		$cf->nr_rate_ramase = $nr_rate_total - $nr_rate_emise - ($nr_rata_start - 1);
+		if($cf->nr_rate_ramase < 0) $cf->nr_rate_ramase = 0;
+		$cf->cont_contabil = $this->getPost('cont_contabil') ? $this->getPost('cont_contabil') : '708';
+		$cf->observatii = $this->getPost('observatii_fact');
+		$cf->isActive = 1;
+		$cf->save();
+
+		$this->response['err'] = FALSE;
+		$this->response['msg'] = "Inregistrare reusita!";
+		$this->response['contract_facturare_id'] = $cf->contract_facturare_id;
+		return json_encode($this->response);
+	}
+
+
+	protected function getContractFacturare(){
+		$id = $this->getPost('contract_facturare_id');
+		if($id){
+			DboContract_facturare::strictFields(false);
+			$cf = DboContract_facturare::finder()->findBycontract_facturare_id($id);
+			if($cf){
+				DboClienti::strictFields(true);
+				$cli = DboClienti::finder()->findByclientid($cf->clientid);
+				$rows = new StdClass();
+				foreach($cf as $k => $v) $rows->$k = $v;
+				$rows->numeclient = $cli ? $cli->nume : '';
+				$this->response['rows'] = $rows;
+			}
+		}
+		return json_encode($this->response);
+	}
+
+
+	protected function deleteContractFacturare(){
+		$this->operationPerm(PERM_CONTRACT, 'D');
+		DboContract_facturare::finder()->findBySql("UPDATE contract_facturare SET isActive = 0 WHERE contract_facturare_id = '".$this->getPost("contract_facturare_id")."'");
+		$this->response['err'] = FALSE;
+		$this->response['msg'] = "Inregistrare stearsa!";
+		return json_encode($this->response);
+	}
+
+
+	protected function updateStatusContractFacturare(){
+		$this->operationPerm(PERM_CONTRACT, 'U');
+		DboContract_facturare::finder()->findBySql("UPDATE contract_facturare SET status_contract = '".$this->getPost('status_contract')."' WHERE contract_facturare_id = '".$this->getPost("contract_facturare_id")."'");
+		$this->response['err'] = FALSE;
+		$this->response['msg'] = "Status actualizat!";
+		return json_encode($this->response);
+	}
+
+
+	protected function getCursEuro(){
+		$curs = $this->getRep('global', 'CursEuro');
+		$this->response['curs'] = $curs;
+		return json_encode($this->response);
+	}
+
+
+	protected function previewFacturiRecurente(){
+		$curs = floatval($this->getRep('global', 'CursEuro'));
+		$luna = $this->getPost('luna') ? $this->getPost('luna') : date('m');
+		$anul = $this->getPost('anul') ? $this->getPost('anul') : date('Y');
+
+		DboContract_facturare::strictFields(false);
+		$fp = DboContract_facturare::finder()->findAll("isActive = 1 AND status_contract = 'Activ' AND nr_rate_ramase > 0");
+
+		DboFacturi_recurente::strictFields(true);
+		$data = array();
+		if(count($fp) > 0){
+			foreach($fp as $p){
+				$already = DboFacturi_recurente::finder()->findBySql("SELECT factura_rec_id FROM facturi_recurente WHERE contract_facturare_id = '".$p->contract_facturare_id."' AND MONTH(data_factura) = '".$luna."' AND YEAR(data_factura) = '".$anul."' AND isActive = 1");
+				if($already && $already->factura_rec_id) continue;
+
+				DboClienti::strictFields(true);
+				$cli = DboClienti::finder()->findBySql("SELECT c.nume, c.cif FROM clienti c WHERE c.clientid = '".$p->clientid."'");
+
+				$val_ron = $p->valoare_rata_eur * $curs;
+				$val_ron_ftva = $val_ron / 1.19;
+				$val_tva = $val_ron - $val_ron_ftva;
+
+				$data[] = array(
+					'contract_facturare_id' => $p->contract_facturare_id,
+					'nrcontract' => $p->nrcontract, 'client' => $cli ? $cli->nume : '', 'cif' => $cli ? $cli->cif : '',
+					'valoare_rata_eur' => number_format($p->valoare_rata_eur, 2, '.', ''),
+					'curs_eur_ron' => number_format($curs, 4, '.', ''),
+					'valoare_ron' => number_format($val_ron, 2, '.', ''),
+					'valoare_ron_ftva' => number_format($val_ron_ftva, 2, '.', ''),
+					'valoare_tva' => number_format($val_tva, 2, '.', ''),
+					'nr_rata_curenta' => $p->nr_rate_emise + $p->nr_rata_start,
+					'nr_rate_ramase' => $p->nr_rate_ramase,
+					'cont_contabil' => $p->cont_contabil
+				);
+			}
+		}
+		$this->response['err'] = FALSE;
+		$this->response['data'] = $data;
+		$this->response['curs'] = number_format($curs, 4, '.', '');
+		return json_encode($this->response);
+	}
+
+
+	protected function genereazaFacturaRecurenta(){
+		$cf_id = $this->getPost('contract_facturare_id');
+		$curs = floatval($this->getPost('curs_eur_ron'));
+		if(!$curs) $curs = floatval($this->getRep('global', 'CursEuro'));
+
+		DboContract_facturare::strictFields(false);
+		$cf = DboContract_facturare::finder()->findBycontract_facturare_id($cf_id);
+
+		if(!$cf){ $this->response['err'] = TRUE; $this->response['msg'] = "Contract negasit."; return json_encode($this->response); }
+		if($cf->status_contract != 'Activ'){ $this->response['err'] = TRUE; $this->response['msg'] = "Contractul nu este activ."; return json_encode($this->response); }
+		if($cf->nr_rate_ramase <= 0){ $this->response['err'] = TRUE; $this->response['msg'] = "Nu mai sunt rate de facturat."; return json_encode($this->response); }
+
+		// datele clientului separat
+		DboClienti::strictFields(true);
+		$cli = DboClienti::finder()->findBySql("SELECT c.*, a.adresa1, a.localitate, a.judet FROM clienti c LEFT JOIN adrese a ON a.clientid = c.clientid AND a.sediu = 1 AND a.isClient = 1 WHERE c.clientid = '".$cf->clientid."'");
+
+		$luna = date('m'); $anul = date('Y');
+		DboFacturi_recurente::strictFields(true);
+		$already = DboFacturi_recurente::finder()->findBySql("SELECT factura_rec_id FROM facturi_recurente WHERE contract_facturare_id = '".$cf_id."' AND MONTH(data_factura) = '".$luna."' AND YEAR(data_factura) = '".$anul."' AND isActive = 1");
+		if($already && $already->factura_rec_id){ $this->response['err'] = TRUE; $this->response['msg'] = "Factura pentru aceasta luna a fost deja generata."; return json_encode($this->response); }
+
+		$val_eur = $cf->valoare_rata_eur;
+		$val_ron = $val_eur * $curs;
+		$val_ron_ftva = $val_ron / 1.19;
+		$val_tva = $val_ron - $val_ron_ftva;
+		$nr_rata = $cf->nr_rate_emise + $cf->nr_rata_start;
+		$denumire = "Chirie lunara conform contract nr. " . $cf->nrcontract;
+
+		DboFacturi_recurente::strictFields(false);
+		$fr = new DboFacturi_recurente();
+		$fr->contract_facturare_id = $cf_id;
+		$fr->contractid = $cf->contractid;
+		$fr->clientid = $cf->clientid;
+		$fr->nr_rata = $nr_rata;
+		$fr->data_factura = date('Y-m-d');
+		$fr->valoare_eur = $val_eur;
+		$fr->curs_eur_ron = $curs;
+		$fr->valoare_ron = round($val_ron, 2);
+		$fr->valoare_ron_ftva = round($val_ron_ftva, 2);
+		$fr->valoare_tva = round($val_tva, 2);
+		$fr->nrcontract = $cf->nrcontract;
+		$fr->denumire_factura = $denumire;
+		$fr->cont_contabil = $cf->cont_contabil;
+		$fr->angajatid = $this->getRep('user', 'UserID');
+		$fr->isActive = 1;
+
+		$xml_result = $this->generareXmlFacturaRecurenta($cf, $cli, $fr, $denumire, $val_ron_ftva, $val_tva, $val_ron);
+
+		if($xml_result['success']){
+			$fr->status_export = 'exportat'; $fr->data_export = date('Y-m-d H:i:s'); $fr->xml_filename = $xml_result['filename'];
+		} else {
+			$fr->status_export = 'eroare'; $fr->observatii = $xml_result['error'];
+		}
+		$fr->save();
+
+		DboContract_facturare::finder()->findBySql("UPDATE contract_facturare SET nr_rate_emise = nr_rate_emise + 1, nr_rate_ramase = nr_rate_ramase - 1, data_ultima_factura = '".date('Y-m-d')."' WHERE contract_facturare_id = '".$cf_id."'");
+
+		$this->response['err'] = !$xml_result['success'];
+		$this->response['msg'] = $xml_result['success'] ? "Factura generata cu succes! Rata " . $nr_rata . " / " . $cf->nr_rate_total : "Eroare la export Saga: " . $xml_result['error'];
+		$this->response['factura_rec_id'] = $fr->factura_rec_id;
+		return json_encode($this->response);
+	}
+
+
+	private function generareXmlFacturaRecurenta($cf, $cli, $fr, $denumire, $val_ftva, $val_tva, $val_total){
+		DboSetari::strictFields(true);
+		$a = DboSetari::finder()->findByset_name('company');
+		$fur = json_decode(stripslashes($a->set_option), true);
+		$cif = str_replace("RO", "", $fur["cf"]);
+
+		$continut = array(array("Linie" => array("LinieNrCrt" => 1, "Descriere" => cleanText($denumire), "CodArticolFurnizor" => "", "CodArticolClient" => "", "CodBare" => "", "InformatiiSuplimentare" => "Contract nr. " . $cf->nrcontract, "UM" => "buc", "Cantitate" => "1.000", "Pret" => number_format($val_ftva, 2, '.', ''), "Valoare" => number_format($val_ftva, 2, '.', ''), "ProcTVA" => "19", "TVA" => number_format($val_tva, 2, '.', ''), "Cont" => $cf->cont_contabil)));
+
+		$factura_array = array("Factura" => array(
+			"Antet" => array("FurnizorNume" => $fur["numefirma"], "FurnizorCIF" => $cif, "FurnizorNrRegCom" => $fur["reg"], "FurnizorCapital" => "200", "FurnizorAdresa" => $fur["adresa"]." ".$fur["localitate"]." ".$fur["judet"], "FurnizorBanca" => $fur["banca"], "FurnizorIBAN" => $fur["cont"], "FurnizorInformatiiSuplimentare" => "", "ClientNume" => $cli->nume, "ClientInformatiiSuplimentare" => "", "ClientCIF" => $cli->cif, "ClientNrRegCom" => $cli->regcom, "ClientAdresa" => $cli->adresa1." ".$cli->localitate." ".$cli->judet, "ClientBanca" => "", "ClientIBAN" => "", "FacturaNumar" => "", "FacturaData" => date('d.m.Y'), "FacturaScadenta" => date('d.m.Y'), "FacturaTaxareInversa" => "Nu", "FacturaTVAIncasare" => "Nu", "FacturaInformatiiSuplimentare" => "CR" . $cf->contract_facturare_id, "FacturaMoneda" => "RON", "FacturaCotaTVA" => "19", "FacturaGreutate" => "0.000"),
+			"Detalii" => array("Continut" => $continut),
+			"Sumar" => array("TotalValoare" => number_format($val_ftva, 2, '.', ''), "TotalTVA" => number_format($val_tva, 2, '.', ''), "Total" => number_format($val_total, 2, '.', '')),
+			"Observatii" => array("txtObservatii" => "Contract nr. " . $cf->nrcontract, "SoldClient" => "", "ModalitatePlata" => "")
+		));
+
+		$filename = "F_".$cif."_CR".$cf->contract_facturare_id."_".date('d-m-Y').".xml";
+		try {
+			$xml_factura = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><Facturi></Facturi>');
+			array_to_xml($factura_array, $xml_factura);
+			$xml_file = $xml_factura->asXML(SAGA_IMPORT . $filename);
+			return $xml_file ? array('success' => true, 'filename' => $filename) : array('success' => false, 'error' => 'Eroare salvare XML', 'filename' => $filename);
+		} catch(Exception $e){
+			return array('success' => false, 'error' => $e->getMessage(), 'filename' => $filename);
+		}
+	}
+
+
+	protected function genereazaFacturiBatch(){
+		$curs = floatval($this->getPost('curs_eur_ron'));
+		if(!$curs) $curs = floatval($this->getRep('global', 'CursEuro'));
+
+		$contracte = DboContract_facturare::finder()->findAllBySql("SELECT contract_facturare_id FROM contract_facturare WHERE isActive = 1 AND status_contract = 'Activ' AND nr_rate_ramase > 0");
+		$generate = 0; $erori = 0; $skip = 0;
+		$luna = date('m'); $anul = date('Y');
+
+		if(count($contracte) > 0){
+			foreach($contracte as $c){
+				$already = DboFacturi_recurente::finder()->findBySql("SELECT factura_rec_id FROM facturi_recurente WHERE contract_facturare_id = '".$c->contract_facturare_id."' AND MONTH(data_factura) = '".$luna."' AND YEAR(data_factura) = '".$anul."' AND isActive = 1");
+				if($already && $already->factura_rec_id){ $skip++; continue; }
+				$_POST['contract_facturare_id'] = $c->contract_facturare_id;
+				$_POST['curs_eur_ron'] = $curs;
+				$result = json_decode($this->genereazaFacturaRecurenta(), true);
+				if(!$result['err']){ $generate++; } else { $erori++; }
+			}
+		}
+		$this->response['err'] = FALSE;
+		$this->response['msg'] = "Generare finalizata: " . $generate . " facturi generate, " . $skip . " omise (deja emise), " . $erori . " erori.";
+		return json_encode($this->response);
+	}
+
+
+	protected function LoadGridIstoricFacturi(){
+		$draw = $this->getPost('draw');
+		$cf_id = $this->getPost('contract_facturare_id');
+
+		DboFacturi_recurente::strictFields(true);
+		$fp = DboFacturi_recurente::finder()->findAllBySql("SELECT fr.*, ang.nume AS angajat FROM facturi_recurente fr LEFT JOIN angajati ang ON fr.angajatid = ang.angajatid WHERE fr.contract_facturare_id = '".$cf_id."' AND fr.isActive = 1 ORDER BY fr.nr_rata ASC");
+
+		$data = array();
+		if(count($fp) > 0){
+			foreach($fp as $p){
+				$data[] = array('factura_rec_id' => $p->factura_rec_id, 'nr_rata' => $p->nr_rata, 'data_factura' => date("d.m.Y", strtotime($p->data_factura)), 'valoare_eur' => number_format($p->valoare_eur, 2, '.', ''), 'curs_eur_ron' => number_format($p->curs_eur_ron, 4, '.', ''), 'valoare_ron' => number_format($p->valoare_ron, 2, '.', ''), 'status_export' => $p->status_export, 'angajat' => $p->angajat, 'xml_filename' => $p->xml_filename);
+			}
+		}
+		$this->response['err'] = FALSE;
+		$this->response['draw'] = intval($draw);
+		$this->response['recordsTotal'] = count($data);
+		$this->response['recordsFiltered'] = count($data);
+		$this->response['data'] = $data;
+		return json_encode($this->response);
+	}
+
+
 }
-		
-	

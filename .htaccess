@@ -1,6 +1,10 @@
 #php_flag magic_quotes_gpc Off
 #php_flag magic_quotes_runtime Off
 #php_flag magic_quotes_sybase Off
+
+# Fix: remove Secure flag from session cookie (hosting adds it, but site runs on HTTP)
+Header edit Set-Cookie ^(PHPSESSID=.*)Secure;?(.*)$ "$1$2"
+
 RewriteEngine on
 #RewriteBase /fhnd/
 #php_value session.gc_maxlifetime 86400

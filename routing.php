@@ -17,7 +17,7 @@ $app->storeSetting(
 					),
 			'client' => 'info-clienti',
 			'furnizor' => 'info-furnizori',
-			'contract' => array('contract'),
+			'contract' => array('contract', 'facturare_recurenta'),
 			//'comanda' => 'comenzi',
 			'lucrare' => 'lucrari',
 			//'fisaservice' => 'fisa_service',

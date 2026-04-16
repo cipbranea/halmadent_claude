@@ -32,6 +32,10 @@ function my_session_start($timeout = 288000) {
 
 	ob_start();
 
+//	Fix: force cookie_secure off (hosting adds Secure flag but site runs on HTTP)
+	ini_set('session.cookie_secure', 0);
+	ini_set('session.cookie_samesite', 'Lax');
+
 //	first and foremost, start our sessions
 	my_session_start();
 

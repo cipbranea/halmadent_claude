@@ -280,10 +280,10 @@ class PageBase extends Sw2aPage{
 			if( $this->isAjax() )  {
 				//header('NOT_AUTHORIZED: 499');
 				header('Access:denied');
-				//$this->response['records'] = "ceva"; 		
+				//$this->response['records'] = "ceva";
 				//return json_encode($this->response);
-			}	
-			else {		
+			}
+			else {
 				header("Location: ".openPage($page));
 				//header('NOT_AUTHORIZED: 499');
 			}

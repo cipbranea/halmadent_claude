@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "deny": [],
+    "allow": [
+      "Read(//c/xampp/**)",     
+      "Bash(/c/xampp/mysql/bin/mysql.exe -u root -pprodent halmadent 2)",
+      "Bash(/dev/null:*)",
+      "Bash", "Edit", "Write", "Read(**)", "Glob(**)", "Grep(**)", "WebSearch"
+    ]
+  }
+}

@@ -5,7 +5,7 @@
 	define( 'DB_HOST', 'localhost');
 	define( 'DB_USER', 'root');
 	define( 'DB_PASS', 'prodent');
-	define( 'DB_NAME', 'halmadent');
+	define( 'DB_NAME', 'halmadent_lucru');
 	define( 'SKIN', 'darkblue');
 	define('SMS_DB_NAME', 'smsd_halmadent');
 	

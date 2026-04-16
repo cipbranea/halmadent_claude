@@ -1,0 +1,200 @@
+<h3 class="page-title">Facturare recurenta
+    <small id="fact_client_name"></small>
+</h3>
+
+<div class="row">
+	<div class="col-md-12">
+
+		<div class="row">
+			<div class="col-md-2 col-xs-6 form-group">
+    			<div class="input-group input-group-sm">
+        			<div class="input-icon right">
+    					<i class="fa fa-search"></i>
+    					<input type="search" id="gridFacturare_search" class="form-control dataTables_filter input-sm input-smalls input-inline" placeholder="cauta...">
+    				</div>
+    			</div>
+			</div>
+			<div class="form-group col-md-2" style="margin-top:0px;">
+				<select class="form-control input-sm" id="filter_status">
+					<option value="">- status -</option>
+					<option value="Activ" selected>Activ</option>
+					<option value="Inactiv">Inactiv</option>
+					<option value="Anulat">Anulat</option>
+				</select>
+			</div>
+
+			<div class="col-md-4 col-xs-6 form-group col-md-push-4">
+    			<div class="btn-toolbar pull-right">
+            		<div class="btn-group">
+                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+            				<i class="fa fa-angle-down"></i>
+            			</button>
+            			<ul class="dropdown-menu pull-right" role="menu">
+            				<li><a href="#" id="btn_preview_facturi"><i class="fa fa-eye"></i> Preview facturi luna curenta</a></li>
+            				<li><a href="#" id="btn_genereaza_batch"><i class="fa fa-bolt"></i> Genereaza toate facturile</a></li>
+            				<li class="divider"></li>
+            				<li><a href="#" id="btn_factura_selectat"><i class="fa fa-file-text-o"></i> Genereaza factura selectat</a></li>
+            			</ul>
+            		</div>
+        		</div>
+			</div>
+		</div>
+
+		<table id="gridFacturare" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column"></table>
+	</div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-4" style="padding-right: 15px;">
+    <form role="form" method="post" action="<?php echo $this->request;?>saveContractFacturare" id="ContractFactForm" name="ContractFactForm" class="form form-group-sm" autocomplete="off">
+
+    	<div class="form-body">
+    	<div class="row">
+    		<input type="hidden" name="contract_facturare_id" id="contract_facturare_id" />
+    		<input type="hidden" name="contractid_fact" id="contractid_fact" value="0" />
+
+    		<div class="col-md-12">
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="nrcontract_fact" class="control-label">Nr. contract</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<input type="text" class="form-control" name="nrcontract_fact" id="nrcontract_fact" />
+    				</div>
+    				<div class="form-group col-md-6">
+    					<label for="numeclient_fact" class="control-label">Client</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<div class="input-icon right">
+    						<i class="fa fa-search"></i>
+    						<input type="text" id="numeclient_fact" name="numeclient_fact" class="form-control" placeholder="">
+    						<input type="hidden" id="clientid_fact" name="clientid_fact" />
+    					</div>
+    				</div>
+    			</div>
+
+    			<div class="row">
+    				<div class="form-group col-md-6">
+    					<label for="valoare_contract_eur" class="control-label">Valoare contract (EUR)</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<input type="text" class="form-control text-right" name="valoare_contract_eur" id="valoare_contract_eur" />
+    				</div>
+    				<div class="form-group col-md-6">
+    					<label for="valoare_rata_eur" class="control-label">Rata lunara (EUR)</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<input type="text" class="form-control text-right" name="valoare_rata_eur" id="valoare_rata_eur" />
+    				</div>
+    			</div>
+
+    			<div class="row">
+    				<div class="form-group col-md-4">
+    					<label for="nr_rate_total" class="control-label">Nr. rate total</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<input type="text" class="form-control text-right" name="nr_rate_total" id="nr_rate_total" />
+    				</div>
+    				<div class="form-group col-md-4">
+    					<label for="nr_rata_start" class="control-label">Rata start</label>
+    					<input type="text" class="form-control text-right" name="nr_rata_start" id="nr_rata_start" value="2" />
+    				</div>
+    				<div class="form-group col-md-4">
+    					<label for="cont_contabil" class="control-label">Cont contabil</label>
+    					<input type="text" class="form-control" name="cont_contabil" id="cont_contabil" value="708" />
+    				</div>
+    			</div>
+
+    			<div class="row">
+    				<div class="form-group col-md-12">
+    					<label for="observatii_fact" class="control-label">Observatii</label>
+    					<i class="fa fa-warning tooltips error" data-original-title=""></i>
+    					<textarea id="observatii_fact" name="observatii_fact" class="form-control" style="height:80px;"></textarea>
+    				</div>
+    			</div>
+
+    		</div>
+    	</div>
+    	</div>
+
+    	<div class="form-actions">
+			<div id="msgContractFactForm" class="alert display-hide">
+				<button class="close" data-close="alert"></button>
+				<span class="message"></span>
+			</div>
+
+			<div class="btn-set pull-right">
+				<button id="ContractFactForm_add" type="button" class="btn blue">Adauga</button>
+				<button id="ContractFactForm_save" type="button" class="btn green">Salveaza</button>
+				<button id="ContractFactForm_delete" type="button" class="btn red cancel">Sterge</button>
+			</div>
+		</div>
+
+    </form>
+    </div>
+
+
+    <div class="col-md-5">
+    	<div class="row">
+    		<table id="gridIstoricFacturi" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column"></table>
+    	</div>
+    </div>
+
+    <div class="col-md-3">
+    	<div class="row">
+    		<div class="col-md-12" style="padding:15px;">
+    			<div class="well well-sm">
+    				<h5>Informatii contract</h5>
+    				<p><strong>Rate emise:</strong> <span id="info_rate_emise">-</span> / <span id="info_rate_total">-</span></p>
+    				<p><strong>Rate ramase:</strong> <span id="info_rate_ramase">-</span></p>
+    				<p><strong>Status:</strong> <span id="info_status">-</span></p>
+    				<p><strong>Ultima factura:</strong> <span id="info_ultima_factura">-</span></p>
+    				<p><strong>Curs EUR/RON:</strong> <span id="info_curs"><?php echo $this->getRep('global','CursEuro');?></span></p>
+    			</div>
+    			<div class="form-group">
+    				<label class="control-label">Schimba status:</label>
+    				<div class="input-group input-group-sm">
+    					<select class="form-control" id="new_status">
+    						<option value="Activ">Activ</option>
+    						<option value="Inactiv">Inactiv</option>
+    						<option value="Anulat">Anulat</option>
+    					</select>
+    					<span class="input-group-btn">
+    						<button class="btn yellow btn-sm" type="button" id="btn_save_status"><i class="fa fa-exchange"></i></button>
+    					</span>
+    				</div>
+    			</div>
+    		</div>
+    	</div>
+    </div>
+
+</div>
+
+
+<!-- MODAL PREVIEW FACTURI -->
+<div class="modal fade draggable-modal bs-modal-lg" id="modal_preview_facturi" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<h4 class="modal-title">Preview facturi - luna curenta</h4>
+        	</div>
+            <div class="modal-body">
+            	<div class="row" style="margin-bottom:10px;">
+                    <div class="col-md-4"><strong>Curs EUR/RON:</strong> <span id="preview_curs">-</span></div>
+                    <div class="col-md-4"><strong>Total facturi de generat:</strong> <span id="preview_total">0</span></div>
+                </div>
+                <table class="table table-striped table-bordered table-hover" id="gridPreviewFacturi">
+                	<thead>
+                		<tr>
+                			<th>Nr. Contract</th><th>Client</th><th>Rata EUR</th><th>Curs</th>
+                			<th>Valoare RON</th><th>Fara TVA</th><th>TVA</th><th>Nr. rata</th><th>Rate ramase</th>
+                		</tr>
+                	</thead>
+                	<tbody id="preview_tbody"></tbody>
+                </table>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn darks btn-outline" data-dismiss="modal">Inchide</button>
+                <button type="button" class="btn red" id="btn_confirm_batch"><i class="fa fa-bolt"></i> Confirma generare toate</button>
+            </div>
+         </div>
+	</div>
+</div>

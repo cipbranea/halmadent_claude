@@ -1,0 +1,188 @@
+================================================================================
+  TASK: FACTURARE RECURENTA CONTRACTE DE INCHIRIERE
+  Data: 31.03.2026
+  Status: In analiza
+================================================================================
+
+1. DESCRIERE GENERALA
+---------------------
+Modulul de facturare recurenta permite generarea automata lunara a facturilor
+pentru contractele de inchiriere, direct din sectiunea de Contracte.
+
+In fiecare luna, in data de 5 (sau urmatoarea zi lucratoare daca 5 cade in
+weekend), sistemul va permite exportul facturilor pentru fiecare contract activ.
+
+Facturile se exporta in Saga cu:
+  - Denumire: "Chirie lunara conform contract nr. [NR_CONTRACT]"
+  - Cont contabil: 708
+  - Observatii: numarul contractului
+
+
+2. CAMPURI NOI NECESARE IN CONTRACTE
+-------------------------------------
+Se creeaza un tabel nou `contract_facturare`)
+cu urmatoarele campuri:
+
+  | Camp                  | Tip DB          | Descriere                                    |
+  |-----------------------|-----------------|----------------------------------------------|
+  | contractid            | INT             | Contractid din tabele contracte cand se vor relationa              |
+  | valoare_contract_eur  | DECIMAL(10,2)   | Valoarea totala contract in EUR              |
+  | valoare_rata_eur      | DECIMAL(10,2)   | Valoarea lunara (rata) in EUR                |
+  | nr_rate_total         | INT             | Numarul total de rate                        |
+  | nr_rata_start         | INT             | Rata de la care incepe facturarea automata   |
+  |                       |                 | (prima rata se face manual, partial)         |
+  | nr_rate_ramase        | INT             | Rate ramase de facturat (calculat automat)   |
+  | nr_rate_emise         | INT             | Rate deja emise/facturate                    |
+  | status_contract       | ENUM            | 'Activ','Inactiv','Anulat'                   |
+  | data_prima_factura    | DATE            | Data primei facturi manuale                  |
+  | data_ultima_factura   | DATE            | Data ultimei facturi generate                |
+  | cont_contabil         | VARCHAR(10)     | Default: '708'                               |
+  | curs_eur_ron          | DECIMAL(10,4)   | Cursul EUR/RON utilizat (de la ING)          |
+
+  Status contract:
+    - Activ     = contract in derulare, se factureaza lunar
+    - Inactiv   = contract finalizat (toate ratele emise), ramane vizibil
+    - Anulat    = renuntare la contract inainte de finalizare
+
+
+3. LOGICA DE FACTURARE
+----------------------
+
+3.1. Prima rata (MANUALA)
+  - Se face manual deoarece numarul de zile din prima luna poate fi partial
+  - Operatorul introduce prima factura si seteaza nr_rata_start (rata de la
+    care incepe facturarea automata, de obicei rata 2)
+
+3.2. Ratele urmatoare (AUTOMAT/EXPORT)
+  - In fiecare luna, pe data de 5 (sau urmatoarea zi lucratoare):
+    a) Sistemul afiseaza lista contractelor active cu rate ramase > 0
+    b) Operatorul verifica si confirma generarea
+    c) Se calculeaza valoarea in RON: valoare_rata_eur * curs_ING_din_zi
+    d) Se genereaza factura si se exporta in Saga
+    e) Se decrementeaza nr_rate_ramase, se incrementeaza nr_rate_emise
+    f) Se actualizeaza data_ultima_factura
+
+3.3. Finalizare contract
+  - Cand nr_rate_ramase = 0:
+    - Contractul ramane in lista cu status 'Activ' (pentru verificare)
+    - Operatorul il poate trece manual pe 'Inactiv' dupa verificare
+    - NU se sterge din lista!
+
+3.4. Anulare contract
+  - Daca se renunta la contract dupa cateva luni:
+    - Status se schimba in 'Anulat'
+    - Se opreste facturarea
+    - Ramane vizibil in evidenta
+
+
+4. CONVERSIE VALUTARA
+---------------------
+  - Contractele sunt in EUR
+  - La generarea facturii se converteste automat la cursul ING din ziua
+    respectiva
+  - Sursa curs: platforma ING (de implementat API sau import manual)
+  - Se salveaza cursul utilizat pe fiecare factura generata pentru audit
+
+
+5. EXPORT SAGA
+--------------
+  - Denumire factura: "Chirie lunara conform contract nr. [NR_CONTRACT]"
+  - Camp Observatii: "Contract nr. [NR_CONTRACT]"
+  - Cont contabil: 708
+  - Integrarea existenta cu Saga (lib/Saga.php) trebuie extinsa pentru
+    a suporta generarea de facturi (nu doar sincronizare articole)
+
+
+6. INTERFATA UTILIZATOR (UI)
+-----------------------------
+
+6.1. In sectiunea Contracte - tab/sectiune noua "Facturare recurenta"
+  - Tabel cu toate contractele de inchiriere
+  - Coloane vizibile:
+    * Nr. contract
+    * Client
+    * Valoare contract (EUR)
+    * Valoare rata lunara (EUR)
+    * Nr. rate total
+    * Nr. rata start facturare
+    * Nr. rate emise
+    * Nr. rate ramase
+    * Status contract (Activ/Inactiv/Anulat)
+    * Data ultima factura
+    * Actiuni (Factureaza / Vizualizeaza / Modifica status)
+
+6.2. Buton "Genereaza facturi luna curenta"
+  - Afiseaza lista contractelor ce trebuie facturate
+  - Preview cu valori in EUR si RON (la cursul zilei)
+  - Confirmare inainte de generare
+  - Generare batch + export Saga
+
+6.3. Filtre
+  - Dupa status (Activ/Inactiv/Anulat)
+  - Dupa client
+  - Dupa luna facturare
+
+6.4. Alertare
+  - Notificare cand se apropie data de 5 si exista contracte nefacturate
+  - Warning cand un contract are rate ramase = 0 si nu a fost trecut Inactiv
+
+
+7. PASI DE IMPLEMENTARE
+------------------------
+
+  Pas 1: BAZA DE DATE
+    - Creare tabel `facturi_recurente` pentru log-ul facturilor generate
+      (contractid, nr_rata, data_factura, valoare_eur, curs_eur_ron,
+       valoare_ron, status_export_saga, factura_saga_id)
+
+  Pas 2: BACKEND (PHP)
+    - Creare DboFacturi_recurente pentru log-ul de facturare
+    - Metode noi in PageContract:
+      * getContracteFacturare() - lista contracte active pt facturare
+      * genereazaFactura($contractid) - genereaza factura individuala
+      * genereazaFacturiBatch() - generare lot
+      * exportSaga($factura_id) - export in Saga
+      * getCursING() - obtinere curs EUR/RON de la ING
+      * updateStatusContract($contractid, $status)
+
+  Pas 3: FRONTEND (JS/HTML)
+    - Tab nou in Contract.phtml pentru facturare recurenta
+    - DataTable cu contractele de facturat
+    - Modal confirmare generare factura
+    - Modal preview factura (EUR -> RON)
+    - Filtre si actiuni
+
+  Pas 4: INTEGRARE SAGA
+    - Se foloseste metoda exportfactura din comenzi
+    - Mapare cont contabil 708
+    - Format denumire "Chirie lunara conform contract nr. X"
+
+  Pas 5: CURS VALUTAR ING
+    - Implementare obtinere curs ING (API sau scraping) 
+    - Fallback pe cursul BNR existent (din cron/cursvalutar.php)
+
+  Pas 6: TESTARE & VALIDARE
+    - Testare generare facturi cu contracte de test
+    - Verificare export corect in Saga
+    - Verificare calcule EUR -> RON
+    - Verificare decrementare rate
+    - Testare cazuri limita (weekend, anulare, finalizare)
+
+
+8. DEPENDINTE EXISTENTE
+------------------------
+  - Modul contracte: app/page/PageContract.php (675 linii)
+  - Record/Dbo: app/record/RecordContract.php, app/dbo/DboContract.php
+  - Saga: lib/Saga.php (Firebird, ibase_connect)
+  - Curs valutar: cron/cursvalutar.php (BNR), app/dbo/DboCurs.php
+  - Facturi existente: tabel `iesiri` + `iesiri_det`
+  - Permisiuni: PERM_CONTRACT (config.php)
+
+
+9. NOTE IMPORTANTE
+------------------
+  - Prima rata este INTOTDEAUNA manuala (zile partiale din luna)
+  - Contractele finalizate (rate=0) NU se sterg, raman pentru verificare
+  - Cursul de conversie este de la ING, NU de la BNR
+  - Data de facturare: 5 a lunii sau urmatoarea zi lucratoare
+  - Toate valorile contractului sunt in EUR
