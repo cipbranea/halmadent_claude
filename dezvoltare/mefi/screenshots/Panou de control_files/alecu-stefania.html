@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)https://mefi.meficrm.com/programari/programare/alecu-stefania -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ==">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3">
+
+  <title>Programare</title>
+    <link href="https://mefi.meficrm.com/uploads/company/favicon.ico" rel="shortcut icon">
+      <link href="./reset(1).min.css" rel="stylesheet">
+    <link href="./roboto(1).css" rel="stylesheet">
+  <link href="./bootstrap.min.css" rel="stylesheet">
+    <script type="text/javascript" async="" charset="utf-8" src="./recaptcha__ro.js.download" crossorigin="anonymous" integrity="sha384-yJu+g/AmydDhEaYVS1T8AQ1cKT6NPAhuO1vgWPLbw2mZ06/PsvjFDF30HtDIwL6t"></script><script src="./jquery.min.js.download"></script>
+  <link href="./datatables(1).min.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="./font-awesome.min.css">
+  <link href="./jquery.datetimepicker.min.css" rel="stylesheet">
+  <link href="./bootstrap-select.min.css" rel="stylesheet">
+    <link href="./lightbox.min.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="./bootstrap-colorpicker.min.css">
+  <link href="./bs-overides.min.css" rel="stylesheet">
+  <link href="./style(1).min.css" rel="stylesheet">
+    <style class="custom_style_btn-info">
+.btn-info{
+background-color:#FFC914;
+}
+
+                        .btn-info:focus,.btn-info.focus,.btn-info:hover,.btn-info:active,
+                        .btn-info.active,
+                        .open > .dropdown-toggle.btn-info,.btn-info:active:hover,
+                        .btn-info.active:hover,
+                        .open > .dropdown-toggle.btn-info:hover,
+                        .btn-info:active:focus,
+                        .btn-info.active:focus,
+                        .open > .dropdown-toggle.btn-info:focus,
+                        .btn-info:active.focus,
+                        .btn-info.active.focus,
+                        .open > .dropdown-toggle.btn-info.focus,
+                        .btn-info:active,
+                        .btn-info.active,
+                        .open > .dropdown-toggle.btn-info{background-color:#cd9700;color:#fff;border-color:#cd9700}
+                        .btn-info.disabled,
+                        .btn-info[disabled],
+                        fieldset[disabled] .btn-info,
+                        .btn-info.disabled:hover,
+                        .btn-info[disabled]:hover,
+                        fieldset[disabled] .btn-info:hover,
+                        .btn-info.disabled:focus,
+                        .btn-info[disabled]:focus,
+                        fieldset[disabled] .btn-info:focus,
+                        .btn-info.disabled.focus,
+                        .btn-info[disabled].focus,
+                        fieldset[disabled] .btn-info.focus,
+                        .btn-info.disabled:active,
+                        .btn-info[disabled]:active,
+                        fieldset[disabled] .btn-info:active,
+                        .btn-info.disabled.active,
+                        .btn-info[disabled].active,
+                        fieldset[disabled] .btn-info.active {
+                            background-color: #fffb46;color:#fff;border-color:#fffb46;}.btn-info {
+border-color:#FFC914;
+}
+</style>
+    <!-- DO NOT REMOVE -->
+      <script>
+        if (typeof (jQuery) === 'undefined' && !window.deferAfterjQueryLoaded) {
+            window.deferAfterjQueryLoaded = [];
+            Object.defineProperty(window, "$", {
+                set: function (value) {
+                    window.setTimeout(function () {
+                        $.each(window.deferAfterjQueryLoaded, function (index, fn) {
+                            fn();
+                        });
+                    }, 0);
+                    Object.defineProperty(window, "$", {
+                        value: value
+                    });
+                },
+                configurable: true
+            });
+        }
+
+        var csrfData = {"formatted":{"ci_csrf_token":null},"token_name":"ci_csrf_token","hash":null};
+
+        if (typeof(jQuery) == 'undefined') {
+
+            window.deferAfterjQueryLoaded.push(function () {
+                csrf_jquery_ajax_setup();
+            });
+            window.addEventListener('load',function(){
+                csrf_jquery_ajax_setup();
+            },true);
+        } else {
+            csrf_jquery_ajax_setup();
+        }
+
+        function csrf_jquery_ajax_setup() {
+                $.ajaxSetup({
+                    data: csrfData.formatted
+                });
+        }
+ </script>
+     <script>
+    function custom_fields_hyperlink() {
+        const cf_hyperlink = $('body').find('.cf-hyperlink');
+
+        if (cf_hyperlink.length) {
+            $.each(cf_hyperlink, function () {
+                const wrapper = $(this);
+                const fieldTo = wrapper.attr('data-fieldto');
+                const fieldId = wrapper.attr('data-field-id');
+                const fieldName = wrapper.attr('data-field-name');
+                const textEl = wrapper.find('a[id^="custom_fields_"]');
+                const hiddenField = wrapper.find('input[type="hidden"]');
+
+                textEl.popover({
+                    html: true,
+                    trigger: "manual",
+                    placement: "bottom",
+                    title: fieldName,
+                    content: function () {
+                        const id = $(this).attr('id'); // ex: custom_fields_items_53_3_popover
+                        const match = id.match(/^custom_fields_[^_]+_(.+)_popover$/);
+                        const templateKey = match ? match[1] : fieldId;
+                        return $(cfh_popover_templates[`${templateKey}`]).html();
+                    }
+                }).off("click").on("click", function () {
+                    const $popup = $(this);
+                    $popup.popover("toggle");
+
+                    setTimeout(function () {
+                        const popover = $(".popover");
+                        const id = $popup.attr('id');
+                        const match = id.match(/^custom_fields_[^_]+_(.+)_popover$/);
+                        const templateKey = match ? match[1] : fieldId;
+
+                        const titleField = popover.find("#custom_fields_" + fieldTo + "_" + templateKey + "_title");
+                        const urlField = popover.find("#custom_fields_" + fieldTo + "_" + templateKey + "_link");
+
+                        const val = hiddenField.val();
+                        const dom = $("<div>").html(val).find("a");
+                        const ttl = dom.html() || '';
+                        const cfUrl = dom.attr("href") || '';
+
+                        if (cfUrl) {
+                            popover.find('#cf_hyperlink_open_' + fieldId).attr('href', (cfUrl.indexOf('://') === -1 ? 'http://' + cfUrl : cfUrl));
+                        }
+
+                        titleField.val(ttl);
+                        urlField.val(cfUrl);
+
+                        popover.find("#custom_fields_" + fieldTo + "_" + templateKey + "_btn-save").one("click", function () {
+                            const newTitle = titleField.val();
+                            const newUrl = urlField.val();
+                            const linkHtml = (newUrl !== '') ? '<a href="' + newUrl + '" target="_blank">' + newTitle + '</a>' : '';
+
+                            hiddenField.val(linkHtml);
+                            textEl.html(newTitle === "" ? "Click aici pentru a adăuga un link" : newTitle);
+                            $popup.popover("hide");
+                        });
+
+                        popover.find("#custom_fields_" + fieldTo + "_" + templateKey + "_btn-cancel").one("click", function () {
+                            if (urlField.val() === '') {
+                                hiddenField.val('');
+                            }
+                            $popup.popover("hide");
+                        });
+
+                    }, 100);
+                });
+            });
+        }
+    }
+    </script>
+            <script src="./api.js.download"></script>
+        <script>
+                  var site_url = 'https://mefi.meficrm.com/';
+        // Settings required for javascript
+        var calendar_events_limit = "20";
+        var maximum_allowed_ticket_attachments = "10";
+
+        var max_php_ini_upload_size_bytes  = "26214400";
+        var file_exceeds_maxfile_size_in_form = "Fisierul incarcat depaseste limita de " + ' (25 MB)';
+        var file_exceeds_max_filesize = "Fisierul incarcat depaseste dimensiunea limită" + ' (25 MB)';
+
+        var validation_extension_not_allowed = "Extensia de fișiere nu este permisă";
+        var sign_document_validation = "Vă rugăm să semnați documentul.";
+        var dt_length_menu_all = "Tot";
+
+        var drop_files_here_to_upload = "<strong>Trageți și plasați fișierele aici</strong> sau faceți <strong>click</strong> pentru a le încărca.";
+        var browser_not_support_drag_and_drop = "Browser-ul dvs. nu accepta funcția de drag and drop";
+        var remove_file = "Eliminare fisiere";
+        var tables_pagination_limit = "20";
+        var date_format = "d-m-Y";
+        var time_format = "24";
+        var default_view_calendar = "month";
+        var dt_lang = {"emptyTable":"Nu exist\u0103 informa\u021bii disponibile","info":"Afi\u0219eaz\u0103 _START_ din  _END_ din totalul de _TOTAL_ informa\u021bii","infoEmpty":"Afi\u0219eaz\u0103 0 pagini din 0 din totalul de 0 informa\u021bii","infoFiltered":"(filtrat din _MAX_ informa\u021bii)","lengthMenu":"_MENU_","loadingRecords":"\u00cenc\u0103rcare...","processing":"<div class=\"new-spinner\"><\/div>","search":"<div class=\"input-group\" data-toggle=\"tooltip\" title=\"Shift + D\" data-placement=\"top\" ><span class=\"input-group-addon\"><span class=\"fa fa-search\"><\/span><\/span>","searchPlaceholder":"C\u0103utare...","zeroRecords":"Nu au fost g\u0103site \u00eenregistr\u0103ri","paginate":{"first":"Primul","last":"Ultimul","next":"\u00cenainte","previous":"\u00cenapoi"},"aria":{"sortAscending":" Activa\u021bi pentru a sorta coloana ascendent","sortDescending":" Activa\u021bi pentru a sorta coloana descendent "}};
+        var discussions_lang = {"discussion_add_comment":"Adaug\u0103 comentariu","discussion_newest":"Cel mai recent","discussion_oldest":"Cel mai vechi","discussion_attachments":"Ata\u0219amente","discussion_send":"Trimite","discussion_reply":"R\u0103spunde","discussion_edit":"Editeaza","discussion_edited":"Modificat","discussion_you":"Tu","discussion_save":"Salveaz\u0103","discussion_delete":"\u0218terge","discussion_view_all_replies":"Arata toate raspunsurile","discussion_hide_replies":"Ascunde raspunsurile","discussion_no_comments":"F\u0103r\u0103 comentarii","discussion_no_attachments":"Nu sunt ata\u0219amente","discussion_attachments_drop":"Drag & drop fisierul pentru a-l incarca"};
+        var confirm_action_prompt = "Sunteți sigur că doriți să efectuați această acțiune?";
+        var cf_translate_input_link_tip = "Click aici pentru a adăuga un link";
+        var cfh_popover_templates  = {};
+        var locale = 'ro';
+        var timezone = "Europe/Bucharest";
+        var allowed_files = ".png,.jpg,.pdf,.doc,.docx,.xls,.xlsx,.zip,.rar,.txt,.csv,.php,.jpeg,.heic,.heif,.gif,.ppt,.psd,.ai,.cfu,.mp4,.xml,.odt,.pptx";
+        var isRTL = 'false';
+        var calendar_first_day = '1';
+        var months_json = '["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"]';
+        window.addEventListener('load',function(){
+            custom_fields_hyperlink();
+        });
+    </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./css2" rel="stylesheet">
+</head>
+<body class="customers ">
+    
+<link href="./tokens(1).css" rel="stylesheet">
+<style>
+body { background: var(--grey-25); font-family: var(--typography-font-family), sans-serif; }
+
+.btn-info {
+  background-color: var(--brand-700) !important;
+  border-radius: var(--radius-md-px);
+  box-shadow: 0 1px 2px 0 var(--Colors-Effects-Shadows-shadow-xs, rgba(10, 13, 18, 0.05));
+  color: var(--grey-0);
+  font-weight: 600;
+  font-size: var(--body-m-font-size);
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--spacing-4);
+  align-items: center;
+  height: var(--btn-height);
+  flex-shrink: 0;
+  padding: var(--spacing-8) var(--spacing-12); 
+  border: none !important;
+}
+
+.btn-info:hover{
+  background: var(--brand-800) !important;
+  box-shadow: 0 1px 2px 0 var(--Colors-Effects-Shadows-shadow-xs, rgba(10, 13, 18, 0.05)) !important;
+  color: var(--grey-0) !important;
+}
+
+
+
+.appt-wrapper {
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--spacing-32) var(--spacing-16);
+  min-height: 100vh;
+}
+
+/* Step progress */
+.appt-steps { display: flex; align-items: center; gap: var(--spacing-8); margin-bottom: var(--spacing-24); }
+.appt-step-dot {
+  width: 28px; height: 28px; border-radius: var(--radius-full-px);
+  border: 2px solid var(--grey-100); background: var(--grey-0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--body-s-font-size); font-weight: 600; color: var(--grey-300);
+  transition: all .25s ease;
+}
+.appt-step-dot.is-active { border-color: var(--brand-700); color: var(--brand-700); }
+.appt-step-dot.is-done { border-color: var(--brand-700); background: var(--brand-700); color: var(--grey-0); }
+.appt-step-line { width: 80px; height: 2px; background: var(--grey-100); transition: background .25s ease; }
+.appt-step-line.is-done { background: var(--brand-700); }
+.appt-step-labels { display: flex; align-items: center; gap: var(--spacing-8); margin-bottom: var(--spacing-16); }
+.appt-step-label { font-size: var(--body-s-font-size); font-weight: 500; color: var(--grey-300); }
+.appt-step-label.is-active { color: var(--grey-1000); font-weight: 600; }
+
+/* Main card */
+.appt-card {
+  max-width: 900px; width: 100%;
+  border: 1px solid var(--grey-75); border-radius: var(--radius-l-px);
+  background: var(--grey-0); overflow: hidden;
+}
+
+/* Step 1 layout */
+.appt-step1 { display: flex; min-height: 600px; }
+.appt-left {
+  width: 50%; background: var(--brand-700);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: var(--spacing-32) var(--spacing-24); color: var(--grey-0);
+}
+.appt-right {
+  width: 50%; padding: var(--spacing-24);
+  display: flex; flex-direction: column;
+  overflow-y: auto; max-height: 650px;
+}
+
+/* Staff info */
+.appt-staff-avatar {
+  width: 72px; height: 72px; border-radius: var(--radius-full-px);
+  border: 3px solid var(--grey-0); object-fit: cover;
+}
+.appt-staff-name {
+  font-size: var(--heading-5-font-size); font-weight: 500;
+  color: var(--grey-0); margin-top: var(--spacing-12); text-align: center;
+}
+
+/* Calendar */
+.appt-cal-container { width: 300px; margin-top: var(--spacing-24); }
+.appt-cal-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--spacing-12); margin-bottom: var(--spacing-16);
+}
+.appt-cal-nav button {
+  background: none; border: none; color: var(--grey-0);
+  padding: var(--spacing-8); cursor: pointer; font-size: 16px;
+  opacity: .7; transition: opacity .2s;
+}
+.appt-cal-nav button:hover { opacity: 1; }
+.appt-cal-month { font-size: var(--heading-5-font-size); font-weight: 500; color: var(--grey-0); }
+
+.calendar { width: 100%; border-collapse: collapse; border: none; }
+.calendar th, .calendar td {
+  text-align: center; height: 40px; width: 40px;
+  vertical-align: middle; font-size: var(--body-m-font-size);
+  border: none;
+}
+.calendar th { color: rgba(255,255,255,.6); font-weight: 600; font-size: var(--body-s-font-size); }
+.calendar td { color: var(--grey-0); cursor: default; }
+.calendar td.active { cursor: pointer; border-radius: var(--radius-full-px); transition: background .15s; }
+.calendar td.active:hover { background: rgba(255,255,255,.15); }
+.calendar td.inactive { opacity: .3; cursor: not-allowed; }
+.calendar td.selected_date {
+  background: var(--grey-0); color: var(--brand-700) !important;
+  border-radius: var(--radius-full-px); font-weight: 700;
+}
+.calendar.next-month { display: none; }
+.appt-cal-next-month { display: none; }
+
+.hidden-radio-time, .hidden-radio-date { display: none; }
+.date-slot, .time-slot { cursor: pointer; }
+
+/* Duration pills */
+.appt-duration-wrap { display: flex; justify-content: center; gap: var(--spacing-8); flex-wrap: wrap; margin-bottom: var(--spacing-16); }
+.duration-btn {
+  padding: var(--spacing-6) var(--spacing-16);
+  border: 1px solid var(--brand-700); border-radius: var(--radius-full-px);
+  cursor: pointer; font-size: var(--body-s-font-size); font-weight: 500;
+  color: var(--brand-700); background: var(--grey-0);
+  transition: background .2s, color .2s; user-select: none;
+}
+.duration-btn:hover { background: var(--brand-100); }
+.duration-btn.active { background: var(--brand-700); color: var(--grey-0); font-weight: 600; }
+
+/* Time slots */
+.appt-time-title {
+  font-size: var(--body-l-font-size); font-weight: 600;
+  text-align: center; margin-bottom: var(--spacing-12); color: var(--grey-1000);
+}
+.available-times { overflow-y: auto; max-height: 480px; padding: 0; }
+.available-times ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--spacing-8); }
+.time-slot {
+  border: 1px solid var(--grey-100); border-radius: var(--radius-md-px);
+  padding: var(--spacing-10) var(--spacing-16); text-align: center;
+  font-size: var(--body-m-font-size); color: var(--brand-700);
+  transition: border-color .15s, background .15s;
+}
+.time-slot:hover { border-color: var(--brand-700); background: var(--brand-100); }
+
+/* Step 2 */
+.appt-step2 { display: none; padding: var(--spacing-24); }
+.appt-form-title { font-size: var(--heading-5-font-size); font-weight: 600; color: var(--grey-1000); margin-bottom: var(--spacing-4); }
+.appt-details { font-size: var(--body-m-font-size); color: var(--grey-500); margin-bottom: var(--spacing-20); }
+
+/* Client type tabs */
+.appt-type-tabs {
+  display: flex; gap: 0; border: 1px solid var(--grey-100);
+  border-radius: var(--radius-md-px); overflow: hidden; margin-bottom: var(--spacing-16);
+}
+.appt-type-tab {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: var(--spacing-8); padding: var(--spacing-10) var(--spacing-16);
+  border: none; background: var(--grey-0); color: var(--grey-500);
+  font-size: var(--body-m-font-size); font-weight: 500;
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.appt-type-tab:not(:last-child) { border-right: 1px solid var(--grey-100); }
+.appt-type-tab:hover { background: var(--grey-25); }
+.appt-type-tab.active { background: var(--brand-100); color: var(--brand-700); font-weight: 600; }
+.appt-type-tab svg { width: 18px; height: 18px; stroke: currentColor; }
+
+.appt-form-grid { display: flex; flex-wrap: wrap; gap: var(--spacing-12); }
+.appt-form-half { flex: 0 0 calc(50% - var(--spacing-6)); min-width: 0; }
+.appt-form-full { flex: 0 0 100%; }
+
+.appt-terms {
+  display: flex; align-items: flex-start; gap: var(--spacing-10);
+  font-size: var(--body-s-font-size); color: var(--grey-500);
+  line-height: var(--body-m-line-height); margin-top: var(--spacing-8);
+}
+.appt-terms input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--brand-700); }
+.appt-terms a { color: var(--brand-700); font-weight: 600; }
+
+.appt-submit-wrap {
+  display: flex; justify-content: center;
+  padding-top: var(--spacing-16); padding-bottom: var(--spacing-8);
+}
+
+/* Step 3 */
+.appt-step3 {
+  display: none; padding: var(--spacing-48) var(--spacing-24);
+  text-align: center;
+}
+.appt-success-inner {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--spacing-16); max-width: 480px; margin: 0 auto;
+}
+.appt-success-icon {
+  width: 64px; height: 64px; border-radius: var(--radius-full-px);
+  background: var(--success-100); color: var(--success-600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.appt-success-title {
+  font-size: var(--heading-4-font-size); font-weight: 600;
+  color: var(--grey-1000); line-height: var(--heading-4-line-height);
+}
+.appt-success-staff {
+  display: flex; align-items: center; gap: var(--spacing-12);
+  padding: var(--spacing-16); border: 1px solid var(--grey-75);
+  border-radius: var(--radius-l-px); background: var(--grey-25);
+}
+.appt-success-staff-name {
+  font-size: var(--body-l-font-size); font-weight: 600; color: var(--grey-1000);
+}
+.appt-success-detail {
+  display: flex; align-items: center; gap: var(--spacing-8);
+  font-size: var(--body-m-font-size); color: var(--grey-500);
+  padding: var(--spacing-12) var(--spacing-20);
+  border: 1px solid var(--grey-75); border-radius: var(--radius-md-px);
+  background: var(--grey-0);
+}
+
+/* Back button */
+.appt-back-btn {
+  background: var(--grey-0); border: 1px solid var(--brand-700);
+  color: var(--brand-700); border-radius: var(--radius-md-px);
+  padding: var(--spacing-8) var(--spacing-16); font-size: var(--body-m-font-size);
+  cursor: pointer; display: none;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .appt-wrapper { padding: var(--spacing-16) var(--spacing-8); }
+  .appt-card { border: none; border-radius: 0; }
+  .appt-step1 { flex-direction: column; min-height: auto; }
+  .appt-left, .appt-right { width: 100%; min-height: auto; }
+  .appt-left { padding: var(--spacing-24) var(--spacing-16); border-radius: var(--radius-l-px) var(--radius-l-px) 0 0; }
+  .appt-right { padding: var(--spacing-16); max-height: none; }
+  .appt-staff-avatar { width: 56px; height: 56px; }
+  .appt-staff-name { font-size: var(--body-l-font-size); }
+  .appt-cal-container { width: 100%; }
+  .appt-back-btn { display: block; margin-top: var(--spacing-12); }
+  .appt-form-half { flex: 0 0 100%; }
+  .appt-step2, .appt-step3 { padding: var(--spacing-16); }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .appt-card { max-width: 720px; }
+}
+</style>
+
+<div class="appt-wrapper">
+
+  <div class="appt-steps">
+    <div class="appt-step-dot is-active" id="dot-step1">1</div>
+    <div class="appt-step-line" id="line-step"></div>
+    <div class="appt-step-dot" id="dot-step2">2</div>
+  </div>
+  <div class="appt-step-labels">
+    <span class="appt-step-label is-active" id="label-step1">Selectați data și ora</span>
+    <span class="appt-step-label" id="label-step2">Completați datele</span>
+  </div>
+
+  <div class="appt-card">
+
+    <!-- STEP 1 -->
+    <div id="step1" class="appt-step1">
+      <div class="appt-left ovr-width-mob">
+        <img src="./thumb_Imagine-WhatsApp-2024-02-29-la-18.19.44_779dd54b.jpg" class="appt-staff-avatar" alt="Stefania Alecu">        <div class="appt-staff-name">Întâlnire cu: Alecu Stefania</div>
+        <div class="appt-cal-container">
+          <div class="appt-cal-nav">
+            <button id="prev-month"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+            <span class="appt-cal-month appt-cal-current-month">Aprilie</span>
+            <span class="appt-cal-month appt-cal-next-month">Mai</span>
+            <button id="next-month"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <table class="calendar current-month"><tbody><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr><td class="inactive inactive-date"></td><td class="inactive inactive-date"></td><td class="inactive day inactive-date">01</td><td class="inactive day inactive-date">02</td><td class="inactive day inactive-date">03</td><td class="inactive day inactive-date">04</td><td class="inactive day inactive-date">05</td></tr><tr><td class="inactive day inactive-date">06</td><td class="inactive day inactive-date">07</td><td class="inactive day inactive-date">08</td><td class="inactive day inactive-date">09</td><td class="inactive day inactive-date">10</td><td class="inactive day inactive-date">11</td><td class="inactive day inactive-date">12</td></tr><tr><td class="inactive day inactive-date">13</td><td class="inactive day inactive-date">14</td><td class="inactive day inactive-date">15</td><td class="active day date-slot" data-date="2026-04-16">16<input type="radio" name="dateSlot" value="2026-04-16" class="hidden-radio-date"></td><td class="inactive day inactive-date">17</td><td class="inactive day inactive-date">18</td><td class="inactive day inactive-date">19</td></tr><tr><td class="active day date-slot" data-date="2026-04-20">20<input type="radio" name="dateSlot" value="2026-04-20" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-21">21<input type="radio" name="dateSlot" value="2026-04-21" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-22">22<input type="radio" name="dateSlot" value="2026-04-22" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-23">23<input type="radio" name="dateSlot" value="2026-04-23" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-24">24<input type="radio" name="dateSlot" value="2026-04-24" class="hidden-radio-date"></td><td class="inactive day inactive-date">25</td><td class="inactive day inactive-date">26</td></tr><tr><td class="active day date-slot" data-date="2026-04-27">27<input type="radio" name="dateSlot" value="2026-04-27" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-28">28<input type="radio" name="dateSlot" value="2026-04-28" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-29">29<input type="radio" name="dateSlot" value="2026-04-29" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-04-30">30<input type="radio" name="dateSlot" value="2026-04-30" class="hidden-radio-date"></td><td class="inactive day inactive-date">01</td><td class="inactive day inactive-date">02</td><td class="inactive day inactive-date">03</td></tr></tbody></table><table class="calendar next-month"><tbody><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr><td class="inactive day date-slot" data-date="2026-03-28">28<input type="radio" name="dateSlot" value="2026-03-28" class="hidden-radio-date"></td><td class="inactive day date-slot" data-date="2026-03-29">29<input type="radio" name="dateSlot" value="2026-03-29" class="hidden-radio-date"></td><td class="inactive day date-slot" data-date="2026-03-30">30<input type="radio" name="dateSlot" value="2026-03-30" class="hidden-radio-date"></td><td class="inactive day date-slot" data-date="2026-03-31">31<input type="radio" name="dateSlot" value="2026-03-31" class="hidden-radio-date"></td><td class="inactive day inactive-date">01</td><td class="inactive day inactive-date">02</td><td class="inactive day inactive-date">03</td></tr><tr><td class="active day date-slot" data-date="2026-05-04">04<input type="radio" name="dateSlot" value="2026-05-04" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-05">05<input type="radio" name="dateSlot" value="2026-05-05" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-06">06<input type="radio" name="dateSlot" value="2026-05-06" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-07">07<input type="radio" name="dateSlot" value="2026-05-07" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-08">08<input type="radio" name="dateSlot" value="2026-05-08" class="hidden-radio-date"></td><td class="inactive day inactive-date">09</td><td class="inactive day inactive-date">10</td></tr><tr><td class="active day date-slot" data-date="2026-05-11">11<input type="radio" name="dateSlot" value="2026-05-11" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-12">12<input type="radio" name="dateSlot" value="2026-05-12" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-13">13<input type="radio" name="dateSlot" value="2026-05-13" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-14">14<input type="radio" name="dateSlot" value="2026-05-14" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-15">15<input type="radio" name="dateSlot" value="2026-05-15" class="hidden-radio-date"></td><td class="inactive day inactive-date">16</td><td class="inactive day inactive-date">17</td></tr><tr><td class="active day date-slot" data-date="2026-05-18">18<input type="radio" name="dateSlot" value="2026-05-18" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-19">19<input type="radio" name="dateSlot" value="2026-05-19" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-20">20<input type="radio" name="dateSlot" value="2026-05-20" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-21">21<input type="radio" name="dateSlot" value="2026-05-21" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-22">22<input type="radio" name="dateSlot" value="2026-05-22" class="hidden-radio-date"></td><td class="inactive day inactive-date">23</td><td class="inactive day inactive-date">24</td></tr><tr><td class="active day date-slot" data-date="2026-05-25">25<input type="radio" name="dateSlot" value="2026-05-25" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-26">26<input type="radio" name="dateSlot" value="2026-05-26" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-27">27<input type="radio" name="dateSlot" value="2026-05-27" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-28">28<input type="radio" name="dateSlot" value="2026-05-28" class="hidden-radio-date"></td><td class="active day date-slot" data-date="2026-05-29">29<input type="radio" name="dateSlot" value="2026-05-29" class="hidden-radio-date"></td><td class="inactive day inactive-date">30</td><td class="inactive day inactive-date">31</td></tr></tbody></table>        </div>
+      </div>
+
+      <div class="appt-right ovr-width-mob">
+                <div class="appt-duration-wrap" id="duration-selector" style="display:none;">
+          <div class="duration-btn active" data-duration="60">60 min</div>
+        </div>
+        
+        <h4 class="appt-time-title">La ce oră doriți să vă programați?</h4>
+        <div id="available-times" class="available-times"></div>
+              </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="appt-step2">
+      <form action="https://mefi.meficrm.com/programari/confirm_appointments" id="formAppointments" method="post" accept-charset="utf-8" novalidate="novalidate">
+      
+<input type="hidden" name="staffid" value="45">
+      
+<input type="hidden" name="dateSlotAppointments" value="">
+      
+<input type="hidden" name="timeSlotAppointments" value="">
+      <input type="hidden" name="client_type" id="client_type_hidden" value="juridic">
+
+      <h4 class="appt-form-title">Informațiile tale</h4>
+      <p class="appt-details" id="appointments_details"></p>
+
+      <div class="appt-type-tabs">
+        <button type="button" class="appt-type-tab active" data-type="juridic">
+                    Juridic
+        </button>
+        <button type="button" class="appt-type-tab" data-type="persoana">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" stroke="currentColor" aria-hidden="true" focusable="false" class="v2-btn-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>          Persoană fizică
+        </button>
+      </div>
+
+      <div class="appt-form-grid">
+        <div class="appt-form-half">
+          <div class="form-group" app-field-wrapper="nume"><label for="nume" class="control-label"> <small class="req text-danger">* </small>Nume</label><input autocomplete="off" type="text" id="nume" name="nume" class="form-control" value=""></div>        </div>
+        <div class="appt-form-half">
+          <div class="form-group" app-field-wrapper="prenume"><label for="prenume" class="control-label"> <small class="req text-danger">* </small>Prenume</label><input autocomplete="off" type="text" id="prenume" name="prenume" class="form-control" value=""></div>        </div>
+        <div class="appt-form-half">
+          <label>Telefon</label>
+          <div class="input-group" style="width:100%;display:flex;">
+            <div class="input-group-btn" style="width:50%;">
+              <div class="select-placeholder form-group" app-field-wrapper="prefix"><div class="dropdown bootstrap-select" style="width: 100%;"><select id="prefix" name="prefix" class="selectpicker" onchange="add_prefix_to_input(); return false;" data-width="100%" data-none-selected-text="Necompletat" data-live-search="true" tabindex="-98"><option value=""></option><option value="+93">Afghanistan</option><option value="+358">Aland Islands</option><option value="+355">Albania</option><option value="+213">Algeria</option><option value="+1+684">American Samoa</option><option value="+376">Andorra</option><option value="+244">Angola</option><option value="+1+264">Anguilla</option><option value="+672">Antarctica</option><option value="+1+268">Antigua and Barbuda</option><option value="+54">Argentina</option><option value="+374">Armenia</option><option value="+297">Aruba</option><option value="+61">Australia</option><option value="+43">Austria</option><option value="+994">Azerbaijan</option><option value="+1+242">Bahamas</option><option value="+973">Bahrain</option><option value="+880">Bangladesh</option><option value="+1+246">Barbados</option><option value="+375">Belarus</option><option value="+32">Belgium</option><option value="+501">Belize</option><option value="+229">Benin</option><option value="+1+441">Bermuda</option><option value="+975">Bhutan</option><option value="+591">Bolivia</option><option value="+599">Bonaire, Sint Eustatius and Saba</option><option value="+387">Bosnia and Herzegovina</option><option value="+267">Botswana</option><option value="+NONE">Bouvet Island</option><option value="+55">Brazil</option><option value="+246">British Indian Ocean Territory</option><option value="+673">Brunei</option><option value="+359">Bulgaria</option><option value="+226">Burkina Faso</option><option value="+257">Burundi</option><option value="+855">Cambodia</option><option value="+237">Cameroon</option><option value="+1">Canada</option><option value="+238">Cape Verde</option><option value="+1+345">Cayman Islands</option><option value="+236">Central African Republic</option><option value="+235">Chad</option><option value="+56">Chile</option><option value="+86">China</option><option value="+61">Christmas Island</option><option value="+61">Cocos (Keeling) Islands</option><option value="+57">Colombia</option><option value="+269">Comoros</option><option value="+242">Congo</option><option value="+682">Cook Islands</option><option value="+506">Costa Rica</option><option value="+225">Cote d'ivoire (Ivory Coast)</option><option value="+385">Croatia</option><option value="+53">Cuba</option><option value="+599">Curacao</option><option value="+357">Cyprus</option><option value="+420">Czech Republic</option><option value="+243">Democratic Republic of the Congo</option><option value="+45">Denmark</option><option value="+253">Djibouti</option><option value="+1+767">Dominica</option><option value="+1+809, 8">Dominican Republic</option><option value="+593">Ecuador</option><option value="+20">Egypt</option><option value="+503">El Salvador</option><option value="+240">Equatorial Guinea</option><option value="+291">Eritrea</option><option value="+372">Estonia</option><option value="+251">Ethiopia</option><option value="+500">Falkland Islands (Malvinas)</option><option value="+298">Faroe Islands</option><option value="+679">Fiji</option><option value="+358">Finland</option><option value="+33">France</option><option value="+594">French Guiana</option><option value="+689">French Polynesia</option><option value="">French Southern Territories</option><option value="+241">Gabon</option><option value="+220">Gambia</option><option value="+995">Georgia</option><option value="+49">Germany</option><option value="+233">Ghana</option><option value="+350">Gibraltar</option><option value="+30">Greece</option><option value="+299">Greenland</option><option value="+1+473">Grenada</option><option value="+590">Guadaloupe</option><option value="+1+671">Guam</option><option value="+502">Guatemala</option><option value="+44">Guernsey</option><option value="+224">Guinea</option><option value="+245">Guinea-Bissau</option><option value="+592">Guyana</option><option value="+509">Haiti</option><option value="+NONE">Heard Island and McDonald Islands</option><option value="+504">Honduras</option><option value="+852">Hong Kong</option><option value="+36">Hungary</option><option value="+354">Iceland</option><option value="+91">India</option><option value="+62">Indonesia</option><option value="+98">Iran</option><option value="+964">Iraq</option><option value="+353">Ireland</option><option value="+44">Isle of Man</option><option value="+972">Israel</option><option value="+39">Italy</option><option value="+1+876">Jamaica</option><option value="+81">Japan</option><option value="+44">Jersey</option><option value="+962">Jordan</option><option value="+7">Kazakhstan</option><option value="+254">Kenya</option><option value="+686">Kiribati</option><option value="+381">Kosovo</option><option value="+965">Kuwait</option><option value="+996">Kyrgyzstan</option><option value="+856">Laos</option><option value="+371">Latvia</option><option value="+961">Lebanon</option><option value="+266">Lesotho</option><option value="+231">Liberia</option><option value="+218">Libya</option><option value="+423">Liechtenstein</option><option value="+370">Lithuania</option><option value="+352">Luxembourg</option><option value="+853">Macao</option><option value="+389">Macedonia</option><option value="+261">Madagascar</option><option value="+265">Malawi</option><option value="+60">Malaysia</option><option value="+960">Maldives</option><option value="+223">Mali</option><option value="+356">Malta</option><option value="+692">Marshall Islands</option><option value="+596">Martinique</option><option value="+222">Mauritania</option><option value="+230">Mauritius</option><option value="+262">Mayotte</option><option value="+52">Mexico</option><option value="+691">Micronesia</option><option value="+373">Moldova</option><option value="+377">Monaco</option><option value="+976">Mongolia</option><option value="+382">Montenegro</option><option value="+1+664">Montserrat</option><option value="+212">Morocco</option><option value="+258">Mozambique</option><option value="+95">Myanmar (Burma)</option><option value="+264">Namibia</option><option value="+674">Nauru</option><option value="+977">Nepal</option><option value="+31">Netherlands</option><option value="+687">New Caledonia</option><option value="+64">New Zealand</option><option value="+505">Nicaragua</option><option value="+227">Niger</option><option value="+234">Nigeria</option><option value="+683">Niue</option><option value="+672">Norfolk Island</option><option value="+850">North Korea</option><option value="+1+670">Northern Mariana Islands</option><option value="+47">Norway</option><option value="+968">Oman</option><option value="+92">Pakistan</option><option value="+680">Palau</option><option value="+970">Palestine</option><option value="+507">Panama</option><option value="+675">Papua New Guinea</option><option value="+595">Paraguay</option><option value="+51">Peru</option><option value="+63">Phillipines</option><option value="+NONE">Pitcairn</option><option value="+48">Poland</option><option value="+351">Portugal</option><option value="+1+939">Puerto Rico</option><option value="+974">Qatar</option><option value="+262">Reunion</option><option value="+40" selected="">Romania</option><option value="+7">Russia</option><option value="+250">Rwanda</option><option value="+590">Saint Barthelemy</option><option value="+290">Saint Helena</option><option value="+1+869">Saint Kitts and Nevis</option><option value="+1+758">Saint Lucia</option><option value="+590">Saint Martin</option><option value="+508">Saint Pierre and Miquelon</option><option value="+1+784">Saint Vincent and the Grenadines</option><option value="+685">Samoa</option><option value="+378">San Marino</option><option value="+239">Sao Tome and Principe</option><option value="+966">Saudi Arabia</option><option value="+221">Senegal</option><option value="+381">Serbia</option><option value="+248">Seychelles</option><option value="+232">Sierra Leone</option><option value="+65">Singapore</option><option value="+1+721">Sint Maarten</option><option value="+421">Slovakia</option><option value="+386">Slovenia</option><option value="+677">Solomon Islands</option><option value="+252">Somalia</option><option value="+27">South Africa</option><option value="+500">South Georgia and the South Sandwich Islands</option><option value="+82">South Korea</option><option value="+211">South Sudan</option><option value="+34">Spain</option><option value="+94">Sri Lanka</option><option value="+249">Sudan</option><option value="+597">Suriname</option><option value="+47">Svalbard and Jan Mayen</option><option value="+268">Swaziland</option><option value="+46">Sweden</option><option value="+41">Switzerland</option><option value="+963">Syria</option><option value="+886">Taiwan</option><option value="+992">Tajikistan</option><option value="+255">Tanzania</option><option value="+66">Thailand</option><option value="+670">Timor-Leste (East Timor)</option><option value="+228">Togo</option><option value="+690">Tokelau</option><option value="+676">Tonga</option><option value="+1+868">Trinidad and Tobago</option><option value="+216">Tunisia</option><option value="+90">Turkey</option><option value="+993">Turkmenistan</option><option value="+1+649">Turks and Caicos Islands</option><option value="+688">Tuvalu</option><option value="+256">Uganda</option><option value="+380">Ukraine</option><option value="+971">United Arab Emirates</option><option value="+44">United Kingdom</option><option value="+1">United States</option><option value="+NONE">United States Minor Outlying Islands</option><option value="+598">Uruguay</option><option value="+998">Uzbekistan</option><option value="+678">Vanuatu</option><option value="+39">Vatican City</option><option value="+58">Venezuela</option><option value="+84">Vietnam</option><option value="+1+284">Virgin Islands, British</option><option value="+1+340">Virgin Islands, US</option><option value="+681">Wallis and Futuna</option><option value="+212">Western Sahara</option><option value="+967">Yemen</option><option value="+260">Zambia</option><option value="+263">Zimbabwe</option></select><button type="button" class="btn dropdown-toggle btn-default" data-toggle="dropdown" role="button" data-id="prefix" title="Romania"><div class="filter-option"><div class="filter-option-inner"><div class="filter-option-inner-inner">Romania</div></div> </div><span class="bs-caret"><span class="caret"></span></span></button><div class="dropdown-menu open" role="combobox"><div class="bs-searchbox"><input type="text" class="form-control" autocomplete="off" role="textbox" aria-label="Search"></div><div class="inner open" role="listbox" aria-expanded="false" tabindex="-1"><ul class="dropdown-menu inner "></ul></div></div></div></div>            </div>
+            <div class="form-group" app-field-wrapper="telefon"><input autocomplete="off" type="text" id="telefon" name="telefon" class="form-control" onchange="formatPhonenumberInput(this);return false;" inputmode="tel" value=""></div>          </div>
+        </div>
+        <div class="appt-form-half">
+          <div class="form-group" app-field-wrapper="email"><label for="email" class="control-label">Email</label><input autocomplete="off" type="email" id="email" name="email" class="form-control" value=""></div>        </div>
+        <div class="appt-form-full" id="cui-wrapper">
+          <div class="form-group" app-field-wrapper="cui"><label for="cui" class="control-label"> <small class="req text-danger">* </small>CUI</label><input autocomplete="off" type="text" id="cui" name="cui" class="form-control" value=""></div>        </div>
+        <div class="appt-form-full" id="cnp-wrapper" style="display:none;">
+          <div class="form-group" app-field-wrapper="cnp"><label for="cnp" class="control-label"> <small class="req text-danger">* </small>CNP</label><input autocomplete="off" type="text" id="cnp" name="cnp" class="form-control" value=""></div>        </div>
+        <div class="appt-form-full">
+          <div class="appt-terms">
+            <input type="checkbox" id="terms_checkbox" name="terms_checkbox">
+            <label for="terms_checkbox">Sunt de acord să fiu contactat telefonic, pe e-mail cât și pe SMS cu privire la detaliile acestei programări. Prin completarea acestui formular sunt de acord cu <a href="https://mefi.meficrm.com/terms-and-conditions" target="_blank">termenii si condițiile</a> și cu <a href="https://mefi.meficrm.com/privacy-policy" target="_blank">politica de confidențialitate</a> a <strong>mefi</strong></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="appt-submit-wrap">
+        <button class="btn btn-info" disabled="" id="confirm_appoitments">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" stroke-width="2" stroke="currentColor" aria-hidden="true" focusable="false" class="v2-btn-icon">
+<path d="M5.83333 2.5V5.33333C5.83333 5.80004 5.83333 6.0334 5.92416 6.21166C6.00406 6.36846 6.13154 6.49594 6.28834 6.57584C6.4666 6.66667 6.69996 6.66667 7.16667 6.66667H12.8333C13.3 6.66667 13.5334 6.66667 13.7117 6.57584C13.8685 6.49594 13.9959 6.36846 14.0758 6.21166C14.1667 6.0334 14.1667 5.80004 14.1667 5.33333V3.33333M14.1667 17.5V12.1667C14.1667 11.7 14.1667 11.4666 14.0758 11.2883C13.9959 11.1315 13.8685 11.0041 13.7117 10.9242C13.5334 10.8333 13.3 10.8333 12.8333 10.8333H7.16667C6.69996 10.8333 6.4666 10.8333 6.28834 10.9242C6.13154 11.0041 6.00406 11.1315 5.92416 11.2883C5.83333 11.4666 5.83333 11.7 5.83333 12.1667V17.5M17.5 7.77124V13.5C17.5 14.9001 17.5 15.6002 17.2275 16.135C16.9878 16.6054 16.6054 16.9878 16.135 17.2275C15.6002 17.5 14.9001 17.5 13.5 17.5H6.5C5.09987 17.5 4.3998 17.5 3.86502 17.2275C3.39462 16.9878 3.01217 16.6054 2.77248 16.135C2.5 15.6002 2.5 14.9001 2.5 13.5V6.5C2.5 5.09987 2.5 4.3998 2.77248 3.86502C3.01217 3.39462 3.39462 3.01217 3.86502 2.77248C4.3998 2.5 5.09987 2.5 6.5 2.5H12.2288C12.6364 2.5 12.8402 2.5 13.0321 2.54605C13.2021 2.58688 13.3647 2.65422 13.5138 2.7456C13.682 2.84867 13.8261 2.9928 14.1144 3.28105L16.719 5.88562C17.0072 6.17387 17.1513 6.318 17.2544 6.48619C17.3458 6.63531 17.4131 6.79789 17.4539 6.96795C17.5 7.15976 17.5 7.36358 17.5 7.77124Z" stroke="#F2F2F5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+          Salvare        </button>
+      </div>
+      </form>    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="appt-step3">
+      <div class="appt-success-inner">
+        <div class="appt-success-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" stroke="currentColor" aria-hidden="true" focusable="false" class=""><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <h3 class="appt-success-title">Programarea a fost realizată cu succes!</h3>
+        <div class="appt-success-staff">
+          <img src="./thumb_Imagine-WhatsApp-2024-02-29-la-18.19.44_779dd54b.jpg" class="appt-staff-avatar" alt="Stefania Alecu">          <span class="appt-success-staff-name">Alecu Stefania</span>
+        </div>
+        <div id="additional_info_ty" class="appt-success-detail"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="./bootstrap.min.js.download"></script>
+<script src="./datatables.min(1).js.download"></script>
+<script src="./jquery.validate.min(1).js.download"></script>
+<script src="./messages_ro.min(1).js.download"></script>
+<script src="./bootstrap-select.min(1).js.download"></script>
+<script src="./defaults-ro_RO.min(1).js.download"></script>
+<script src="./jquery.datetimepicker.full.min.js.download"></script>
+<script src="./Chart.min(1).js.download" type="text/javascript"></script>
+<script src="./bootstrap-colorpicker.min.js.download"></script>
+
+<script src="./pdf.min.js.download"></script>
+<script src="./pdf.worker.min.js.download"></script>
+<script src="./pdf_viewer.min.js.download"></script>
+<script src="./lightbox.min.js.download"></script>
+
+<script src="./global.min.js.download"></script>
+<!--     <script>
+        $(function(){
+            alert_float('','');
+        });
+    </script>
+     -->
+
+<script>
+var requireCuiJuridic = 1;
+var requireCnpFizic   = 1;
+</script>
+
+<script>
+let dateSlotSelected = false;
+let timeSlotSelected = false;
+let selectedDuration = parseInt($('.duration-btn.active').data('duration')) || 60;
+
+function markStep(step) {
+  var dot1 = $('#dot-step1'), dot2 = $('#dot-step2'), line = $('#line-step');
+  var lbl1 = $('#label-step1'), lbl2 = $('#label-step2');
+  if (step >= 2) {
+    dot1.removeClass('is-active').addClass('is-done').html('<i class="fa fa-check"></i>');
+    line.addClass('is-done');
+    dot2.addClass('is-active');
+    lbl1.removeClass('is-active'); lbl2.addClass('is-active');
+  }
+  if (step >= 3) {
+    dot2.removeClass('is-active').addClass('is-done').html('<i class="fa fa-check"></i>');
+  }
+}
+
+function formatDateRo(dateStr) {
+  var p = dateStr.split('-');
+  return p[2] + '-' + p[1] + '-' + p[0];
+}
+
+const checkBothSelected = () => {
+  if (dateSlotSelected && timeSlotSelected) {
+    $('#step1').hide();
+    $('#step2').show();
+    var ds = document.querySelector('input[name="dateSlot"]:checked').value;
+    var ts = document.querySelector('input[name="timeSlot"]:checked').value;
+    document.getElementsByName("dateSlotAppointments")[0].value = ds;
+    document.getElementsByName("timeSlotAppointments")[0].value = ts;
+    $('#appointments_details').html('<i class="fa fa-calendar-check-o fa-fw"></i> Data: ' + formatDateRo(ds) + ', Ora: ' + ts);
+    markStep(2);
+  }
+};
+
+function _validate_form(e, t, a) {
+  var i = $(e);
+  if (i.length) {
+    i.validate({
+      rules: t, ignore: [],
+      submitHandler: function(e) {
+        if ($(e).hasClass("disable-on-submit") && $(e).find('[type="submit"]').prop("disabled", !0), void 0 === a) return !0;
+        a(e)
+      }
+    });
+    var n = i.find("[data-custom-field-required]");
+    n.length > 0 && $.each(n, function() {
+      if (!$(this).parents("tr.main").length) {
+        $(this).rules("add", { required: !0 });
+        var e = $(this).attr("name").replace('[]',''),
+            t = $(this).parents(".form-group").find('[for="' + e + '"]');
+        t.length > 0 && 0 === t.find(".req").length && t.prepend('<small class="req text-danger">* </small>')
+      }
+    }), $.each(t, function(e, t) {
+      if ("required" == t && !jQuery.isPlainObject(t) || jQuery.isPlainObject(t) && t.hasOwnProperty("required")) {
+        var a = i.find('[for="' + e + '"]');
+        a.length > 0 && 0 === a.find(".req").length && a.prepend(' <small class="req text-danger">* </small>')
+      }
+    }), $(document).trigger("app.form-validate", i);
+  }
+  return !1
+}
+
+document.addEventListener("click", function(event) {
+  var closestTimeSlot = event.target.closest(".time-slot");
+  if (closestTimeSlot) {
+    document.querySelectorAll(".hidden-radio-time").forEach(function(r){ r.checked = false; });
+    var hiddenRadioTimeElement = closestTimeSlot.querySelector(".hidden-radio-time");
+    if(hiddenRadioTimeElement){
+      hiddenRadioTimeElement.checked = true;
+      timeSlotSelected = true;
+      checkBothSelected();
+    } else {
+      timeSlotSelected = false;
+    }
+  }
+  var closestDateSlot = event.target.closest(".date-slot");
+  if (closestDateSlot) {
+    document.querySelectorAll(".hidden-radio-date").forEach(function(r){ r.checked = false; });
+    var hiddenRadioDateElement = closestDateSlot.querySelector(".hidden-radio-date");
+    if(hiddenRadioDateElement){
+      hiddenRadioDateElement.checked = true;
+      dateSlotSelected = true;
+      checkBothSelected();
+    } else {
+      dateSlotSelected = false;
+    }
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  var prevButton = document.getElementById("prev-month");
+  var nextButton = document.getElementById("next-month");
+  var currentMonthDiv = document.querySelector(".calendar.current-month");
+  var nextMonthDiv = document.querySelector(".calendar.next-month");
+  var currentMonthSpan = document.querySelector(".appt-cal-current-month");
+  var nextMonthSpan = document.querySelector(".appt-cal-next-month");
+
+  prevButton.addEventListener("click", function() {
+    currentMonthDiv.style.display = "block";
+    nextMonthDiv.style.display = "none";
+    currentMonthSpan.style.display = "block";
+    nextMonthSpan.style.display = "none";
+    document.querySelectorAll(".hidden-radio-date").forEach(function(r){ r.checked = false; });
+    document.getElementById('available-times').innerHTML = '';
+  });
+  nextButton.addEventListener("click", function() {
+    currentMonthDiv.style.display = "none";
+    nextMonthDiv.style.display = "block";
+    currentMonthSpan.style.display = "none";
+    nextMonthSpan.style.display = "block";
+    document.querySelectorAll(".hidden-radio-date").forEach(function(r){ r.checked = false; });
+    document.getElementById('available-times').innerHTML = '';
+  });
+
+  var days = document.querySelectorAll(".day");
+  var availableTimesDiv = document.getElementById("available-times");
+  days.forEach(function(day) {
+    if (day.classList.contains("inactive-date")) return;
+    day.addEventListener("click", async function() {
+      days.forEach(function(d){ d.classList.remove("selected_date"); });
+      this.classList.add("selected_date");
+      try {
+        var availableTimes = await getAvailableHours(this.getAttribute('data-date'));
+        var timesHtml = '<ul>';
+        availableTimes.forEach(function(time) {
+          timesHtml += '<li class="time-slot">De la ' + time.from + ' la ' + time.to +
+            '<input type="radio" name="timeSlot" value="' + time.from + '-' + time.to + '" class="hidden-radio-time"></li>';
+        });
+        timesHtml += '</ul>';
+        availableTimesDiv.innerHTML = timesHtml;
+        timeSlotSelected = false;
+      } catch (error) {
+        console.error('Nu s-au putut încărca orele:', error);
+      }
+    });
+  });
+});
+
+async function getAvailableHours(dateSelected) {
+  var staffid = document.getElementsByName("staffid")[0].value;
+  try {
+    var postResult = await $.post(site_url + 'programari/get_available_hours', {date: dateSelected, staffid: staffid, duration: selectedDuration});
+    return JSON.parse(postResult);
+  } catch (error) {
+    console.error('A apărut o eroare:', error);
+    return [];
+  }
+}
+
+_validate_form($('#formAppointments'), {
+  nume: 'required',
+  prenume: 'required',
+  cui: { required: function() { return $('#client_type_hidden').val() !== 'persoana' && requireCuiJuridic === 1; } },
+  cnp: { required: function() { return $('#client_type_hidden').val() === 'persoana' && requireCnpFizic === 1; } },
+}, submitAppointments);
+
+function submitAppointments() {
+  var data = $('#formAppointments').serialize();
+  var url = $('#formAppointments').attr('action');
+  $.post(url, data).done(function(response) {
+    try {
+      response = JSON.parse(response);
+      if(response.success){
+        alert_float('success', response.message);
+        $("#step1,#step2").hide();
+        $('#step3').show();
+        markStep(3);
+        var ds = document.querySelector('input[name="dateSlot"]:checked').value;
+        var ts = document.querySelector('input[name="timeSlot"]:checked').value;
+        $('#additional_info_ty').html("" + ' Data: ' + formatDateRo(ds) + ', Ora: ' + ts);
+      } else {
+        alert_float('danger', response.message);
+        if(response.redirect_url){
+          window.location.href = response.redirect_url;
+        }
+      }
+    } catch (error) {
+      alert_float('danger', 'A apărut o eroare!');
+      console.log('error', error);
+    }
+  });
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  var element = document.querySelector('.active.day.date-slot.selected_date');
+  if (element) element.click();
+});
+
+$('#terms_checkbox').change(function() {
+  $('#confirm_appoitments').prop('disabled', !$(this).is(':checked'));
+});
+
+$(document).on('click', '.duration-btn', function() {
+  $('.duration-btn').removeClass('active');
+  $(this).addClass('active');
+  selectedDuration = parseInt($(this).data('duration'));
+  var checkedDate = document.querySelector('input[name="dateSlot"]:checked');
+  if(checkedDate) {
+    getAvailableHours(checkedDate.value).then(function(availableTimes) {
+      var timesHtml = '<ul>';
+      availableTimes.forEach(function(time) {
+        timesHtml += '<li class="time-slot">De la ' + time.from + ' la ' + time.to +
+          '<input type="radio" name="timeSlot" value="' + time.from + '-' + time.to + '" class="hidden-radio-time"></li>';
+      });
+      timesHtml += '</ul>';
+      document.getElementById('available-times').innerHTML = timesHtml;
+      timeSlotSelected = false;
+    });
+  }
+});
+
+$(document).on('click', '.appt-type-tab', function() {
+  $('.appt-type-tab').removeClass('active');
+  $(this).addClass('active');
+  var type = $(this).data('type');
+  $('#client_type_hidden').val(type);
+  if (type === 'persoana') {
+    $('#cui-wrapper').hide(); $('#cnp-wrapper').show();
+  } else {
+    $('#cui-wrapper').show(); $('#cnp-wrapper').hide();
+  }
+});
+
+
+function add_prefix_to_input(){
+  $('#telefon').val($('#prefix').val());
+}
+function formatPhonenumberInput(element){
+  $(element).val($(element).val().replace(/[^\d\+]/g,""));
+}
+$(document).ready(function() {
+  $('#prefix').trigger('change');
+});
+$(document).on('keydown', function(e) {
+  if (e.keyCode == 8 && $('#telefon').is(":focus") && $('#telefon').val().length <= $('#prefix').val().length) {
+    e.preventDefault();
+  }
+  $('#telefon').change(function(){
+    if(!$('#telefon').val().includes($('#prefix').val())){
+      $('#telefon').val($('#prefix').val()+$('#telefon').val());
+    }
+  });
+});
+</script>
+<div id="lightboxOverlay" class="lightboxOverlay" style="display: none;"></div><div id="lightbox" class="lightbox" style="display: none;"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="><div class="lb-nav"><a class="lb-prev" href="https://mefi.meficrm.com/programari/programare/alecu-stefania"></a><a class="lb-next" href="https://mefi.meficrm.com/programari/programare/alecu-stefania"></a></div><div class="lb-loader"><a class="lb-cancel"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close"></a></div></div></div></div></body></html>

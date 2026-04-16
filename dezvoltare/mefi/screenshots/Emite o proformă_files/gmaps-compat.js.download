@@ -1,0 +1,175 @@
+;(function(window){
+	'use strict';
+
+	function createMapMarker(map, options){
+		options = options || {};
+		var hasAdv = !!(window.google && google.maps && google.maps.marker && google.maps.marker.AdvancedMarkerElement);
+		var defaultMapId = (typeof window !== 'undefined' && window.GMAPS_MAP_ID) ? window.GMAPS_MAP_ID : 'DEMO_MAP_ID';
+		if (hasAdv) {
+			try {
+				var targetMap = options.map || map || null;
+				// Ensure vector map is enabled (required for AdvancedMarkerElement).
+				// If no mapId was provided at map creation, fall back to DEMO_MAP_ID to avoid warnings.
+				if (targetMap && targetMap.setOptions) {
+					try {
+						var hasId = false;
+						if (typeof targetMap.get === 'function') {
+							try { hasId = !!targetMap.get('mapId'); } catch(e){ hasId = false; }
+						}
+						if (!hasId || targetMap.get('mapId') === 'DEMO_MAP_ID') {
+							targetMap.setOptions({ mapId: defaultMapId });
+						}
+					} catch(e) { /* no-op */ }
+				}
+
+				// Build custom content for icon if provided
+				var content = null;
+
+				// Validate/normalize position
+				var pos = options.position || null;
+				if (pos && typeof pos.lat === 'function' && typeof pos.lng === 'function') {
+					pos = { lat: pos.lat(), lng: pos.lng() };
+				}
+				if (!pos || !isFinite(pos.lat) || !isFinite(pos.lng)) {
+					return null;
+				}
+
+				if (options.icon) {
+					var url = (typeof options.icon === 'string') ? options.icon : (options.icon.url || null);
+					if (url && /^http:\/\//i.test(url)) {
+						url = url.replace(/^http:\/\//i, 'https://');
+					}
+					if (url) {
+						var img = document.createElement('img');
+						img.src = url;
+						img.alt = options.title || '';
+						// Try to honor provided sizes if present
+						var w = (options.icon.size && options.icon.size.width) || (options.icon.scaledSize && options.icon.scaledSize.width) || 32;
+						var h = (options.icon.size && options.icon.size.height) || (options.icon.scaledSize && options.icon.scaledSize.height) || 32;
+						img.style.width = w + 'px';
+						img.style.height = h + 'px';
+						img.style.objectFit = 'contain';
+						img.style.display = 'block';
+						// Anchor bottom-center (like classic pin tip)
+						var wrap = document.createElement('div');
+						wrap.style.transform = 'translate(-50%, -100%)';
+						wrap.style.willChange = 'transform';
+						wrap.style.pointerEvents = 'auto';
+						wrap.appendChild(img);
+						content = wrap;
+					}
+				}
+
+				var adv = new google.maps.marker.AdvancedMarkerElement({
+					map: options.map || map || null,
+					position: pos,
+					title: options.title || '',
+					content: content || undefined
+				});
+
+				// Shim common Marker APIs used in codebase
+				var origAdd = typeof adv.addListener === 'function' ? adv.addListener.bind(adv) : null;
+				var gAdd = (google.maps.event && typeof google.maps.event.addListener === 'function')
+					? google.maps.event.addListener.bind(google.maps.event)
+					: null;
+				adv.addListener = function(eventName, handler){
+					var ev = (eventName === 'click') ? 'gmp-click' : eventName;
+					if (origAdd) return origAdd(ev, handler);
+					if (gAdd) return gAdd(adv, ev, handler);
+					return null;
+				};
+				adv.setPosition = function(pos){ adv.position = pos; };
+				adv.getPosition = function(){ return adv.position; };
+				// No-op to avoid recursion with library's 'set map' accessor calling setMap again
+				adv.setMap = function(/*m*/){ /* no-op: map was provided at construction; use adv.map or setVisible */ };
+				adv.setVisible = function(v){
+					adv.map = v ? (adv.map || (options.map || map || null)) : null;
+				};
+				// setPlace compatibility: use provided location
+				adv.setPlace = function(place){
+					if (place && place.location) {
+						adv.position = place.location;
+						if (!adv.map) adv.map = (options.map || map || null);
+					}
+				};
+
+				return adv;
+			} catch (e) { console.error('AdvancedMarkerElement creation failed:', e); return null; }
+		}
+
+		console.error('AdvancedMarkerElement not available: ensure marker library is loaded before creating markers.');
+		return null;
+	}
+
+	function loadGoogleMaps(key, callback, extraParams){
+		extraParams = extraParams || '';
+
+		// Ensure AdvancedMarkerElement availability by default
+		// - Add v=weekly to get latest features
+		// - Ensure libraries includes 'marker' (merge if already present)
+		var params = extraParams.replace(/^\?+/, '');
+		if (!/(\?|&)v=/.test(params)) {
+			params += (params ? '&' : '') + 'v=weekly';
+		}
+		var libMatch = params.match(/(^|&)libraries=([^&]*)/);
+		if (libMatch) {
+			var libs = libMatch[2].split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+			if (libs.indexOf('marker') === -1) libs.push('marker');
+			params = params.replace(/(^|&)libraries=[^&]*/, function(m, p1){ return (p1||'') + 'libraries=' + libs.join(','); });
+		} else {
+			params += (params ? '&' : '') + 'libraries=marker';
+		}
+		if (window.google && google.maps) {
+			if (typeof callback === 'function') callback();
+			return;
+		}
+
+		if (!window.__gmapsReadyCallbacks) window.__gmapsReadyCallbacks = [];
+		if (typeof callback === 'function') window.__gmapsReadyCallbacks.push(callback);
+
+		var cbName = '__gmapsOnLoad__';
+		if (!window[cbName]) {
+			window[cbName] = function(){
+				var runCallbacks = function(){
+					var q = window.__gmapsReadyCallbacks || [];
+					while (q.length) {
+						try { (q.shift())(); } catch(e){}
+					}
+				};
+				try {
+					if (google && google.maps && typeof google.maps.importLibrary === 'function') {
+						Promise.resolve()
+							.then(function(){ return google.maps.importLibrary('maps'); })
+							.then(function(){ return google.maps.importLibrary('marker'); })
+							.then(runCallbacks)
+							.catch(runCallbacks);
+					} else {
+						runCallbacks();
+					}
+				} catch (e) {
+					runCallbacks();
+				}
+			};
+		}
+
+		if (document.getElementById('gmaps-js')) return;
+
+		var s = document.createElement('script');
+		s.id = 'gmaps-js';
+		s.async = true;
+		s.defer = true;
+		var src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) +
+		          '&loading=async&callback=' + cbName;
+		if (params) {
+			src += (params.charAt(0) === '&' ? params : '&' + params);
+		}
+		s.src = src;
+		document.head.appendChild(s);
+	}
+
+	// Expose
+	if (!window.createMapMarker) window.createMapMarker = createMapMarker;
+	if (!window.loadGoogleMaps) window.loadGoogleMaps = loadGoogleMaps;
+
+})(window);
+

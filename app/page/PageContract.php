@@ -847,7 +847,7 @@ class PageContract extends PageBase implements PageModel{
 				$cli = DboClienti::finder()->findBySql("SELECT c.nume, c.cif FROM clienti c WHERE c.clientid = '".$p->clientid."'");
 
 				$val_ron = $p->valoare_rata_eur * $curs;
-				$val_ron_ftva = $val_ron / 1.19;
+				$val_ron_ftva = $val_ron / 1.21;
 				$val_tva = $val_ron - $val_ron_ftva;
 
 				$data[] = array(
@@ -894,7 +894,7 @@ class PageContract extends PageBase implements PageModel{
 
 		$val_eur = $cf->valoare_rata_eur;
 		$val_ron = $val_eur * $curs;
-		$val_ron_ftva = $val_ron / 1.19;
+		$val_ron_ftva = $val_ron / 1.21;
 		$val_tva = $val_ron - $val_ron_ftva;
 		$nr_rata = $cf->nr_rate_emise + $cf->nr_rata_start;
 		$denumire = "Chirie lunara conform contract nr. " . $cf->nrcontract;
@@ -941,10 +941,10 @@ class PageContract extends PageBase implements PageModel{
 		$fur = json_decode(stripslashes($a->set_option), true);
 		$cif = str_replace("RO", "", $fur["cf"]);
 
-		$continut = array(array("Linie" => array("LinieNrCrt" => 1, "Descriere" => cleanText($denumire), "CodArticolFurnizor" => "", "CodArticolClient" => "", "CodBare" => "", "InformatiiSuplimentare" => "Contract nr. " . $cf->nrcontract, "UM" => "buc", "Cantitate" => "1.000", "Pret" => number_format($val_ftva, 2, '.', ''), "Valoare" => number_format($val_ftva, 2, '.', ''), "ProcTVA" => "19", "TVA" => number_format($val_tva, 2, '.', ''), "Cont" => $cf->cont_contabil)));
+		$continut = array(array("Linie" => array("LinieNrCrt" => 1, "Descriere" => cleanText($denumire), "CodArticolFurnizor" => "", "CodArticolClient" => "", "CodBare" => "", "InformatiiSuplimentare" => "Contract nr. " . $cf->nrcontract, "UM" => "buc", "Cantitate" => "1.000", "Pret" => number_format($val_ftva, 2, '.', ''), "Valoare" => number_format($val_ftva, 2, '.', ''), "ProcTVA" => "21", "TVA" => number_format($val_tva, 2, '.', ''), "Cont" => $cf->cont_contabil)));
 
 		$factura_array = array("Factura" => array(
-			"Antet" => array("FurnizorNume" => $fur["numefirma"], "FurnizorCIF" => $cif, "FurnizorNrRegCom" => $fur["reg"], "FurnizorCapital" => "200", "FurnizorAdresa" => $fur["adresa"]." ".$fur["localitate"]." ".$fur["judet"], "FurnizorBanca" => $fur["banca"], "FurnizorIBAN" => $fur["cont"], "FurnizorInformatiiSuplimentare" => "", "ClientNume" => $cli->nume, "ClientInformatiiSuplimentare" => "", "ClientCIF" => $cli->cif, "ClientNrRegCom" => $cli->regcom, "ClientAdresa" => $cli->adresa1." ".$cli->localitate." ".$cli->judet, "ClientBanca" => "", "ClientIBAN" => "", "FacturaNumar" => "", "FacturaData" => date('d.m.Y'), "FacturaScadenta" => date('d.m.Y'), "FacturaTaxareInversa" => "Nu", "FacturaTVAIncasare" => "Nu", "FacturaInformatiiSuplimentare" => "CR" . $cf->contract_facturare_id, "FacturaMoneda" => "RON", "FacturaCotaTVA" => "19", "FacturaGreutate" => "0.000"),
+			"Antet" => array("FurnizorNume" => $fur["numefirma"], "FurnizorCIF" => $cif, "FurnizorNrRegCom" => $fur["reg"], "FurnizorCapital" => "200", "FurnizorAdresa" => $fur["adresa"]." ".$fur["localitate"]." ".$fur["judet"], "FurnizorBanca" => $fur["banca"], "FurnizorIBAN" => $fur["cont"], "FurnizorInformatiiSuplimentare" => "", "ClientNume" => $cli->nume, "ClientInformatiiSuplimentare" => "", "ClientCIF" => $cli->cif, "ClientNrRegCom" => $cli->regcom, "ClientAdresa" => $cli->adresa1." ".$cli->localitate." ".$cli->judet, "ClientBanca" => "", "ClientIBAN" => "", "FacturaNumar" => "", "FacturaData" => date('d.m.Y'), "FacturaScadenta" => date('d.m.Y'), "FacturaTaxareInversa" => "Nu", "FacturaTVAIncasare" => "Nu", "FacturaInformatiiSuplimentare" => "CR" . $cf->contract_facturare_id, "FacturaMoneda" => "RON", "FacturaCotaTVA" => "21", "FacturaGreutate" => "0.000"),
 			"Detalii" => array("Continut" => $continut),
 			"Sumar" => array("TotalValoare" => number_format($val_ftva, 2, '.', ''), "TotalTVA" => number_format($val_tva, 2, '.', ''), "Total" => number_format($val_total, 2, '.', '')),
 			"Observatii" => array("txtObservatii" => "Contract nr. " . $cf->nrcontract, "SoldClient" => "", "ModalitatePlata" => "")

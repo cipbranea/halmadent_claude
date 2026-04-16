@@ -1,0 +1,250 @@
+/* aici gasim variabilele de css pentru ui-v2 */
+:root {
+    /* grey */
+    --grey-1000 : #060613;
+    --grey-500 : #77778C;
+    --grey-300 : #9D9DB2;
+    --grey-100: #DADAE5;
+    --grey-75: #E9E9F0;
+    --grey-50: #F2F2F5; /* culoarea de fundal a meniului */
+    --grey-25: #F7F7FA;
+    --grey-0: #FFFFFF;
+
+    /* brand */
+
+    --brand-1000 : #050515;
+    --brand-900 : #050515;
+    --brand-800 : #191768;
+    --brand-700 : #252299; /* culoarea de baza a butonului info */
+    --brand-600 : #2D2ABC;
+    --brand-500 : #4743D5;
+    --brand-400 : #706DDF;
+    --brand-300 : #9997E8;
+    --brand-200 : #C2C0F1;
+    --brand-100 : #EBEAFA;
+
+    /* orange */
+
+    --orange-1000 : #190A00;
+    --orange-900 : #4C1F01;
+    --orange-800 : #7E3402;
+    --orange-700 : #B04902;
+    --orange-600 : #E35E03;
+    --orange-500 : #FC7010;
+    --orange-400 : #FD964F;
+    --orange-300 : #FDB481;
+    --orange-200 : #FED2B3;
+    --orange-100 : #FFF0E6;
+
+    /* error */
+    --error-600 : #D92D20;
+    --error-500 : #F04438;
+    --error-400 : #F97066;
+    --error-300 : #FDA29B;
+    --error-200 : #FECDCA;
+    --error-100 : #FEE4E2;
+    --error-50 : #FEF5F4;
+
+    /* warning */
+    --warning-600 : #DC6803;
+    --warning-500 : #F79009;
+    --warning-400 : #FDB022;
+    --warning-300 : #FEC84B;
+    --warning-200 : #FEDF89;
+    --warning-100 : #FEF0C7;
+    --warning-50 : #fef8e5;
+    
+    /* success */
+    --success-600 : #079455;
+    --success-500 : #17B26A;
+    --success-400 : #47CD89;
+    --success-300 : #75E0A7;
+    --success-200 : #ABEFC6;
+    --success-100 : #DCFAE6;
+    --success-50 : #EDFCF2;
+
+
+    /* info */
+    --info-50: #DEF2FC;
+    
+    /* radius */
+    --radius-none-px : 0px;
+    --radius-s-px : 4px;
+    --radius-md-px : 6px;
+    --radius-10-px: 10px;
+    --radius-l-px: 12px;
+    --radius-xl-px: 16px;
+    --radius-2xl-px: 20px;
+    --radius-3xl-px: 24px;
+    --radius-4xl-px: 32px;
+    --radius-full-px: 9999px;
+
+
+    --radius-none-rem : 0rem;
+    --radius-s-rem : 0.25rem;
+    --radius-md-rem : 0.5rem;
+    --radius-l-rem : 0.75rem;
+    --radius-xl-rem : 1rem;
+    --radius-2xl-rem : 1.25rem;
+    --radius-3xl-rem : 1.5rem;
+    --radius-4xl-rem : 2rem;
+    --radius-full-rem : 9999rem;
+
+    /* spacing */
+    --spacing-0: 0px;
+    --spacing-2: 2px;
+    --spacing-4: 4px;
+    --spacing-6: 6px;
+    --spacing-8: 8px;
+    --spacing-10: 10px;
+    --spacing-12: 12px;
+    --spacing-14: 14px;
+    --spacing-16: 16px;
+    --spacing-18: 18px;
+    --spacing-20: 20px;
+    --spacing-24: 24px;
+    --spacing-28: 28px;
+    --spacing-32: 32px;
+    --spacing-40: 40px;
+    --spacing-48: 48px;
+    --spacing-56: 56px;
+    --spacing-64: 64px;
+
+    /* typography */
+    --typography-font-family: 'Mona Sans';
+    --heading-1-font-size: 48px;
+    --heading-2-font-size: 40px;
+    --heading-3-font-size: 32px;
+    --heading-4-font-size: 24px;
+    --heading-5-font-size: 20px;
+
+    --body-xl-font-size: 18px;
+    --body-l-font-size: 16px;
+    --body-m-font-size: 14px;
+    --body-s-font-size: 12px;
+
+    --heading-1-line-height: 60px;
+    --heading-2-line-height: 48px;
+    --heading-3-line-height: 40px;
+    --heading-4-line-height: 32px;
+    --heading-5-line-height: 28px;
+
+    --body-xl-line-height: 28px;
+    --body-l-line-height: 24px;
+    --body-m-line-height: 22px;
+    --body-s-line-height: 18px;
+
+    --heading-1-letter-spacing: -0.5px;
+    --heading-2-letter-spacing: 0px;
+    --heading-3-letter-spacing: 0px;
+    --heading-4-letter-spacing: 0px;
+    --heading-5-letter-spacing: 0px;
+    --body-xl-letter-spacing: 0px;
+    --body-l-letter-spacing: 0px;
+    --body-m-letter-spacing: 0px;
+    --body-s-letter-spacing: 0px;
+
+    --tt-dur: 200ms;                        
+    --tt-ease: cubic-bezier(.22,1,.36,1);    
+    --tt-distance: 10px;                     
+    --tt-scale: .97;     
+    --tt-gap: 4px;               
+    --sticky-h: 64px;
+
+/* switch toggles */
+--sw-brand: var(--brand-700, #252299);
+--sw-off-bg: var(--grey-25);
+--sw-ring: 0 0 0 2px var(--grey-0, #FFF), 0 0 0 4px var(--sw-brand);
+--sw-ease: cubic-bezier(.25,.85,.25,1);
+--sw-dur: 280ms;
+
+
+/* scrollbars */
+--scrollbar-thumb: color-mix(in srgb, var(--grey-1000) 15%, transparent);
+--scrollbar-thumb-fallback: rgba(0,0,0,.15);
+
+
+--btn-height-xs: 28px;
+--btn-height: 36px;
+--btn-height-m: 40px;
+--btn-height-l: 44px;
+--btn-height-xl: 48px;
+
+--input-height: 36px;
+
+  --mmenu-width: 230px;
+  --abon-info-width: 198px;
+  --header-h:56px;
+--sidebar-w:230px;
+
+--icon-btn-size: 36px;
+--icon-size-md: 16px;
+
+--navigation-dt-height: 40px;
+--navigation-dt-btns-height: 32px;
+--navigation-dt-btns-width: 32px;
+
+--dropdown-menu-li-height: 32px;
+
+--dd-dur-open: 240ms;                         /* 220–260ms e sweet spot */
+--dd-ease-out: cubic-bezier(.22, 1, .36, 1);  /* ease-out premium */
+
+--select-items-height: 32px;
+--v2-gap: 16px;
+
+--Icon-Warning: #FEC84B;
+--spacing-2xl: 999px; /* fallback */
+
+
+--v2-savebar-height: 56px;
+--v2-savebar-gap: 8px;
+--v2-savebar-bg: var(--grey-0);
+--v2-savebar-border: var(--grey-75);
+
+--z-left-rail: 145;  /* mmenu */
+--z-savebar:   144;  /* bara sub mmenu */
+--left-rail-w: 229px;/* fallback mmenu docked */
+
+--mobile-menu-btn-height: 44px;
+
+--pad-header-x: 0 16px;
+--sticky-nav-h: 64px;
+
+--modal-enter-y: 24px;
+--modal-duration: .35s;
+--modal-ease: cubic-bezier(.25,.85,.25,1);
+--backdrop-opacity: .30;
+
+/* btn sm */
+--btn-sm-height: 36px;
+--btn-sm-width: 36px;
+--btn-sm-padding: 8px;
+
+/* btn md */
+--btn-md-height: 40px;
+--btn-md-width: 40px;
+--btn-md-padding: 10px;
+
+/* btn lg */
+--btn-lg-height: 44px;
+--btn-lg-width: 44px;
+--btn-lg-padding: 12px;
+
+/* btn xl */
+--btn-xl-height: 48px;
+--btn-xl-width: 48px;
+--btn-xl-padding: 14px;
+
+/* modal footer */
+--v2-modal-footer-height: 72px;
+--icon-xl: 40px;
+}
+
+@media (min-width: 992px) {
+  :root { --pad-header-x: 0 24px; } 
+}
+
+@media (max-width: 992px) {
+  :root { --header-h: 48px; }
+}
+

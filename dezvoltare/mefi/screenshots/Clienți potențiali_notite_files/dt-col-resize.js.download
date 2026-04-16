@@ -1,0 +1,547 @@
+/**
+ * DataTables Column Resize — custom lightweight implementation
+ * Works with scrollX + FixedHeader by targeting the scrollHead <th> elements
+ * and syncing widths across all 3 header layers (scrollHead, scrollBody colgroup,
+ * and FixedHeader floating clone).
+ *
+ * Drag also works on the sticky (floating) header clone.
+ * Widths are persisted to localStorage per table ID.
+ */
+(function ($) {
+    'use strict';
+
+    var HANDLE_CLASS = 'dt-col-resize-handle';
+    var BODY_DRAGGING = 'dt-col-resizing';
+    var MIN_COL_WIDTH = 50;
+    var LS_PREFIX = 'dtColW_';
+
+    function _colMinWidth($scrollHead, colIdx) {
+        var $th = $scrollHead.find('thead th').eq(colIdx);
+        var custom = $th.attr('data-min-width');
+        return custom ? parseInt(custom, 10) : MIN_COL_WIDTH;
+    }
+
+    window.resetDtColWidths = function (dtApi) {
+        if (!dtApi || !$.fn.DataTable.isDataTable(dtApi.table().node())) return;
+
+        var tableId = $(dtApi.table().node()).attr('id') || '';
+        if (tableId) localStorage.removeItem(LS_PREFIX + tableId);
+
+        var $wrapper = $(dtApi.table().container());
+        var $scrollHead = $wrapper.find('.dt-scroll-head, .dataTables_scrollHead').first();
+        var $scrollBody = $wrapper.find('.dt-scroll-body, .dataTables_scrollBody').first();
+
+        var $headTable = $scrollHead.find('table').first();
+        var $bodyTable = $scrollBody.find('table').first();
+
+        [$headTable, $bodyTable].forEach(function ($t) {
+            $t.css({ 'table-layout': '', 'width': '' }).removeClass('dt-col-resized');
+            $t.find('colgroup col').css({ width: '', minWidth: '' });
+            $t.find('thead th').css({ width: '', minWidth: '', maxWidth: '' });
+            $t.find('tbody td').css({ minWidth: '', maxWidth: '' });
+        });
+
+        var $innerDiv = $scrollHead.children().first();
+        if ($innerDiv.length) $innerDiv.css('width', '');
+
+        var $float = $('.fixedHeader-floating').first();
+        if ($float.length) {
+            $float.css({ 'table-layout': '', 'width': '' }).removeClass('dt-col-resized');
+            $float.find('colgroup col').css({ width: '', minWidth: '' });
+            $float.find('thead th').css({ width: '', minWidth: '', maxWidth: '' });
+        }
+
+        dtApi.columns.adjust().draw(false);
+    };
+
+    window.initDtColResize = function (dtApi) {
+        if (!dtApi || !$.fn.DataTable.isDataTable(dtApi.table().node())) return;
+
+        var $wrapper = $(dtApi.table().container());
+        var $scrollHead = $wrapper.find('.dt-scroll-head, .dataTables_scrollHead').first();
+        var $scrollBody = $wrapper.find('.dt-scroll-body, .dataTables_scrollBody').first();
+        var tableId = $(dtApi.table().node()).attr('id') || '';
+
+        if (!$scrollHead.length || !$scrollBody.length) return;
+
+        var ctx = {
+            $scrollHead: $scrollHead,
+            $scrollBody: $scrollBody,
+            dtApi: dtApi,
+            tableId: tableId
+        };
+
+        _attachHandles(ctx, $scrollHead);
+
+        _setupFloatingObserver(ctx);
+
+        var restoreTimer = null;
+        function _scheduleRestore() {
+            if (restoreTimer) clearTimeout(restoreTimer);
+            restoreTimer = setTimeout(function () {
+                _restoreWidths(ctx);
+                _reattachFloating(ctx);
+            }, 200);
+        }
+
+        dtApi.off('draw.dtColResize').on('draw.dtColResize', function () {
+            _attachHandles(ctx, $scrollHead);
+            _scheduleRestore();
+        });
+
+        dtApi.off('column-sizing.dtColResize').on('column-sizing.dtColResize', function () {
+            _scheduleRestore();
+        });
+
+        dtApi.off('column-visibility.dtColResize').on('column-visibility.dtColResize', function () {
+            var $headTable = _getHeadTable(ctx.$scrollHead);
+            var $bodyTable = _getBodyTable(ctx);
+            $headTable.css({ 'table-layout': '', 'width': '' }).removeClass('dt-col-resized');
+            $bodyTable.css({ 'table-layout': '', 'width': '' }).removeClass('dt-col-resized');
+            $headTable.find('colgroup col').css({ width: '', minWidth: '' });
+            $bodyTable.find('colgroup col').css({ width: '', minWidth: '' });
+            $headTable.find('thead th').css({ width: '', minWidth: '', maxWidth: '' });
+            var $innerDiv = ctx.$scrollHead.children().first();
+            if ($innerDiv.length) $innerDiv.css('width', '');
+            if (ctx.tableId) localStorage.removeItem(LS_PREFIX + ctx.tableId);
+        });
+
+        var resizeTimer = null;
+        function _onWindowResize() {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                var $headTable = _getHeadTable(ctx.$scrollHead);
+                if (!$headTable.hasClass('dt-col-resized')) return;
+                _restoreWidths(ctx);
+            }, 150);
+        }
+        $(window).on('resize.dtColResize_' + tableId, _onWindowResize);
+
+        dtApi.off('destroy.dtColResize').on('destroy.dtColResize', function () {
+            if (restoreTimer) clearTimeout(restoreTimer);
+            if (resizeTimer) clearTimeout(resizeTimer);
+            $(window).off('resize.dtColResize_' + tableId);
+            $scrollHead.find('.' + HANDLE_CLASS).remove();
+            $('body').removeClass(BODY_DRAGGING);
+            $(document).off('.dtColResizeFloat');
+        });
+
+        _scheduleRestore();
+    };
+
+    /* ------------------------------------------------------------------ */
+    /*  DOM helpers                                                        */
+    /* ------------------------------------------------------------------ */
+
+    function _getHeadTable($scrollHead) {
+        return $scrollHead.find('table').first();
+    }
+    function _getBodyTable(ctx) {
+        return ctx.$scrollBody.find('table').first();
+    }
+    function _getHeadCols($scrollHead) {
+        return _getHeadTable($scrollHead).find('colgroup col');
+    }
+    function _getBodyCols(ctx) {
+        return _getBodyTable(ctx).find('colgroup col');
+    }
+    function _getHeadThs($scrollHead) {
+        return $scrollHead.find('thead th');
+    }
+    function _getFloat() {
+        return $('.fixedHeader-floating').first();
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Attach drag handles to a header container (scrollHead or floating) */
+    /* ------------------------------------------------------------------ */
+
+    function _attachHandles(ctx, $headerRoot) {
+        var $ths = $headerRoot.find('thead th');
+        $ths.each(function () {
+            var $th = $(this);
+            if ($th.find('.' + HANDLE_CLASS).length) return;
+            $th.css('position', 'relative');
+            $th.append('<div class="' + HANDLE_CLASS + '"></div>');
+        });
+
+        $headerRoot.off('mousedown.dtColResize touchstart.dtColResize').on('mousedown.dtColResize touchstart.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            _onHandleMousedown(e, ctx);
+        });
+
+        $headerRoot.off('click.dtColResize').on('click.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        });
+
+        $headerRoot.off('dblclick.dtColResize').on('dblclick.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            _autoFitColumn($(e.currentTarget).closest('th').index(), ctx);
+            return false;
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Watch for FixedHeader floating clone appearing / re-cloning       */
+    /* ------------------------------------------------------------------ */
+
+    function _setupFloatingObserver(ctx) {
+        var mo = new MutationObserver(function () {
+            _reattachFloating(ctx);
+        });
+        mo.observe(document.body, { childList: true });
+
+        ctx._floatObserver = mo;
+        ctx.dtApi.off('destroy.dtColResizeMO').on('destroy.dtColResizeMO', function () {
+            mo.disconnect();
+        });
+    }
+
+    function _reattachFloating(ctx) {
+        var $float = _getFloat();
+        if (!$float.length) return;
+        if ($float.data('dtColResizeBound')) return;
+        $float.data('dtColResizeBound', true);
+
+        var $ths = $float.find('thead th');
+        $ths.each(function () {
+            var $th = $(this);
+            if ($th.find('.' + HANDLE_CLASS).length) return;
+            $th.css('position', 'relative');
+            $th.append('<div class="' + HANDLE_CLASS + '"></div>');
+        });
+
+        $float.off('mousedown.dtColResize touchstart.dtColResize').on('mousedown.dtColResize touchstart.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            _onHandleMousedown(e, ctx);
+        });
+
+        $float.off('click.dtColResize').on('click.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        });
+
+        $float.off('dblclick.dtColResize').on('dblclick.dtColResize', '.' + HANDLE_CLASS, function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            _autoFitColumn($(e.currentTarget).closest('th').index(), ctx);
+            return false;
+        });
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Core drag handler (works from either scrollHead or floating)      */
+    /*  Supports both mouse and touch events                              */
+    /* ------------------------------------------------------------------ */
+
+    function _getEventXY(e) {
+        if (e.type && e.type.indexOf('touch') === 0) {
+            var touch = e.originalEvent ? (e.originalEvent.touches[0] || e.originalEvent.changedTouches[0]) : (e.touches[0] || e.changedTouches[0]);
+            return { pageX: touch.pageX, pageY: touch.pageY };
+        }
+        return { pageX: e.pageX, pageY: e.pageY };
+    }
+
+    function _onHandleMousedown(e, ctx) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var pos = _getEventXY(e);
+        var $handle = $(e.currentTarget);
+        var $th = $handle.closest('th');
+        var colIdx = $th.index();
+
+        var $refThs = _getHeadThs(ctx.$scrollHead);
+        var startW = $refThs.eq(colIdx).outerWidth();
+        var hasNext = colIdx + 1 < $refThs.length;
+        var startNextW = hasNext ? $refThs.eq(colIdx + 1).outerWidth() : 0;
+        var startX = pos.pageX;
+        var dragged = false;
+
+        $handle.addClass('dt-col-resize-active');
+        $('body').addClass(BODY_DRAGGING);
+
+        var $scrollContainer = ctx.$scrollBody;
+        $scrollContainer.css('position', 'relative');
+
+        var $guide = $('<div class="dt-col-resize-guide"></div>');
+        $scrollContainer.append($guide);
+
+        function _positionGuide() {
+            var $refTh = _getHeadThs(ctx.$scrollHead).eq(colIdx);
+            if (!$refTh.length) return;
+            var thRect = $refTh[0].getBoundingClientRect();
+            var bodyRect = $scrollContainer[0].getBoundingClientRect();
+            var left = thRect.right - bodyRect.left + $scrollContainer[0].scrollLeft;
+            var top = $scrollContainer[0].scrollTop;
+            var height = $scrollContainer[0].clientHeight;
+            $guide.css({ left: left + 'px', top: top + 'px', height: height + 'px' });
+        }
+        _positionGuide();
+
+        var $headTable = _getHeadTable(ctx.$scrollHead);
+        var $bodyTable = _getBodyTable(ctx);
+        $headTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+        $bodyTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+
+        _lockCurrentWidths(ctx);
+
+        var minW = _colMinWidth(ctx.$scrollHead, colIdx);
+        var minNextW = hasNext ? _colMinWidth(ctx.$scrollHead, colIdx + 1) : MIN_COL_WIDTH;
+
+        function _onMove(ev) {
+            dragged = true;
+            var p = _getEventXY(ev);
+            var delta = p.pageX - startX;
+            var newW = Math.max(minW, startW + delta);
+
+            if (hasNext && delta < 0) {
+                var maxShrink = startW - minW;
+                if (-delta > maxShrink) delta = -maxShrink;
+                newW = startW + delta;
+                var nextW = startNextW - delta;
+                _setColWidth(colIdx, newW, ctx);
+                _setColWidth(colIdx + 1, nextW, ctx);
+            } else {
+                _setColWidth(colIdx, newW, ctx);
+            }
+
+            _recalcTableWidth(ctx);
+            _positionGuide();
+        }
+
+        function _onEnd() {
+            $(document).off('mousemove.dtColResize mouseup.dtColResize touchmove.dtColResize touchend.dtColResize');
+            $handle.removeClass('dt-col-resize-active');
+            $('body').removeClass(BODY_DRAGGING);
+            $guide.remove();
+
+            _recalcTableWidth(ctx);
+            _pushWidthsToFixedHeader(ctx);
+            _saveWidths(ctx);
+
+            if (dragged) {
+                _blockNextSort(ctx);
+            }
+            dragged = false;
+        }
+
+        $(document).on('mousemove.dtColResize touchmove.dtColResize', _onMove);
+        $(document).on('mouseup.dtColResize touchend.dtColResize', _onEnd);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Double-click auto-fit column to content width                      */
+    /* ------------------------------------------------------------------ */
+
+    function _autoFitColumn(colIdx, ctx) {
+        var $headTable = _getHeadTable(ctx.$scrollHead);
+        var $bodyTable = _getBodyTable(ctx);
+
+        $headTable.css('table-layout', '');
+        $bodyTable.css('table-layout', '');
+        $headTable.find('colgroup col').eq(colIdx).css({ width: '', minWidth: '' });
+        $bodyTable.find('colgroup col').eq(colIdx).css({ width: '', minWidth: '' });
+        _getHeadThs(ctx.$scrollHead).eq(colIdx).css({ width: '', minWidth: '', maxWidth: '' });
+
+        $bodyTable.find('tbody tr').each(function () {
+            $(this).children('td').eq(colIdx).css({ minWidth: '', maxWidth: '' });
+        });
+
+        $headTable[0].offsetWidth;
+
+        var maxW = 0;
+        var $th = _getHeadThs(ctx.$scrollHead).eq(colIdx);
+        if ($th.length) maxW = $th[0].scrollWidth;
+
+        $bodyTable.find('tbody tr').each(function () {
+            var td = $(this).children('td')[colIdx];
+            if (td && td.scrollWidth > maxW) maxW = td.scrollWidth;
+        });
+
+        maxW = Math.max(_colMinWidth(ctx.$scrollHead, colIdx), maxW + 4);
+
+        $headTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+        $bodyTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+
+        _lockCurrentWidths(ctx);
+        _setColWidth(colIdx, maxW, ctx);
+        _recalcTableWidth(ctx);
+        _pushWidthsToFixedHeader(ctx);
+        _saveWidths(ctx);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Block sort after drag                                              */
+    /* ------------------------------------------------------------------ */
+
+    function _blockNextSort(ctx) {
+        var targets = ctx.$scrollHead.find('thead th');
+        var $float = _getFloat();
+        if ($float.length) targets = targets.add($float.find('thead th'));
+
+        targets.one('click.dtColResizeBlock', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        });
+        setTimeout(function () {
+            targets.off('click.dtColResizeBlock');
+        }, 200);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Width manipulation                                                 */
+    /* ------------------------------------------------------------------ */
+
+    function _lockCurrentWidths(ctx) {
+        var $headThs  = _getHeadThs(ctx.$scrollHead);
+        var $headCols = _getHeadCols(ctx.$scrollHead);
+        var $bodyCols = _getBodyCols(ctx);
+
+        $headThs.each(function (i) {
+            var w = $(this).outerWidth();
+            $(this).css({ width: w + 'px', minWidth: '0px', maxWidth: 'none' });
+            if ($headCols.length > i) $($headCols[i]).css({ width: w + 'px', minWidth: '0px' });
+            if ($bodyCols.length > i) $($bodyCols[i]).css({ width: w + 'px', minWidth: '0px' });
+        });
+
+        var $bodyTds = _getBodyTable(ctx).find('tbody tr:first-child td');
+        $bodyTds.each(function () {
+            $(this).css({ minWidth: '0px', maxWidth: 'none' });
+        });
+
+        var $float = _getFloat();
+        if ($float.length) {
+            var $fCols = $float.find('colgroup col');
+            $float.find('thead th').each(function (i) {
+                var w = $headThs.eq(i).outerWidth();
+                $(this).css({ width: w + 'px', minWidth: '0px', maxWidth: 'none' });
+                if ($fCols.length > i) $($fCols[i]).css({ width: w + 'px', minWidth: '0px' });
+            });
+            $float.css('table-layout', 'fixed');
+        }
+    }
+
+    function _setColWidth(colIdx, newW, ctx) {
+        var px = newW + 'px';
+        var zero = { width: px, minWidth: '0px' };
+
+        var $headTh = _getHeadThs(ctx.$scrollHead).eq(colIdx);
+        if ($headTh.length) $headTh.css(zero);
+
+        var $headCols = _getHeadCols(ctx.$scrollHead);
+        if ($headCols.length > colIdx) $($headCols[colIdx]).css(zero);
+
+        var $bodyCols = _getBodyCols(ctx);
+        if ($bodyCols.length > colIdx) $($bodyCols[colIdx]).css(zero);
+
+        var $float = _getFloat();
+        if ($float.length) {
+            var $fThs = $float.find('thead th');
+            if ($fThs.length > colIdx) $($fThs[colIdx]).css(zero);
+            var $fCols = $float.find('colgroup col');
+            if ($fCols.length > colIdx) $($fCols[colIdx]).css(zero);
+        }
+    }
+
+    function _recalcTableWidth(ctx) {
+        var total = 0;
+        _getHeadThs(ctx.$scrollHead).each(function () { total += $(this).outerWidth(); });
+
+        var containerW = ctx.$scrollBody[0].clientWidth || 0;
+        if (total < containerW) total = containerW;
+
+        var px = total + 'px';
+        _getHeadTable(ctx.$scrollHead).css('width', px);
+        _getBodyTable(ctx).css('width', px);
+
+        var $innerDiv = ctx.$scrollHead.children().first();
+        if ($innerDiv.length) $innerDiv.css('width', px);
+
+        var $float = _getFloat();
+        if ($float.length) $float.css('width', px);
+    }
+
+    function _pushWidthsToFixedHeader(ctx) {
+        var $float = _getFloat();
+        if (!$float.length) return;
+        var $fThs  = $float.find('thead th');
+        var $fCols = $float.find('colgroup col');
+        var $headThs = _getHeadThs(ctx.$scrollHead);
+        var $headCols = _getHeadCols(ctx.$scrollHead);
+
+        $float.css('table-layout', 'fixed').addClass('dt-col-resized');
+
+        $headThs.each(function (i) {
+            var w = $(this).css('width');
+            if ($fThs.length > i) $($fThs[i]).css({ width: w, minWidth: '0px' });
+            if ($fCols.length > i && $headCols.length > i) {
+                $($fCols[i]).css({ width: $($headCols[i]).css('width'), minWidth: '0px' });
+            }
+        });
+
+        var total = 0;
+        $headThs.each(function () { total += $(this).outerWidth(); });
+        $float.css('width', total + 'px');
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Persist / Restore via localStorage                                 */
+    /* ------------------------------------------------------------------ */
+
+    function _saveWidths(ctx) {
+        if (!ctx.tableId) return;
+        try {
+            var containerW = ctx.$scrollBody[0].clientWidth || 1;
+            var pcts = [];
+            _getHeadThs(ctx.$scrollHead).each(function () {
+                pcts.push(parseFloat((($(this).outerWidth() / containerW) * 100).toFixed(4)));
+            });
+            localStorage.setItem(LS_PREFIX + ctx.tableId, JSON.stringify({ v: 2, pct: pcts }));
+        } catch (_e) {}
+    }
+
+    function _restoreWidths(ctx) {
+        if (!ctx.tableId) return;
+        try {
+            var raw = localStorage.getItem(LS_PREFIX + ctx.tableId);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+
+            var widths, containerW = ctx.$scrollBody[0].clientWidth || 1;
+
+            if (data && data.v === 2 && Array.isArray(data.pct)) {
+                var $restoreThs = _getHeadThs(ctx.$scrollHead);
+                widths = data.pct.map(function (p, i) { return Math.max(_colMinWidth(ctx.$scrollHead, i), Math.round(p / 100 * containerW)); });
+            } else if (Array.isArray(data)) {
+                widths = data;
+            } else {
+                return;
+            }
+
+            var $ths = _getHeadThs(ctx.$scrollHead);
+            if (widths.length !== $ths.length) {
+                localStorage.removeItem(LS_PREFIX + ctx.tableId);
+                return;
+            }
+
+            var $headTable = _getHeadTable(ctx.$scrollHead);
+            var $bodyTable = _getBodyTable(ctx);
+            $headTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+            $bodyTable.css('table-layout', 'fixed').addClass('dt-col-resized');
+
+            for (var i = 0; i < widths.length; i++) {
+                _setColWidth(i, widths[i], ctx);
+            }
+
+            _recalcTableWidth(ctx);
+            _pushWidthsToFixedHeader(ctx);
+        } catch (_e) {
+            localStorage.removeItem(LS_PREFIX + ctx.tableId);
+        }
+    }
+
+})(jQuery);
