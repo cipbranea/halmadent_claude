@@ -1,4 +1,4 @@
-$(document).ready(function(){		
+﻿$(document).ready(function(){		
 	
 	loadGridClienti();
 	loadGridAdrese();
@@ -190,7 +190,7 @@ _log(dtable);
 	        var data = table.row(this).data();
 	        resetareForm('ClientForm');
 	        $("#clientid").val( data['clientid'] );
-	        crmInit();
+	        crmLoadProfil(data['clientid']);
 	        $("#cli_clientid").val( data['clientid'] );
 	        $("#client_name").text( data['nume'] );
 	        detaliiClient( $("#cli_clientid").val() );   
@@ -650,7 +650,9 @@ function crmLoadProfil(clientid) {
 
         crmRecalcScore();
         $('#crm_content').show();
-    }, 'json');
+    }, 'json').fail(function(){
+        $('#crm_loading').hide();
+    });
 }
 
 function crmSetSpecializari(val) {
