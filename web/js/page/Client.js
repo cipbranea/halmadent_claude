@@ -695,11 +695,11 @@ function crmRenderMedici() {
     crmMedici.forEach(function(m, idx){
         if( m._delete ) return;
         html += '<tr data-idx="' + idx + '">' +
-            '<td><input type="text" class="form-control input-sm" value="' + (m.nume||'') + '" data-field="nume"></td>' +
-            '<td><input type="text" class="form-control input-sm" value="' + (m.specialitate||'') + '" data-field="specialitate"></td>' +
-            '<td><input type="text" class="form-control input-sm" value="' + (m.telefon||'') + '" data-field="telefon"></td>' +
-            '<td><input type="text" class="form-control input-sm" value="' + (m.email||'') + '" data-field="email"></td>' +
-            '<td><select class="form-control input-sm" data-field="activ">' +
+            '<td><input type="text" class="form-control" value="' + (m.nume||'') + '" data-field="nume"></td>' +
+            '<td><input type="text" class="form-control" value="' + (m.specialitate||'') + '" data-field="specialitate"></td>' +
+            '<td><input type="text" class="form-control" value="' + (m.telefon||'') + '" data-field="telefon"></td>' +
+            '<td><input type="text" class="form-control" value="' + (m.email||'') + '" data-field="email"></td>' +
+            '<td><select class="form-control" data-field="activ">' +
                 '<option value="1"' + (m.activ != '0' ? ' selected' : '') + '>Da</option>' +
                 '<option value="0"' + (m.activ == '0' ? ' selected' : '') + '>Nu</option>' +
             '</select></td>' +
@@ -731,21 +731,21 @@ function crmRenderEchipamente() {
         });
 
         html += '<tr data-idx="' + idx + '">' +
-            '<td><select class="form-control input-sm crm-echip-tip" data-field="tip" style="min-width:120px;">' + tipOpts + '</select></td>' +
-            '<td><select class="form-control input-sm crm-echip-brand" data-field="brand" style="min-width:100px;">' + brandOpts + '</select></td>' +
-            '<td><input type="text" class="form-control input-sm" value="' + (e.model||'') + '" data-field="model" style="min-width:80px;"></td>' +
-            '<td><input type="number" class="form-control input-sm" value="' + (e.an||'') + '" data-field="an" style="width:70px;"></td>' +
-            '<td><select class="form-control input-sm" data-field="stare">' +
+            '<td><select class="form-control crm-echip-tip" data-field="tip" style="min-width:120px;">' + tipOpts + '</select></td>' +
+            '<td><select class="form-control crm-echip-brand" data-field="brand" style="min-width:100px;">' + brandOpts + '</select></td>' +
+            '<td><input type="text" class="form-control" value="' + (e.model||'') + '" data-field="model" style="min-width:80px;"></td>' +
+            '<td><input type="number" class="form-control" value="' + (e.an||'') + '" data-field="an" style="width:70px;"></td>' +
+            '<td><select class="form-control" data-field="stare">' +
                 '<option value="">-</option>' +
                 ['Buna','Medie','Rea'].map(function(s){ return '<option value="' + s + '"' + (e.stare === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
             '</select></td>' +
-            '<td><select class="form-control input-sm crm-score-echip" data-field="multumit">' +
+            '<td><select class="form-control crm-score-echip" data-field="multumit">' +
                 '<option value="">-</option>' +
                 '<option value="Da"' + (e.multumit === 'Da' ? ' selected' : '') + '>Da</option>' +
                 '<option value="Nu"' + (e.multumit === 'Nu' ? ' selected' : '') + '>Nu</option>' +
             '</select></td>' +
-            '<td><select class="form-control input-sm" data-field="furnizor" style="min-width:100px;">' + furnOpts + '</select></td>' +
-            '<td><select class="form-control input-sm" data-field="multumire_furnizor">' +
+            '<td><select class="form-control" data-field="furnizor" style="min-width:100px;">' + furnOpts + '</select></td>' +
+            '<td><select class="form-control" data-field="multumire_furnizor">' +
                 '<option value="">-</option>' +
                 ['Multumit','Neutru','Nemultumit'].map(function(s){ return '<option value="' + s + '"' + (e.multumire_furnizor === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
             '</select></td>' +

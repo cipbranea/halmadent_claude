@@ -1,4 +1,4 @@
-<?php include_once 'box/header.phtml'; ?> 
+﻿<?php include_once 'box/header.phtml'; ?> 
 
     <body id="<?php echo $this->pname;?>" class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
     
@@ -166,7 +166,7 @@
 												&nbsp;de <span id="crm_ultima_vizita_agent">-</span>
 											</div>
 
-											<form id="CrmForm" autocomplete="off">
+											<form id="CrmForm" class="form form-group-sm" autocomplete="off">
 											<input type="hidden" id="crm_clientid" name="clientid">
 
 											<!-- 1. PROFIL FIRMA -->
@@ -180,7 +180,7 @@
 													<div class="row">
 														<div class="form-group col-md-3">
 															<label>Forma juridica</label>
-															<select name="forma_juridica" class="form-control input-sm">
+															<select name="forma_juridica" class="form-control">
 																<option value="">- alege -</option>
 																<option value="SRL">SRL</option>
 																<option value="PFA">PFA</option>
@@ -192,11 +192,11 @@
 														</div>
 														<div class="form-group col-md-3">
 															<label>Persoana de decizie</label>
-															<input type="text" name="decident_nume" class="form-control input-sm" placeholder="Nume complet">
+															<input type="text" name="decident_nume" class="form-control" placeholder="Nume complet">
 														</div>
 														<div class="form-group col-md-3">
 															<label>Rol</label>
-															<select name="decident_rol" class="form-control input-sm">
+															<select name="decident_rol" class="form-control">
 																<option value="">- alege -</option>
 																<option value="Medic">Medic</option>
 																<option value="Proprietar">Proprietar</option>
@@ -208,7 +208,7 @@
 														</div>
 														<div class="form-group col-md-3">
 															<label>Stil decizie</label>
-															<select name="stil_decizie" class="form-control input-sm">
+															<select name="stil_decizie" class="form-control">
 																<option value="">- alege -</option>
 																<option value="Rapid">Rapid / Pragmatic</option>
 																<option value="Analitic">Analitic (date/ROI)</option>
@@ -221,11 +221,11 @@
 													<div class="row">
 														<div class="form-group col-md-3">
 															<label>Telefon decident</label>
-															<input type="text" name="decident_telefon" class="form-control input-sm">
+															<input type="text" name="decident_telefon" class="form-control">
 														</div>
 														<div class="form-group col-md-3">
 															<label>Email decident</label>
-															<input type="email" name="decident_email" class="form-control input-sm">
+															<input type="email" name="decident_email" class="form-control">
 														</div>
 													</div>
 												</div>
@@ -257,7 +257,7 @@
 													</div>
 													<div class="form-group" style="margin-top:8px;">
 														<label>Altele</label>
-														<input type="text" name="specializari_altele" id="crm_specializari_altele" class="form-control input-sm" placeholder="alte specializari, separate prin virgula">
+														<input type="text" name="specializari_altele" id="crm_specializari_altele" class="form-control" placeholder="alte specializari, separate prin virgula">
 													</div>
 												</div>
 												</div>
@@ -320,21 +320,21 @@
 													<div class="row">
 														<div class="form-group col-md-6">
 															<label>Probleme generale cabinet</label>
-															<textarea name="probleme_generale" class="form-control input-sm" rows="2"></textarea>
+															<textarea name="probleme_generale" class="form-control" rows="2"></textarea>
 														</div>
 														<div class="form-group col-md-6">
 															<label>Probleme la un echipament (care?)</label>
-															<textarea name="probleme_echipament" class="form-control input-sm" rows="2"></textarea>
+															<textarea name="probleme_echipament" class="form-control" rows="2"></textarea>
 														</div>
 													</div>
 													<div class="row">
 														<div class="form-group col-md-4">
 															<label>Firma / tehnician service actual</label>
-															<input type="text" name="firma_service" class="form-control input-sm">
+															<input type="text" name="firma_service" class="form-control">
 														</div>
 														<div class="form-group col-md-4">
 															<label>Contract mentenanta</label>
-															<select name="contract_mentenanta" class="form-control input-sm">
+															<select name="contract_mentenanta" class="form-control">
 																<option value="">- alege -</option>
 																<option value="Da">Da</option>
 																<option value="Nu">Nu</option>
@@ -342,7 +342,7 @@
 														</div>
 														<div class="form-group col-md-4">
 															<label>Satisfactie service</label>
-															<select name="satisfactie_service" class="form-control input-sm crm-score-field">
+															<select name="satisfactie_service" class="form-control crm-score-field">
 																<option value="">- alege -</option>
 																<option value="Multumit">Multumit</option>
 																<option value="Neutru">Neutru</option>
@@ -365,13 +365,13 @@
 													<div class="row">
 														<div class="form-group col-md-12">
 															<label>Unde vrea sa fie peste 3-5 ani</label>
-															<textarea name="viziune" class="form-control input-sm" rows="2"></textarea>
+															<textarea name="viziune" class="form-control" rows="2"></textarea>
 														</div>
 													</div>
 													<div class="row">
 														<div class="form-group col-md-3">
 															<label>Deschide locatii noi</label>
-															<select name="locatii_noi" class="form-control input-sm crm-score-field">
+															<select name="locatii_noi" class="form-control crm-score-field">
 																<option value="">- alege -</option>
 																<option value="Da">Da</option>
 																<option value="Nu">Nu</option>
@@ -380,11 +380,11 @@
 														</div>
 														<div class="form-group col-md-3">
 															<label>Nr. locatii estimate</label>
-															<input type="number" name="nr_locatii" class="form-control input-sm" min="1" max="20">
+															<input type="number" name="nr_locatii" class="form-control" min="1" max="20">
 														</div>
 														<div class="form-group col-md-3">
 															<label>Angajeaza medici</label>
-															<select name="angajeaza_medici" class="form-control input-sm crm-score-field">
+															<select name="angajeaza_medici" class="form-control crm-score-field">
 																<option value="">- alege -</option>
 																<option value="Da">Da</option>
 																<option value="Nu">Nu</option>
@@ -393,7 +393,7 @@
 														</div>
 														<div class="form-group col-md-3">
 															<label>Prefera furnizor unic</label>
-															<select name="furnizor_unic" class="form-control input-sm crm-score-field">
+															<select name="furnizor_unic" class="form-control crm-score-field">
 																<option value="">- alege -</option>
 																<option value="Da">Da</option>
 																<option value="Nu">Nu</option>
@@ -404,11 +404,11 @@
 													<div class="row">
 														<div class="form-group col-md-6">
 															<label>Specialitati medicale cautate</label>
-															<input type="text" name="specialitati_cautate" class="form-control input-sm">
+															<input type="text" name="specialitati_cautate" class="form-control">
 														</div>
 														<div class="form-group col-md-6">
 															<label>Branduri care conteaza pentru client</label>
-															<input type="text" name="branduri_importante" class="form-control input-sm">
+															<input type="text" name="branduri_importante" class="form-control">
 														</div>
 													</div>
 												</div>
@@ -426,21 +426,21 @@
 													<div class="row">
 														<div class="form-group col-md-6">
 															<label>Cel mai bun unit folosit vreodata</label>
-															<input type="text" name="cel_mai_bun_unit" class="form-control input-sm">
+															<input type="text" name="cel_mai_bun_unit" class="form-control">
 														</div>
 														<div class="form-group col-md-6">
 															<label>Cel mai slab unit folosit vreodata</label>
-															<input type="text" name="cel_mai_slab_unit" class="form-control input-sm">
+															<input type="text" name="cel_mai_slab_unit" class="form-control">
 														</div>
 													</div>
 													<div class="row">
 														<div class="form-group col-md-6">
 															<label>Ce il enerveaza la unitul actual</label>
-															<textarea name="ce_enerveaza" class="form-control input-sm" rows="2"></textarea>
+															<textarea name="ce_enerveaza" class="form-control" rows="2"></textarea>
 														</div>
 														<div class="form-group col-md-6">
 															<label>Ce foloseste zilnic (functii / echipamente)</label>
-															<textarea name="ce_foloseste_zilnic" class="form-control input-sm" rows="2"></textarea>
+															<textarea name="ce_foloseste_zilnic" class="form-control" rows="2"></textarea>
 														</div>
 													</div>
 												</div>
@@ -458,7 +458,7 @@
 													<div class="row">
 														<div class="form-group col-md-4">
 															<label>Lead status</label>
-															<select name="crm_lead_status" class="form-control input-sm">
+															<select name="crm_lead_status" class="form-control">
 																<option value="">- alege -</option>
 																<option value="Nou">Nou</option>
 																<option value="Activ">Activ</option>
@@ -470,7 +470,7 @@
 														</div>
 														<div class="form-group col-md-4">
 															<label>Link/foto locatie</label>
-															<input type="text" name="foto_link" class="form-control input-sm" placeholder="URL foto sau Drive">
+															<input type="text" name="foto_link" class="form-control" placeholder="URL foto sau Drive">
 														</div>
 														<div class="form-group col-md-4 text-center">
 															<label>SCOR AUTOMAT</label><br>
@@ -480,7 +480,7 @@
 													</div>
 													<div class="form-group">
 														<label>Observatii agent</label>
-														<textarea name="observatii_agent" class="form-control input-sm" rows="3"></textarea>
+														<textarea name="observatii_agent" class="form-control" rows="3"></textarea>
 													</div>
 												</div>
 												</div>
