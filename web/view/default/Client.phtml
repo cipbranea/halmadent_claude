@@ -51,7 +51,13 @@
 									<li class="active"><a href="#tab_0" data-toggle="tab">Date client</a></li>
 									<li><a href="#tab_1" data-toggle="tab">Istoric lucrari</a></li>
 									<li><a href="#tab_2" data-toggle="tab">Solicitari</a></li>
-									<!-- 
+									<li id="tab_crm_nav" style="display:none;">
+										<a href="#tab_crm" data-toggle="tab">
+											CRM Profil
+											<span id="crm_score_badge" class="label label-default" style="margin-left:5px;"></span>
+										</a>
+									</li>
+									<!--
 									<li><a href="#tab_3" data-toggle="tab">Fisa financiara</a></li>
 									<li><a href="#tab_4" data-toggle="tab">Setari client</a></li>
 									 -->
@@ -145,10 +151,374 @@
 											</div>	
 										</div>
 									</div>
-									<!-- 
+									<div class="tab-pane" id="tab_crm">
+										<div id="crm_loading" class="text-center" style="padding:30px;display:none;">
+											<i class="fa fa-spinner fa-spin fa-2x"></i>
+										</div>
+										<div id="crm_content" style="display:none;">
+
+											<!-- INFO BAR -->
+											<div class="alert alert-info" id="crm_info_bar" style="padding:8px 15px;margin-bottom:10px;">
+												<strong>Scor: <span id="crm_score_live">0</span></strong>
+												&nbsp;<span id="crm_clasificare_badge" class="label">-</span>
+												&nbsp;&nbsp;|&nbsp;&nbsp;
+												Ultima vizita: <span id="crm_ultima_vizita">-</span>
+												&nbsp;de <span id="crm_ultima_vizita_agent">-</span>
+											</div>
+
+											<form id="CrmForm" autocomplete="off">
+											<input type="hidden" id="crm_clientid" name="clientid">
+
+											<!-- 1. PROFIL FIRMA -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s1" style="cursor:pointer;">
+													<strong>1) Profil firma &amp; Persoana de decizie</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s1" class="panel-collapse collapse in">
+												<div class="panel-body">
+													<div class="row">
+														<div class="form-group col-md-3">
+															<label>Forma juridica</label>
+															<select name="forma_juridica" class="form-control input-sm">
+																<option value="">- alege -</option>
+																<option value="SRL">SRL</option>
+																<option value="PFA">PFA</option>
+																<option value="SA">SA</option>
+																<option value="II">II</option>
+																<option value="CMI">CMI</option>
+																<option value="Altele">Altele</option>
+															</select>
+														</div>
+														<div class="form-group col-md-3">
+															<label>Persoana de decizie</label>
+															<input type="text" name="decident_nume" class="form-control input-sm" placeholder="Nume complet">
+														</div>
+														<div class="form-group col-md-3">
+															<label>Rol</label>
+															<select name="decident_rol" class="form-control input-sm">
+																<option value="">- alege -</option>
+																<option value="Medic">Medic</option>
+																<option value="Proprietar">Proprietar</option>
+																<option value="Administrator">Administrator/Manager</option>
+																<option value="Co-decident">Co-decident</option>
+																<option value="Achizitii">Achizitii</option>
+																<option value="Financiar">Financiar/Contabil</option>
+															</select>
+														</div>
+														<div class="form-group col-md-3">
+															<label>Stil decizie</label>
+															<select name="stil_decizie" class="form-control input-sm">
+																<option value="">- alege -</option>
+																<option value="Rapid">Rapid / Pragmatic</option>
+																<option value="Analitic">Analitic (date/ROI)</option>
+																<option value="Precaut">Precaut / Conservator</option>
+																<option value="Relational">Relational (incredere)</option>
+																<option value="Inovator">Inovator (noutati)</option>
+															</select>
+														</div>
+													</div>
+													<div class="row">
+														<div class="form-group col-md-3">
+															<label>Telefon decident</label>
+															<input type="text" name="decident_telefon" class="form-control input-sm">
+														</div>
+														<div class="form-group col-md-3">
+															<label>Email decident</label>
+															<input type="email" name="decident_email" class="form-control input-sm">
+														</div>
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<!-- 2. SPECIALIZARI -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s2" style="cursor:pointer;">
+													<strong>2) Specializari</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s2" class="panel-collapse collapse in">
+												<div class="panel-body">
+													<input type="hidden" name="specializari" id="crm_specializari_val">
+													<div id="crm_specializari_tags">
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Stomatologie generala" style="margin:2px;">Stomatologie generala</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Endodontie" style="margin:2px;">Endodontie</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Implantologie" style="margin:2px;">Implantologie</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Ortodontie" style="margin:2px;">Ortodontie</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Parodontologie" style="margin:2px;">Parodontologie</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Pedodontie" style="margin:2px;">Pedodontie</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Estetica dentara" style="margin:2px;">Estetica dentara</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Protetica" style="margin:2px;">Protetica</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Chirurgie orala" style="margin:2px;">Chirurgie orala</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Chirurgie maxilo-faciala" style="margin:2px;">Chirurgie maxilo-faciala</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Radiologie dentara" style="margin:2px;">Radiologie dentara</button>
+														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Igiena/Profilaxie" style="margin:2px;">Igiena/Profilaxie</button>
+													</div>
+													<div class="form-group" style="margin-top:8px;">
+														<label>Altele</label>
+														<input type="text" name="specializari_altele" id="crm_specializari_altele" class="form-control input-sm" placeholder="alte specializari, separate prin virgula">
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<!-- 3. MEDICI -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s3" style="cursor:pointer;">
+													<strong>3) Medici</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s3" class="panel-collapse collapse in">
+												<div class="panel-body">
+													<table class="table table-condensed table-bordered" id="crm_medici_table">
+														<thead>
+															<tr>
+																<th>Nume</th><th>Specialitate</th><th>Telefon</th><th>Email</th><th>Activ</th><th></th>
+															</tr>
+														</thead>
+														<tbody id="crm_medici_tbody"></tbody>
+													</table>
+													<button type="button" class="btn btn-success btn-sm" id="crm_add_medic">
+														<i class="fa fa-plus"></i> Adauga medic
+													</button>
+												</div>
+												</div>
+											</div>
+
+											<!-- 4. ECHIPAMENTE -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s4" style="cursor:pointer;">
+													<strong>4) Echipamente existente</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s4" class="panel-collapse collapse in">
+												<div class="panel-body">
+													<table class="table table-condensed table-bordered" id="crm_echip_table">
+														<thead>
+															<tr>
+																<th>Tip</th><th>Brand</th><th>Model</th><th>An</th><th>Stare</th><th>Multumit</th><th>Furnizor</th><th>Satisf. furnizor</th><th></th>
+															</tr>
+														</thead>
+														<tbody id="crm_echip_tbody"></tbody>
+													</table>
+													<button type="button" class="btn btn-success btn-sm" id="crm_add_echip">
+														<i class="fa fa-plus"></i> Adauga echipament
+													</button>
+												</div>
+												</div>
+											</div>
+
+											<!-- 5. PROBLEME & SERVICE -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s5" style="cursor:pointer;">
+													<strong>5) Probleme &amp; Service</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s5" class="panel-collapse collapse">
+												<div class="panel-body">
+													<div class="row">
+														<div class="form-group col-md-6">
+															<label>Probleme generale cabinet</label>
+															<textarea name="probleme_generale" class="form-control input-sm" rows="2"></textarea>
+														</div>
+														<div class="form-group col-md-6">
+															<label>Probleme la un echipament (care?)</label>
+															<textarea name="probleme_echipament" class="form-control input-sm" rows="2"></textarea>
+														</div>
+													</div>
+													<div class="row">
+														<div class="form-group col-md-4">
+															<label>Firma / tehnician service actual</label>
+															<input type="text" name="firma_service" class="form-control input-sm">
+														</div>
+														<div class="form-group col-md-4">
+															<label>Contract mentenanta</label>
+															<select name="contract_mentenanta" class="form-control input-sm">
+																<option value="">- alege -</option>
+																<option value="Da">Da</option>
+																<option value="Nu">Nu</option>
+															</select>
+														</div>
+														<div class="form-group col-md-4">
+															<label>Satisfactie service</label>
+															<select name="satisfactie_service" class="form-control input-sm crm-score-field">
+																<option value="">- alege -</option>
+																<option value="Multumit">Multumit</option>
+																<option value="Neutru">Neutru</option>
+																<option value="Nemultumit">Nemultumit</option>
+															</select>
+														</div>
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<!-- 6. VIZIUNE -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s6" style="cursor:pointer;">
+													<strong>6) Viziune, Dezvoltare &amp; Loialitate</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s6" class="panel-collapse collapse">
+												<div class="panel-body">
+													<div class="row">
+														<div class="form-group col-md-12">
+															<label>Unde vrea sa fie peste 3-5 ani</label>
+															<textarea name="viziune" class="form-control input-sm" rows="2"></textarea>
+														</div>
+													</div>
+													<div class="row">
+														<div class="form-group col-md-3">
+															<label>Deschide locatii noi</label>
+															<select name="locatii_noi" class="form-control input-sm crm-score-field">
+																<option value="">- alege -</option>
+																<option value="Da">Da</option>
+																<option value="Nu">Nu</option>
+																<option value="Nu stie">Nu stie / de verificat</option>
+															</select>
+														</div>
+														<div class="form-group col-md-3">
+															<label>Nr. locatii estimate</label>
+															<input type="number" name="nr_locatii" class="form-control input-sm" min="1" max="20">
+														</div>
+														<div class="form-group col-md-3">
+															<label>Angajeaza medici</label>
+															<select name="angajeaza_medici" class="form-control input-sm crm-score-field">
+																<option value="">- alege -</option>
+																<option value="Da">Da</option>
+																<option value="Nu">Nu</option>
+																<option value="Nu stie">Nu stie / in analiza</option>
+															</select>
+														</div>
+														<div class="form-group col-md-3">
+															<label>Prefera furnizor unic</label>
+															<select name="furnizor_unic" class="form-control input-sm crm-score-field">
+																<option value="">- alege -</option>
+																<option value="Da">Da</option>
+																<option value="Nu">Nu</option>
+																<option value="Indiferent">Indiferent</option>
+															</select>
+														</div>
+													</div>
+													<div class="row">
+														<div class="form-group col-md-6">
+															<label>Specialitati medicale cautate</label>
+															<input type="text" name="specialitati_cautate" class="form-control input-sm">
+														</div>
+														<div class="form-group col-md-6">
+															<label>Branduri care conteaza pentru client</label>
+															<input type="text" name="branduri_importante" class="form-control input-sm">
+														</div>
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<!-- 7. EXPERIENTA MEDICULUI -->
+											<div class="panel panel-default">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s7" style="cursor:pointer;">
+													<strong>7) Experienta medicului cu echipamente</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s7" class="panel-collapse collapse">
+												<div class="panel-body">
+													<div class="row">
+														<div class="form-group col-md-6">
+															<label>Cel mai bun unit folosit vreodata</label>
+															<input type="text" name="cel_mai_bun_unit" class="form-control input-sm">
+														</div>
+														<div class="form-group col-md-6">
+															<label>Cel mai slab unit folosit vreodata</label>
+															<input type="text" name="cel_mai_slab_unit" class="form-control input-sm">
+														</div>
+													</div>
+													<div class="row">
+														<div class="form-group col-md-6">
+															<label>Ce il enerveaza la unitul actual</label>
+															<textarea name="ce_enerveaza" class="form-control input-sm" rows="2"></textarea>
+														</div>
+														<div class="form-group col-md-6">
+															<label>Ce foloseste zilnic (functii / echipamente)</label>
+															<textarea name="ce_foloseste_zilnic" class="form-control input-sm" rows="2"></textarea>
+														</div>
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<!-- 8. EVALUARE AGENT -->
+											<div class="panel panel-default panel-primary">
+												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s8" style="cursor:pointer;">
+													<strong>8) Evaluare agent</strong>
+													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+												</div>
+												<div id="crm_s8" class="panel-collapse collapse in">
+												<div class="panel-body">
+													<div class="row">
+														<div class="form-group col-md-4">
+															<label>Lead status</label>
+															<select name="crm_lead_status" class="form-control input-sm">
+																<option value="">- alege -</option>
+																<option value="Nou">Nou</option>
+																<option value="Activ">Activ</option>
+																<option value="Oferta">Oferta</option>
+																<option value="Negociere">Negociere</option>
+																<option value="Client">Client</option>
+																<option value="Inactiv">Inactiv</option>
+															</select>
+														</div>
+														<div class="form-group col-md-4">
+															<label>Link/foto locatie</label>
+															<input type="text" name="foto_link" class="form-control input-sm" placeholder="URL foto sau Drive">
+														</div>
+														<div class="form-group col-md-4 text-center">
+															<label>SCOR AUTOMAT</label><br>
+															<span id="crm_score_display" style="font-size:32px;font-weight:bold;">0</span>
+															<span id="crm_clasificare_display" class="label label-default" style="font-size:16px;vertical-align:middle;margin-left:5px;">-</span>
+														</div>
+													</div>
+													<div class="form-group">
+														<label>Observatii agent</label>
+														<textarea name="observatii_agent" class="form-control input-sm" rows="3"></textarea>
+													</div>
+												</div>
+												</div>
+											</div>
+
+											<div class="form-actions">
+												<button type="button" id="crm_save_btn" class="btn btn-primary">
+													<i class="fa fa-save"></i> Salveaza profil CRM
+												</button>
+												<span id="crm_save_msg" style="margin-left:10px;display:none;"></span>
+											</div>
+
+											</form>
+
+											<!-- ISTORIC VIZITE -->
+											<div class="panel panel-default" style="margin-top:20px;">
+												<div class="panel-heading"><strong>Istoric vizite agent</strong></div>
+												<div class="panel-body" style="padding:0;">
+													<table class="table table-condensed table-striped" id="crm_vizite_table">
+														<thead>
+															<tr>
+																<th>Data vizita</th>
+																<th>Agent</th>
+																<th>Sectiuni modificate</th>
+																<th>Scor</th>
+															</tr>
+														</thead>
+														<tbody id="crm_vizite_tbody"></tbody>
+													</table>
+												</div>
+											</div>
+
+										</div><!-- /crm_content -->
+									</div><!-- /tab_crm -->
+									<!--
 									<div class="tab-pane" id="tab_3">
 										<div class="row">
-											<div class="col-md-6">											
+											<div class="col-md-6">
 												<table id="gridPlati" class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column">
 													<thead>
 														<tr>
