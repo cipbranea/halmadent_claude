@@ -96,22 +96,33 @@ Status-urile sunt configurabile (pipeline flexibil).
 
 ### 2.3 Grupuri Lead
 
-**Tabel: `lead_grupuri`** (master)
+Grupurile se stocheaza in tabelele comune `category` / `category_value`, deja existente in sistem.
+
+**Inregistrare in `category`:**
+
+| categoryID | categoryName |
+|------------|--------------|
+| 6 (nou) | crm_grupuri |
+
+**Valori in `category_value`** (`categoryID = 6`):
+
+| catName | obs | isActive |
+|---------|-----|----------|
+| Consultanta | - | 1 |
+| Distributie | - | 1 |
+| Horeca | - | 1 |
+| Prestari servicii | - | 1 |
+| Productie | - | 1 |
+
+Campurile relevante din `category_value`: `catID` (PK), `categoryID` (FK), `catName`, `isActive`.  
+Administrarea valorilor se face din modulul existent de Configurare categorii (nu necesita tabel nou).
+
+**Tabel: `lead_grupuri_map`** (relatie many-to-many lead <-> category_value)
 
 | Camp | Tip | Descriere |
 |------|-----|-----------|
-| `grup_id` | INT PK AUTO | Cheie primara |
-| `nume` | VARCHAR(100) | Denumire grup |
-| `isActive` | TINYINT(1) | 1=activ |
-
-**Valori initiale:** Consultanta, Distributie, Horeca, Prestari servicii, Productie
-
-**Tabel: `lead_grupuri_map`** (relatie many-to-many)
-
-| Camp | Tip |
-|------|-----|
-| `leadid` | INT FK |
-| `grup_id` | INT FK |
+| `leadid` | INT FK | FK -> `leads.leadid` |
+| `catID` | INT FK | FK -> `category_value.catID` |
 
 ---
 
@@ -300,7 +311,7 @@ Orice etapa --> Eliminati [FINAL NEGATIV - nu mai apare in pipeline normal]
 |---------|-----------------|
 | Schimba status | `status_id` |
 | Schimba sursa | `sursa` |
-| Adauga in grup | `lead_grupuri_map` |
+| Adauga in grup | `lead_grupuri_map` (FK -> `category_value.catID`) |
 | Schimba responsabil | `angajat_id` |
 | Seteaza prioritate | `prioritate` |
 | Seteaza vizibilitate | `public` |
@@ -436,8 +447,7 @@ Toate endpoint-urile folosesc pattern-ul existent: `req + 'ActionName'` (POST, J
 | `saveLeadStatus` | `status_id?`, `nume`, `culoare`, `ordine`, `tip` | Adauga/editeaza status |
 | `deleteLeadStatus` | `status_id` | Sterge status (daca nu are leads) |
 | `reorderLeadStatusuri` | `order[]` | Reordonare pipeline drag-drop |
-| `LoadLeadGrupuri` | - | Lista grupuri |
-| `saveLeadGrup` | `grup_id?`, `nume` | Adauga/editeaza grup |
+| `LoadLeadGrupuri` | - | Lista grupuri din `category_value` WHERE `categoryID` = crm_grupuri |
 
 ---
 
@@ -512,18 +522,24 @@ CREATE TABLE `leads` (
   KEY `angajat_id` (`angajat_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Grupuri
-CREATE TABLE `lead_grupuri` (
-  `grup_id` int(11) NOT NULL AUTO_INCREMENT,
-  `nume` varchar(100) NOT NULL,
-  `isActive` tinyint(1) DEFAULT 1,
-  PRIMARY KEY (`grup_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+-- Grupuri: nu necesita tabel nou, se folosesc category / category_value existente
+-- Adaugare categorie 'crm_grupuri' in tabelul category:
+INSERT INTO `category` (`categoryName`) VALUES ('crm_grupuri');
+-- (retine categoryID-ul generat, ex: 6, si foloseste-l la INSERT-urile de mai jos)
 
+-- Valori initiale grupuri in category_value:
+INSERT INTO `category_value` (`categoryID`, `parent`, `catName`, `isActive`) VALUES
+(6, 0, 'Consultanta', 1),
+(6, 0, 'Distributie', 1),
+(6, 0, 'Horeca', 1),
+(6, 0, 'Prestari servicii', 1),
+(6, 0, 'Productie', 1);
+
+-- Relatie many-to-many lead <-> category_value (grup)
 CREATE TABLE `lead_grupuri_map` (
   `leadid` int(11) NOT NULL,
-  `grup_id` int(11) NOT NULL,
-  PRIMARY KEY (`leadid`,`grup_id`)
+  `catID` int(11) NOT NULL,
+  PRIMARY KEY (`leadid`,`catID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Urmatori
@@ -658,9 +674,7 @@ INSERT INTO `lead_status` (`nume`, `culoare`, `ordine`, `tip`) VALUES
 ('Pierduti', '#d9534f', 7, 'final_negativ'),
 ('Eliminati', '#333333', 8, 'final_negativ');
 
--- Date initiale grupuri
-INSERT INTO `lead_grupuri` (`nume`) VALUES
-('Consultanta'), ('Distributie'), ('Horeca'), ('Prestari servicii'), ('Productie');
+-- Grupurile sunt gestionate via category / category_value (vezi mai sus)
 ```
 
 ---
@@ -682,6 +696,8 @@ INSERT INTO `lead_grupuri` (`nume`) VALUES
 | `app/record/RecordLeadInteractiuni.php` | ORM tabel `lead_interactiuni` |
 | `app/record/RecordLeadProforma.php` | ORM tabel `lead_proforma` |
 | `app/record/RecordLeadProformaDet.php` | ORM tabel `lead_proforma_det` |
+
+> **Nota:** Nu este necesar un Record nou pentru grupuri. Se reutilizeaza `RecordCategory` si `RecordCategory_value` existente. Administrarea valorilor de grupuri se face din setarile existente de categorii.|
 
 ### Views (frontend)
 
