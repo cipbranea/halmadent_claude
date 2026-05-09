@@ -1188,6 +1188,102 @@ class PageClient extends PageBase implements PageModel{
 	}	
 		
 	
+
+
+    // =============================================
+    // CRM PROFIL
+    // =============================================
+    protected function getCrmProfil(){
+        $clientid = intval($this->getPost('clientid'));
+
+        RecordClient_crm_profil::strictFields(true);
+        $profil = RecordClient_crm_profil::finder()->findAllBySql(
+            "SELECT p.*, a.nume AS angajat_nume
+             FROM client_crm_profil p
+             LEFT JOIN angajati a ON a.angajatid = p.angajat_id
+             WHERE p.clientid = " . $clientid
+        );
+
+        RecordClient_crm_medici::strictFields(true);
+        $medici = RecordClient_crm_medici::finder()->findAllBySql(
+            "SELECT * FROM client_crm_medici WHERE clientid = " . $clientid . " ORDER BY medic_id ASC"
+        );
+
+        RecordClient_crm_echipamente::strictFields(true);
+        $echipamente = RecordClient_crm_echipamente::finder()->findAllBySql(
+            "SELECT * FROM client_crm_echipamente WHERE clientid = " . $clientid . " AND isActive = 1 ORDER BY echipament_id ASC"
+        );
+
+        RecordClient_crm_vizite::strictFields(true);
+        $vizite = RecordClient_crm_vizite::finder()->findAllBySql(
+            "SELECT v.*, a.nume AS angajat_nume
+             FROM client_crm_vizite v
+             LEFT JOIN angajati a ON a.angajatid = v.angajat_id
+             WHERE v.clientid = " . $clientid . "
+             ORDER BY v.data_vizita DESC
+             LIMIT 20"
+        );
+
+        $this->response['profil']      = count($profil) > 0 ? $profil[0] : null;
+        $this->response['medici']      = $medici;
+        $this->response['echipamente'] = $echipamente;
+        $this->response['vizite']      = $vizite;
+        $this->response['err']         = false;
+        return json_encode($this->response);
+    }
+
+
+    protected function saveCrmProfil(){
+        $clientid  = intval($this->getPost('clientid'));
+        $angajatId = $this->getRep('user', 'UserID');
+
+        if( !$clientid ){
+            $this->response['err'] = true;
+            $this->response['msg'] = 'Client invalid.';
+            return json_encode($this->response);
+        }
+
+        $profilData = array(
+            'forma_juridica'       => $this->getPost('forma_juridica'),
+            'decident_nume'        => $this->getPost('decident_nume'),
+            'decident_rol'         => $this->getPost('decident_rol'),
+            'decident_telefon'     => $this->getPost('decident_telefon'),
+            'decident_email'       => $this->getPost('decident_email'),
+            'stil_decizie'         => $this->getPost('stil_decizie'),
+            'specializari'         => $this->getPost('specializari'),
+            'probleme_generale'    => $this->getPost('probleme_generale'),
+            'probleme_echipament'  => $this->getPost('probleme_echipament'),
+            'firma_service'        => $this->getPost('firma_service'),
+            'contract_mentenanta'  => $this->getPost('contract_mentenanta'),
+            'satisfactie_service'  => $this->getPost('satisfactie_service'),
+            'viziune'              => $this->getPost('viziune'),
+            'locatii_noi'          => $this->getPost('locatii_noi'),
+            'nr_locatii'           => intval($this->getPost('nr_locatii')) ?: null,
+            'angajeaza_medici'     => $this->getPost('angajeaza_medici'),
+            'specialitati_cautate' => $this->getPost('specialitati_cautate'),
+            'branduri_importante'  => $this->getPost('branduri_importante'),
+            'furnizor_unic'        => $this->getPost('furnizor_unic'),
+            'cel_mai_bun_unit'     => $this->getPost('cel_mai_bun_unit'),
+            'cel_mai_slab_unit'    => $this->getPost('cel_mai_slab_unit'),
+            'ce_enerveaza'         => $this->getPost('ce_enerveaza'),
+            'ce_foloseste_zilnic'  => $this->getPost('ce_foloseste_zilnic'),
+            'foto_link'            => $this->getPost('foto_link'),
+            'lead_status'          => $this->getPost('crm_lead_status'),
+            'observatii_agent'     => $this->getPost('observatii_agent'),
+        );
+
+        $mediciJson  = $this->getPost('medici_json');
+        $echipJson   = $this->getPost('echipamente_json');
+        $medici      = $mediciJson  ? json_decode($mediciJson,  true) : array();
+        $echipamente = $echipJson   ? json_decode($echipJson,   true) : array();
+
+        $dbo   = new DboClient_crm();
+        $crmId = $dbo->saveProfil($clientid, $profilData, $medici, $echipamente, $angajatId);
+
+        $this->response['err']    = false;
+        $this->response['crm_id'] = $crmId;
+        $this->response['score']  = $dbo->calculeazaScore($profilData, $echipamente);
+        return json_encode($this->response);
+    }
+
 }
-		
-	
