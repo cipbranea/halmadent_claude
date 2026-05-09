@@ -568,15 +568,336 @@ _log(dtable);
 	}
 	
 	function importClientiSaga(){
-		$.ajax({  
-	        type: "POST",  
+		$.ajax({
+	        type: "POST",
 	        url: req + 'importClientiSaga',
 	        success: function (responseText){
 	        	var obj = jQuery.parseJSON(responseText);
 	        	if(obj.err != true) {
-	        		alert('Import finalizat.');	
+	        		alert('Import finalizat.');
 	        	}
 	        }
-	    }); 
+	    });
 	}
-	
+
+// =============================================
+// CRM PROFIL
+// =============================================
+
+var crmMedici      = [];
+var crmEchipamente = [];
+
+var CRM_BRANDS = {
+    'Unit dentar':      ['A-dec','Anthos','Belmont','Castellini','Cefla','Diplomat','DentsplySirona','KaVo','Planmeca','Stern Weber','Altul'],
+    'Autoclav':         ['Enbio','Euronda','MELAG','Mocom','SciCan','Tuttnauer','W&H','Altul'],
+    'Compresor':        ['Cattani','EKOM','Gentilin','JUN-AIR','Metasys','Werther','Altul'],
+    'Radiologie':       ['Carestream','DEXIS','DurrDental','MyRay','NewTom','Owandy','Planmeca','Vatech','Altul'],
+    'Aspirator':        ['Cattani','DentalEZ','Gnatus','Ritter','Altul'],
+    'Scanner intraoral':['3Shape','Carestream','iTero','Medit','Shining3D','Altul'],
+    'Microscop':        ['CJ-Optik','Leica','Seiler','ZEISS','Altul'],
+    'Piesa de mana':    ['Bien-Air','KaVo','NSK','W&H','Woodpecker','Altul'],
+    'Altul':            ['Altul']
+};
+
+var CRM_FURNIZORI = ['Halmadent','Dentstore','Dentex','Dentotal','DDI','HTP','Labo Shop','Medical Partner','Nastimed','Poka','Simple&Smart','Sitea','Terra Dent','Upex','Altul'];
+
+function crmInit() {
+    $('#tab_crm_nav').show();
+}
+
+function crmLoadProfil(clientid) {
+    if( !clientid ) return;
+
+    $('#crm_loading').show();
+    $('#crm_content').hide();
+    $('#crm_clientid').val(clientid);
+
+    $.post(req + 'getCrmProfil', { clientid: clientid }, function(resp) {
+        $('#crm_loading').hide();
+
+        if( resp.err ) return;
+
+        var p = resp.profil;
+
+        if( p ){
+            var form = $('#CrmForm');
+            $.each(p, function(k, v){
+                form.find('[name="' + k + '"]').val(v);
+            });
+            // lead_status is stored as lead_status but form field is crm_lead_status
+            if( p.lead_status ) form.find('[name="crm_lead_status"]').val(p.lead_status);
+
+            crmSetSpecializari(p.specializari);
+
+            $('#crm_score_live').text(p.score);
+            crmSetScorBadge(parseInt(p.score));
+        }
+
+        crmMedici = resp.medici || [];
+        crmRenderMedici();
+
+        crmEchipamente = resp.echipamente || [];
+        crmRenderEchipamente();
+
+        crmRenderVizite(resp.vizite || []);
+
+        if( resp.vizite && resp.vizite.length > 0 ){
+            var v = resp.vizite[0];
+            $('#crm_ultima_vizita').text(v.data_vizita ? v.data_vizita.substr(0,10) : '-');
+            $('#crm_ultima_vizita_agent').text(v.angajat_nume || '-');
+        }
+
+        crmRecalcScore();
+        $('#crm_content').show();
+    }, 'json');
+}
+
+function crmSetSpecializari(val) {
+    var tags = val ? val.split(',').map(function(s){ return s.trim(); }) : [];
+    var known  = [];
+
+    $('#crm_specializari_tags .crm-spec-tag').each(function(){
+        var btnVal = $(this).data('val');
+        if( tags.indexOf(btnVal) >= 0 ){
+            $(this).addClass('btn-primary').removeClass('btn-default');
+            known.push(btnVal);
+        } else {
+            $(this).removeClass('btn-primary').addClass('btn-default');
+        }
+    });
+
+    var altele = [];
+    tags.forEach(function(t){
+        if( known.indexOf(t) < 0 && t ) altele.push(t);
+    });
+    $('#crm_specializari_altele').val(altele.join(', '));
+    crmUpdateSpecializariHidden();
+}
+
+function crmUpdateSpecializariHidden() {
+    var selected = [];
+    $('#crm_specializari_tags .crm-spec-tag.btn-primary').each(function(){
+        selected.push($(this).data('val'));
+    });
+    var altele = $('#crm_specializari_altele').val().trim();
+    if( altele ) selected.push(altele);
+    $('#crm_specializari_val').val(selected.join(','));
+}
+
+function crmRenderMedici() {
+    var html = '';
+    crmMedici.forEach(function(m, idx){
+        if( m._delete ) return;
+        html += '<tr data-idx="' + idx + '">' +
+            '<td><input type="text" class="form-control input-sm" value="' + (m.nume||'') + '" data-field="nume"></td>' +
+            '<td><input type="text" class="form-control input-sm" value="' + (m.specialitate||'') + '" data-field="specialitate"></td>' +
+            '<td><input type="text" class="form-control input-sm" value="' + (m.telefon||'') + '" data-field="telefon"></td>' +
+            '<td><input type="text" class="form-control input-sm" value="' + (m.email||'') + '" data-field="email"></td>' +
+            '<td><select class="form-control input-sm" data-field="activ">' +
+                '<option value="1"' + (m.activ != '0' ? ' selected' : '') + '>Da</option>' +
+                '<option value="0"' + (m.activ == '0' ? ' selected' : '') + '>Nu</option>' +
+            '</select></td>' +
+            '<td><button type="button" class="btn btn-danger btn-xs crm-del-medic"><i class="fa fa-trash"></i></button></td>' +
+        '</tr>';
+    });
+    $('#crm_medici_tbody').html(html);
+}
+
+function crmRenderEchipamente() {
+    var html = '';
+    crmEchipamente.forEach(function(e, idx){
+        if( e._delete ) return;
+
+        var tipOpts = '<option value="">- tip -</option>';
+        Object.keys(CRM_BRANDS).forEach(function(t){
+            tipOpts += '<option value="' + t + '"' + (e.tip === t ? ' selected' : '') + '>' + t + '</option>';
+        });
+
+        var brands = CRM_BRANDS[e.tip] || [];
+        var brandOpts = '<option value="">- brand -</option>';
+        brands.forEach(function(b){
+            brandOpts += '<option value="' + b + '"' + (e.brand === b ? ' selected' : '') + '>' + b + '</option>';
+        });
+
+        var furnOpts = '<option value="">- furnizor -</option>';
+        CRM_FURNIZORI.forEach(function(f){
+            furnOpts += '<option value="' + f + '"' + (e.furnizor === f ? ' selected' : '') + '>' + f + '</option>';
+        });
+
+        html += '<tr data-idx="' + idx + '">' +
+            '<td><select class="form-control input-sm crm-echip-tip" data-field="tip" style="min-width:120px;">' + tipOpts + '</select></td>' +
+            '<td><select class="form-control input-sm crm-echip-brand" data-field="brand" style="min-width:100px;">' + brandOpts + '</select></td>' +
+            '<td><input type="text" class="form-control input-sm" value="' + (e.model||'') + '" data-field="model" style="min-width:80px;"></td>' +
+            '<td><input type="number" class="form-control input-sm" value="' + (e.an||'') + '" data-field="an" style="width:70px;"></td>' +
+            '<td><select class="form-control input-sm" data-field="stare">' +
+                '<option value="">-</option>' +
+                ['Buna','Medie','Rea'].map(function(s){ return '<option value="' + s + '"' + (e.stare === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+            '</select></td>' +
+            '<td><select class="form-control input-sm crm-score-echip" data-field="multumit">' +
+                '<option value="">-</option>' +
+                '<option value="Da"' + (e.multumit === 'Da' ? ' selected' : '') + '>Da</option>' +
+                '<option value="Nu"' + (e.multumit === 'Nu' ? ' selected' : '') + '>Nu</option>' +
+            '</select></td>' +
+            '<td><select class="form-control input-sm" data-field="furnizor" style="min-width:100px;">' + furnOpts + '</select></td>' +
+            '<td><select class="form-control input-sm" data-field="multumire_furnizor">' +
+                '<option value="">-</option>' +
+                ['Multumit','Neutru','Nemultumit'].map(function(s){ return '<option value="' + s + '"' + (e.multumire_furnizor === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+            '</select></td>' +
+            '<td><button type="button" class="btn btn-danger btn-xs crm-del-echip"><i class="fa fa-trash"></i></button></td>' +
+        '</tr>';
+    });
+    $('#crm_echip_tbody').html(html);
+}
+
+function crmRenderVizite(vizite) {
+    var html = '';
+    vizite.forEach(function(v){
+        var scor = parseInt(v.score_vizita);
+        var cls = scor >= 60 ? 'danger' : (scor >= 35 ? 'warning' : 'default');
+        html += '<tr>' +
+            '<td>' + (v.data_vizita ? v.data_vizita.substr(0,16) : '') + '</td>' +
+            '<td>' + (v.angajat_nume || '') + '</td>' +
+            '<td>' + (v.sectiuni_modificate || '') + '</td>' +
+            '<td><span class="label label-' + cls + '">' + scor + '</span></td>' +
+        '</tr>';
+    });
+    $('#crm_vizite_tbody').html(html || '<tr><td colspan="4" class="text-center text-muted">Nicio vizita inregistrata</td></tr>');
+}
+
+function crmRecalcScore() {
+    var score = 0;
+
+    if( $('[name="locatii_noi"]').val() === 'Da' )       score += 20;
+    if( $('[name="angajeaza_medici"]').val() === 'Da' )  score += 10;
+    if( $('[name="furnizor_unic"]').val() === 'Da' )     score += 10;
+    if( $('[name="satisfactie_service"]').val() === 'Nemultumit' ) score += 15;
+
+    var nemultumite = 0;
+    $('#crm_echip_tbody tr').each(function(){
+        if( $(this).find('[data-field="multumit"]').val() === 'Nu' ) nemultumite++;
+    });
+    score += Math.min(nemultumite * 10, 30);
+
+    $('#crm_score_display').text(score);
+    $('#crm_score_live').text(score);
+    crmSetScorBadge(score);
+    return score;
+}
+
+function crmSetScorBadge(score) {
+    var cls, label;
+    if( score >= 60 )      { cls = 'danger';  label = 'A'; }
+    else if( score >= 35 ) { cls = 'warning'; label = 'B'; }
+    else                   { cls = 'default'; label = 'C'; }
+
+    var badge = score + ' ' + label;
+    $('#crm_score_badge').attr('class', 'label label-' + cls).text(badge);
+    $('#crm_clasificare_badge').attr('class', 'label label-' + cls).text(label);
+    $('#crm_clasificare_display').attr('class', 'label label-' + cls).text(label);
+}
+
+function crmSyncArraysFromDOM() {
+    $('#crm_medici_tbody tr').each(function(){
+        var idx = parseInt($(this).data('idx'));
+        if( isNaN(idx) || !crmMedici[idx] ) return;
+        $(this).find('[data-field]').each(function(){
+            crmMedici[idx][$(this).data('field')] = $(this).val();
+        });
+    });
+
+    $('#crm_echip_tbody tr').each(function(){
+        var idx = parseInt($(this).data('idx'));
+        if( isNaN(idx) || !crmEchipamente[idx] ) return;
+        $(this).find('[data-field]').each(function(){
+            crmEchipamente[idx][$(this).data('field')] = $(this).val();
+        });
+    });
+}
+
+// ---- EVENT HANDLERS ----
+
+$(document).on('click', '.crm-spec-tag', function(){
+    $(this).toggleClass('btn-primary btn-default');
+    crmUpdateSpecializariHidden();
+});
+
+$(document).on('change', '#crm_specializari_altele', function(){
+    crmUpdateSpecializariHidden();
+});
+
+$(document).on('change', '.crm-score-field, .crm-score-echip', function(){
+    crmRecalcScore();
+});
+
+$(document).on('change', '.crm-echip-tip', function(){
+    var tip    = $(this).val();
+    var row    = $(this).closest('tr');
+    var brands = CRM_BRANDS[tip] || ['Altul'];
+    var opts   = '<option value="">- brand -</option>';
+    brands.forEach(function(b){ opts += '<option value="' + b + '">' + b + '</option>'; });
+    row.find('.crm-echip-brand').html(opts);
+    crmRecalcScore();
+});
+
+$(document).on('click', '#crm_add_medic', function(){
+    crmMedici.push({ medic_id: 0, nume: '', specialitate: '', telefon: '', email: '', activ: 1 });
+    crmRenderMedici();
+});
+
+$(document).on('click', '.crm-del-medic', function(){
+    var idx = parseInt($(this).closest('tr').data('idx'));
+    if( crmMedici[idx] ){
+        crmMedici[idx]._delete = true;
+        crmRenderMedici();
+    }
+});
+
+$(document).on('click', '#crm_add_echip', function(){
+    crmEchipamente.push({ echipament_id: 0, tip: '', brand: '', model: '', an: '', stare: '', multumit: '', furnizor: '', multumire_furnizor: '' });
+    crmRenderEchipamente();
+    crmRecalcScore();
+});
+
+$(document).on('click', '.crm-del-echip', function(){
+    var idx = parseInt($(this).closest('tr').data('idx'));
+    if( crmEchipamente[idx] ){
+        crmEchipamente[idx]._delete = true;
+        crmRenderEchipamente();
+        crmRecalcScore();
+    }
+});
+
+$(document).on('click', '#crm_save_btn', function(){
+    var clientid = $('#crm_clientid').val();
+    if( !clientid ){ alert('Selecteaza un client mai intai.'); return; }
+
+    crmSyncArraysFromDOM();
+    crmUpdateSpecializariHidden();
+
+    var formData = $('#CrmForm').serializeArray();
+    formData.push({ name: 'medici_json',      value: JSON.stringify(crmMedici) });
+    formData.push({ name: 'echipamente_json', value: JSON.stringify(crmEchipamente) });
+
+    $('#crm_save_btn').prop('disabled', true);
+    $('#crm_save_msg').text('Se salveaza...').show();
+
+    $.post(req + 'saveCrmProfil', formData, function(resp){
+        $('#crm_save_btn').prop('disabled', false);
+        if( resp.err ){
+            $('#crm_save_msg').text('Eroare: ' + resp.msg).css('color','red');
+        } else {
+            $('#crm_save_msg').text('Salvat!').css('color','green');
+            crmSetScorBadge(resp.score);
+            setTimeout(function(){ $('#crm_save_msg').fadeOut(); }, 3000);
+            crmLoadProfil(clientid);
+        }
+    }, 'json').fail(function(){
+        $('#crm_save_btn').prop('disabled', false);
+        $('#crm_save_msg').text('Eroare de comunicare.').css('color','red');
+    });
+});
+
+$(document).on('click', '#tab_crm_nav a', function(){
+    var clientid = $('#clientid').val();
+    if( clientid ) crmLoadProfil(clientid);
+});
