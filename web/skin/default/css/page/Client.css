@@ -19,3 +19,12 @@
 #crm_echip_table td { padding: 3px 4px; vertical-align: middle; }
 .crm-spec-tag { margin: 2px !important; }
 #crm_vizite_table th { background: #f5f5f5; }
+#CrmForm .form-actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding: 10px 0 6px;
+    margin-top: 10px;
+    z-index: 5;
+}

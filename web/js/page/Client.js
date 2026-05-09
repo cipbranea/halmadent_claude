@@ -846,6 +846,7 @@ $(document).on('change', '.crm-echip-tip', function(){
 });
 
 $(document).on('click', '#crm_add_medic', function(){
+    crmSyncArraysFromDOM();
     crmMedici.push({ medic_id: 0, nume: '', specialitate: '', telefon: '', email: '', activ: 1 });
     crmRenderMedici();
 });
@@ -859,6 +860,7 @@ $(document).on('click', '.crm-del-medic', function(){
 });
 
 $(document).on('click', '#crm_add_echip', function(){
+    crmSyncArraysFromDOM();
     crmEchipamente.push({ echipament_id: 0, tip: '', brand: '', model: '', an: '', stare: '', multumit: '', furnizor: '', multumire_furnizor: '' });
     crmRenderEchipamente();
     crmRecalcScore();
