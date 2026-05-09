@@ -190,6 +190,7 @@ _log(dtable);
 	        var data = table.row(this).data();
 	        resetareForm('ClientForm');
 	        $("#clientid").val( data['clientid'] );
+	        crmInit();
 	        $("#cli_clientid").val( data['clientid'] );
 	        $("#client_name").text( data['nume'] );
 	        detaliiClient( $("#cli_clientid").val() );   
