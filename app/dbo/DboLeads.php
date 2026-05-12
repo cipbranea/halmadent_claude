@@ -16,6 +16,7 @@ class DboLeads extends RecordLeads{
         );
 
         if( !empty($data['leadid']) ){
+            DboLeads::strictFields(true);
             $existing = DboLeads::finder()->findAllBySql(
                 "SELECT * FROM leads WHERE leadid = " . intval($data['leadid'])
             );
@@ -39,9 +40,6 @@ class DboLeads extends RecordLeads{
                 $data['data_ultimul_contact'] = date('Y-m-d');
             }
 
-            $h = new DboHistory();
-            $h->saveItem($diff, 'leads', $data['leadid'], $angajatId);
-
         } else {
             $data['data_creat'] = date('Y-m-d H:i:s');
             $data['data_ultima_schimbare_status'] = date('Y-m-d H:i:s');
@@ -54,6 +52,12 @@ class DboLeads extends RecordLeads{
             }
         }
         $this->save();
+
+        if( !empty($diff) ){
+            $h = new DboHistory();
+            $h->saveItem($diff, 'leads', $data['leadid'], $angajatId);
+        }
+
         return $this->leadid;
     }
 
