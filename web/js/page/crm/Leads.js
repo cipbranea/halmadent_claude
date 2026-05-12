@@ -173,6 +173,7 @@ $(document).ready(function(){
         $('#sarcini_tbody').html('');
         $('#interactiuni_tbody').html('');
         $('#memento_tbody').html('');
+        $('#istoric_tbody').html('');
         $('#gridLeads').find('.selectat').removeClass('selectat');
     });
 
@@ -507,6 +508,8 @@ $(document).ready(function(){
     // =============================================
     // ISTORIC
     // =============================================
+    function esc(s){ return $('<div>').text(s || '').html(); }
+
     function loadIstoric(leadid){
         var fieldLabels = {
             'tip_client':     'Tip client',
@@ -544,11 +547,11 @@ $(document).ready(function(){
                         $.each(data.data, function(i, row){
                             var label = fieldLabels[row.Field] || row.Field;
                             html += '<tr>';
-                            html += '<td>' + (row.DateCreated || '') + '</td>';
-                            html += '<td>' + label + '</td>';
-                            html += '<td class="text-muted">' + (row.OldValue || '') + '</td>';
-                            html += '<td>' + (row.NewValue || '') + '</td>';
-                            html += '<td>' + (row.operator || '') + '</td>';
+                            html += '<td>' + esc(row.DateCreated) + '</td>';
+                            html += '<td>' + esc(label) + '</td>';
+                            html += '<td class="text-muted">' + esc(row.OldValue) + '</td>';
+                            html += '<td>' + esc(row.NewValue) + '</td>';
+                            html += '<td>' + esc(row.operator) + '</td>';
                             html += '</tr>';
                         });
                     } else {
