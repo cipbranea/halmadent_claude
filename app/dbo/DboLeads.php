@@ -9,10 +9,9 @@ class DboLeads extends RecordLeads{
 	public function saveLead( $data, $angajatId ){
 
         $trackFields = array(
-            'tip_client', 'nume', 'prenume', 'functie', 'telefon', 'telefon_prefix',
-            'email', 'website', 'companie', 'cui', 'regcom', 'adresa', 'oras',
-            'judet', 'tara', 'status_id', 'prioritate', 'sursa', 'angajat_id',
-            'public', 'etichete', 'observatii'
+            'tip_client', 'nume', 'prenume', 'companie', 'telefon',
+            'email', 'oras', 'judet', 'status_id', 'prioritate',
+            'sursa', 'cui', 'observatii'
         );
 
         if( !empty($data['leadid']) ){
