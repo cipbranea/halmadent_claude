@@ -1,0 +1,306 @@
+<!--begin::sidebar menu-->
+<?php
+$cp = $this->pname;
+$cs = isset($this->subpage) ? $this->subpage : '';
+$vanzari_open = ($cp == 'vanzari') || ($cp == 'service' && $cs == 'reclamatii_client');
+$service_open = ($cp == 'service' && $cs != 'reclamatii_client') || ($cp == 'maps');
+?>
+<div class="app-sidebar-menu overflow-hidden flex-column-fluid">
+    <div id="kt_app_sidebar_menu_wrapper" class="app-sidebar-wrapper">
+        <div id="kt_app_sidebar_menu_scroll" class="scroll-y my-5 mx-3" data-kt-scroll="true"
+            data-kt-scroll-activate="true" data-kt-scroll-height="auto"
+            data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer"
+            data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
+            <div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu"
+                data-kt-menu="true" data-kt-menu-expand="false">
+
+                <!--begin::Home-->
+                <div class="menu-item">
+                    <a class="menu-link <?php echo ($cp == 'dashboard') ? 'active' : ''; ?>" href="<?php echo openPage('dashboard');?>">
+                        <span class="menu-icon"><i class="fa fa-home fs-4"></i></span>
+                        <span class="menu-title">Home</span>
+                    </a>
+                </div>
+                <!--end::Home-->
+
+                <!--begin::Clienti-->
+                <div class="menu-item">
+                    <a class="menu-link <?php echo ($cp == 'client') ? 'active' : ''; ?>" href="<?php echo openPage('client');?>">
+                        <span class="menu-icon"><i class="fa fa-folder-open-o fs-4"></i></span>
+                        <span class="menu-title">Clienti</span>
+                    </a>
+                </div>
+                <!--end::Clienti-->
+
+                <!--begin::Contracte-->
+                <div class="menu-item menu-accordion <?php echo ($cp == 'contract') ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="fa fa-user fs-4"></i></span>
+                        <span class="menu-title">Contracte</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo ($cp == 'contract') ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'contract' && $cs == 'contract') ? 'active' : ''; ?>" href="<?php echo openPage('contract',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Contracte</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'contract' && $cs == 'facturare_recurenta') ? 'active' : ''; ?>" href="<?php echo openPage('contract',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Facturare recurenta</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Contracte-->
+
+                <!--begin::CRM-->
+                <div class="menu-item menu-accordion <?php echo ($cp == 'crm') ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="fa fa-bullseye fs-4"></i></span>
+                        <span class="menu-title">CRM</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo ($cp == 'crm') ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'crm' && $cs == 'leads') ? 'active' : ''; ?>" href="<?php echo openPage('crm',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Leads</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'crm' && $cs == 'proforma') ? 'active' : ''; ?>" href="<?php echo openPage('crm',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Proforma</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--end::CRM-->
+
+                <!--begin::Vanzari-->
+                <div class="menu-item menu-accordion <?php echo $vanzari_open ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="icon-basket fs-4"></i></span>
+                        <span class="menu-title">Vanzari</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo $vanzari_open ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'contacte') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Contact clienti</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'oferte') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Oferte</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'comenzi') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',2);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Comenzi</span>
+                            </a>
+                        </div>
+                        <?php if($this->getRep("user", "Acces") < 1){ ?>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'comision_vanzari') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',7);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Comision vanzari</span>
+                            </a>
+                        </div>
+                        <?php } ?>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'reclamatii_client') ? 'active' : ''; ?>" href="<?php echo openPage('service',4);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Reclamatii client</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'liste_pret') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',5);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Liste pret</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'facturi') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',4);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Facturi</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'jurnal_vanzari') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',6);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Jurnal vanzari</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'vanzari' && $cs == 'sms') ? 'active' : ''; ?>" href="<?php echo openPage('vanzari',3);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">SMS</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Vanzari-->
+
+                <!--begin::Service-->
+                <div class="menu-item menu-accordion <?php echo $service_open ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="icon-wrench fs-4"></i></span>
+                        <span class="menu-title">Service</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo $service_open ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'solicitari') ? 'active' : ''; ?>" href="<?php echo openPage('service',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Solicitari service</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'fisa_service') ? 'active' : ''; ?>" href="<?php echo openPage('service',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Fisa service</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'maps' && $cs == 'rute_service') ? 'active' : ''; ?>" href="<?php echo openPage('maps',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Rute service</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'reclamatii') ? 'active' : ''; ?>" href="<?php echo openPage('service',2);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Reclamatii</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'mentenanta') ? 'active' : ''; ?>" href="<?php echo openPage('service',5);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Mentenanta</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'service' && $cs == 'biblioteca') ? 'active' : ''; ?>" href="<?php echo openPage('service',3);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Biblioteca</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Service-->
+
+                <!--begin::Agenda-->
+                <div class="menu-item">
+                    <a class="menu-link <?php echo ($cp == 'schedule') ? 'active' : ''; ?>" href="<?php echo openPage('schedule',0);?>">
+                        <span class="menu-icon"><i class="icon-calendar fs-4"></i></span>
+                        <span class="menu-title">Agenda</span>
+                    </a>
+                </div>
+                <!--end::Agenda-->
+
+                <!--begin::Gestiune-->
+                <div class="menu-item menu-accordion <?php echo ($cp == 'gestiune') ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="icon-social-dropbox fs-4"></i></span>
+                        <span class="menu-title">Gestiune</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo ($cp == 'gestiune') ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'intrari') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',5);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Intrari</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'articole') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Articole</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'miscari') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Miscari</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'inventar') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',2);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Inventar</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'comenzi_furnizor') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',6);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Comenzi furnizor</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'furnizori') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',7);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Furnizori</span>
+                            </a>
+                        </div>
+                        <?php if($this->getRep("user", "Acces") < 1){ ?>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'gestiune' && $cs == 'saga') ? 'active' : ''; ?>" href="<?php echo openPage('gestiune',8);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Sincronizare SAGA</span>
+                            </a>
+                        </div>
+                        <?php } ?>
+                    </div>
+                </div>
+                <!--end::Gestiune-->
+
+                <!--begin::Setari-->
+                <div class="menu-item menu-accordion <?php echo ($cp == 'settings') ? 'hover show' : ''; ?>" data-kt-menu-trigger="click">
+                    <span class="menu-link">
+                        <span class="menu-icon"><i class="icon-settings fs-4"></i></span>
+                        <span class="menu-title">Setari</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion <?php echo ($cp == 'settings') ? 'show' : ''; ?>">
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'settings' && $cs == 'generale') ? 'active' : ''; ?>" href="<?php echo openPage('settings',0);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Setari generale</span>
+                            </a>
+                        </div>
+                        <?php if($this->getRep("user", "Acces") < 1){ ?>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'settings' && $cs == 'utilizatori') ? 'active' : ''; ?>" href="<?php echo openPage('settings',1);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Setari utilizatori</span>
+                            </a>
+                        </div>
+                        <?php } ?>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'settings' && $cs == 'editare_documente') ? 'active' : ''; ?>" href="<?php echo openPage('settings',5);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Editare documente</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link <?php echo ($cp == 'settings' && $cs == 'gestiune') ? 'active' : ''; ?>" href="<?php echo openPage('settings',6);?>">
+                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                                <span class="menu-title">Gestiune</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Setari-->
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::sidebar menu-->

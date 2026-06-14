@@ -1,100 +1,118 @@
-<?php include_once 'box/header.phtml'; ?>
-
 <?php
 $recover = false;
 if(isset($r[2]) && $r[2] == 'recover') $recover = true;
-?>		
+?>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <title>Autentificare - <?php echo APP_NAME; ?></title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="icon" type="image/png" href="<?php echo WEB_PATH; ?>favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <link href="<?php echo WEB_ROOT; ?>assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+</head>
+<body id="kt_body" class="app-blank bgi-size-cover bgi-attachment-fixed bgi-position-center">
 
-    <body id="<?php echo $this->pname;?>" class="login">
-        <!-- BEGIN LOGO -->
-        <div class="logo">
-            <a href="index.html">
-                <img src="<?php echo WEB_ROOT; ?>img/logo.png" alt="" width="180"/> </a>
-        </div>
-        <!-- END LOGO -->
-        <!-- BEGIN LOGIN -->
-        <div class="content">        
-        
-            <!-- BEGIN LOGIN FORM -->
-			<?php if (!$recover) {?>
-            <form action="<?php echo $this->request;?>processForm" method="post" name="LoginForm" id="LoginForm" class="form form-group-sm" autocomplete="off">	
-            	<!-- <input type="hidden" name="comp" id="comp" value="0"/> -->
-                <h3 class="form-title">Autentificare</h3>
-	                <div class="alert alert-danger display-hide">
-	                    <button class="close" data-close="alert"></button>
-	                    <span> Enter any username and password. </span>
-	                </div>
-	                <div class="form-group">
-	                    <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
-	                    <label class="control-label">Email utilizator</label>
-	                    <div class="input-group">
-                        	<span class="input-group-addon">
-                            	<i class="fa fa-user"></i>
-                        	</span>
-                        	<input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="Email utilizator" name="Username" value="cipbranea@yahoo.com" /> 
-                        </div>	                    
-	                </div>
-	                <div class="form-group">
-	                    <label class="control-label">Parola</label>
-	                    <div class="input-group">
-                        	<span class="input-group-addon">
-                            	<i class="fa fa-lock"></i>
-                        	</span>
-                        	<input class="form-control placeholder-no-fix" type="password" autocomplete="off" placeholder="Parola" name="Password" value="Pr0d3nt!@"/> 
-                        </div>	   
-	                </div>
-	                <div class="form-group" id="comp_sel" style="display:none;">
-	                    <label class="control-label">Alege cabinet</label>
-	                    <div class="input-icon">
-	                        <select class="form-control placeholder-no-fix" name="company" id="company">
-	                        </select> 
-	                    </div>
-	                </div>
-	                <div class="form-group" id="loc_sel" style="display:none;">
-	                    <label class="control-label">Alege locatie</label>
-	                    <div class="input-icons">
-	                        <select class="form-control placeholder-no-fix" name="location" id="location" placeholder="locatie"></select> 
-	                    </div>
-	                </div>
-                <div class="form-actions">    
-                	<div id="msgLoginForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
-						<span class="message"></span>
-					</div>                
-                    <button type="submit" id="auth" class="btn green pull-right"> Autentificare </button>
-                </div>
-                <!-- 
-                <div class="forget-password">
-                    <h4>Forgot your password ?</h4>
-                    <p> no worries, click
-                        <a href="javascript:;" id="forget-password"> here </a> to reset your password. </p>
-                </div> 
-                 -->               
-            </form>
-            <?php }?> 
-            <!-- END LOGIN FORM -->
-            <!-- BEGIN FORGOT PASSWORD FORM -->
-            <?php if ($recover) {?>
-            <form action="<?php echo $this->request;?>RecoverPass" method="post" name="RecoverForm" id="RecoverForm" class="form" autocomplete="off">
-                <h3>Forget Password ?</h3>
-                <p> Enter your e-mail address below to reset your password. </p>
-                <div class="form-group">
-                    <div class="input-icon">
-                        <i class="fa fa-envelope"></i>
-                        <input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="Email" name="email" /> </div>
-                </div>
-                <div class="form-actions">
-                    <button type="button" id="back-btn" class="btn grey-salsa btn-outline"> Back </button>
-                    <button type="submit" class="btn green pull-right"> Submit </button>
-                </div>
-            </form>
-            <!-- END FORGOT PASSWORD FORM -->
-            <?php }?>           
-        </div>
-        <!-- END LOGIN -->
-		<div style="margin: 0 auto; width:240px;">
-        	<?php include_once 'box/footer.phtml'; ?>
-        </div>
-    </body>
+<!--begin::Root-->
+<div class="d-flex flex-column flex-root" id="kt_app_root">
+    <div class="d-flex flex-column flex-lg-row flex-column-fluid">
 
+        <!--begin::Form section-->
+        <div class="d-flex flex-column flex-lg-row-fluid w-lg-50 p-10 order-2 order-lg-1">
+            <div class="d-flex flex-center flex-column flex-lg-row-fluid">
+                <div class="w-lg-500px p-10">
+
+                    <!--begin::Logo-->
+                    <div class="mb-10 d-flex justify-content-center">
+                        <a href="<?php echo WEB_PATH; ?>">
+                            <img alt="Logo" src="<?php echo WEB_ROOT; ?>assets/media/logos/logo.png" class="h-50px" />
+                        </a>
+                    </div>
+                    <!--end::Logo-->
+
+                    <?php if (!$recover) { ?>
+                    <!--begin::Login form-->
+                    <form action="<?php echo $this->request;?>processForm" method="post" name="LoginForm" id="LoginForm" class="form" autocomplete="off">
+                        <div class="text-center mb-11">
+                            <h1 class="text-gray-900 fw-bolder mb-3">Autentificare</h1>
+                        </div>
+                        <div id="msgLoginForm" class="alert alert-danger mb-5" style="display:none;">
+                            <span class="message"></span>
+                        </div>
+                        <div class="fv-row mb-8">
+                            <input type="text" placeholder="Email utilizator" name="Username" autocomplete="off" class="form-control bg-transparent" value="cipbranea@yahoo.com" />
+                        </div>
+                        <div class="fv-row mb-3">
+                            <input type="password" placeholder="Parola" name="Password" autocomplete="off" class="form-control bg-transparent" value="Pr0d3nt!@" />
+                        </div>
+                        <div id="comp_sel" class="fv-row mb-3" style="display:none;">
+                            <select class="form-select" name="company" id="company"></select>
+                        </div>
+                        <div id="loc_sel" class="fv-row mb-3" style="display:none;">
+                            <select class="form-select" name="location" id="location"></select>
+                        </div>
+                        <div class="d-grid mb-10 mt-6">
+                            <button type="submit" id="auth" class="btn btn-primary">Autentificare</button>
+                        </div>
+                    </form>
+                    <!--end::Login form-->
+                    <?php } ?>
+
+                    <?php if ($recover) { ?>
+                    <!--begin::Recover form-->
+                    <form action="<?php echo $this->request;?>RecoverPass" method="post" name="RecoverForm" id="RecoverForm" class="form" autocomplete="off">
+                        <div class="text-center mb-11">
+                            <h1 class="text-gray-900 fw-bolder mb-3">Recuperare parola</h1>
+                            <p class="text-gray-500 fw-semibold fs-6">Introdu adresa de email pentru resetarea parolei.</p>
+                        </div>
+                        <div class="fv-row mb-8">
+                            <input type="text" placeholder="Email" name="email" autocomplete="off" class="form-control bg-transparent" />
+                        </div>
+                        <div class="d-flex flex-stack mb-10">
+                            <a href="<?php echo WEB_PATH; ?>" class="btn btn-light me-3">Inapoi</a>
+                            <button type="submit" class="btn btn-primary">Trimite</button>
+                        </div>
+                    </form>
+                    <!--end::Recover form-->
+                    <?php } ?>
+
+                    <div class="text-center mt-10 text-muted fw-semibold fs-7">
+                        ver. <?php echo APP_VERSION; ?> &copy; <?php echo date('Y'); ?> Neo Sense
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--end::Form section-->
+
+    </div>
+</div>
+<!--end::Root-->
+
+<script type="text/javascript">
+    var web_path = "<?php echo WEB_PATH; ?>";
+    var lang = "<?php echo DEFAULT_LANG; ?>";
+    var dictio = <?php echo json_encode($this->lang->getDictioItems(), JSON_UNESCAPED_UNICODE); ?>;
+    var req = "<?php echo $this->request; ?>";
+</script>
+<script src="<?php echo WEB_ROOT; ?>assets/plugins/global/plugins.bundle.js"></script>
+<script src="<?php echo WEB_ROOT; ?>assets/js/scripts.bundle.js"></script>
+<script src="<?php echo WEB_ROOT; ?>js/jquery.form.js" type="text/javascript"></script>
+<script src="<?php echo WEB_ROOT; ?>js/json.js" type="text/javascript"></script>
+<script src="<?php echo WEB_ROOT; ?>js/app.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
+<script src="<?php echo WEB_ROOT; ?>js/forms.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
+<?php
+if(count($this->jsFiles)>0){
+    foreach ($this->jsFiles as $jFiles){
+        echo '<script type="text/javascript" src="'. WEB_ROOT . $jFiles . '.js?v='.APP_VERSION.'"></script>';
+    }
+}
+?>
+</body>
 </html>

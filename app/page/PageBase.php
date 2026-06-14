@@ -908,7 +908,7 @@ class PageBase extends Sw2aPage{
                     "LocalityName" => strip_diacritics(ucwords($this->getPost('awb_localitate'))),
                     "StreetName" => ucwords($this->getPost('awb_strada')),
                     "BuildingNumber" => $this->getPost('awb_nr'),
-                    "AddressText" => ($this->getPost('awb_bl')) ? "Bl." . $this->getPost('awb_bl') : "" . ", " . ($this->getPost('awb_sc')) ? "Sc." . $this->getPost('awb_sc') : "" . ", " . ($this->getPost('awb_ap')) ? "Ap. " . $this->getPost('awb_ap') : "",
+                    "AddressText" => (($this->getPost('awb_bl')) ? "Bl." . $this->getPost('awb_bl') : "") . ", " . (($this->getPost('awb_sc')) ? "Sc." . $this->getPost('awb_sc') : "") . ", " . (($this->getPost('awb_ap')) ? "Ap. " . $this->getPost('awb_ap') : ""),
                     "PostalCode" => $this->getPost('awb_codpost')
                 )
             );

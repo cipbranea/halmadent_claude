@@ -1,0 +1,39 @@
+<?php $pname = (isset($this->subpage)) ? ucfirst(str_replace("_"," ",$this->subpage)) : ucfirst($this->pname); ?>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <title><?php echo $pname;?> - <?php echo APP_NAME; ?></title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="icon" type="image/png" href="<?php echo WEB_PATH ;?>favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <link href="<?php echo WEB_ROOT; ?>assets/plugins/custom/datatables/datatables.bundle.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/css/select2.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="<?php echo WEB_ROOT; ?>assets/simple-line-icons/simple-line-icons.min.css" type="text/css" />
+    <?php
+    $cssFiles = $this->cssFiles;
+    if(count($cssFiles)>0){
+        foreach ($cssFiles as $cFiles){
+            echo '<link href="'. WEB_ROOT . $cFiles.'.css" rel="stylesheet" type="text/css" />';
+        }
+    }
+    ?>
+</head>
+<body id="kt_app_body" class="app-default"
+    data-kt-app-layout="dark-sidebar"
+    data-kt-app-header-fixed="true"
+    data-kt-app-header-fixed-mobile="true"
+    data-kt-app-sidebar-enabled="true"
+    data-kt-app-sidebar-fixed="true"
+    data-kt-app-sidebar-minimize="on"
+    data-kt-app-sidebar-hoverable="true"
+    data-kt-app-sidebar-push-header="true"
+    data-kt-app-sidebar-push-toolbar="true"
+    data-kt-app-sidebar-push-footer="true">

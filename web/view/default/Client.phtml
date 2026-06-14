@@ -1,23 +1,13 @@
-﻿<?php include_once 'box/header.phtml'; ?> 
-
-    <body id="<?php echo $this->pname;?>" class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
-    
-    	<?php include_once 'box/top_navigation.phtml'; ?>
-        
-        <!-- BEGIN HEADER & CONTENT DIVIDER -->
-        <div class="clearfix"> </div>
-        <!-- END HEADER & CONTENT DIVIDER -->
-        
-        
-        <!-- BEGIN CONTAINER -->
-        <div class="page-container">
-        
-        <?php include_once 'box/sidebar.phtml'; ?>
-            
-            <!-- BEGIN CONTENT -->
-            <div class="page-content-wrapper">
-                <!-- BEGIN CONTENT BODY -->
-                <div class="page-content">
+﻿<?php include_once '_template/_header.phtml'; ?>
+<div class="d-flex flex-column flex-root app-root" id="kt_app_root">
+<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
+<?php include_once '_template/partials/_header.html'; ?>
+<div class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper">
+<?php include_once '_template/partials/_sidebar.html'; ?>
+<div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+<div class="d-flex flex-column flex-column-fluid">
+<div id="kt_app_content" class="app-content flex-column-fluid">
+<div id="kt_app_content_container" class="app-container container-fluid">
                     
                     <h3 class="page-title">Client: <span id="client_name"></span>
                         <small id="client_name"></small>
@@ -546,37 +536,34 @@
 					
 					
 
-                </div>
-                <!-- END CONTENT BODY -->
-                
-                <div class="modal fade draggable-modal" id="editAdresa" tabindex="-1" role="dialog" aria-hidden="true">
-        			<div class="modal-dialog">
-        		    	<div class="modal-content">
-        		        	<div class="modal-header">
-        		            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
-        		            	<h4 class="modal-title">Editeaza adresa</h4>
-        		        	</div>
-        		            <div class="modal-body"> 
-        		            <?php include 'frm/editAdresa.phtml';?>
-        		            </div>
-        					<div class="modal-footer">
-        						<button type="button" class="btn darks btn-outline" data-dismiss="modal">Inchide</button>
-        		                <button id="AdresaForm_save" type="button" class="btn green">Salveaza</button>
-        		            </div>
-        		         </div>
-        			</div>
-        		</div>	     
-                
-            </div>
-            <!-- END CONTENT -->
-            
-            <?php //include_once 'box/quick_sidebar.phtml'; ?>
-            
-        </div>
-        <!-- END CONTAINER -->
-        
-        <?php include_once 'box/footer.phtml'; ?>
-        
-    </body>
+</div><!--/kt_app_content_container-->
+</div><!--/kt_app_content-->
+</div><!--/flex-column-fluid-->
 
-</html>
+<!--begin::Modals-->
+<div class="modal fade" id="editAdresa" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editeaza adresa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <?php include 'frm/editAdresa.phtml';?>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Inchide</button>
+                <button id="AdresaForm_save" type="button" class="btn btn-primary">Salveaza</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modals-->
+
+<?php include_once '_template/partials/_footer.html'; ?>
+</div><!--/app_main-->
+</div><!--/app_wrapper-->
+</div><!--/app_page-->
+</div><!--/app_root-->
+<?php include_once '_template/partials/_scrolltop.phtml'; ?>
+<?php include_once '_template/_footer.phtml'; ?>

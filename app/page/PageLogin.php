@@ -125,7 +125,7 @@ class PageLogin extends PageBase implements PageModel{
         
         //print_r($u);
         //echo count($u);
-        if ((count($u)) == 0) {  
+        if (is_null($u)) {
             $this->response['err'] = true;
             $this->response['msg'] = "Autentificare esuata!";
             return json_encode($this->response);

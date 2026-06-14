@@ -1,57 +1,42 @@
-<?php include_once 'box/header.phtml'; ?> 
+<?php include_once '_template/_header.phtml'; ?>
+<div class="d-flex flex-column flex-root app-root" id="kt_app_root">
+<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
+<?php include_once '_template/partials/_header.html'; ?>
+<div class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper">
+<?php include_once '_template/partials/_sidebar.html'; ?>
+<div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+<div class="d-flex flex-column flex-column-fluid">
+<div id="kt_app_content" class="app-content flex-column-fluid">
+<div id="kt_app_content_container" class="app-container container-fluid">
 
-    <body id="<?php echo $this->pname;?>" class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
-    
-    	<?php include_once 'box/top_navigation.phtml'; ?>
-        
-        <!-- BEGIN HEADER & CONTENT DIVIDER -->
-        <div class="clearfix"> </div>
-        <!-- END HEADER & CONTENT DIVIDER -->
-        
-        
-        <!-- BEGIN CONTAINER -->
-        <div class="page-container">
-        
-        <?php include_once 'box/sidebar.phtml'; ?>
-            
-            <!-- BEGIN CONTENT -->
-            <div class="page-content-wrapper">
-                <!-- BEGIN CONTENT BODY -->
-                <div class="page-content">
-                    
-                    <?php
-						include_once $this->pname . '/' . ucfirst($this->subpage) . '.phtml';
-					?>
+	<?php
+		include_once $this->pname . '/' . ucfirst($this->subpage) . '.phtml';
+	?>
 
-                </div>
-                <!-- END CONTENT BODY -->
+</div><!--/kt_app_content_container-->
+</div><!--/kt_app_content-->
+</div><!--/flex-column-fluid-->
+<?php include_once '_template/partials/_footer.html'; ?>
+</div><!--/app_main-->
+
+<div class="modal fade" id="confirm-delete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmati stergerea?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <!-- END CONTENT -->
-            
-            <?php //include_once 'box/quick_sidebar.phtml'; ?>
-            
+            <div class="modal-body" id="confirm-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Renunta</button>
+                <a id="btn-confirm-delete" class="btn btn-danger btn-sm">Sterge</a>
+            </div>
         </div>
-        <!-- END CONTAINER -->
-        
-        <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-	        <div class="modal-dialog">
-	            <div class="modal-content">	            
-	                <div class="modal-header">
-	                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-	                    <h4 class="modal-title" id="myModalLabel">Confirmati stergerea?</h4>
-	                </div>	            
-	                <div class="modal-body" id="confirm-body">
-	                </div>	                
-	                <div class="modal-footer">
-	                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Renunta</button>
-	                    <a id="btn-confirm-delete" class="btn btn-danger btn-ok btn-sm">Sterge</a>
-	                </div>
-	            </div>
-	        </div>
-	    </div>
-        
-        <?php include_once 'box/footer.phtml'; ?>
-        
-    </body>
+    </div>
+</div>
 
-</html>
+</div><!--/app_wrapper-->
+</div><!--/app_page-->
+</div><!--/app_root-->
+<?php include_once '_template/partials/_scrolltop.phtml'; ?>
+<?php include_once '_template/_footer.phtml'; ?>
