@@ -1,4 +1,4 @@
-<h3 class="page-title">Setari generale</h3>
+﻿<h3 class="page-title">Setari generale</h3>
 
 <?php 
 	$ab = DboSetari::finder()->findByset_name('company');
@@ -92,11 +92,11 @@
 				
 				<div class="form-actions">						
 					<div id="msgEditCompanyForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 						<span class="message"></span>
 					</div>
 					
-					<div class="btn-set pull-right">
+					<div class="btn-set float-end">
 						<button id="EditCompanyForm_save" type="submit" class="btn green">Salveaza</button>							
 					</div>		
 				</div>

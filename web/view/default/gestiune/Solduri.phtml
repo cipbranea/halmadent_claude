@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Gestiune articole: <span id="client_name"></span>
 </h3>
 
@@ -19,10 +19,10 @@
 	<div class="col-md-4">
 		<div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii articol</a></li>
-				<li><a href="#tab_1" data-toggle="tab">Depozite</a></li>
+				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
+				<li><a href="#tab_1" data-bs-toggle="tab">Depozite</a></li>
 				<!-- 
-				<li><a href="#tab_2" data-toggle="tab">Imagini</a></li>
+				<li><a href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
 				-->
 			</ul>
 			<div class="tab-content">
@@ -209,7 +209,7 @@
 										</div>
 												
 										<div class="form-group col-md-12">
-											<div class="btn-toolbar pull-right">
+											<div class="btn-toolbar float-end">
 												<div class="btn-group-sm btn-group-solid">
 													<button type="button" class="btn blue" id="DetArticol_add">Adauga</button>
 													<button type="button" class="btn green" id="DetArticol_save">Salveaza</button>												
@@ -239,16 +239,16 @@
 							
 							<div class="form-actions">						
 								<div id="msgArticoleForm" class="alert display-hide">
-									<button class="close" data-close="alert"></button>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									<span class="message"></span>
 								</div>
 								
-								<div class="btn-set pull-left">
+								<div class="btn-set float-start">
 									<button id="ArticoleForm_add" type="button" class="btn blue btn-sm">Adauga</button>
 									<button id="ArticoleForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 									<button id="ArticoleForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
 								</div>
-								<div class="btn-set pull-right">
+								<div class="btn-set float-end">
 									<button id="PrintCodBare" type="button" class="btn blue btn-sm">Cod bare</button>					
 								</div>		
 							</div>			

@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Solicitari: <span id="client_name"></span> <small id="client_name"></small>
 </h3>
 
@@ -54,16 +54,16 @@
 	<div class="modal-dialog modal-lg">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza solicitare</h4>
         	</div>
             <div class="modal-body"> 
             
             <div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii fisa service</a></li>
-				<!-- <li><a href="#tab_1" data-toggle="tab">Istoric service</a></li> -->
-				<li><a href="#tab_2" data-toggle="tab" id="imagini">Imagini</a></li>
+				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii fisa service</a></li>
+				<!-- <li><a href="#tab_1" data-bs-toggle="tab">Istoric service</a></li> -->
+				<li><a href="#tab_2" data-bs-toggle="tab" id="imagini">Imagini</a></li>
 			</ul>
              
             <div class="tab-content">
@@ -130,14 +130,14 @@
         									</div>
         								<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
         								<span class="input-group-btn">
-        									<button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+        									<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
         										<i class="fa fa-plus"></i>
         									</button>
         								</span>
         								<?php }
         								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
         								<span class="input-group-btn">
-        									<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+        									<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
         										<i class="fa fa-pencil"></i>
         									</button>
         								</span>
@@ -154,7 +154,7 @@
         									<select name="adresaid" id="adresaid" class="form-control"></select> 
         									<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
         										<span class="input-group-btn">
-        										<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+        										<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
         											<i class="fa fa-plus"></i>
         										</button>
         										</span>
@@ -162,7 +162,7 @@
         											}
         										   if($this->hasPerm(PERM_CLIENT, 'U')) {?>
         										<span class="input-group-btn">
-        											<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+        											<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
         												<i class="fa fa-pencil"></i>
         											</button>
         										</span>
@@ -281,17 +281,17 @@
         			
         			<div class="form-actions">						
         				<div id="msgSolicitareForm" class="alert display-hide">
-        					<button class="close" data-close="alert"></button>
+        					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         					<span class="message"></span>
         				</div>
         				
-        				<div class="btn-set pull-right">
+        				<div class="btn-set float-end">
         					<!-- 
         					<button id="SolicitareForm_add" type="button" class="btn blue btn-sm">Adauga</button> 
         					<button id="SolicitareForm_delete" type="button" class="btn red btn-sm" disabled="disabled">Sterge</button>	
         					-->
         					<button id="SolicitareForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-        					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
         				</div>		
         			</div>			
         								

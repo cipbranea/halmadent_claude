@@ -38,18 +38,18 @@
 						<div class="col-md-9">
 							<div class="tabbable-line boxless tabbable-reversed">
 								<ul class="nav nav-tabs">
-									<li class="active"><a href="#tab_0" data-toggle="tab">Date client</a></li>
-									<li><a href="#tab_1" data-toggle="tab">Istoric lucrari</a></li>
-									<li><a href="#tab_2" data-toggle="tab">Solicitari</a></li>
+									<li class="active"><a href="#tab_0" data-bs-toggle="tab">Date client</a></li>
+									<li><a href="#tab_1" data-bs-toggle="tab">Istoric lucrari</a></li>
+									<li><a href="#tab_2" data-bs-toggle="tab">Solicitari</a></li>
 									<li id="tab_crm_nav">
-										<a href="#tab_crm" data-toggle="tab">
+										<a href="#tab_crm" data-bs-toggle="tab">
 											CRM Profil
 											<span id="crm_score_badge" class="label label-default" style="margin-left:5px;"></span>
 										</a>
 									</li>
 									<!--
-									<li><a href="#tab_3" data-toggle="tab">Fisa financiara</a></li>
-									<li><a href="#tab_4" data-toggle="tab">Setari client</a></li>
+									<li><a href="#tab_3" data-bs-toggle="tab">Fisa financiara</a></li>
+									<li><a href="#tab_4" data-bs-toggle="tab">Setari client</a></li>
 									 -->
 								</ul>
 								<div class="tab-content">
@@ -59,7 +59,7 @@
     										<?php include_once 'frm/editClient.phtml'; ?>
     										
     										<div class="form-actions">
-    											<div class="btn-set pull-right">
+    											<div class="btn-set float-end">
     												<button id="ClientForm_add" type="button" class="btn blue">Adauga</button>
     												<button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
     												<button id="ClientForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
@@ -161,9 +161,9 @@
 
 											<!-- 1. PROFIL FIRMA -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s1" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s1" style="cursor:pointer;">
 													<strong>1) Profil firma &amp; Persoana de decizie</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s1" class="panel-collapse collapse in">
 												<div class="panel-body">
@@ -224,26 +224,26 @@
 
 											<!-- 2. SPECIALIZARI -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s2" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s2" style="cursor:pointer;">
 													<strong>2) Specializari</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s2" class="panel-collapse collapse in">
 												<div class="panel-body">
 													<input type="hidden" name="specializari" id="crm_specializari_val">
 													<div id="crm_specializari_tags">
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Stomatologie generala" style="margin:2px;">Stomatologie generala</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Endodontie" style="margin:2px;">Endodontie</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Implantologie" style="margin:2px;">Implantologie</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Ortodontie" style="margin:2px;">Ortodontie</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Parodontologie" style="margin:2px;">Parodontologie</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Pedodontie" style="margin:2px;">Pedodontie</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Estetica dentara" style="margin:2px;">Estetica dentara</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Protetica" style="margin:2px;">Protetica</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Chirurgie orala" style="margin:2px;">Chirurgie orala</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Chirurgie maxilo-faciala" style="margin:2px;">Chirurgie maxilo-faciala</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Radiologie dentara" style="margin:2px;">Radiologie dentara</button>
-														<button type="button" class="btn btn-default btn-sm crm-spec-tag" data-val="Igiena/Profilaxie" style="margin:2px;">Igiena/Profilaxie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Stomatologie generala" style="margin:2px;">Stomatologie generala</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Endodontie" style="margin:2px;">Endodontie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Implantologie" style="margin:2px;">Implantologie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Ortodontie" style="margin:2px;">Ortodontie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Parodontologie" style="margin:2px;">Parodontologie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Pedodontie" style="margin:2px;">Pedodontie</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Estetica dentara" style="margin:2px;">Estetica dentara</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Protetica" style="margin:2px;">Protetica</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Chirurgie orala" style="margin:2px;">Chirurgie orala</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Chirurgie maxilo-faciala" style="margin:2px;">Chirurgie maxilo-faciala</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Radiologie dentara" style="margin:2px;">Radiologie dentara</button>
+														<button type="button" class="btn btn-light btn-sm crm-spec-tag" data-val="Igiena/Profilaxie" style="margin:2px;">Igiena/Profilaxie</button>
 													</div>
 													<div class="form-group" style="margin-top:8px;">
 														<label>Altele</label>
@@ -255,9 +255,9 @@
 
 											<!-- 3. MEDICI -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s3" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s3" style="cursor:pointer;">
 													<strong>3) Medici</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s3" class="panel-collapse collapse in">
 												<div class="panel-body">
@@ -278,9 +278,9 @@
 
 											<!-- 4. ECHIPAMENTE -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s4" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s4" style="cursor:pointer;">
 													<strong>4) Echipamente existente</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s4" class="panel-collapse collapse in">
 												<div class="panel-body">
@@ -301,9 +301,9 @@
 
 											<!-- 5. PROBLEME & SERVICE -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s5" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s5" style="cursor:pointer;">
 													<strong>5) Probleme &amp; Service</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s5" class="panel-collapse collapse">
 												<div class="panel-body">
@@ -346,9 +346,9 @@
 
 											<!-- 6. VIZIUNE -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s6" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s6" style="cursor:pointer;">
 													<strong>6) Viziune, Dezvoltare &amp; Loialitate</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s6" class="panel-collapse collapse">
 												<div class="panel-body">
@@ -407,9 +407,9 @@
 
 											<!-- 7. EXPERIENTA MEDICULUI -->
 											<div class="panel panel-default">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s7" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s7" style="cursor:pointer;">
 													<strong>7) Experienta medicului cu echipamente</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s7" class="panel-collapse collapse">
 												<div class="panel-body">
@@ -439,9 +439,9 @@
 
 											<!-- 8. EVALUARE AGENT -->
 											<div class="panel panel-default panel-primary">
-												<div class="panel-heading" data-toggle="collapse" data-target="#crm_s8" style="cursor:pointer;">
+												<div class="panel-heading" data-bs-toggle="collapse" data-bs-target="#crm_s8" style="cursor:pointer;">
 													<strong>8) Evaluare agent</strong>
-													<span class="pull-right"><i class="fa fa-chevron-down"></i></span>
+													<span class="float-end"><i class="fa fa-chevron-down"></i></span>
 												</div>
 												<div id="crm_s8" class="panel-collapse collapse in">
 												<div class="panel-body">

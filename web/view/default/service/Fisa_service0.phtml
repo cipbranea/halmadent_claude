@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Fisa service: <span id="client_name"></span>
 </h3>
 
@@ -32,11 +32,11 @@
 	<div class="col-md-12">
 		<div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii fisa client</a></li>
-				<li><a href="#tab_1" data-toggle="tab">Istoric lucrari</a></li>
-				<li><a href="#tab_2" data-toggle="tab">Solicitari</a></li>
-				<li><a href="#tab_3" data-toggle="tab">Fisa financiara</a></li>
-				<li><a href="#tab_4" data-toggle="tab">Setari client</a></li>
+				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii fisa client</a></li>
+				<li><a href="#tab_1" data-bs-toggle="tab">Istoric lucrari</a></li>
+				<li><a href="#tab_2" data-bs-toggle="tab">Solicitari</a></li>
+				<li><a href="#tab_3" data-bs-toggle="tab">Fisa financiara</a></li>
+				<li><a href="#tab_4" data-bs-toggle="tab">Setari client</a></li>
 			</ul>
 			<div class="tab-content">
 
@@ -111,14 +111,14 @@ if(isset($r[1]) && $r[1] == 'edit')	{
 						</div>
 					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 					<span class="input-group-btn">
-						<button class="btn green" type="button" onclick="editClient('','');" data-toggle="modal" data-target="#editClient">
+						<button class="btn green" type="button" onclick="editClient('','');" data-bs-toggle="modal" data-bs-target="#editClient">
 							<i class="fa fa-plus"></i>
 						</button>
 					</span>
 					<?php }
 					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 					<span class="input-group-btn">
-						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-toggle="modal" data-target="#editClient">
+						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-bs-toggle="modal" data-bs-target="#editClient">
 							<i class="fa fa-pencil"></i>
 						</button>
 					</span>
@@ -135,14 +135,14 @@ if(isset($r[1]) && $r[1] == 'edit')	{
 						<select name="adresaid" id="adresaid" class="form-control"></select> 
 			            	<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 			            <span class="input-group-btn">
-							<button class="btn green" type="button" onclick="editAdresa('','');" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+							<button class="btn green" type="button" onclick="editAdresa('','');" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
 								<i class="fa fa-plus"></i>
 							</button>
 						</span>
 						<?php }
 							if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 			            <span class="input-group-btn">
-							<button class="btn blue" type="button" onclick="editAdresa('edit', $('#adresaid').val());" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+							<button class="btn blue" type="button" onclick="editAdresa('edit', $('#adresaid').val());" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
 								<i class="fa fa-pencil"></i>
 							</button>
 						</span>
@@ -224,14 +224,14 @@ if(isset($r[1]) && $r[1] == 'edit')	{
 						</div>
 					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 					<span class="input-group-btn">
-						<button class="btn green" type="button" onclick="editClient('','');" data-toggle="modal" data-target="#editClient">
+						<button class="btn green" type="button" onclick="editClient('','');" data-bs-toggle="modal" data-bs-target="#editClient">
 							<i class="fa fa-plus"></i>
 						</button>
 					</span>
 					<?php }
 					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 					<span class="input-group-btn">
-						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-toggle="modal" data-target="#editClient">
+						<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-bs-toggle="modal" data-bs-target="#editClient">
 							<i class="fa fa-pencil"></i>
 						</button>
 					</span>
@@ -311,11 +311,11 @@ if(isset($r[1]) && $r[1] == 'edit')	{
 	
 	<div class="form-actions">						
 		<div id="msgClientForm" class="alert display-hide">
-			<button class="close" data-close="alert"></button>
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 			<span class="message"></span>
 		</div>
 		
-		<div class="btn-set pull-right">
+		<div class="btn-set float-end">
 			<button id="ClientForm_add" type="button" class="btn blue">Adauga</button>
 			<button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
 			<button id="ClientForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							

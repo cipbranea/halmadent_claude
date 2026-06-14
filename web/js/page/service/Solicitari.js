@@ -1,4 +1,4 @@
-$(document).ready(function(){	
+﻿$(document).ready(function(){	
 	
 	$('#search_status, #search_angajat, #finalizate').change(function(){
 		$('#gridSolicitari').DataTable().ajax.reload();
@@ -18,7 +18,7 @@ $(document).ready(function(){
 	$.datepicker.setDefaults($.datepicker.regional["ro"]);
 	
 	$('.selectpicker').selectpicker({
-		style: "btn-default btn-sm",
+		style: "btn-light btn-sm",
         //iconBase: 'fa',
         //tickIcon: 'fa-check'
     });

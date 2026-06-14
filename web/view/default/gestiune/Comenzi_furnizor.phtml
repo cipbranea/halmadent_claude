@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Gestiune articole: <span id="client_name"></span>
 </h3>
 <style>
@@ -11,10 +11,10 @@ td {word-wrap: break-word;}
 	<div class="tabbable-line boxless tabbable-reversed">
 	
 		<ul class="nav nav-tabs">
-			<li class="active"><a href="#tab_0" data-toggle="tab">Comenzi furnizor</a></li>
-			<li><a href="#tab_1" data-toggle="tab">Necesar aprovizionare</a></li>
-			<li><a href="#tab_3" data-toggle="tab">Rulaje articole</a></li>
-			<li><a href="#tab_2" data-toggle="tab">Solduri produs</a></li>
+			<li class="active"><a href="#tab_0" data-bs-toggle="tab">Comenzi furnizor</a></li>
+			<li><a href="#tab_1" data-bs-toggle="tab">Necesar aprovizionare</a></li>
+			<li><a href="#tab_3" data-bs-toggle="tab">Rulaje articole</a></li>
+			<li><a href="#tab_2" data-bs-toggle="tab">Solduri produs</a></li>
 		</ul>
 		
 		
@@ -57,7 +57,7 @@ td {word-wrap: break-word;}
 			
 				<div class="col-md-5">
 					<div><label for="finalizate">doar nefinalizate</label><input type="checkbox" id="finalizate" name="finalizate" checked="checked"></div>
-					<div class="tools pull-right"></div>
+					<div class="tools float-end"></div>
 					<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridComenzi" width="100%"></table>
 				</div>	
 				
@@ -177,7 +177,7 @@ td {word-wrap: break-word;}
 	<div class="modal-dialog modal-sm" style="width:500px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
             <div class="modal-body"> 
@@ -255,12 +255,12 @@ td {word-wrap: break-word;}
 					
 				<div class="form-actions">						
 					<div id="msgComenziForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 						<span class="message"></span>
 					</div>						
-					<div class="btn-set pull-right">
+					<div class="btn-set float-end">
 						<button id="ComenziForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>				
 			
@@ -276,7 +276,7 @@ td {word-wrap: break-word;}
 	<div class="modal-dialog modal-lg">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza comanda</h4>
         	</div>
         	
@@ -409,9 +409,9 @@ td {word-wrap: break-word;}
 									<div class="col-md-6">
     									<div class="tabbable-line boxless tabbable-reversed">
                                 			<ul class="nav nav-tabs">
-                                				<li class="active tab_det_0 tab"><a href="#tab_det_0" data-toggle="tab">Detalii produs</a></li>
-                                				<!-- <li class="tab_det_1 tab"><a href="#tab_det_1" data-toggle="tab">Reclamatii</a></li>  -->
-                                				<li class="tab_det_2 tab"><a href="#tab_det_2" data-toggle="tab">Completare</a></li>
+                                				<li class="active tab_det_0 tab"><a href="#tab_det_0" data-bs-toggle="tab">Detalii produs</a></li>
+                                				<!-- <li class="tab_det_1 tab"><a href="#tab_det_1" data-bs-toggle="tab">Reclamatii</a></li>  -->
+                                				<li class="tab_det_2 tab"><a href="#tab_det_2" data-bs-toggle="tab">Completare</a></li>
                             				</ul>                            			
     									
         									<div class="tab-content">    
@@ -479,15 +479,15 @@ td {word-wrap: break-word;}
 							
 							<div class="form-actions">						
 								<div id="msgComenziDetForm" class="alert display-hide">
-									<button class="close" data-close="alert"></button>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									<span class="message"></span>
 								</div>
 								
-								<div class="btn-set pull-left">								
+								<div class="btn-set float-start">								
 									<button id="ComenziDetForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+									<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 								</div>
-								<div class="btn-set pull-right">
+								<div class="btn-set float-end">
 									<!-- <button id="PrintCodBare" type="button" class="btn blue btn-sm">Cod bare</button>  -->			
 								</div>		
 							</div>			
@@ -507,7 +507,7 @@ td {word-wrap: break-word;}
 	<div class="modal-dialog modal-sm" style="">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Modifica data livrare</h4>
         	</div>
             <div class="modal-body"> 
@@ -535,12 +535,12 @@ td {word-wrap: break-word;}
 										
     				<div class="form-actions">						
     					<div id="msgMiscariSplitForm" class="alert display-hide">
-    						<button class="close" data-close="alert"></button>
+    						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     						<span class="message"></span>
     					</div>						
-    					<div class="btn-set pull-right">
+    					<div class="btn-set float-end">
     						<button id="MiscariSplitForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-    						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+    						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
     					</div>		
     				</div>				
 			

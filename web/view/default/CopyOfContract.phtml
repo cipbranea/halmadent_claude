@@ -1,4 +1,4 @@
-<?php include_once '_template/_header.phtml'; ?>
+﻿<?php include_once '_template/_header.phtml'; ?>
 <div class="d-flex flex-column flex-root app-root" id="kt_app_root">
 <div class="app-page flex-column flex-column-fluid" id="kt_app_page">
 <?php include_once '_template/partials/_header.html'; ?>
@@ -81,7 +81,7 @@
 									            <li><a href="#" data-value="+1">USA (+1)</a></li>
 									            <li><a href="#" data-value="+55">Japan (+55)</a></li>
 									          </ul>
-									          <span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span>
+									          <span role="button" class="input-group-addon dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span>
 									        </div>
 											 -->
 											<div class="select-editable relative">											 
@@ -273,11 +273,11 @@
 							
 							<div class="form-actions">						
 								<div id="msgClientForm" class="alert display-hide">
-									<button class="close" data-close="alert"></button>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									<span class="message"></span>
 								</div>
 								
-								<div class="btn-set pull-right">
+								<div class="btn-set float-end">
 									<button id="ClientForm_add" type="button" class="btn blue">Adauga</button>
 									<button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
 									<button id="ClientForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							

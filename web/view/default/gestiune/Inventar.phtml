@@ -1,4 +1,4 @@
-<style>	
+﻿<style>	
 	//@page	{size: 58mm 44mm; margin: 1mm;}	
 	.label_panel{}
 	.label_content{width:58mm; height:42mm; border:0px solid #000;position:relative;margin:2px;page-break-after: always;}
@@ -65,10 +65,10 @@
 				<div class="form-group-sm col-md-4">	
             		<div class="btn-group">
                     	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
             				<i class="fa fa-angle-down"></i>
             			</button>
-            			<ul class="dropdown-menu pull-right" role="menu">
+            			<ul class="dropdown-menu float-end" role="menu">
             				<li><a href="#" id="importArticoleSaga" onClick=""><i class="fa fa-refresh"></i> Import articole SAGA</a></li>
             				<li><a href="#" id="exportListeInventar" onClick=""><i class="fa fa-print"></i> Export liste inventar </a></li>
             				<li><a href="#" id="exportInventar" onClick=""><i class="fa fa-print"></i> Export inventar </a></li>
@@ -123,8 +123,8 @@
 	<div class="col-md-6">
 		<div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii articol</a></li>
-				<li><a href="#tab_1" data-toggle="tab">Serii articol</a></li>				
+				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
+				<li><a href="#tab_1" data-bs-toggle="tab">Serii articol</a></li>				
 			</ul>
 			<div class="tab-content">
 
@@ -265,7 +265,7 @@
 										<div class="row">
 											<div class="form-group col-md-12">
 												<label for="serie" class="control-label">Serie (serii, despartite prin ";")</label>
-												<label class="pull-right"><input type="checkbox" value="1" name="same_series" id="same_series"> serii identice </label>
+												<label class="float-end"><input type="checkbox" value="1" name="same_series" id="same_series"> serii identice </label>
 												<i class="fa fa-warning tooltips error"	data-original-title=""></i> 
 												<textarea name="serie" id="serie" class="form-control"></textarea>
 											</div>
@@ -330,17 +330,17 @@
 							
 							<div class="form-actions">						
 								<div id="msgInventarForm" class="alert display-hide">
-									<button class="close" data-close="alert"></button>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									<span class="message"></span>
 								</div>
 								<?php if($this->getRep("user", "Acces") < 1){?>
-								<div class="btn-set pull-left">
+								<div class="btn-set float-start">
 									<button id="InventarForm_add" type="button" class="btn blue btn-sm">Adauga</button>
 									<button id="InventarForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 									<button id="InventarForm_delete" type="button" class="btn red btn-sm">Sterge</button>						
 								</div>
 								<?php }?>	
-								<div class="btn-set pull-right">
+								<div class="btn-set float-end">
 									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Cod bare</button>					
 								</div>			
 							</div>			
@@ -479,17 +479,17 @@
 							
 							<div class="form-actions">						
 								<div id="msgArtSnForm" class="alert display-hide">
-									<button class="close" data-close="alert"></button>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									<span class="message"></span>
 								</div>
 								
-								<div class="btn-set pull-left">
+								<div class="btn-set float-start">
 									<button id="ArtSnForm_add" type="button" class="btn blue btn-sm">Adauga</button>
 									<button id="ArtSnForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 									<button id="ArtSnForm_delete" type="button" class="btn red btn-sm">Sterge</button>
 									<button id="ArtSnForm_iesit" type="button" class="btn blue btn-sm">Iesit</button>							
 								</div>
-								<div class="btn-set pull-right">
+								<div class="btn-set float-end">
 									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Eticheta</button>					
 								</div>		
 							</div>			
@@ -513,7 +513,7 @@
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza AWB</h4>
         	</div>
         	
@@ -554,9 +554,9 @@
 			
 			<div class="modal-footer">
 			<div class="form-actions">										
-					<div class="btn-set pull-right">
+					<div class="btn-set float-end">
 						<button id="PrintCB" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>
 			</div>
@@ -571,7 +571,7 @@
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Adauga component</h4>
         	</div>
         	
@@ -609,12 +609,12 @@
 
 			<div class="form-actions">						
 				<div id="msgChildDetForm" class="alert display-hide">
-					<button class="close" data-close="alert"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					<span class="message"></span>
 				</div>					
-				<div class="btn-set pull-right">
+				<div class="btn-set float-end">
 					<button id="ChildDetForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 
@@ -631,7 +631,7 @@
 	<div class="modal-dialog modal-sm" style="width:500px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Transfer depozite</h4>
         	</div>
             <div class="modal-body"> 
@@ -671,12 +671,12 @@
         			
         			<div class="form-actions">						
         				<div id="msgTransferForm" class="alert display-hide">
-							<button class="close" data-close="alert"></button>
+							<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 							<span class="message"></span>
 						</div>    								
-						<div class="btn-set pull-left">
+						<div class="btn-set float-start">
 							<button id="TransferForm_save" type="button" class="btn green btn-sm">Transfer</button>    
-							<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>															
+							<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>															
 						</div>	
         			</div>
         				
@@ -693,7 +693,7 @@
 		<div class="modal-content">
 		
 			<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Recalculare stocuri</h4>
         	</div>
         	
@@ -738,12 +738,12 @@
 					
 					<div class="form-actions">						
         				<div id="msgchangeCodeForm" class="alert display-hide">
-        					<button class="close" data-close="alert"></button>
+        					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         					<span class="message"></span>
         				</div>					
-        				<div class="btn-set pull-right">
+        				<div class="btn-set float-end">
         					<button id="inchidereInventar" type="button" class="btn green btn-sm">Actualizeaza</button>							
-        					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
         				</div>		
         			</div>
 				</form>
@@ -759,7 +759,7 @@
 		<div class="modal-content">
 		
 			<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Export diferente inventar</h4>
         	</div>
         	
@@ -800,12 +800,12 @@
 					
 					<div class="form-actions">						
         				<div id="msgchangeCodeForm" class="alert display-hide">
-        					<button class="close" data-close="alert"></button>
+        					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         					<span class="message"></span>
         				</div>					
-        				<div class="btn-set pull-right">
+        				<div class="btn-set float-end">
         					<button id="inchidereInventar" type="button" class="btn green btn-sm">Actualizeaza</button>							
-        					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
         				</div>		
         			</div>
 				</form>
@@ -819,7 +819,7 @@
 	<div class="modal-dialog modal-sm" style="widths:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Inventar nou</h4>
         	</div>        	
             <div class="modal-body">
@@ -861,12 +861,12 @@
 
 			<div class="form-actions">						
 				<div id="msgchangeCodeForm" class="alert display-hide">
-					<button class="close" data-close="alert"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					<span class="message"></span>
 				</div>					
-				<div class="btn-set pull-right">
+				<div class="btn-set float-end">
 					<button id="newInventar" type="button" class="btn green btn-sm">Inventar nou</button>							
-					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 
@@ -881,7 +881,7 @@
 	<div class="modal-dialog modal-sm" style="widths:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Inventar nou</h4>
         	</div>        	
             <div class="modal-body">
@@ -923,12 +923,12 @@
 
 			<div class="form-actions">						
 				<div id="msgchangeCodeForm" class="alert display-hide">
-					<button class="close" data-close="alert"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					<span class="message"></span>
 				</div>					
-				<div class="btn-set pull-right">
+				<div class="btn-set float-end">
 					<button id="newInventar" type="button" class="btn green btn-sm">Inventar nou</button>							
-					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 

@@ -1,3 +1,5 @@
+var leadFormSnapshot = null;
+
 $(document).ready(function(){
 
     if($('#gridLeads').length == 0) return;
@@ -141,6 +143,8 @@ $(document).ready(function(){
                     $('#lead_sursa').val(r.sursa);
                     $('#lead_status_id').val(r.status_id);
 
+                    setTimeout(function(){ leadFormSnapshot = $('#LeadForm').serialize(); }, 150);
+
                     // info panel
                     $('#info_lead_status').text(r.status_nume).css('background-color', '');
                     $('#info_lead_prioritate').text(r.prioritate);
@@ -165,6 +169,7 @@ $(document).ready(function(){
     // ADAUGA (RESET)
     // =============================================
     $('#LeadForm_add').click(function(){
+        leadFormSnapshot = null;
         resetareForm('LeadForm');
         $('#leadid').val('');
         $('#crm_lead_name').text('');
@@ -183,14 +188,19 @@ $(document).ready(function(){
     // =============================================
     $('#LeadForm_save').click(function(){
         var Form = $("#LeadForm");
+        var currentSerial = Form.serialize();
+        if( leadFormSnapshot !== null && currentSerial === leadFormSnapshot ){
+            return;
+        }
         $.ajax({
             type: "POST",
             url: req + 'saveLead',
-            data: Form.serialize(),
+            data: currentSerial,
             context: this,
             success: function(responseText){
                 var obj = jQuery.parseJSON(responseText);
                 if(obj.err != true){
+                    leadFormSnapshot = currentSerial;
                     $('#gridLeads').DataTable().ajax.reload();
                     if(obj.leadid) $('#leadid').val(obj.leadid);
                 }
@@ -240,7 +250,7 @@ $(document).ready(function(){
                     $.each(data.data, function(i, n){
                         html += '<div class="well well-sm" style="margin-bottom:8px;">';
                         html += '<small class="text-muted"><i class="fa fa-user-o"></i> ' + (n.angajat||'') + ' &nbsp; <i class="fa fa-clock-o"></i> ' + (n.data_creat||'') + '</small>';
-                        html += ' <a href="#" class="btn-delete-nota pull-right text-danger" data-id="' + n.nota_id + '" title="Sterge"><i class="fa fa-times"></i></a>';
+                        html += ' <a href="#" class="btn-delete-nota float-end text-danger" data-id="' + n.nota_id + '" title="Sterge"><i class="fa fa-times"></i></a>';
                         html += '<p style="margin-top:5px;margin-bottom:0;">' + n.continut + '</p>';
                         html += '</div>';
                     });

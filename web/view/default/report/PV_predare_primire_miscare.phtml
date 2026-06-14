@@ -75,11 +75,11 @@
 	$param = unserialize($this->getRep('global','PrintParams'));
 	$doc_type = $param['type'];		
 	$miscari_id = $param['data']['miscari_id'];
-	if($param['data']['compania'] == ''){
+	if($param['data']['compania'] == 'Halmadent'){
 	    $compania = 'Halmadent SRL';
 	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/2101/2004, CUI: RO16749799, reprezentată de Halmaghi Szabolcs - administrator';
 	}
-	else{
+	if($param['data']['compania'] == 'Halmadent Distribution'){
 	    $compania = $param['data']['compania'] . ' SRL';
 	    $date_compania = 'cu sediul în  Brașov, str. Banatului, nr.10, jud. Brașov, tel/fax0268414157, email: office@halmadent.ro, număr de înregistrare J8/215/2011, CUI: RO28068472, reprezentată de Halmaghi Szabolcs - administrator';
 	}

@@ -1,11 +1,11 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 	
 	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
 	//$("#data_service, #data_receive_service, #data_send_client, #end_garantie, #det_data, #man_data, #data_in, #data_out").datepicker({dateFormat: 'dd.mm.yy'});//.datepicker('setDate', (new Date()) );
 	//$("#data_service").datepicker({dateFormat: 'dd.mm.yy'});
 	$("#data_service, #data_factura").datepicker({dateFormat: 'dd.mm.yy'}).datepicker('setDate', (new Date()) );//.datepicker('disable');
 	$('.selectpicker').selectpicker({
-		style: "btn-default btn-sm",
+		style: "btn-light btn-sm",
         //iconBase: 'fa',
         //tickIcon: 'fa-check'
     });

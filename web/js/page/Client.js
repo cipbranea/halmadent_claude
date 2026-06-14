@@ -612,7 +612,7 @@ function crmLoadProfil(clientid) {
     $('#crm_clientid').val(clientid);
     $('#CrmForm')[0].reset();
     $('#crm_specializari_val').val('');
-    $('#crm_specializari_tags .crm-spec-tag').removeClass('btn-primary').addClass('btn-default');
+    $('#crm_specializari_tags .crm-spec-tag').removeClass('btn-primary').addClass('btn-light');
     crmMedici = []; crmRenderMedici();
     crmEchipamente = []; crmRenderEchipamente();
     $('#crm_vizite_tbody').html('');
@@ -665,10 +665,10 @@ function crmSetSpecializari(val) {
     $('#crm_specializari_tags .crm-spec-tag').each(function(){
         var btnVal = $(this).data('val');
         if( tags.indexOf(btnVal) >= 0 ){
-            $(this).addClass('btn-primary').removeClass('btn-default');
+            $(this).addClass('btn-primary').removeClass('btn-light');
             known.push(btnVal);
         } else {
-            $(this).removeClass('btn-primary').addClass('btn-default');
+            $(this).removeClass('btn-primary').addClass('btn-light');
         }
     });
 
@@ -823,7 +823,7 @@ function crmSyncArraysFromDOM() {
 // ---- EVENT HANDLERS ----
 
 $(document).on('click', '.crm-spec-tag', function(){
-    $(this).toggleClass('btn-primary btn-default');
+    $(this).toggleClass('btn-primary btn-light');
     crmUpdateSpecializariHidden();
 });
 

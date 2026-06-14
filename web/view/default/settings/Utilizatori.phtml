@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Date utilizator <span id="nume_pacient" style="font-weight:bolds;"></span>
 </h3>
 
@@ -20,8 +20,8 @@
 		<?php if ($this->getRep('user','Acces') < 2) {?>
 		<div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#user_data" data-toggle="tab">Date utilizator</a></li>
-				<li><a href="#user_access" data-toggle="tab">Nivel acces</a></li>
+				<li class="active"><a href="#user_data" data-bs-toggle="tab">Date utilizator</a></li>
+				<li><a href="#user_access" data-bs-toggle="tab">Nivel acces</a></li>
 			</ul>
 			<div class="tab-content">
 
@@ -128,11 +128,11 @@
 	
 						<div class="form-actions">											
 							<div id="msgEditUsersForm" class="alert display-hide">
-								<button class="close" data-close="alert"></button>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 								<span class="message"></span>
 							</div>
 							
-							<div class="btn-set pull-right">
+							<div class="btn-set float-end">
 								<button id="EditUsersForm_add" type="button" class="btn blue btn-sm">Adauga</button>
 								<button id="EditUsersForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 								<button id="EditUsersForm_delete" type="button" class="btn red btn-sm">Sterge</button>
@@ -151,8 +151,8 @@
 						<div class="form-body">
 							
 							<?php
-								$sql = "SELECT * FROM permission ORDER BY field(PName, 'Clienti', 'Contract', 'Lucrare', 'Detalii_lucrare', 'Fisa_service', 
-										 'Comanda', 'Solicitare', 'Programari', 'Achit', 'Finance', 'Report', 'Stats', 'Settings')";
+								$sql = "SELECT * FROM permission ORDER BY field(PName, 'Clienti', 'Contract', 'CRM', 'Lucrare', 'Detalii_lucrare', 'Fisa_service',
+										 'Comanda', 'Solicitare', 'Programari', 'Achit', 'Finance', 'Report', 'Stats', 'Vanzari', 'Settings')";
 								//$allp = DboPermission::finder()->findAll('ORDER BY PName ASC');
 								$allp = DboPermission::finder()->findAllBySql($sql);
 								$allOp = array('C', 'R', 'U', 'D');
@@ -179,11 +179,11 @@
 	
 						<div class="form-actions">											
 							<div id="msgPermissionForm" class="alert display-hide">
-								<button class="close" data-close="alert"></button>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 								<span class="message"></span>
 							</div>
 							
-							<div class="btn-set pull-right">
+							<div class="btn-set float-end">
 								<button id="PermissionForm_save" type="button" class="btn green btn-sm">Salveaza</button>
 							</div>
 							<div class="col-md-6"></div>							

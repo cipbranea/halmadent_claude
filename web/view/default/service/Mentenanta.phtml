@@ -1,4 +1,4 @@
-<style>
+﻿<style>
 span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 </style>
 <h3 class="page-title">
@@ -39,13 +39,13 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
         		</div>	
         		
         		<div class="form-group col-sm-3">	
-        			<div class="btn-toolbar pull-right" style="">
+        			<div class="btn-toolbar float-end" style="">
                 		<div class="btn-group">
                         	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-                			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                 				<i class="fa fa-angle-down"></i>
                 			</button>
-                			<ul class="dropdown-menu pull-right" role="menu">
+                			<ul class="dropdown-menu float-end" role="menu">
                 				<li><a href="#" id="Printfisa_mentenanta" onClick=""><i class="fa fa-print"></i> Fisa service </a></li>
                 				<li><a href="#" id="PrintPV_punere_functiune" onClick=""><i class="fa fa-print"></i> PV punere in functiune </a></li>
                 				<li><a href="#" id="PrintPV_predare_primire"><i class="fa fa-print"></i> PV predare-primire </a></li>
@@ -69,7 +69,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
     			</div>	
     			
     			<div class="form-group col-sm-3">	
-    				<div class="btn-set pull-right">
+    				<div class="btn-set float-end">
                 		<button id="FisaServiceForm_add" type="button" class="btn blue btn-sm icon"><i class="fa fa-plus fa-lg"></i></button>
                 		<button id="FisaServiceForm_saves" type="button" class="btn green btn-sm icon"><i class="fa fa-save fa-lg"></i></button>
                 		<button id="FisaServiceForm_delete" type="button" class="btn red btn-sm icon"><i class="fa fa-times fa-lg"></i></button>							
@@ -94,7 +94,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="col-md-4">	
 		<div class="tabbable-line boxless tabbable-reversed">		
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#" data-toggle="tab" >Echipamente</a></li>
+				<li class="active"><a href="#" data-bs-toggle="tab" >Echipamente</a></li>
 			</ul>
 			
 			<div class="tab-content">			
@@ -109,12 +109,12 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 		<div class="tabbable-line boxless tabbable-reversed">
 		
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#det_tab_0" data-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Manopere/piese</a></li>
-				<!-- <li><a href="#det_tab_0" data-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Piese de comandat</a></li> -->				
-				<!-- <li><a href="#det_tab_2" data-toggle="tab" onClick="$('#gridServiceSchimb').DataTable().columns.adjust().draw();">Piesa la schimb</a></li> -->
-				<!-- <li><a href="#det_tab_3" data-toggle="tab">Rezolvare</a></li> -->
-				<li><a href="#det_tab_4" data-toggle="tab">Imagini</a></li>	
-				<!-- <li><a href="#det_tab_5" data-toggle="tab">Semnaturi</a></li> -->
+				<li class="active"><a href="#det_tab_0" data-bs-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Manopere/piese</a></li>
+				<!-- <li><a href="#det_tab_0" data-bs-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Piese de comandat</a></li> -->				
+				<!-- <li><a href="#det_tab_2" data-bs-toggle="tab" onClick="$('#gridServiceSchimb').DataTable().columns.adjust().draw();">Piesa la schimb</a></li> -->
+				<!-- <li><a href="#det_tab_3" data-bs-toggle="tab">Rezolvare</a></li> -->
+				<li><a href="#det_tab_4" data-bs-toggle="tab">Imagini</a></li>	
+				<!-- <li><a href="#det_tab_5" data-bs-toggle="tab">Semnaturi</a></li> -->
 			</ul>
 			
 			<div class="tab-content">
@@ -150,11 +150,11 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
     					
     					<div class="form-actions">						
                         	<div id="msgFisaServiceRezolvareForm" class="alert display-hide">
-                        		<button class="close" data-close="alert"></button>
+                        		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         		<span class="message"></span>
                         	</div>                        	
                         	
-                        	<div class="btn-set pull-rights">
+                        	<div class="btn-set float-ends">
                         		<button id="FisaServiceRezolvareForm_add" type="button" class="btn blue btn-sm">Adauga</button>
                         		<button id="FisaServiceRezolvareForm_save" type="button" class="btn green btn-sm">Salveaza</button>
                         		<button id="FisaServiceRezolvareForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
@@ -218,7 +218,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
             <div class="modal-body"> 
@@ -353,12 +353,12 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					</div>
 					<div class="form-actions">						
 						<div id="msgFisaDetServiceForm" class="alert display-hide">
-							<button class="close" data-close="alert"></button>
+							<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 							<span class="message"></span>
 						</div>						
-						<div class="btn-set pull-right">
+						<div class="btn-set float-end">
 							<button id="FisaDetServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-							<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+							<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 						</div>		
 					</div>	
 				</div>
@@ -377,7 +377,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
         	
@@ -396,7 +396,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
             					<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
     						</div>
     						<span class="input-group-btn">
-    							<!-- <button class="btn green" type="button" data-toggle="modal" data-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
+    							<!-- <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
     							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
     						</span>
     					
@@ -451,13 +451,13 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 
 				<div class="form-actions">						
 					<div id="msgEchipamenteForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 						<span class="message"></span>
 					</div>
 					
-					<div class="btn-set pull-right">
+					<div class="btn-set float-end">
 						<button id="EchipamenteForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>
 			</div>
@@ -477,7 +477,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
         	
@@ -552,12 +552,12 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 
 				<div class="form-actions">						
 					<div id="msgFisaServiceSchimbForm" class="alert display-hide">
-						<button class="close" data-close="alert"></button>
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 						<span class="message"></span>
 					</div>					
-					<div class="btn-set pull-right">
+					<div class="btn-set float-end">
 						<button id="FisaServiceSchimbForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>
 				
@@ -575,7 +575,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-sm" style="width:600px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza AWB</h4>
         	</div>
         	
@@ -596,7 +596,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-lg">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">cauta tehnician</h4>
         	</div>
         	
@@ -656,7 +656,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-lg" style="widths:450px;">
     	<div class="modal-content">
     		<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Produse vandute</h4>
         	</div>
         	
@@ -667,7 +667,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 				</div>
 			</div>	
 			<div class="modal-footer">				
-    			<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>	
+    			<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>	
             </div>					
     	</div>
 	</div>
@@ -677,7 +677,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	<div class="modal-dialog modal-lg" style="widths:450px;">
     	<div class="modal-content">
     		<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
         	
@@ -695,11 +695,11 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
             			
             			<div class="tabbable-line boxless tabbable-reversed">
             				<ul class="nav nav-tabs">
-            					<li class="active gen_tab_0"><a href="#gen_tab_0" data-toggle="tab">Date generale</a></li>    					
-            					<li class="gen_tab_1"><a href="#gen_tab_1" data-toggle="tab">Rezolvare</a></li>
-            					<li class="gen_tab_2"><a href="#gen_tab_2" data-toggle="tab">Observatii</a></li>
-            					<li class="gen_tab_3"><a href="#gen_tab_3" data-toggle="tab">Semnaturi</a></li>
-            					<!-- <li><a href="#modal_Sign" data-toggle="modal" data-target="#modal_Sign">Semnaturi</a></li> -->
+            					<li class="active gen_tab_0"><a href="#gen_tab_0" data-bs-toggle="tab">Date generale</a></li>    					
+            					<li class="gen_tab_1"><a href="#gen_tab_1" data-bs-toggle="tab">Rezolvare</a></li>
+            					<li class="gen_tab_2"><a href="#gen_tab_2" data-bs-toggle="tab">Observatii</a></li>
+            					<li class="gen_tab_3"><a href="#gen_tab_3" data-bs-toggle="tab">Semnaturi</a></li>
+            					<!-- <li><a href="#modal_Sign" data-bs-toggle="modal" data-bs-target="#modal_Sign">Semnaturi</a></li> -->
             				</ul>
             				
             				<div class="tab-content">
@@ -748,14 +748,14 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                         						</div>
                         					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                         					<span class="input-group-btn">
-                        						<button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+                        						<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
                         							<i class="fa fa-plus"></i>
                         						</button>
                         					</span>
                         					<?php }
                         					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                         					<span class="input-group-btn">
-                        						<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+                        						<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
                         							<i class="fa fa-pencil"></i>
                         						</button>
                         					</span>
@@ -770,11 +770,11 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                         						<select name="adresaid" id="adresaid" class="form-control"></select> 
                         						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                         						<span class="input-group-btn">
-                        							<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+                        							<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
                         						</span>
                         						<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                         						<span class="input-group-btn">
-                        							<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+                        							<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
                         						</span>
                         						<?php }?>
                         					</div>
@@ -933,14 +933,14 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
             			
             			<div class="form-actions">						
                         	<div id="msgFisaServiceForm" class="alert display-hide">
-                        		<button class="close" data-close="alert"></button>
+                        		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         		<span class="message"></span>
                         	</div>
                         	
-                        	<div class="btn-set pull-right">
+                        	<div class="btn-set float-end">
                         		<!-- <button id="FisaServiceForm_add" type="button" class="btn blue btn-sm">Adauga</button> -->
                         		<button id="FisaServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-                        		<button type="button" class="btn dark btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+                        		<button type="button" class="btn dark btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
                         	</div>	
                         		
                         </div>			
@@ -956,7 +956,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 			<div class="modal-footer">
 			<!-- 
                 <button id="FisaServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-    			<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide3</button>	
+    			<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide3</button>	
     		 -->
             </div>
 			</form>			

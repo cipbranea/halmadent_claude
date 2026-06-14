@@ -1,4 +1,4 @@
-<h3 class="page-title">CRM - Leads
+﻿<h3 class="page-title">CRM - Leads
     <small id="crm_lead_name"></small>
 </h3>
 
@@ -6,7 +6,7 @@
     <div class="col-md-12">
 
         <div class="row">
-            <div class="col-md-2 col-xs-6 form-group">
+            <div class="col-md-2 col-6 form-group">
                 <div class="input-group input-group-sm">
                     <div class="input-icon right">
                         <i class="fa fa-search"></i>
@@ -28,8 +28,8 @@
                 </select>
             </div>
 
-            <div class="col-md-4 col-xs-6 form-group col-md-push-2">
-                <div class="btn-toolbar pull-right">
+            <div class="col-md-4 col-6 form-group col-md-push-2">
+                <div class="btn-toolbar float-end">
                     <div class="btn-group">
                         <button type="button" id="LeadForm_add" class="btn green btn-sm">
                             <i class="fa fa-plus"></i> Lead nou
@@ -184,11 +184,11 @@
         </div>
 
         <ul class="nav nav-tabs" id="lead_tabs">
-            <li class="active"><a href="#tab_note" data-toggle="tab"><i class="fa fa-sticky-note-o"></i> Note</a></li>
-            <li><a href="#tab_sarcini" data-toggle="tab"><i class="fa fa-tasks"></i> Sarcini</a></li>
-            <li><a href="#tab_interactiuni" data-toggle="tab"><i class="fa fa-phone"></i> Interactiuni</a></li>
-            <li><a href="#tab_memento" data-toggle="tab"><i class="fa fa-bell-o"></i> Memento</a></li>
-            <li><a href="#tab_istoric" data-toggle="tab"><i class="fa fa-history"></i> Istoric</a></li>
+            <li class="active"><a href="#tab_note" data-bs-toggle="tab"><i class="fa fa-sticky-note-o"></i> Note</a></li>
+            <li><a href="#tab_sarcini" data-bs-toggle="tab"><i class="fa fa-tasks"></i> Sarcini</a></li>
+            <li><a href="#tab_interactiuni" data-bs-toggle="tab"><i class="fa fa-phone"></i> Interactiuni</a></li>
+            <li><a href="#tab_memento" data-bs-toggle="tab"><i class="fa fa-bell-o"></i> Memento</a></li>
+            <li><a href="#tab_istoric" data-bs-toggle="tab"><i class="fa fa-history"></i> Istoric</a></li>
         </ul>
 
         <div class="tab-content" style="padding-top:10px;">
@@ -306,7 +306,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 <h4 class="modal-title">Sarcina</h4>
             </div>
             <div class="modal-body">
@@ -347,7 +347,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn default btn-sm" data-dismiss="modal">Anuleaza</button>
+                <button type="button" class="btn default btn-sm" data-bs-dismiss="modal">Anuleaza</button>
                 <button type="button" id="btn_save_sarcina" class="btn blue btn-sm">
                     <i class="fa fa-save"></i> Salveaza
                 </button>
@@ -362,7 +362,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 <h4 class="modal-title">Interactiune</h4>
             </div>
             <div class="modal-body">
@@ -407,7 +407,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn default btn-sm" data-dismiss="modal">Anuleaza</button>
+                <button type="button" class="btn default btn-sm" data-bs-dismiss="modal">Anuleaza</button>
                 <button type="button" id="btn_save_interactiune" class="btn blue btn-sm">
                     <i class="fa fa-save"></i> Salveaza
                 </button>
@@ -422,7 +422,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 <h4 class="modal-title">Memento</h4>
             </div>
             <div class="modal-body">
@@ -450,7 +450,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn default btn-sm" data-dismiss="modal">Anuleaza</button>
+                <button type="button" class="btn default btn-sm" data-bs-dismiss="modal">Anuleaza</button>
                 <button type="button" id="btn_save_memento" class="btn blue btn-sm">
                     <i class="fa fa-save"></i> Salveaza
                 </button>

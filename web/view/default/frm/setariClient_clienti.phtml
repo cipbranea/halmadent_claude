@@ -1,4 +1,4 @@
-<?php 
+﻿<?php 
 	$disabled = ( $this->hasPerm(PERM_LUCRARE, 'U') || $this->hasPerm(PERM_LUCRARE, 'C') || $this->hasPerm(PERM_CLIENT, 'U') || $this->hasPerm(PERM_CLIENT, 'C') ) ? '' : 'disabled';
 ?>
 <div class="row">
@@ -140,11 +140,11 @@
 		<div class="form-actions">
 			
 			<div id="msgConfigClientForm" class="alert display-hide">
-				<button class="close" data-close="alert"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 				<span class="message"></span>
 			</div>
 			
-			<div class="btn-set pull-left">
+			<div class="btn-set float-start">
 				<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>		
 					<button type="button" id="ConfigClientForm_add" class="btn blue">Adauga</button>
 				<?php }?>

@@ -1,10 +1,10 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 		
 	loadGridUsers();
 	showUserData();	
 	
 	$('.selectpicker').selectpicker({
-		style: "btn-default btn-sm"
+		style: "btn-light btn-sm"
     });
 	
 });

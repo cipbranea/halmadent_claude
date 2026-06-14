@@ -1,4 +1,4 @@
-<h3 class="page-title">Facturare recurenta
+﻿<h3 class="page-title">Facturare recurenta
     <small id="fact_client_name"></small>
 </h3>
 
@@ -6,7 +6,7 @@
 	<div class="col-md-12">
 
 		<div class="row">
-			<div class="col-md-2 col-xs-6 form-group">
+			<div class="col-md-2 col-6 form-group">
     			<div class="input-group input-group-sm">
         			<div class="input-icon right">
     					<i class="fa fa-search"></i>
@@ -23,14 +23,14 @@
 				</select>
 			</div>
 
-			<div class="col-md-4 col-xs-6 form-group col-md-push-4">
-    			<div class="btn-toolbar pull-right">
+			<div class="col-md-4 col-6 form-group col-md-push-4">
+    			<div class="btn-toolbar float-end">
             		<div class="btn-group">
                     	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             				<i class="fa fa-angle-down"></i>
             			</button>
-            			<ul class="dropdown-menu pull-right" role="menu">
+            			<ul class="dropdown-menu float-end" role="menu">
             				<li><a href="#" id="btn_preview_facturi"><i class="fa fa-eye"></i> Preview facturi luna curenta</a></li>
             				<li><a href="#" id="btn_genereaza_batch"><i class="fa fa-bolt"></i> Genereaza toate facturile</a></li>
             				<li class="divider"></li>
@@ -98,7 +98,7 @@
     				</div>
     				<div class="form-group col-md-4">
     					<label for="cont_contabil" class="control-label">Cont contabil</label>
-    					<input type="text" class="form-control" name="cont_contabil" id="cont_contabil" value="708" />
+    					<input type="text" class="form-control" name="cont_contabil" id="cont_contabil" value="706" />
     				</div>
     			</div>
 
@@ -116,11 +116,11 @@
 
     	<div class="form-actions">
 			<div id="msgContractFactForm" class="alert display-hide">
-				<button class="close" data-close="alert"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 				<span class="message"></span>
 			</div>
 
-			<div class="btn-set pull-right">
+			<div class="btn-set float-end">
 				<button id="ContractFactForm_add" type="button" class="btn blue">Adauga</button>
 				<button id="ContractFactForm_save" type="button" class="btn green">Salveaza</button>
 				<button id="ContractFactForm_delete" type="button" class="btn red cancel">Sterge</button>
@@ -173,7 +173,7 @@
 	<div class="modal-dialog modal-lg">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Preview facturi - luna curenta</h4>
         	</div>
             <div class="modal-body">
@@ -192,7 +192,7 @@
                 </table>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn darks btn-outline" data-dismiss="modal">Inchide</button>
+				<button type="button" class="btn darks btn-outline" data-bs-dismiss="modal">Inchide</button>
                 <button type="button" class="btn red" id="btn_confirm_batch"><i class="fa fa-bolt"></i> Confirma generare toate</button>
             </div>
          </div>

@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 
 $(document).ready(function(){
 	
@@ -9,7 +9,7 @@ $(document).ready(function(){
 
 	/*
 	$('.selectpicker').selectpicker({
-		style: "btn-default btn-sm",
+		style: "btn-light btn-sm",
         //iconBase: 'fa',
         //tickIcon: 'fa-check'
     });

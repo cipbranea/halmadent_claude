@@ -1,4 +1,4 @@
-jQuery(document).ready(function() {    
+﻿jQuery(document).ready(function() {    
 	var date = new Date();
     var d = date.getDate();
     var m = date.getMonth();
@@ -42,7 +42,7 @@ jQuery(document).ready(function() {
 
     
     $('.selectpicker').selectpicker({
-		style: "btn-default btn-sm"
+		style: "btn-light btn-sm"
     });
     
     loadGridLucrari();

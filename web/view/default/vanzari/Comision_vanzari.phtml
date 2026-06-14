@@ -1,4 +1,4 @@
-<style>
+﻿<style>
 .head-check{width:30px;}
 </style>
 <h3 class="page-title">
@@ -10,7 +10,7 @@
 	<div class="col-md-12">
 		
 		<div class="row">
-			<div class="col-md-2 col-xs-6 form-group " style="width:autos;">	
+			<div class="col-md-2 col-6 form-group " style="width:autos;">	
     			<div id="check_finalizat"> 
     				<label for="finalizate">doar nefinalizate</label><input type="checkbox" id="finalizate" name="finalizate" checked="checked">
     			</div>	
@@ -44,14 +44,14 @@
     			</div>
     		</div>
 			
-			<div class="col-md-2 form-group pull-right" style="margin-top:25px;">	
-    			<div class="btn-toolbar pull-right" style="">
+			<div class="col-md-2 form-group float-end" style="margin-top:25px;">	
+    			<div class="btn-toolbar float-end" style="">
             		<div class="btn-group">
                     	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             				<i class="fa fa-angle-down"></i>
             			</button>
-            			<ul class="dropdown-menu pull-right" role="menu">						
+            			<ul class="dropdown-menu float-end" role="menu">						
         					<li><a href="#" id="exportArticoleComisioane"><i class="fa fa-file-excel-o"></i> Export comisioane  </a></li>			
             			</ul>
             		</div>
@@ -88,8 +88,8 @@
 	<div class="col-md-12">
 		<div class="tabbable-line boxless tabbable-reversed">
 			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-toggle="tab">Detalii comanda</a></li>
-				<div class="btn-toolbar pull-right" style="margin-top:5px;">				
+				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii comanda</a></li>
+				<div class="btn-toolbar float-end" style="margin-top:5px;">				
 			</ul>
 			
 			<div class="tab-content">
@@ -104,7 +104,7 @@
                     			<div class="col-md-12">	
                     			     <!--
                     				<div class="row">
-                        				<div class="btn-set pull-right">
+                        				<div class="btn-set float-end">
                             				<button id="ComandaForm_add" class="btn green btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;">
                 								<i class="fa fa-plus"></i>
                 							</button>
@@ -156,14 +156,14 @@
                     							</div>
                     						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     						<span class="input-group-btn">
-                    							<button class="btn green" type="button" data-toggle="modal" data-target="#editClient" data-title="Adauga client" data-action="add">
+                    							<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
                     								<i class="fa fa-plus"></i>
                     							</button>
                     						</span>
                     						<?php }
                     						if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     						<span class="input-group-btn">
-                    							<button class="btn blue" type="button" data-toggle="modal" data-target="#editClient" data-title="Modifica client" data-action="edit">
+                    							<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
                     								<i class="fa fa-pencil"></i>
                     							</button>
                     						</span>
@@ -180,11 +180,11 @@
                     							<select name="adresaid" id="adresaid" class="form-control"></select> 
                     							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+                    								<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
                     							</span>
                     							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+                    								<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
                     							</span>
                     							<?php }?>
                     						</div>
@@ -197,11 +197,11 @@
                     							<select name="livrare_adresaid" id="livrare_adresaid" class="form-control"></select> 
                     							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn green" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Adauga adresa" data-action="add" data-custom_field="livrare_adresaid"><i class="fa fa-plus"></i></button>
+                    								<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add" data-custom_field="livrare_adresaid"><i class="fa fa-plus"></i></button>
                     							</span>
                     							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn blue" type="button" data-toggle="modal" data-target="#editAdresa" data-title="Modifica adresa" data-action="edit" data-custom_field="livrare_adresaid"><i class="fa fa-pencil"></i></button>
+                    								<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit" data-custom_field="livrare_adresaid"><i class="fa fa-pencil"></i></button>
                     							</span>
                     							<?php }?>
                     						</div>
@@ -274,11 +274,11 @@
                     		</div>
                     		<div class="form-actions">						
                     			<div id="msgComandaForm" class="alert display-hide">
-                    				<button class="close" data-close="alert"></button>
+                    				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     				<span class="message"></span>
                     			</div>
 		                    			
-                    			<div class="btn-set pull-right">
+                    			<div class="btn-set float-end">
                     				<button id="ComandaForm_add" type="button" class="add btn blue btn-sm">Adauga</button>
                     				<button id="ComandaForm_save" type="button" class="save btn green btn-sm">Salveaza</button>									
                     			</div>		
@@ -313,7 +313,7 @@
 	<div class="modal-dialog modal-sm" style="width:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
             <div class="modal-body"> 
@@ -359,12 +359,12 @@
         				
         				<div class="form-actions">						
         					<div id="msgDetComandaForm_comision" class="alert display-hide">
-        						<button class="close" data-close="alert"></button>
+        						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         						<span class="message"></span>
         					</div>					
-        					<div class="btn-set pull-right">
+        					<div class="btn-set float-end">
         						<button id="DetComandaForm_comision_save" type="button" class="btn green btn-sm">Salveaza</button>					
-        						<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+        						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
         					</div>		
         				</div>
             				
@@ -383,7 +383,7 @@
 	<div class="modal-dialog modal-sm" style="width:600px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza AWB</h4>
         	</div>
         	
@@ -406,7 +406,7 @@
 	<div class="modal-dialog modal-sm" style="widths:450px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Data</h4>
         	</div>        	
             <div class="modal-body">
@@ -434,13 +434,13 @@
 
 			<div class="form-actions">						
 				<div id="msgchangeCodeForm" class="alert display-hide">
-					<button class="close" data-close="alert"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 					<span class="message"></span>
 				</div>					
-				<div class="btn-set pull-right">
+				<div class="btn-set float-end">
 					<button id="print_save" type="button" class="btn green btn-sm">Salveaza</button>
 					<button id="print_print" type="button" class="btn blue btn-sm">Tipareste</button>					
-					<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 

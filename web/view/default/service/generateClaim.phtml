@@ -1,7 +1,7 @@
-<!--<link rel="stylesheet" href="--><?php //echo WEB_ROOT; ?><!--assets/rateit/rateit.css" type="text/css" />-->
+﻿<!--<link rel="stylesheet" href="--><?php //echo WEB_ROOT; ?><!--assets/rateit/rateit.css" type="text/css" />-->
 
     <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
         <h4 class="modal-title">Generare reclamatie</h4>
@@ -156,7 +156,7 @@
             </div>
             <div class="row">
                 <div id="msgGenerateClaimForm" class="alert display-hide">
-                    <button class="close" data-close="alert"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     <span class="message"></span>
                 </div>
             </div>
@@ -165,7 +165,7 @@
     </div>
     
     <div class="modal-footer">
-        <button type="button" id="GenerateClaimForm_cancel" class="btn dark btn-outline" data-dismiss="modal">Inchide</button>
+        <button type="button" id="GenerateClaimForm_cancel" class="btn dark btn-outline" data-bs-dismiss="modal">Inchide</button>
         <?php if ($this->hasPerm(PERM_SERVICE, 'C')){?>
         <button type="button" id="GenerateClaimForm_save" class="btn green">Salveaza</button>
         <?php }?>

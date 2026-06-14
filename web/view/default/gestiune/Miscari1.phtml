@@ -1,4 +1,4 @@
-<h3 class="page-title">
+﻿<h3 class="page-title">
 	Gestiune articole: <span id="client_name"></span>
 </h3>
 
@@ -8,8 +8,8 @@
 	<div class="tabbable-line boxless tabbable-reversed">
 	
 		<ul class="nav nav-tabs">
-			<li class="active"><a href="#tab_0" data-toggle="tab">Miscari</a></li>
-			<li><a href="#tab_1" data-toggle="tab">Solduri</a></li>
+			<li class="active"><a href="#tab_0" data-bs-toggle="tab">Miscari</a></li>
+			<li><a href="#tab_1" data-bs-toggle="tab">Solduri</a></li>
 		</ul>
 		
 		<div class="tab-content">
@@ -55,7 +55,7 @@
 	<div class="modal-dialog modal-sm" style="width:500px;">
     	<div class="modal-content">
         	<div class="modal-header">
-            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+            	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             	<h4 class="modal-title">Editeaza inregistrare</h4>
         	</div>
             <div class="modal-body"> 
@@ -216,12 +216,12 @@
 					
 					<div class="form-actions">						
 						<div id="msgMiscariForm" class="alert display-hide">
-							<button class="close" data-close="alert"></button>
+							<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 							<span class="message"></span>
 						</div>						
-						<div class="btn-set pull-right">
+						<div class="btn-set float-end">
 							<button id="MiscariForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-							<button type="button" class="btn darks btn-outline btn-sm" data-dismiss="modal">Inchide</button>						
+							<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
 						</div>		
 					</div>	
 				</div>

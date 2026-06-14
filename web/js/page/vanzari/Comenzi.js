@@ -13,8 +13,8 @@ $(document).ready(function(){
 	SearchTehnicianS();
 	loadgridComenzi();
 	loadgridDetComenzi();
-	loadgridResultSerie();
-	loadgridResultContract();
+	//loadgridResultSerie();
+	//loadgridResultContract();
 	
 	var table = $('#gridComenzi').DataTable();
 	$('#tipul_search, #angajat_search').change(function(){
@@ -1034,7 +1034,8 @@ function loadgridComenzi(){
 	
 	$('#search_serie').on('click', (function(event){	
 		$('#src_serie').val('');
-		$('#gridResultSerie').DataTable().ajax.reload();
+		loadgridResultSerie();
+		//$('#gridResultSerie').DataTable().ajax.reload();
 		$('#modal_cauta_serie').modal('show');
 
 	}));

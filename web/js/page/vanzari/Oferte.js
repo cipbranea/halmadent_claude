@@ -380,7 +380,7 @@ function loadgridOferte(){
 					if (data != null) {
 						response($.map(data.date, function(item) {
 							return {
-								label: item.ext_articolid + ' - ' + item.value + ' - ' + item.furnizor,,//label: item.value,
+								label: item.ext_articolid + ' - ' + item.value + ' - ' + item.furnizor,//label: item.value,
 								value: item.value,
 								id: item.id,
 								saga: item.ext_articolid,
