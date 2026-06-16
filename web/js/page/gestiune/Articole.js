@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 
 $(document).ready(function(){
 	
@@ -221,7 +221,7 @@ function loadGridArticole(){
         ],
         "buttons": [{
         	extend: 'print',
-        	className: 'btn dark btn-outline btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+        	className: 'btn btn-outline-dark btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
         	title: 'Articole OnService',
         	action: newExportAction,        	
         	customize: function ( win ) {    
@@ -231,7 +231,7 @@ function loadGridArticole(){
             autoprint: false            
         },
         /*
-        {	extend: 'pdf', className: 'btn green btn-outline btn-sm', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf',
+        {	extend: 'pdf', className: 'btn btn-outline-success btn-sm', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf',
     	  	//extend: 'pdfHtml5', 
 			orientation: 'landscape',
 			pageSize: 'A4', 
@@ -239,12 +239,12 @@ function loadGridArticole(){
 			action: newExportAction
         },
         */
-        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole cu depozite',
+        { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole cu depozite',
     	  filename: 'Export Articole cu depozite',
     	  title: '*',
     	  action: exportArticole //newExportAction
         },
-        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole',
+        { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Export Articole',
     	  filename: 'Export Articole',
     	  title: '*',
     	  action: newExportAction
@@ -497,17 +497,17 @@ function loadGridArticole(){
 	            [0, "asc"]
 	        ],
 	        "buttons": [
-	        	{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+	        	{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 						editDetArticol('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }
@@ -708,13 +708,13 @@ function loadGridArticole(){
 	            [3, "asc"]
 	        ],	       
 	        "buttons": [
-	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	          	  filename: 'Serii_echipament',
 	          	  title: '*',
 	          	  action: newExportAction
 	            },
 	            /*
-	            { className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge serie',
+	            { className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge serie',
 					action: function ( e, dt, node, config ) {
 						iesireSerie();
 				    }				
@@ -941,7 +941,7 @@ function loadGridArticole(){
 	            [0, "desc"]
 	        ],	       
 	        "buttons": [
-	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	          	  filename: 'Serii_' + $('#denumire').val(),
 	          	  title: '*',
 	          	  action: newExportAction

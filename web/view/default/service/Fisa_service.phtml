@@ -28,7 +28,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                             <option value="4">piesa schimb trimisa</option>        
                 		</select>
                 		<div class="input-group-btn">
-    						<button class="btn green btn-sm col-md-4" type="button" title="Cauta" id="searchTip" style="padding:0;width:33px;height:24.6px;">
+    						<button class="btn btn-success btn-sm col-md-4" type="button" title="Cauta" id="searchTip" style="padding:0;width:33px;height:24.6px;">
     							<i class="fa fa-search"></i>
     						</button>
     					</div>
@@ -37,7 +37,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
                 
         		<div class="form-group-sm col-md-1"></div>	
     			<div class="form-group-sm col-md-2">
-    				<button id="search_tehnician" class="btn blue btn-sm">cauta tehnician</button>
+    				<button id="search_tehnician" class="btn btn-primary btn-sm">cauta tehnician</button>
     			</div>								
     		</div>		
 		</div>
@@ -52,17 +52,17 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	</div>
 
 	<div class="col-md-12">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii fisa service</a></li>
-				<!-- <li><a href="#tab_1" data-bs-toggle="tab">Istoric service</a></li> -->
-				<li><a href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Detalii fisa service</a></li>
+				<!-- <li class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Istoric service</a></li> -->
+				<li class="nav-item"><a class="nav-link" href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
 				<div class="btn-toolbar float-end" style="margin-top:5px;">
 				<!-- 
 					<div class="btn-group-sm btn-group-solid">
-						<button type="button" class="btn red"><i class="fa fa-wrench"></i> Service </button>
-						<button type="button" class="btn green"><i class="fa fa-cogs"></i> Instalare </button>
-						<button type="button" class="btn blue"><i class="fa fa-bullhorn"></i> Garantii </button>
+						<button type="button" class="btn btn-danger"><i class="fa fa-wrench"></i> Service </button>
+						<button type="button" class="btn btn-success"><i class="fa fa-cogs"></i> Instalare </button>
+						<button type="button" class="btn btn-primary"><i class="fa fa-bullhorn"></i> Garantii </button>
 					</div>
 					<div class="form-group-sm col-md-3">
 						<select name="print_select" id="print_select" class="form-control">
@@ -83,12 +83,12 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 								<option value="3">fisa service client</option>				
 							</select>	
 							<span class="input-group-btn">
-								<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
+								<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
 									<i class="fa fa-plus"></i>
 								</button>
 							</span>
 							<span class="input-group-btn">
-								<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
+								<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
 									<i class="fa fa-pencil"></i>
 								</button>
 							</span>
@@ -97,28 +97,28 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					</div>
 				 -->	
 					<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-						<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    	<button type="button" class="btn btn-primary btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+						<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
 							<i class="fa fa-angle-down"></i>
 						</button>
 						<ul class="dropdown-menu float-end" role="menu">
-							<li><a href="#" id="PrintPV"><i class="fa fa-print"></i> Proces verbal ridicare </a></li>
-							<li><a href="#" id="PrintFisa"><i class="fa fa-print"></i> Fisa service </a></li>
-							<li id="expFact"><a href="#" id="exportFactura"><i class="fa fa-mail-forward"></i> Export factura </a></li>
-							<li><a href="#" id="generate_claim_popup"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
+							<li class="nav-item"><a class="nav-link" href="#" id="PrintPV"><i class="fa fa-print"></i> Proces verbal ridicare </a></li>
+							<li class="nav-item"><a class="nav-link" href="#" id="PrintFisa"><i class="fa fa-print"></i> Fisa service </a></li>
+							<li id="expFact" class="nav-item"><a class="nav-link" href="#" id="exportFactura"><i class="fa fa-mail-forward"></i> Export factura </a></li>
+							<li class="nav-item"><a class="nav-link" href="#" id="generate_claim_popup"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
 							<!-- 
-                            <li><a href="#generate_claim" id="generate_claim_popup" data-bs-toggle="modal" data-bs-target="#generate_claim"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
+                            <li class="nav-item"><a class="nav-link" href="#generate_claim" id="generate_claim_popup" data-bs-toggle="modal" data-bs-target="#generate_claim"><i class="fa fa-clipboard"></i> Generare Claim </a> </li>
 							 -->							
 							<li class="divider"> </li>
-							<li><a href="#" id="exportAWBs" onclick="AWB('fancurier', 'service', $('#serviceid').val())" data-page="fancurier" class=""><i class="fa fa-truck"></i> AWB Fancurier</a></li>
-        					<li><a href="#" id="exportAWBs" onclick="AWB('cargus', 'service', $('#serviceid').val())" data-page="cargus" class=""><i class="fa fa-truck"></i> AWB Cargus</a></li>
+							<li class="nav-item"><a class="nav-link" href="#" id="exportAWBs" onclick="AWB('fancurier', 'service', $('#serviceid').val())" data-page="fancurier" class=""><i class="fa fa-truck"></i> AWB Fancurier</a></li>
+        					<li class="nav-item"><a class="nav-link" href="#" id="exportAWBs" onclick="AWB('cargus', 'service', $('#serviceid').val())" data-page="cargus" class=""><i class="fa fa-truck"></i> AWB Cargus</a></li>
 							
 						</ul>
 					</div>
 					<!-- 
 					<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-truck"></i> AWB</button>	
-                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-truck"></i> Factura</button>					
+                    	<button type="button" class="btn btn-primary btn-sm"><i class="fa fa-truck"></i> AWB</button>	
+                    	<button type="button" class="btn btn-primary btn-sm"><i class="fa fa-truck"></i> Factura</button>					
 					</div>
 					-->
 				</div>				
@@ -126,7 +126,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 			
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="tab_0">
+				<div class="tab-pane fade show active" id="tab_0">
 					<div class="row">
 
 <form role="form" method="post" action="<?php echo $this->request;?>saveFisaService" id="FisaServiceForm" class="form form-group-sm" name="FisaServiceForm" autocomplete="off">
@@ -201,14 +201,14 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 						</div>
 					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 					<span class="input-group-btn">
-						<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
+						<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
 							<i class="fa fa-plus"></i>
 						</button>
 					</span>
 					<?php }
 					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 					<span class="input-group-btn">
-						<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
+						<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
 							<i class="fa fa-pencil"></i>
 						</button>
 					</span>
@@ -225,11 +225,11 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 						<select name="adresaid" id="adresaid" class="form-control"></select> 
 						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 						<span class="input-group-btn">
-							<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+							<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
 						</span>
 						<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 						<span class="input-group-btn">
-							<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+							<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
 						</span>
 						<?php }?>
 					</div>
@@ -257,8 +257,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
         					<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
 						</div>
 						<span class="input-group-btn">
-							<!-- <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
-							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+							<!-- <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
+							<button class="btn btn-success" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
 						</span>
 					
 					</div>
@@ -362,17 +362,17 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 		</div>
 		
 		<div class="col-md-8">
-			<div class="tabbable-line boxless tabbable-reversed">
-				<ul class="nav nav-tabs">
-					<li class="active"><a href="#det_tab_0" data-bs-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Service intern</a></li>
-					<li><a href="#det_tab_1" data-bs-toggle="tab">Service extern</a></li>
-					<li><a href="#det_tab_2" data-bs-toggle="tab" onClick="$('#gridServiceSchimb').DataTable().columns.adjust().draw();">Piesa la schimb</a></li>
-					<li><a href="#det_tab_3" data-bs-toggle="tab">Rezolvare</a></li>
-					<!-- <li><a href="#det_tab_4" data-bs-toggle="tab">AWB</a></li> -->
+			<div class="mb-4">
+				<ul class="nav nav-tabs mb-3">
+					<li class="nav-item"><a class="nav-link active" href="#det_tab_0" data-bs-toggle="tab" onClick="$('#gridManService').DataTable().columns.adjust().draw();$('#gridDetService').DataTable().columns.adjust().draw();">Service intern</a></li>
+					<li class="nav-item"><a class="nav-link" href="#det_tab_1" data-bs-toggle="tab">Service extern</a></li>
+					<li class="nav-item"><a class="nav-link" href="#det_tab_2" data-bs-toggle="tab" onClick="$('#gridServiceSchimb').DataTable().columns.adjust().draw();">Piesa la schimb</a></li>
+					<li class="nav-item"><a class="nav-link" href="#det_tab_3" data-bs-toggle="tab">Rezolvare</a></li>
+					<!-- <li class="nav-item"><a class="nav-link" href="#det_tab_4" data-bs-toggle="tab">AWB</a></li> -->
 				</ul>
 				<div class="tab-content">
 				
-					<div class="tab-pane active" id="det_tab_0">
+					<div class="tab-pane fade show active" id="det_tab_0">
 						<!-- col_2  reparatie interna emulated form as div -->
 						
 						<div class="col-md-12">
@@ -428,7 +428,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 	
 	
 					<!-- tab 1 service extern -->
-					<div class="tab-pane" id="det_tab_1">
+					<div class="tab-pane fade" id="det_tab_1">
 						<div class="row">
 							<div class="col-md-6">
 								<div class="">
@@ -442,14 +442,14 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 											</div>
 										<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 										<span class="input-group-btn">
-											<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga furnizor" data-action="add">
+											<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga furnizor" data-action="add">
 												<i class="fa fa-plus"></i>
 											</button>
 										</span>
 										<?php }
 										if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 										<span class="input-group-btn">
-											<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica furnizor" data-action="edit">
+											<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica furnizor" data-action="edit">
 												<i class="fa fa-pencil"></i>
 											</button>
 										</span>
@@ -494,7 +494,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					<!-- tab 1 service extern -->
 					
 					<!-- tab 2 piesa schimb -->
-					<div class="tab-pane" id="det_tab_2">
+					<div class="tab-pane fade" id="det_tab_2">
 						<div class="col-md-12">
 							<table class="table table-striped table-bordered table-hover dt-responsive table-checkable order-column" id="gridServiceSchimb"></table>
 						</div>
@@ -511,7 +511,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					<!-- tab 2 piesa schimb -->
 	
 					<!-- tab 3 rezolvare -->
-					<div class="tab-pane" id="det_tab_3">					
+					<div class="tab-pane fade" id="det_tab_3">					
 						<div class="col-md-8">
 							<div class="form-group">
 								<label for="rezolvare" class="control-label">Rezolvare</label>
@@ -613,9 +613,9 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 			</div>
 			
 			<div class="btn-set float-ends">
-				<button id="FisaServiceForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-				<button id="FisaServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-				<button id="FisaServiceForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+				<button id="FisaServiceForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+				<button id="FisaServiceForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+				<button id="FisaServiceForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>							
 			</div>		
 		</div>			
 						
@@ -627,7 +627,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					</div>								
 				</div>
 
-				<div class="tab-pane" id="tab_2">
+				<div class="tab-pane fade" id="tab_2">
 					<div class="row">
 						<div class="col-md-12">
 							<?php include APP_PATH . 'web/view/default/frm/imagini.phtml';?>
@@ -734,7 +734,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 							</div>	
 							 
 							<span class="input-group-btn">
-								<button class="btn green" type="button" title="Stoc">
+								<button class="btn btn-success" type="button" title="Stoc">
 									<span id="stoc"></span>
 								</button>
 							</span>	
@@ -808,8 +808,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 							<span class="message"></span>
 						</div>						
 						<div class="btn-set float-end">
-							<button id="FisaDetServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-							<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+							<button id="FisaDetServiceForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+							<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
 						</div>		
 					</div>	
 				</div>
@@ -879,8 +879,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 					</div>
 					
 					<div class="btn-set float-end">
-						<button id="FisaManServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+						<button id="FisaManServiceForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+						<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>
 			</div>
@@ -976,8 +976,8 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
 						<span class="message"></span>
 					</div>					
 					<div class="btn-set float-end">
-						<button id="FisaServiceSchimbForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+						<button id="FisaServiceSchimbForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+						<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
 					</div>		
 				</div>
 				
@@ -1041,7 +1041,7 @@ span.with-tip.status{font-size:16px;padding:3px 2px 0 0;}
         						?>						
         					</select>    	
     						<span class="input-group-btn">
-    							<button class="btn blue" type="button" id="src_tehnician_action">cauta <i class="fa fa-search"></i></button>
+    							<button class="btn btn-primary" type="button" id="src_tehnician_action">cauta <i class="fa fa-search"></i></button>
     						</span>
     
     					</div>

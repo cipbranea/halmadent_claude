@@ -1,4 +1,4 @@
-<?php $pname = (isset($this->subpage)) ? ucfirst(str_replace("_"," ",$this->subpage)) : ucfirst($this->pname); ?>
+﻿<?php $pname = (isset($this->subpage)) ? ucfirst(str_replace("_"," ",$this->subpage)) : ucfirst($this->pname); ?>
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -16,7 +16,10 @@
     <link href="<?php echo WEB_ROOT; ?>assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo WEB_ROOT; ?>assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
     <link href="<?php echo WEB_ROOT; ?>assets/css/select2.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/jquery-ui/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>assets/rateit/rateit.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="<?php echo WEB_ROOT; ?>assets/simple-line-icons/simple-line-icons.min.css" type="text/css" />
+    <link href="<?php echo WEB_ROOT; ?>skin/default/css/app.css?v=<?php echo APP_VERSION; ?>" rel="stylesheet" type="text/css" />
     <?php
     $cssFiles = $this->cssFiles;
     if(count($cssFiles)>0){

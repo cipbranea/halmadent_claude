@@ -609,58 +609,53 @@ class PageVanzari extends PageBase implements PageModel{
 	    $length = $this->getPost('length'); //Number of records that the table can display in the current draw
 	    
 	    $src_serie = trim($this->getPost('src_serie'));
-        DboComenzi::strictFields(true);
 
-        $select = "SELECT COUNT(o.comandaid) AS total
-				FROM comenzi o, adrese a, clienti c
-				WHERE a.adresaid = o.adresaid AND c.clientid = o.clientid AND o.isActive = 1 AND a.isClient=1 ";
-        
-        //DboComenzi::strictFields(true);
-        //$fp = DboComenzi::finder()->findBySql($select);
-        //$recordsTotal = $fp->total;
-        
-        
-	    $select = "SELECT DISTINCT(o.comandaid), o.status, o.tip AS tipul, a.adresaid AS adresaid, a.adresa1 AS adresa, a.localitate AS localitate, a.judet AS judet, c.*, c.nume AS client,
-                   o.data AS data, '' AS stat, cd.denumire AS denumire, cd.serie_pv AS serie_pv, cd.serie AS serie, cd.cant, cd.articolid AS articolid, cd.ext_articolid AS ext_articolid, cd.observatii AS obs
-		           FROM comenzi_det cd
-                   LEFT JOIN comenzi o ON cd.comandaid = o.comandaid
-                   LEFT JOIN adrese a ON a.adresaid = o.adresaid
-                   LEFT JOIN clienti c ON c.clientid = o.clientid
-		           WHERE o.isActive = 1 AND cd.isActive = 1 AND a.isClient=1 ";
-        //echo $select;
-        
-	    DboComenzi::strictFields(true);
-	    $fp = DboComenzi::finder()->findAllBySql($select);
-	    $recordsTotal = count($fp);
-	    
-	    /* SEARCH CASE : Filtered data */
+
+		/* SEARCH CASE : Filtered data */
 	    if(!empty($this->getPost('src_serie'))){
-	        
+
+			$selectBase = "SELECT o.comandaid, o.status, o.tip AS tipul, a.adresaid AS adresaid, a.adresa1 AS adresa, a.localitate AS localitate, a.judet AS judet, c.*, c.nume AS client,
+					o.data AS data, '' AS stat, cd.denumire AS denumire, cd.serie_pv AS serie_pv, cd.serie AS serie, cd.cant, cd.articolid AS articolid, cd.ext_articolid AS ext_articolid, cd.observatii AS obs
+					FROM comenzi_det cd
+					LEFT JOIN comenzi o ON cd.comandaid = o.comandaid
+					LEFT JOIN adrese a ON a.adresaid = o.adresaid
+					LEFT JOIN clienti c ON c.clientid = o.clientid
+					WHERE o.isActive = 1 AND cd.isActive = 1 AND a.isClient=1
+					GROUP BY o.comandaid";
+
+			// Count total fara filtru - folosim COUNT, nu incarcam toate randurile in memorie
+			DboComenzi::strictFields(true);
+			$countSql = "SELECT COUNT(DISTINCT o.comandaid) AS total
+					FROM comenzi_det cd
+					LEFT JOIN comenzi o ON cd.comandaid = o.comandaid
+					LEFT JOIN adrese a ON a.adresaid = o.adresaid
+					LEFT JOIN clienti c ON c.clientid = o.clientid
+					WHERE o.isActive = 1 AND cd.isActive = 1 AND a.isClient=1";
+			$fpCount = DboComenzi::finder()->findBySql($countSql);
+			$recordsTotal = $fpCount ? intval($fpCount->total) : 0;
+
 	        /* WHERE Clause for searching */
-	        //custom search by src_serie field
 	        $src_serie = trim($this->getPost('src_serie'));
 	        for($i=0 ; $i<count($_POST['columns']);$i++){
-	            $column = $_POST['columns'][$i]['data'];//we get the name of each column using its index from POST request
+	            $column = $_POST['columns'][$i]['data'];
 	            if ($_POST['columns'][$i]['searchable'] == 'true') {
 	                $where[]="$column like '%" . $src_serie . "%'";
 	            }
 	        }
-	        
-            //$where = "HAVING ";
-	        $where = "HAVING (".implode(" OR " , $where) . ")";
-	        If(!empty($this->getPost('src_tip'))) {$where .= " AND tipul = '" . $this->getPost('src_tip') . "'";}
-	        $sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
-	        
-	        //$sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
-	        
-	        /* SQL Query for search with limit and orderBy clauses*/
-	        //$sql = sprintf("%s %s ORDER BY %s %s limit %d , %d ", $select, $where, $orderBy, $orderType, $start, $length );
-	        $sql = sprintf("%s %s ORDER BY %s %s ", $select, $where, $orderBy, $orderType );
-	        
-	        $fp = DboComenzi::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
-	        $recordsFiltered = count($fp);
-	        //$recordsTotal = count($fp);
-	        //echo $sql;
+
+	        $havingClause = "HAVING (".implode(" OR " , $where) . ")";
+	        if(!empty($this->getPost('src_tip'))) {$havingClause .= " AND tipul = '" . $this->getPost('src_tip') . "'";}
+
+	        // Count filtrat - subquery pentru a numara fara a incarca randurile
+	        DboComenzi::strictFields(true);
+	        $countFilteredSql = "SELECT COUNT(*) AS total FROM ($selectBase $havingClause) AS sub";
+	        $fpFiltered = DboComenzi::finder()->findBySql($countFilteredSql);
+	        $recordsFiltered = $fpFiltered ? intval($fpFiltered->total) : 0;
+
+	        // Interogare paginata cu LIMIT
+	        DboComenzi::strictFields(true);
+	        $sql = sprintf("%s %s ORDER BY %s %s LIMIT %d, %d", $selectBase, $havingClause, $orderBy, $orderType, intval($start), intval($length));
+	        $fp = DboComenzi::finder()->findAllBySql($sql);
 
 	    }
 	    /* END SEARCH */	    
@@ -1744,7 +1739,7 @@ class PageVanzari extends PageBase implements PageModel{
 			$sql = sprintf("%s %s", $select, $where);//Search query without limit clause (No pagination)
 	
 	
-			$fp = DboContracte::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
+			$fp = DboOferte::finder()->findAllBySql($sql);//$recordsFiltered = count(getData($sql));//Count of search result
 			$recordsFiltered = count($fp);
 	
 			/* SQL Query for search with limit and orderBy clauses*/
@@ -1756,7 +1751,7 @@ class PageVanzari extends PageBase implements PageModel{
 			$recordsFiltered = $recordsTotal;
 		}
 	
-		$fp = DboContracte::finder()->findAllBySql($sql);
+		$fp = DboOferte::finder()->findAllBySql($sql);
 		$data = array();
 	
 		if( count($fp) > 0 ){
@@ -1817,49 +1812,44 @@ class PageVanzari extends PageBase implements PageModel{
 	
 	
 	protected function saveOferta(){
-		// validez prima data drepturile pe CRUD
-		DboOferte::strictFields(false);
-		//$pac = ($this->getPost("lucrareid")) ? DboLucrari::finder()->findBylucrareid($this->getPost("lucrareid")) : $pac = new DboLucrari();
-		if ($this->getPost("ofertaid")) {
-			//$this->userPerm( $this->getPost("serviceid") );
-			//$this->operationPerm(PERM_FISASERVICE, 'U');
-			$pac = DboOferte::finder()->findByofertaid($this->getPost("ofertaid"));
-		}
-		else {
-			//$this->operationPerm(PERM_FISASERVICE, 'C');
-			$pac = new DboOferte();
-		}
-	
-		//validez campurile
-		$ErrFields = array();
-		$err_msg = "Va rugam completati informatiile obligatorii.";
-	
-		$this->valid->filled_out(array('clientid','adresaid','angajatid','data'));//
-		if(!$this->valid->isValid())	$ErrFields = array_merge($ErrFields, $this->valid->getErrFields());
-	
-		if ($ErrFields){
-			$this->response['err'] = TRUE;
-			$this->response['msg'] = $err_msg;
-			$this->response['errFields'] = $ErrFields;
+		$this->valid->filled_out(array('clientid','adresaid','angajatid','data'));
+		if( !$this->valid->isValid() ){
+			$this->response['err']       = true;
+			$this->response['msg']       = "Va rugam completati informatiile obligatorii.";
+			$this->response['errFields'] = $this->valid->getErrFields();
 			return json_encode($this->response);
 		}
-	
-		$pac->angajatid = $this->getPost('angajatid');
-		$pac->clientid = $this->getPost('clientid');
-		$pac->adresaid = $this->getPost('adresaid');
-		$pac->livrare_adresaid = $this->getPost('livrare_adresaid');
-		$pac->data = datefmt($this->getPost('data'), "Y-m-d");		
-		$pac->valabil = datefmt($this->getPost('valabil'), "Y-m-d");
-		$pac->solicitare = $this->getPost('solicitare');
-		$pac->valoare = $this->getPost('valoare');
-		$pac->status = $this->getPost('status');
-		$pac->isActive = 1;
-	
-		$pac->save();
-	
-		$this->response['err'] = FALSE;
-		$this->response['msg'] = "Inregistrare reusita !";
-		$this->response['ofertaid'] = $pac->ofertaid;
+
+		$angajatId = $this->getRep('user', 'UserID');
+
+		$data = array(
+			'ofertaid'          => intval($this->getPost('ofertaid')),
+			'angajatid'         => intval($this->getPost('angajatid')),
+			'clientid'          => intval($this->getPost('clientid')),
+			'adresaid'          => intval($this->getPost('adresaid')),
+			'livrare_adresaid'  => intval($this->getPost('livrare_adresaid')) ?: null,
+			'data'              => datefmt($this->getPost('data'), 'Y-m-d'),
+			'valabil'           => datefmt($this->getPost('valabil'), 'Y-m-d') ?: null,
+			'solicitare'        => $this->getPost('solicitare'),
+			'valoare'           => floatval($this->getPost('valoare')),
+			'status'            => intval($this->getPost('status')),
+			'tip'               => $this->getPost('tip') ?: 'OF',
+			'urgent'            => intval($this->getPost('urgent')),
+			'tehn_v_id'         => intval($this->getPost('tehn_v_id')) ?: null,
+			'leadid'            => intval($this->getPost('leadid')) ?: null,
+			'observatii_interne'=> $this->getPost('observatii_interne'),
+			'reducere_procent'  => floatval($this->getPost('reducere_procent')),
+			'isActive'          => 1,
+		);
+		if( empty($data['ofertaid']) ) unset($data['ofertaid']);
+
+		$dbo = new DboOferte();
+		$dbo->saveWithVersion($data, $angajatId, $this->getPost('nota_modificare'));
+
+		$this->response['err']      = false;
+		$this->response['msg']      = "Inregistrare reusita !";
+		$this->response['ofertaid'] = $dbo->ofertaid;
+		$this->response['versiune'] = $dbo->versiune;
 		return json_encode($this->response);
 	}
 	

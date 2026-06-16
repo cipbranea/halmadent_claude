@@ -2,7 +2,7 @@ $(document).ready(function() {
 	
 	//$.fn.dataTable.ext.errMode = 'none';
 	$('.draggable-modal').draggable();
-	$.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
+	if (typeof bootstrap !== 'undefined') { bootstrap.Modal.Default.backdrop = 'static'; }
 	
 	if (document.querySelector('.selectpicker') !== null) {
 		$('.selectpicker').selectpicker('refresh');

@@ -1,4 +1,4 @@
-              
+﻿              
 	<div class="col-md-3">
 		<form role="form" method="post" action="<?php echo $this->request;?>saveSolicitare" id="SolicitareForm" class="form form-group-sm" name="SolicitareForm" autocomplete="off">
 	
@@ -147,8 +147,8 @@
 					<div class="box-header">					
 						<ul class="tabs js-tabs">							 
 							<li class="current"><a href="#ed_schedule">Programare</a></li>
-							<li><a href="#ed_alerts">Alerte</a></li>
-							<li><a href="#ed_history">Istoric</a></li>							
+							<li class="nav-item"><a class="nav-link" href="#ed_alerts">Alerte</a></li>
+							<li class="nav-item"><a class="nav-link" href="#ed_history">Istoric</a></li>							
 						</ul>						
 					</div>
 				-->	
@@ -253,8 +253,8 @@
 			<div id="msgScheduleForm" class="message" style="opacity:0;position:absolute;"></div>
 		</div>
 		<div class="block-footer align-right">
-			<button type="button" class="green" id="save"><?php echo getDictio('Salveaza');?></button>
-			<button type="button" class="red" id="delete"><?php echo getDictio('Sterge');?></button>
+			<button type="button" class="btn-success" id="save"><?php echo getDictio('Salveaza');?></button>
+			<button type="button" class="btn-danger" id="delete"><?php echo getDictio('Sterge');?></button>
 			<button type="button" id="cancel"><?php echo getDictio('Renunta');?></button>
 		</div>
 		</form>

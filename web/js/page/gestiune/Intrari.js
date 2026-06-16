@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 var editor;
 
 $(document).ready(function(){
@@ -100,28 +100,28 @@ function loadGridIntrari(){
         ],
         "buttons": [
         	/*
-			{ className: 'btn btn-primary green btn-sm', text:'Import din SAGA', titleAttr: 'Import SAGA',
+			{ className: 'btn btn-primary btn-success btn-sm', text:'Import din SAGA', titleAttr: 'Import SAGA',
 				action: function ( e, dt, node, config ) {
 			        importIntrariSaga();
 			    }
 			},
-			{ className: 'btn btn-primary green btn-sm', text:'Import Nir', titleAttr: 'Import Nir',
+			{ className: 'btn btn-primary btn-success btn-sm', text:'Import Nir', titleAttr: 'Import Nir',
 				action: function ( e, dt, node, config ) {
 			        importNirSaga();
 			    }
 			},
 			*/
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 			        editIntrari('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 					editIntrari('edit');
 			    }				
 			},
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editIntrari('delete');
 			    }				
@@ -324,11 +324,11 @@ $('#importArticole').on('click', function () {
 	                //"mRender": function (o) {return '<i class="ui-tooltip fa fa-pencil" style="font-size: 22px;" data-original-title="Edit"></i><i class="ui-tooltip fa fa-trash-o" style="font-size: 22px;" data-original-title="Delete"></i>'; }
 	                "mRender": function (o) {
 	                	var buttons = '';
-	                	buttons += '<button class="btn red btn-sm copy" type="button"><i class="fa fa-copy copy"></i></button>';
+	                	buttons += '<button class="btn btn-danger btn-sm copy" type="button"><i class="fa fa-copy copy"></i></button>';
 	                	//buttons += '<div class="dt-buttons">';
-	                	//buttons += '<a class="dt-button btn green btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Adauga"><span><i class="fa fa-copy"></i></span></a>';
-	                	//buttons += '<a class="dt-button btn blue btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Salveaza"><span><i class="fa fa-save fa-lg"></i></span></a>';
-	                	//buttons += '<a class="dt-button btn red btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Sterge"><span><i class="fa fa-times fa-lg"></i></span></a>';
+	                	//buttons += '<a class="dt-button btn btn-success btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Adauga"><span><i class="fa fa-copy"></i></span></a>';
+	                	//buttons += '<a class="dt-button btn btn-primary btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Salveaza"><span><i class="fa fa-save fa-lg"></i></span></a>';
+	                	//buttons += '<a class="dt-button btn btn-danger btn-outlines btn-sm" tabindex="0" aria-controls="gridIntrariDet" href="#" title="Sterge"><span><i class="fa fa-times fa-lg"></i></span></a>';
 	                	//buttons += '</div>';
 
 	                	//return buttons;
@@ -395,7 +395,7 @@ $('#importArticole').on('click', function () {
 	        	[2, "asc"], [1, "asc"]
 	        ],
 	        "buttons": [
-	        	{className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>Multiple', titleAttr: 'trimite',
+	        	{className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>Multiple', titleAttr: 'trimite',
 	        		action: function ( e, dt, node, config ) {
 						var ids = [];
 	
@@ -417,22 +417,22 @@ $('#importArticole').on('click', function () {
 						}						
 				    }	
 				},
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 				        editIntrariDet('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 						editIntrariDet('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editIntrariDet('delete');
 				    }				
 				},
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Detalii NIR',
 		    	  title: '*',
 		    	  action: newExportAction
@@ -763,7 +763,7 @@ $('#importArticole').on('click', function () {
 	            [3, "asc"]
 	        ],
 	        "buttons": [
-	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	          	  filename: 'Fisa produs',
 	          	  title: '*',
 	          	  action: newExportAction
@@ -840,12 +840,12 @@ $('#importArticole').on('click', function () {
 	        ],
 	        "buttons": [
 	            /*
-				{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }
@@ -910,12 +910,12 @@ $('#importArticole').on('click', function () {
 	        ],
 	        "buttons": [
 
-				{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }

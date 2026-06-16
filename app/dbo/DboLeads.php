@@ -25,7 +25,7 @@ class DboLeads extends RecordLeads{
 
             $diff = array();
             foreach( $trackFields as $field ){
-                $newVal = isset($data[$field]) ? (string)$data[$field] : '';
+                $newVal = isset($data[$field]) ? htmlspecialchars_decode((string)$data[$field], ENT_QUOTES) : '';
                 $oldVal = isset($current->$field) ? (string)$current->$field : '';
                 if( $newVal !== $oldVal ){
                     $diff[$field] = array('old' => $oldVal, 'new' => $newVal);

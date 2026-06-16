@@ -23,6 +23,9 @@ class RecordOferte_det extends ModelActiveRecord{
 	public $of_garantie;
 	public $of_comanda;
 	public $of_observatii;
+	public $of_observatii_client;
+	public $of_reducere_procent;
+	public $ordine;
 	public $isActive;
 	
 	public static function finder( $fields = '*', $className = __CLASS__ ){

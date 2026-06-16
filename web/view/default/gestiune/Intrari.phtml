@@ -7,14 +7,14 @@
 
 <div class="row">
 	<div class="col-md-12">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Intrari</a></li>
-				<li id="tab_magazie"><a href="#tab_1" data-bs-toggle="tab">Fisa magazie</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Intrari</a></li>
+				<li id="tab_magazie" class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Fisa magazie</a></li>
 			</ul>
 			<div class="tab-content">
 
-			<div class="tab-pane active" id="tab_0">
+			<div class="tab-pane fade show active" id="tab_0">
 
 <div class="row">
 	<div class="hidden">
@@ -22,15 +22,15 @@
     		<div class="row">
     			<div class="form-group-sm col-md-4">	
             		<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+                    	<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
             				<i class="fa fa-angle-down"></i>
             			</button>
             			<ul class="dropdown-menu float-end" role="menu">
-            				<li><a href="#" id="importIntrariSaga" onClick=""><i class="fa fa-print"></i> Import din SAGA </a></li>
-            				<li><a href="#" id="importNirSaga" onClick=""><i class="fa fa-print"></i> Import NIR </a></li>
-            				<li><a href="#" id="importArticole" onClick=""><i class="fa fa-print"></i> Import articole</a></li>
-            				<li><a href="#" id="exportDiferenteSagaOnservice" onClick=""><i class="fa fa-print"></i> Diferente stoc Saga</a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="importIntrariSaga" onClick=""><i class="fa fa-print"></i> Import din SAGA </a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="importNirSaga" onClick=""><i class="fa fa-print"></i> Import NIR </a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="importArticole" onClick=""><i class="fa fa-print"></i> Import articole</a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="exportDiferenteSagaOnservice" onClick=""><i class="fa fa-print"></i> Diferente stoc Saga</a></li>
             				
             			</ul>
         			</div>
@@ -158,7 +158,7 @@
 
 </div>
 
-				<div class="tab-pane" id="tab_1">
+				<div class="tab-pane fade" id="tab_1">
 					<div class="row">	
                     	<div class="col-md-12">
                     	<!-- 
@@ -255,9 +255,9 @@
 								</div>
 								
 								<div class="btn-set float-start">
-									<button id="IntrariForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-									<button id="IntrariForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button id="IntrariForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+									<button id="IntrariForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+									<button id="IntrariForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button id="IntrariForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>							
 								</div>
 	
 							</div>			
@@ -507,8 +507,8 @@
 									
 									<!-- second column -->
 									<div class="col-md-6">
-    									<div class="tabbable-line boxless tabbable-reversed">
-                                			<ul class="nav nav-tabs">
+    									<div class="mb-4">
+                                			<ul class="nav nav-tabs mb-3">
                                 				<li class="active tab_det_0 tab"><a href="#tab_det_0" data-bs-toggle="tab">Detalii produs</a></li>
                                 				<li class="tab_det_1 tab"><a href="#tab_det_1" data-bs-toggle="tab">Reclamatii</a></li>
                                 				<li class="tab_det_2 tab"><a href="#tab_det_2" data-bs-toggle="tab">Completare</a></li>
@@ -639,9 +639,9 @@
                     										<div class="form-group col-md-12">
                     											<div class="btn-toolbar float-end">
                     												<div class="btn-group-sm btn-group-solid">
-                    													<button type="button" class="btn blue" id="DetArticol_add">Adauga</button>
-                    													<button type="button" class="btn green" id="DetArticol_save">Salveaza</button>												
-                    													<button type="button" class="btn red" id="DetArticol_delete">Sterge</button>
+                    													<button type="button" class="btn btn-primary" id="DetArticol_add">Adauga</button>
+                    													<button type="button" class="btn btn-success" id="DetArticol_save">Salveaza</button>												
+                    													<button type="button" class="btn btn-danger" id="DetArticol_delete">Sterge</button>
                     												</div>
                     											</div>
                     										</div>
@@ -698,13 +698,13 @@
 								</div>
 								
 								<div class="btn-set float-start">
-									<!-- <button id="IntrariDetForm_add" type="button" class="btn blue btn-sm">Adauga</button> -->
-									<button id="IntrariDetForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button class="btn btn-sm dark btn-outline" data-bs-dismiss="modal">Inchide</button>
-									<!-- <button id="IntrariDetForm_delete" type="button" class="btn red btn-sm">Sterge</button> -->						
+									<!-- <button id="IntrariDetForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button> -->
+									<button id="IntrariDetForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button class="btn btn-sm btn-outline-dark" data-bs-dismiss="modal">Inchide</button>
+									<!-- <button id="IntrariDetForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button> -->						
 								</div>
 								<div class="btn-set float-end">
-									<button id="PrintCodBare" type="button" class="btn blue btn-sm">Cod bare</button>					
+									<button id="PrintCodBare" type="button" class="btn btn-primary btn-sm">Cod bare</button>					
 								</div>
 							</div>			
 												
@@ -768,8 +768,8 @@
 								</div>
 								
 								<div class="btn-set float-end">
-									<button id="ImportNirForm_save" type="button" class="btn green btn-sm">Import</button>
-									<button id="ImportNirForm_close" type="button" class="btn btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>							
+									<button id="ImportNirForm_save" type="button" class="btn btn-success btn-sm">Import</button>
+									<button id="ImportNirForm_close" type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Inchide</button>							
 								</div>
 	
 							</div>			
@@ -831,8 +831,8 @@
 								</div>
 								
 								<div class="btn-set float-end">
-									<button id="BatchProcessForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button id="BatchProcessForm_close" type="button" class="btn btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>							
+									<button id="BatchProcessForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button id="BatchProcessForm_close" type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Inchide</button>							
 								</div>
 	
 							</div>			

@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 
 	if($('#gridFacturare').length == 0) return;
 
@@ -94,16 +94,18 @@ $(document).ready(function(){
 	            [0, "desc"]
 	        ],
 	        "buttons": [
+				/*
 	            { extend: 'print',
 	          	  customize: function ( win ) {
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			    },
-	            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-	            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
-	            { extend: 'colvis', className: 'btn dark btn-outline', text: 'Columns'},
+				*/
+	            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
+	            { extend: 'colvis', className: 'btn btn-outline-dark', text: 'Columns'},
 	            { text: 'Reload', className: 'btn default',
 	                action: function ( e, dt, node, config ) {
 	                    dt.ajax.reload();

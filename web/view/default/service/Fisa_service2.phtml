@@ -32,15 +32,15 @@
 	</div>
 
 	<div class="col-md-12">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii fisa service</a></li>
-				<!-- <li><a href="#tab_1" data-bs-toggle="tab">Istoric service</a></li> -->
-				<li><a href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Detalii fisa service</a></li>
+				<!-- <li class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Istoric service</a></li> -->
+				<li class="nav-item"><a class="nav-link" href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
 			</ul>
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="tab_0">
+				<div class="tab-pane fade show active" id="tab_0">
 					<div class="row">
 
 <form role="form" method="post" action="<?php echo $this->request;?>saveFisaService" id="FisaServiceForm" class="form form-group-sm" name="FisaServiceForm" autocomplete="off">
@@ -99,14 +99,14 @@
 						</div>
 					<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 					<span class="input-group-btn">
-						<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
+						<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
 							<i class="fa fa-plus"></i>
 						</button>
 					</span>
 					<?php }
 					if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 					<span class="input-group-btn">
-						<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
+						<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
 							<i class="fa fa-pencil"></i>
 						</button>
 					</span>
@@ -191,15 +191,15 @@
 		</div>
 		
 		<div class="col-md-5">
-			<div class="tabbable-line boxless tabbable-reversed">
-				<ul class="nav nav-tabs">
-					<li class="active"><a href="#det_tab_0" data-bs-toggle="tab">Reparatie interna</a></li>
-					<li><a href="#det_tab_1" data-bs-toggle="tab">Reparatie externa</a></li>
-					<!-- <li><a href="#det_tab_2" data-bs-toggle="tab">Imagini</a></li> -->
+			<div class="mb-4">
+				<ul class="nav nav-tabs mb-3">
+					<li class="nav-item"><a class="nav-link active" href="#det_tab_0" data-bs-toggle="tab">Reparatie interna</a></li>
+					<li class="nav-item"><a class="nav-link" href="#det_tab_1" data-bs-toggle="tab">Reparatie externa</a></li>
+					<!-- <li class="nav-item"><a class="nav-link" href="#det_tab_2" data-bs-toggle="tab">Imagini</a></li> -->
 				</ul>
 				<div class="tab-content">
 				
-					<div class="tab-pane active" id="det_tab_0">
+					<div class="tab-pane fade show active" id="det_tab_0">
 
 							<div class="col-md-12">
 								<!-- col_2  reparatie interna-->
@@ -216,7 +216,7 @@
 														<input type="text" id="numeclient" name="numeclient" class="form-control clientid" placeholder="Denumire">
 													</div>
 													<span class="input-group-btn">
-														<button class="btn green" type="button" data-bs-toggle="tooltip" title="Comanda">
+														<button class="btn btn-success" type="button" data-bs-toggle="tooltip" title="Comanda">
 															<i class="icon-basket"></i>
 														</button>
 													</span>
@@ -276,7 +276,7 @@
 
 					</div>
 	
-					<div class="tab-pane" id="det_tab_1">
+					<div class="tab-pane fade" id="det_tab_1">
 						<div class="row">
 	
 								<!-- col_3  -->	
@@ -292,14 +292,14 @@
 												</div>
 											<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 											<span class="input-group-btn">
-												<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga furnizor" data-action="add">
+												<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga furnizor" data-action="add">
 													<i class="fa fa-plus"></i>
 												</button>
 											</span>
 											<?php }
 											if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 											<span class="input-group-btn">
-												<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica furnizor" data-action="edit">
+												<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica furnizor" data-action="edit">
 													<i class="fa fa-pencil"></i>
 												</button>
 											</span>
@@ -378,7 +378,7 @@
 						</div>
 					</div>
 	
-					<div class="tab-pane" id="det_tab_2">
+					<div class="tab-pane fade" id="det_tab_2">
 						<div class="row">
 							<div class="col-md-12">
 								cu flori
@@ -411,9 +411,9 @@
 		</div>
 		
 		<div class="btn-set float-end">
-			<button id="FisaServiceForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-			<button id="FisaServiceForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-			<button id="FisaServiceForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+			<button id="FisaServiceForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+			<button id="FisaServiceForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+			<button id="FisaServiceForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>							
 		</div>		
 	</div>			
 						
@@ -423,7 +423,7 @@
 					</div>								
 				</div>
 
-				<div class="tab-pane" id="tab_1">
+				<div class="tab-pane fade" id="tab_1">
 					<div class="row">
 						<div class="col-md-12">
 							
@@ -431,7 +431,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_2">
+				<div class="tab-pane fade" id="tab_2">
 					<div class="row">
 						<div class="col-md-12">
 							
@@ -439,7 +439,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_3">
+				<div class="tab-pane fade" id="tab_3">
 					<div class="row">
 						<div class="col-md-6">
 							
@@ -447,7 +447,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_4">
+				<div class="tab-pane fade" id="tab_4">
 					<?php include '/../frm/setariClient_clienti.phtml'; ?>
 				</div>
 

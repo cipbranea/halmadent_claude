@@ -3977,7 +3977,8 @@ class PageGestiune extends PageBase implements PageModel{
                 $cmd->denumire = $m->denumire;
                 $cmd->articolid = $m->articolid;
                 $cmd->cant = $m->comandat - $m->iesit + $m->intrat;
-                
+                $cmd->pret = $m->pret;
+				$cmd->pretEuro = $m->pretEuro;
                 //$cmd->serie = $m->serie;
                 //$cmd->serie_pv = $m->serie_pv;
                 $cmd->observatii = $m->observatii;

@@ -23,12 +23,12 @@
 			<div class="col-md-4 col-6 form-group col-md-push-4">	
     			<div class="btn-toolbar float-end" style="">
             		<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    	<button type="button" class="btn btn-primary btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             				<i class="fa fa-angle-down"></i>
             			</button>
             			<ul class="dropdown-menu float-end" role="menu">
-            				<li><a href="#" id="generare_claim" onClick=""><i class="fa fa-print"></i> Generare claim </a></li>	
+            				<li class="nav-item"><a class="nav-link" href="#" id="generare_claim" onClick=""><i class="fa fa-print"></i> Generare claim </a></li>	
             			</ul>
             		</div>
         		</div>	
@@ -45,16 +45,16 @@
 
 <div class="row">
 	<div class="col-md-12">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii reclamatie</a></li>
-				<li><a href="#tab_1" data-bs-toggle="tab">Imagini</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Detalii reclamatie</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Imagini</a></li>
 				<div class="btn-toolbar float-end" style="margin-top:5px;">				
 			</ul>
 			
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="tab_0">
+				<div class="tab-pane fade show active" id="tab_0">
                     <div class="row">
                     	<div class="col-md-5">
                     	<form role="form" method="post" action="" id="ComandaForm" class="form form-group-sm" name="ComandaForm" autocomplete="off">
@@ -67,13 +67,13 @@
                     			     <!--
                     				<div class="row">
                         				<div class="btn-set float-end">
-                            				<button id="ComandaForm_add" class="btn green btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;">
+                            				<button id="ComandaForm_add" class="btn btn-success btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;">
                 								<i class="fa fa-plus"></i>
                 							</button>
-	                            			<button id="ComandaForm_save" class="btn blue" type="button"  style="height:24px;line-height:0;padding: 4px 10px;">
+	                            			<button id="ComandaForm_save" class="btn btn-primary" type="button"  style="height:24px;line-height:0;padding: 4px 10px;">
                 								<i class="fa fa-save"></i>
                 							</button>
-                							<button id="ComandaForm_delete" class="btn red" type="button"  style="height:24px;line-height:0;padding: 4px 10px;">
+                							<button id="ComandaForm_delete" class="btn btn-danger" type="button"  style="height:24px;line-height:0;padding: 4px 10px;">
                 								<i class="fa fa-times"></i>
                 							</button>									
                             			</div>			
@@ -136,14 +136,14 @@
                     							</div>
                     						<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     						<span class="input-group-btn">
-                    							<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
+                    							<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
                     								<i class="fa fa-plus"></i>
                     							</button>
                     						</span>
                     						<?php }
                     						if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     						<span class="input-group-btn">
-                    							<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
+                    							<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
                     								<i class="fa fa-pencil"></i>
                     							</button>
                     						</span>
@@ -160,11 +160,11 @@
                     							<select name="adresaid" id="adresaid" class="form-control"></select> 
                     							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+                    								<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
                     							</span>
                     							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+                    								<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
                     							</span>
                     							<?php }?>
                     						</div>
@@ -179,11 +179,11 @@
                     							<select name="livrare_adresaid" id="livrare_adresaid" class="form-control"></select> 
                     							<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add" data-custom_field="livrare_adresaid"><i class="fa fa-plus"></i></button>
+                    								<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add" data-custom_field="livrare_adresaid"><i class="fa fa-plus"></i></button>
                     							</span>
                     							<?php } if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                     							<span class="input-group-btn">
-                    								<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit" data-custom_field="livrare_adresaid"><i class="fa fa-pencil"></i></button>
+                    								<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit" data-custom_field="livrare_adresaid"><i class="fa fa-pencil"></i></button>
                     							</span>
                     							<?php }?>
                     						</div>
@@ -200,8 +200,8 @@
                                 					<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
                     							</div>
                         						<span class="input-group-btn">
-                        							<!-- <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
-                        							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+                        							<!-- <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
+                        							<button class="btn btn-success" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
                         						</span>
                     						
                     						</div>
@@ -247,10 +247,10 @@
                     			</div>
                     			
                     			<div class="btn-set float-ends">
-                    				<button id="ComandaForm_add" type="button" class="add btn blue btn-sm">Adauga</button>
-                    				<button id="ComandaForm_save" type="button" class="save btn green btn-sm">Salveaza</button>
-                    				<button id="ComandaForm_delete" type="button" class="delete btn red btn-sm">Sterge</button>	
-                    				<!-- <button id="openImagini" type="button" class="btn blue btn-sm">Imagini</button> -->										
+                    				<button id="ComandaForm_add" type="button" class="add btn btn-primary btn-sm">Adauga</button>
+                    				<button id="ComandaForm_save" type="button" class="save btn btn-success btn-sm">Salveaza</button>
+                    				<button id="ComandaForm_delete" type="button" class="delete btn btn-danger btn-sm">Sterge</button>	
+                    				<!-- <button id="openImagini" type="button" class="btn btn-primary btn-sm">Imagini</button> -->										
                     			</div>		
                     		</div>			
                     	</form>			
@@ -275,7 +275,7 @@
 					</div>
               	</div>
                   
-				<div class="tab-pane" id="tab_1">  
+				<div class="tab-pane fade" id="tab_1">  
     				<?php include APP_PATH . 'web/view/default/frm/imagini.phtml';?>  	 
 				</div>
                   
@@ -309,7 +309,7 @@
         							<input type="text" id="det_articolid" name="det_articolid" class="form-control" placeholder="" style="display:none;">
         						</div>
         						<span class="input-group-btn">
-    							<button class="btn green" type="button" title="Stoc">
+    							<button class="btn btn-success" type="button" title="Stoc">
     								<!-- <i class="icon-basket"></i> -->
     								<span id="stoc"></span>
     							</button>
@@ -373,8 +373,8 @@
         						<span class="message"></span>
         					</div>					
         					<div class="btn-set float-end">
-        						<button id="DetComandaForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-        						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+        						<button id="DetComandaForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+        						<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
         					</div>		
         				</div>
             				

@@ -11,11 +11,16 @@
         var rep = {};
     </script>
     <script src="<?php echo WEB_ROOT; ?>assets/plugins/global/plugins.bundle.js"></script>
+    <script>var _bs5tooltip = $.fn.tooltip; var _bs5button = $.fn.button;</script>
+    <script src="<?php echo WEB_ROOT; ?>assets/jquery-ui/jquery-ui.min.js"></script>
+    <script>$.fn.tooltip = _bs5tooltip; $.fn.button = _bs5button;</script>
+    <script src="<?php echo WEB_ROOT; ?>assets/rateit/jquery.rateit.min.js"></script>
     <script src="<?php echo WEB_ROOT; ?>assets/js/scripts.bundle.js"></script>
     <script src="<?php echo WEB_ROOT; ?>assets/plugins/custom/datatables/datatables.bundle.js"></script>
     <script src="<?php echo WEB_ROOT; ?>js/jquery.form.js" type="text/javascript"></script>
     <script src="<?php echo WEB_ROOT; ?>js/json.js" type="text/javascript"></script>
     <script src="<?php echo WEB_ROOT; ?>js/app.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
+    <script src="<?php echo WEB_ROOT; ?>js/datatable.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
     <script src="<?php echo WEB_ROOT; ?>js/forms.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
     <script src="<?php echo WEB_ROOT; ?>js/sw2a.js?v=<?php echo APP_VERSION; ?>" type="text/javascript"></script>
     <?php

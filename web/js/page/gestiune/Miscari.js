@@ -163,17 +163,17 @@ function loadGridMiscari(){
             [0, "desc"]
         ],
         "buttons": [        	
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editMiscari('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editMiscari('edit');
 			    }				
 			},		
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editMiscari('delete');
 			    }				
@@ -424,29 +424,29 @@ function loadGridMiscari(){
 	            }
 	        },
 	        "buttons": [	        	
-				{ className: 'btn green btn-outlines btn-sm det_add', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm det_add', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editMiscariDet('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editMiscariDet('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editMiscariDet('delete');
 				    }				
 				},
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-exchange fa-lg"></i>', titleAttr: 'Transfer depozite',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-exchange fa-lg"></i>', titleAttr: 'Transfer depozite',
 					action: function ( e, dt, node, config ) {
 						editMiscariDet('transfer');
 				    }
 				},
 				{
 		        	extend: 'print',
-		        	className: 'btn dark btn-outline btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+		        	className: 'btn btn-outline-dark btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 		        	title: 'Bon transfer',
 		        	action: function ( e, dt, node, config ) {
 					if($('#miscari_id').val() != ''){
@@ -1116,22 +1116,22 @@ function loadGridMiscari(){
 	            [0, "desc"]
 	        ],
 	        "buttons": [	        	
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editTransfer('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editTransfer('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editTransfer('delete');
 				    }				
 				},
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-exchange fa-lg"></i>', titleAttr: 'Transfer depozite',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-exchange fa-lg"></i>', titleAttr: 'Transfer depozite',
 					action: function ( e, dt, node, config ) {
 						editTransfer('transfer');
 				    }
@@ -1289,7 +1289,7 @@ function loadGridMiscari(){
 	        
 	        "buttons": [{
 	        	extend: 'print',
-	        	className: 'btn dark btn-outline btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	        	className: 'btn btn-outline-dark btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 	        	title: 'Articole OnService',
 	        	action: newExportAction,        	
 	        	customize: function ( win ) {    
@@ -1298,7 +1298,7 @@ function loadGridMiscari(){
 	            },            
 	            autoprint: false            
 	        },
-	        { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	        { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	    	  filename: 'Miscari produs',
 	    	  title: '*',
 	    	  action: newExportAction
@@ -1455,22 +1455,22 @@ function loadGridMiscari(){
         ],
         "buttons": [ 
 			       	
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editDezmembrari('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editDezmembrari('edit');
 			    }				
 			},		
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editDezmembrari('delete');
 			    }				
 			},
-			{ className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+			{ className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 				action: function ( e, dt, node, config ) {
 					ExportDezmembrari();
 			    }				
@@ -1752,27 +1752,27 @@ function loadGridDezDet(){
         ],
         "buttons": [
 		/*
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editDezmembrariDet('add');
 			    }
 			},
-		*/	{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg">  Dezasamblare</i>', titleAttr: 'Dezasamblare',
+		*/	{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg">  Dezasamblare</i>', titleAttr: 'Dezasamblare',
 				action: function ( e, dt, node, config ) {
 					editDezmembrariDet('dezmembrare');
 			    }
 			},
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg">  Asamblare</i>', titleAttr: 'Asamblare',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg">  Asamblare</i>', titleAttr: 'Asamblare',
 				action: function ( e, dt, node, config ) {
 					editDezmembrariDet('asamblare');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editDezmembrariDet('edit');
 			    }				
 			},		
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editDezmembrariDet('delete');
 			    }				

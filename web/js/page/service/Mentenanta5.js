@@ -194,17 +194,17 @@ function loadGridMentenanta(){
         ],
         /*
         "buttons": [	                    
-			{ className: 'btn green btn-outlines btn-sm1', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm1', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editMain('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm1', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm1', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editMain('edit');
 			    }				
 			},
-			{ className: 'btn red btn-outlines btn-sm1', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm1', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 			        editMain('delete');
 			    }				
@@ -228,8 +228,8 @@ function loadGridMentenanta(){
             });
             
             $('#selector').appendTo( $('#gridMentenanta_toolbar') );
-            //$('#gridMentenanta_toolbar').addClass('cust_toolbar').append('<button id="search_tehnician" class="btn blue btn-sm">cauta tehnician</button>');
-            //$('#srv_toolbar').append('<button id="search_serie" class="btn blue btn-sm">cauta serie</button>');
+            //$('#gridMentenanta_toolbar').addClass('cust_toolbar').append('<button id="search_tehnician" class="btn btn-primary btn-sm">cauta tehnician</button>');
+            //$('#srv_toolbar').append('<button id="search_serie" class="btn btn-primary btn-sm">cauta serie</button>');
         }
     });
 	
@@ -714,17 +714,17 @@ function editMain(mode){
 	            //$("#man_toolbar").html('<label class="form-label table_title">Interventii</label>');
 	        },
 	        "buttons": [
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga echipament',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza echipament',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge echipament',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('delete');
 				    }				
@@ -916,17 +916,17 @@ function editMain(mode){
 	            [1, "asc"]
 	        ],
 	        "buttons": [	                    
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editFisaDetService('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editFisaDetService('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 				        editFisaDetService('delete');
 				    }				
@@ -1231,22 +1231,22 @@ function editMain(mode){
 	            [0, "asc"]
 	        ],
 	        "buttons": [
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editFisaServiceSchimb('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editFisaServiceSchimb('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editFisaServiceSchimb('delete');
 				    }				
 				},
-				{ className: 'btn blue btn-outlines btn-sm exportAWB', text:'<i class="fa fa-truck fa-lg"></i>', titleAttr: 'Genereaza AWB',
+				{ className: 'btn btn-primary btn-outlines btn-sm exportAWB', text:'<i class="fa fa-truck fa-lg"></i>', titleAttr: 'Genereaza AWB',
 					action: function ( e, dt, node, config ) {
 						$('#exportAWB').trigger('click');
 						
@@ -1258,11 +1258,11 @@ function editMain(mode){
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			    },
-	            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-	            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
-	            //{ extend: 'colvis', className: 'btn dark btn-outline', text: 'Columns'},
+	            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
+	            //{ extend: 'colvis', className: 'btn btn-outline-dark', text: 'Columns'},
 	            { text: 'Reload', className: 'btn default',
 	                action: function ( e, dt, node, config ) {
 	                    dt.ajax.reload();

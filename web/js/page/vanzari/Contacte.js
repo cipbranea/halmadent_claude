@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 	
 	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
 	$("#data_contact").datepicker({dateFormat: 'dd.mm.yy'}).datepicker('setDate', (new Date()) );
@@ -57,10 +57,10 @@ function loadGridContacte(){
                   $(win.document.body).find('table').addClass('compact')
                   $(win.document.body).addClass('print');
               },
-              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 		    },
-            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
+            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
             { text: 'Reload', className: 'btn default',
                 action: function ( e, dt, node, config ) {
                     dt.ajax.reload();

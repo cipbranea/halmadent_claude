@@ -17,17 +17,17 @@
 	</div>
 
 	<div class="col-md-4">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
-				<li><a href="#tab_1" data-bs-toggle="tab">Depozite</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Depozite</a></li>
 				<!-- 
-				<li><a href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
 				-->
 			</ul>
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="tab_0">
+				<div class="tab-pane fade show active" id="tab_0">
 					<div class="row">
 
 						<form role="form" method="post" action="" id="ArticoleForm" class="form form-group-sm" name="ArticoleForm" autocomplete="off">
@@ -211,9 +211,9 @@
 										<div class="form-group col-md-12">
 											<div class="btn-toolbar float-end">
 												<div class="btn-group-sm btn-group-solid">
-													<button type="button" class="btn blue" id="DetArticol_add">Adauga</button>
-													<button type="button" class="btn green" id="DetArticol_save">Salveaza</button>												
-													<button type="button" class="btn red" id="DetArticol_delete">Sterge</button>
+													<button type="button" class="btn btn-primary" id="DetArticol_add">Adauga</button>
+													<button type="button" class="btn btn-success" id="DetArticol_save">Salveaza</button>												
+													<button type="button" class="btn btn-danger" id="DetArticol_delete">Sterge</button>
 												</div>
 											</div>
 										</div>
@@ -244,12 +244,12 @@
 								</div>
 								
 								<div class="btn-set float-start">
-									<button id="ArticoleForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-									<button id="ArticoleForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button id="ArticoleForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+									<button id="ArticoleForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+									<button id="ArticoleForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button id="ArticoleForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>							
 								</div>
 								<div class="btn-set float-end">
-									<button id="PrintCodBare" type="button" class="btn blue btn-sm">Cod bare</button>					
+									<button id="PrintCodBare" type="button" class="btn btn-primary btn-sm">Cod bare</button>					
 								</div>		
 							</div>			
 												
@@ -259,7 +259,7 @@
 					</div>								
 				</div>
 
-				<div class="tab-pane" id="tab_1">
+				<div class="tab-pane fade" id="tab_1">
 					<div class="row">
 						<div class="col-md-6">
 							<div class="tools"></div>
@@ -275,7 +275,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_2">
+				<div class="tab-pane fade" id="tab_2">
 					<div class="row">
 						<div class="col-md-12">
 							
@@ -283,7 +283,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_3">
+				<div class="tab-pane fade" id="tab_3">
 					<div class="row">
 						<div class="col-md-6">
 							
@@ -291,7 +291,7 @@
 					</div>
 				</div>
 
-				<div class="tab-pane" id="tab_4">
+				<div class="tab-pane fade" id="tab_4">
 					<div class="row">
 						<div class="col-md-6">
 							

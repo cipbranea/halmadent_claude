@@ -75,9 +75,9 @@
 										<div class="input-group dropdown">
 								          <input type="text" class="form-control countrycode dropdown-toggle" value="(+47)">
 								          <ul class="dropdown-menu">
-								            <li><a href="#" data-value="+47">Norway (+47)</a></li>
-								            <li><a href="#" data-value="+1">USA (+1)</a></li>
-								            <li><a href="#" data-value="+55">Japan (+55)</a></li>
+								            <li class="nav-item"><a class="nav-link" href="#" data-value="+47">Norway (+47)</a></li>
+								            <li class="nav-item"><a class="nav-link" href="#" data-value="+1">USA (+1)</a></li>
+								            <li class="nav-item"><a class="nav-link" href="#" data-value="+55">Japan (+55)</a></li>
 								          </ul>
 								          <span role="button" class="input-group-addon dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span>
 								        </div>
@@ -137,13 +137,13 @@
                                                     </div>
                                                     <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>	
                                                     <span class="input-group-btn">
-                                                        <button class="btn green" type="button" onclick="editClient('','');"><i class="fa fa-plus"></i></button>
+                                                        <button class="btn btn-success" type="button" onclick="editClient('','');"><i class="fa fa-plus"></i></button>
                                                     </span>
                                                     <?php 
 												}
 												if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                                                     <span class="input-group-btn">
-                                                        <button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());"><i class="fa fa-pencil"></i></button>
+                                                        <button class="btn btn-primary" type="button" onclick="editClient('edit', $('#clientid').val());"><i class="fa fa-pencil"></i></button>
                                                     </span>
                                                     <?php }?>
                                                 </div>
@@ -158,13 +158,13 @@
                                                     <input type="text" name="adresaid" id="adresaid" class="form-control" placeholder="">
                                                     <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                                                     <span class="input-group-btn">
-                                                        <button class="btn green" type="button" onclick="editAdresa('','');"><i class="fa fa-plus"></i></button>
+                                                        <button class="btn btn-success" type="button" onclick="editAdresa('','');"><i class="fa fa-plus"></i></button>
                                                     </span>
 				                                    <?php 
 													}
 													if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                                                     <span class="input-group-btn">
-                                                        <button class="btn blue" type="button" onclick="editAdresa('edit', $('#adresaid').val());"><i class="fa fa-pencil"></i></button>
+                                                        <button class="btn btn-primary" type="button" onclick="editAdresa('edit', $('#adresaid').val());"><i class="fa fa-pencil"></i></button>
                                                     </span>
                                                     <?php }?>
                                                 </div>
@@ -300,9 +300,9 @@
 									</div>
 									
 									<div class="btn-set float-end">
-										<button id="ContractForm_add" type="button" class="btn blue">Adauga</button>
-										<button id="ContractForm_save" type="button" class="btn green">Salveaza</button>
-										<button id="ContractForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
+										<button id="ContractForm_add" type="button" class="btn btn-primary">Adauga</button>
+										<button id="ContractForm_save" type="button" class="btn btn-success">Salveaza</button>
+										<button id="ContractForm_delete" type="button" class="btn btn-danger" disabled="disabled">Sterge</button>							
 									</div>		
 								</div>		
 							</div>
@@ -316,9 +316,9 @@
 							</div>
 							
 							<div class="btn-set float-end">
-								<button id="ContractForm_add" type="button" class="btn blue">Adauga</button>
-								<button id="ContractForm_save" type="button" class="btn green">Salveaza</button>
-								<button id="ContractForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
+								<button id="ContractForm_add" type="button" class="btn btn-primary">Adauga</button>
+								<button id="ContractForm_save" type="button" class="btn btn-success">Salveaza</button>
+								<button id="ContractForm_delete" type="button" class="btn btn-danger" disabled="disabled">Sterge</button>							
 							</div>		
 						</div>
 																

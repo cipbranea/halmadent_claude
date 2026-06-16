@@ -79,14 +79,16 @@ class DboClient_crm extends RecordClient_crm_profil {
         $this->_saveMedici($clientid, $medici);
         $this->_saveEchipamente($clientid, $echipamente);
 
-        $vizita = new RecordClient_crm_vizite();
-        $vizita->clientid            = $clientid;
-        $vizita->angajat_id          = $angajatId;
-        $vizita->data_vizita         = date('Y-m-d H:i:s');
-        $vizita->sectiuni_modificate = implode(',', $sectiuniModificate);
-        $vizita->score_vizita        = $score;
-        $vizita->observatii          = isset($profilData['observatii_agent']) ? $profilData['observatii_agent'] : '';
-        $vizita->save();
+        if( !empty($sectiuniModificate) ){
+            $vizita = new RecordClient_crm_vizite();
+            $vizita->clientid            = $clientid;
+            $vizita->angajat_id          = $angajatId;
+            $vizita->data_vizita         = date('Y-m-d H:i:s');
+            $vizita->sectiuni_modificate = implode(',', $sectiuniModificate);
+            $vizita->score_vizita        = $score;
+            $vizita->observatii          = isset($profilData['observatii_agent']) ? $profilData['observatii_agent'] : '';
+            $vizita->save();
+        }
 
         return $crm_id;
     }
@@ -120,10 +122,73 @@ class DboClient_crm extends RecordClient_crm_profil {
             }
         }
 
-        if( !empty($medici) ) $sectiuni[] = 'medici';
-        if( !empty($echipamente) ) $sectiuni[] = 'echipamente';
+        if( $this->_mediciChanged($clientid, $medici) )          $sectiuni[] = 'medici';
+        if( $this->_echipamenteChanged($clientid, $echipamente) ) $sectiuni[] = 'echipamente';
 
-        return array_unique($sectiuni) ?: array('profil');
+        return array_unique($sectiuni);
+    }
+
+
+    private function _mediciChanged( $clientid, $medici ) {
+        if( empty($medici) || !is_array($medici) ) return false;
+
+        foreach( $medici as $m ){
+            if( !empty($m['_delete']) )                        return true;
+            if( empty($m['medic_id']) || !intval($m['medic_id']) ) return true;
+        }
+
+        RecordClient_crm_medici::strictFields(true);
+        $dbRows = RecordClient_crm_medici::finder()->findAllBySql(
+            "SELECT medic_id, nome, specialitate, telefon, email, activ FROM client_crm_medici WHERE clientid = " . intval($clientid) . " ORDER BY medic_id ASC"
+        );
+        if( count($medici) != count($dbRows) ) return true;
+
+        $dbMap = array();
+        foreach( $dbRows as $r ) $dbMap[intval($r->medic_id)] = $r;
+
+        foreach( $medici as $m ){
+            $mid = intval($m['medic_id']);
+            if( !isset($dbMap[$mid]) ) return true;
+            $db  = $dbMap[$mid];
+            foreach( array('nome','specialitate','telefon','email') as $f ){
+                $newVal = isset($m[$f]) ? trim($m[$f]) : '';
+                $oldVal = isset($db->$f)  ? trim($db->$f)  : '';
+                if( $newVal != $oldVal ) return true;
+            }
+            if( intval(isset($m['activ']) ? $m['activ'] : 1) != intval($db->activ) ) return true;
+        }
+        return false;
+    }
+
+
+    private function _echipamenteChanged( $clientid, $echipamente ) {
+        if( empty($echipamente) || !is_array($echipamente) ) return false;
+
+        foreach( $echipamente as $e ){
+            if( !empty($e['_delete']) )                                return true;
+            if( empty($e['echipament_id']) || !intval($e['echipament_id']) ) return true;
+        }
+
+        RecordClient_crm_echipamente::strictFields(true);
+        $dbRows = RecordClient_crm_echipamente::finder()->findAllBySql(
+            "SELECT echipament_id, tip, brand, model, an, stare, multumit, furnizor, multumire_furnizor FROM client_crm_echipamente WHERE clientid = " . intval($clientid) . " AND isActive = 1 ORDER BY echipament_id ASC"
+        );
+        if( count($echipamente) != count($dbRows) ) return true;
+
+        $dbMap = array();
+        foreach( $dbRows as $r ) $dbMap[intval($r->echipament_id)] = $r;
+
+        foreach( $echipamente as $e ){
+            $eid = intval($e['echipament_id']);
+            if( !isset($dbMap[$eid]) ) return true;
+            $db  = $dbMap[$eid];
+            foreach( array('tip','brand','model','an','stare','multumit','furnizor','multumire_furnizor') as $f ){
+                $newVal = isset($e[$f]) ? trim($e[$f]) : '';
+                $oldVal = isset($db->$f)  ? trim($db->$f)  : '';
+                if( $newVal != $oldVal ) return true;
+            }
+        }
+        return false;
     }
 
 

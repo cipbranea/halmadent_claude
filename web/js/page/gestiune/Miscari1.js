@@ -123,17 +123,17 @@ function loadGridMiscari(){
             [0, "asc"]
         ],
         "buttons": [	
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editMiscari('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editMiscari('edit');
 			    }				
 			},		
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editMiscari('delete');
 			    }				

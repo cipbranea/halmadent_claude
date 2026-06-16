@@ -54,13 +54,13 @@
 				<?php if($this->getRep("user", "Acces") < 1){?>
 				<div class="form-group-sm col-md-4">	
             		<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+                    	<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
             				<i class="fa fa-angle-down"></i>
             			</button>
             			<ul class="dropdown-menu float-end" role="menu">
-            				<li><a href="#" id="importSaga" onClick=""><i class="fa fa-print"></i> Import SAGA </a></li>
-            				<li><a href="#" id="changeCode" onClick=""><i class="fa fa-print"></i> Schimbare coduri </a></li>            				
+            				<li class="nav-item"><a class="nav-link" href="#" id="importSaga" onClick=""><i class="fa fa-print"></i> Import SAGA </a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="changeCode" onClick=""><i class="fa fa-print"></i> Schimbare coduri </a></li>            				
             			</ul>
         			</div>
 				</div>
@@ -76,21 +76,21 @@
 	</div>
 
 	<div class="col-md-6">
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
-				<!-- <li><a href="#tab_1" data-bs-toggle="tab">Depozite</a></li> -->
-				<li><a href="#tab_2" data-bs-toggle="tab">Asamblare</a></li>
-				<li><a href="#tab_3" data-bs-toggle="tab">Serii</a></li>
-				<li><a href="#tab_4" data-bs-toggle="tab">Rezervari</a></li>
-				<li><a href="#tab_5" data-bs-toggle="tab">Fisa produs</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#tab_0" data-bs-toggle="tab">Detalii articol</a></li>
+				<!-- <li class="nav-item"><a class="nav-link" href="#tab_1" data-bs-toggle="tab">Depozite</a></li> -->
+				<li class="nav-item"><a class="nav-link" href="#tab_2" data-bs-toggle="tab">Asamblare</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_3" data-bs-toggle="tab">Serii</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_4" data-bs-toggle="tab">Rezervari</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_5" data-bs-toggle="tab">Fisa produs</a></li>
 				<!-- 
-				<li><a href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
+				<li class="nav-item"><a class="nav-link" href="#tab_2" data-bs-toggle="tab">Imagini</a></li>
 				-->
 			</ul>
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="tab_0">
+				<div class="tab-pane fade show active" id="tab_0">
 					<div class="row">
 
 						<form role="form" method="post" action="" id="ArticoleForm" class="form form-group-sm" name="ArticoleForm" autocomplete="off">
@@ -272,7 +272,7 @@
         											<div class="form-group col-md-12" style="text-align:center;border:1px solid #ccc; min-height:150px;">
         												<input type="text" name="img_src" id="img_src" style="display:none;">		
 														<input type="text" name="image" id="image" style="display:none;">
-        												<button id="deleteImage" class="btn red btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;position:absolute; top:0; left:0" title="Sterge imagine"><i class="fa fa-close"></i></button>
+        												<button id="deleteImage" class="btn btn-danger btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;position:absolute; top:0; left:0" title="Sterge imagine"><i class="fa fa-close"></i></button>
                                     					<img id="imagine" src="" width="100%" class="img_thumbs" style="max-height:150px; max-width: 200px; width:auto;"/>
                                     				</div>
         										</div>	
@@ -327,13 +327,13 @@
 								</div>
 								<?php if($this->getRep("user", "Acces") < 1){?>
 								<div class="btn-set float-start">
-									<button id="ArticoleForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-									<button id="ArticoleForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button id="ArticoleForm_delete" type="button" class="btn red btn-sm">Sterge</button>							
+									<button id="ArticoleForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+									<button id="ArticoleForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button id="ArticoleForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>							
 								</div>
 								<?php }?>
 								<div class="btn-set float-end">
-									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Eticheta</button>					
+									<button id="PrintCodBare" type="button" class="btn btn-primary btn-sm PrintCodBare">Eticheta</button>					
 								</div>		
 							</div>			
 												
@@ -343,7 +343,7 @@
 					</div>								
 				</div>
 
-				<div class="tab-pane" id="tab_1">
+				<div class="tab-pane fade" id="tab_1">
 					<div class="row">
 						<div class="col-md-6">
 							<label for="articolid" class="control-label">Articolid</label>
@@ -363,7 +363,7 @@
 					
 				</div>
 
-				<div class="tab-pane" id="tab_2">
+				<div class="tab-pane fade" id="tab_2">
 					<div class="row">
 						<div class="col-md-12">
                     		<div class="tools_det"></div>
@@ -372,7 +372,7 @@
 					</div>					
 				</div>
 
-				<div class="tab-pane" id="tab_3">
+				<div class="tab-pane fade" id="tab_3">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="tools"></div>
@@ -468,13 +468,13 @@
 								</div>
 								
 								<div class="btn-set float-start">
-									<button id="ArtSnForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-									<button id="ArtSnForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button id="ArtSnForm_delete" type="button" class="btn red btn-sm">Sterge</button>
-									<button id="ArtSnForm_iesit" type="button" class="btn blue btn-sm">Iesit</button>								
+									<button id="ArtSnForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+									<button id="ArtSnForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button id="ArtSnForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>
+									<button id="ArtSnForm_iesit" type="button" class="btn btn-primary btn-sm">Iesit</button>								
 								</div>	
 								<div class="btn-set float-end">
-									<button id="PrintCodBare" type="button" class="btn blue btn-sm PrintCodBare">Eticheta</button>					
+									<button id="PrintCodBare" type="button" class="btn btn-primary btn-sm PrintCodBare">Eticheta</button>					
 								</div>	
 							</div>			
 												
@@ -485,7 +485,7 @@
 					
 				</div>
 				
-				<div class="tab-pane" id="tab_4">
+				<div class="tab-pane fade" id="tab_4">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="tools"></div>
@@ -503,7 +503,7 @@
 					</div>
 				</div>
 				
-				<div class="tab-pane" id="tab_5">
+				<div class="tab-pane fade" id="tab_5">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="tools"></div>
@@ -558,8 +558,8 @@
 					<span class="message"></span>
 				</div>					
 				<div class="btn-set float-end">
-					<button id="ArtDetForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+					<button id="ArtDetForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+					<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 
@@ -603,8 +603,8 @@
 					<span class="message"></span>
 				</div>					
 				<div class="btn-set float-end">
-					<button id="changeCodeForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-					<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+					<button id="changeCodeForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+					<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
 				</div>		
 			</div>
 
@@ -663,8 +663,8 @@
 							<span class="message"></span>
 						</div>    								
 						<div class="btn-set float-start">
-							<button id="TransferForm_save" type="button" class="btn green btn-sm">Transfer</button>    
-							<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>															
+							<button id="TransferForm_save" type="button" class="btn btn-success btn-sm">Transfer</button>    
+							<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>															
 						</div>	
         			</div>
         				

@@ -146,13 +146,13 @@
 			
 			<div class="btn-set float-start">
 				<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>		
-					<button type="button" id="ConfigClientForm_add" class="btn blue">Adauga</button>
+					<button type="button" id="ConfigClientForm_add" class="btn btn-primary">Adauga</button>
 				<?php }?>
-				<button id="ConfigClientForm_save" type="button" class="btn green">Salveaza</button>
+				<button id="ConfigClientForm_save" type="button" class="btn btn-success">Salveaza</button>
 				<?php 
 				if ($this->hasPerm(PERM_CLIENT, 'D')) {
 				?>			
-					<button type="button" id="ConfigClientForm_delete" class="btn red">Sterge</button>
+					<button type="button" id="ConfigClientForm_delete" class="btn btn-danger">Sterge</button>
 				<?php }?>						
 			</div>
 

@@ -1,4 +1,4 @@
-$(document).ready(function() {	
+﻿$(document).ready(function() {	
 	
 	var daystoshow = 1;
 
@@ -339,8 +339,8 @@ $(document).ready(function() {
         				}
 	        		},
         			open:	function(event, ui) { 
-        				$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('red');
-        				$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('blue');
+        				$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('btn-danger');
+        				$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('btn-primary');
         				$('#del_angajatid').val( $('#angajatid').val() );
         				$('#del_angajat').text( calEvent.medici[calEvent.userId].nume );
         				//_log('x' + $('#numeangajat').val());

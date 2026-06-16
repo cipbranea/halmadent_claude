@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 var editor;
 
 $(document).ready(function(){
@@ -85,7 +85,7 @@ function calcDataTableHeight(val) {
 	            [3, "asc"]
 	        ],
 	        "buttons": [
-	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	          	  filename: 'Fisa produs',
 	          	  title: '*',
 	          	  action: newExportAction

@@ -106,18 +106,18 @@
 	            [0, "desc"]
 	        ],
 	        "buttons": [
-	            { className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga solicitare',
+	            { className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga solicitare',
 	            	action: function ( e, dt, node, config ) {
 	                    editSolicitare('add');
 	                }
 	            },
-	            { className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge solicitare',
+	            { className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge solicitare',
 	            	action: function ( e, dt, node, config ) {
 	                    editSolicitare('delete');
 	                }
 
 	            },
-	            { extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Solicitari OnService',
 		    	  title: '*',
 		    	  action: newExportAction

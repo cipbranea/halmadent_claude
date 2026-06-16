@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 	
 	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
 	$("#data_intrare, #data_factura").datepicker({dateFormat: 'dd.mm.yy'});
@@ -383,17 +383,17 @@ function loadgridComenziService(){
 	        ],
 	        "buttons": [
 	                    
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 				        editDetComanda('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 						editDetComanda('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editDetComanda('delete');
 				    }				

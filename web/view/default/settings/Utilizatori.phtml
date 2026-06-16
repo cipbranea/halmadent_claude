@@ -18,14 +18,14 @@
 	
 	<div class="col-md-9">
 		<?php if ($this->getRep('user','Acces') < 2) {?>
-		<div class="tabbable-line boxless tabbable-reversed">
-			<ul class="nav nav-tabs">
-				<li class="active"><a href="#user_data" data-bs-toggle="tab">Date utilizator</a></li>
-				<li><a href="#user_access" data-bs-toggle="tab">Nivel acces</a></li>
+		<div class="mb-4">
+			<ul class="nav nav-tabs mb-3">
+				<li class="nav-item"><a class="nav-link active" href="#user_data" data-bs-toggle="tab">Date utilizator</a></li>
+				<li class="nav-item"><a class="nav-link" href="#user_access" data-bs-toggle="tab">Nivel acces</a></li>
 			</ul>
 			<div class="tab-content">
 
-				<div class="tab-pane active" id="user_data">								
+				<div class="tab-pane fade show active" id="user_data">								
 		<?php }?>					
 					<form role="form" method="post" action="<?php echo $this->request;?>editUser" id="EditUsersForm" class="form form-group-sm" name="EditUsersForm" autocomplete="off">
 						<div class="form-body">
@@ -133,9 +133,9 @@
 							</div>
 							
 							<div class="btn-set float-end">
-								<button id="EditUsersForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-								<button id="EditUsersForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-								<button id="EditUsersForm_delete" type="button" class="btn red btn-sm">Sterge</button>
+								<button id="EditUsersForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+								<button id="EditUsersForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+								<button id="EditUsersForm_delete" type="button" class="btn btn-danger btn-sm">Sterge</button>
 							</div>
 							<div class="col-md-6"></div>							
 						</div>								
@@ -145,7 +145,7 @@
 				</div>
 				
 				<?php if ($this->getRep('user','Acces') < 2) {?>
-				<div class="tab-pane" id="user_access">						
+				<div class="tab-pane fade" id="user_access">						
 							
 					<form role="form" method="post" action="<?php echo $this->request;?>editUser" id="PermissionForm" class="form form-group-sm" name="PermissionForm" autocomplete="off">
 						<div class="form-body">
@@ -184,7 +184,7 @@
 							</div>
 							
 							<div class="btn-set float-end">
-								<button id="PermissionForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+								<button id="PermissionForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
 							</div>
 							<div class="col-md-6"></div>							
 						</div>								
@@ -214,7 +214,7 @@
                     </div>
                 </div>
     			<div class="form-group col-md-4">
-    				<button id="UserSchedForm_save" type="button" class="btn green btn-sm">Salveaza</button>
+    				<button id="UserSchedForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
     			</div>
     		</div>
     	</form>

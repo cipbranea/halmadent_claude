@@ -1,4 +1,4 @@
-var data, det_data, tableListePret;
+﻿var data, det_data, tableListePret;
 var table_row;
 
 $(document).ready(function(){
@@ -336,22 +336,22 @@ function loadGridListePret(){
             [0, "asc"]
         ],
         "buttons": [        	
-			{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+			{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 			        editListeDet('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 					editListeDet('edit');
 			    }				
 			},
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editListeDet('delete');
 			    }				
 			},
-			{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+			{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	    	  filename: 'Liste pret',
 	    	  title: '*',
 	    	  action: function(){

@@ -688,17 +688,17 @@ function editMain(mode){
 	            //$("#man_toolbar").html('<label class="form-label table_title">Interventii</label>');
 	        },
 	        "buttons": [
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga echipament',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza echipament',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge echipament',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge echipament',
 					action: function ( e, dt, node, config ) {
 				        editEchipamente('delete');
 				    }				
@@ -865,17 +865,17 @@ function editMain(mode){
 	            [1, "asc"]
 	        ],
 	        "buttons": [	                    
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editFisaDetService('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editFisaDetService('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 				        editFisaDetService('delete');
 				    }				

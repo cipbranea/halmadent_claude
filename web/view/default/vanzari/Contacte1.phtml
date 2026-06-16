@@ -78,14 +78,14 @@
 									</div>
 								<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 								<span class="input-group-btn">
-									<button class="btn green" type="button" onclick="editClient('','');" data-bs-toggle="modal" data-bs-target="#editClient">
+									<button class="btn btn-success" type="button" onclick="editClient('','');" data-bs-toggle="modal" data-bs-target="#editClient">
 										<i class="fa fa-plus"></i>
 									</button>
 								</span>
 								<?php }
 								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 								<span class="input-group-btn">
-									<button class="btn blue" type="button" onclick="editClient('edit', $('#clientid').val());" data-bs-toggle="modal" data-bs-target="#editClient">
+									<button class="btn btn-primary" type="button" onclick="editClient('edit', $('#clientid').val());" data-bs-toggle="modal" data-bs-target="#editClient">
 										<i class="fa fa-pencil"></i>
 									</button>
 								</span>
@@ -102,13 +102,13 @@
 									<select name="adresaid" id="adresaid" class="form-control"></select> 
 									<?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
 										<span class="input-group-btn">
-										<button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
+										<button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add"><i class="fa fa-plus"></i></button>
 										</span>
 									<?php 
 											}
 										   if($this->hasPerm(PERM_CLIENT, 'U')) {?>
 										<span class="input-group-btn">
-											<button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
+											<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit"><i class="fa fa-pencil"></i></button>
 										</span>
 									<?php }?>
 	    						</div>
@@ -213,9 +213,9 @@
 				</div>
 				
 				<div class="btn-set float-end">
-					<button id="ClientForm_add" type="button" class="btn blue">Adauga</button>
-					<button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
-					<button id="ClientForm_delete" type="button" class="btn red" disabled="disabled">Sterge</button>							
+					<button id="ClientForm_add" type="button" class="btn btn-primary">Adauga</button>
+					<button id="ClientForm_save" type="button" class="btn btn-success">Salveaza</button>
+					<button id="ClientForm_delete" type="button" class="btn btn-danger" disabled="disabled">Sterge</button>							
 				</div>		
 			</div>			
 								

@@ -1,4 +1,4 @@
-var data, det_data, tableInventar;
+﻿var data, det_data, tableInventar;
 var table_row;
 
 $(document).ready(function(){
@@ -139,23 +139,23 @@ function loadGridInventar(){
         */
         "buttons": [
         	/*
-			{ className: 'btn btn-primary green btn-sm', text:'Import SAGA', titleAttr: 'Import SAGA',
+			{ className: 'btn btn-primary btn-success btn-sm', text:'Import SAGA', titleAttr: 'Import SAGA',
 				action: function ( e, dt, node, config ) {
 			        importArticoleSaga();
 			    }
 			},
 			
-			{ className: 'btn btn-primary green btn-sm', text:'Export inventar', titleAttr: 'Export inv.',
+			{ className: 'btn btn-primary btn-success btn-sm', text:'Export inventar', titleAttr: 'Export inv.',
 				action: function ( e, dt, node, config ) {
 			        exportInventar();
 			    }
 			},
-			{ className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+			{ className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 				action: function ( e, dt, node, config ) {
 			        exportInventar();
 			    }
 			},
-			{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+			{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	    	  filename: 'Articole OnService',
 	    	  title: '*',
 	    	  action: newExportAction
@@ -547,19 +547,19 @@ function loadGridInventar(){
              },
 	        "buttons": [
 	            /*
-				{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }
 				
 				}
 				*/
-	        	{className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-plus fa-sm"></i>  Inventar', titleAttr: 'In inventar',
+	        	{className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-plus fa-sm"></i>  Inventar', titleAttr: 'In inventar',
 	        		action: function ( e, dt, node, config ) {
 						var ids = [];
 						var cant = 0;
@@ -609,11 +609,11 @@ function loadGridInventar(){
 	                    $(win.document.body).find('table').addClass('compact')
 	                    $(win.document.body).addClass('print');
 	                },
-	                className: 'btn dark btn-outline btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	                className: 'btn btn-outline-dark btn-sm', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 	  		    },
-	  		    { extend: 'pdf', className: 'btn green btn-outline btn-sm', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	  		    { extend: 'pdf', className: 'btn btn-outline-success btn-sm', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
 	  		    { extend: 'excel', 
-	  		    	className: 'btn purple btn-outline btn-sm', 
+	  		    	className: 'btn btn-outline-secondary-secondary btn-sm', 
 	  		    	text:'<i class="fa fa-file-excel-o fa-lg"></i>', 
 	  		    	titleAttr: 'Descarca Excel',
 	  		    	//filename: 'Raport medici_' + $("#print_date_start").val() + '_' + $("#print_date_end").val(),
@@ -820,17 +820,17 @@ function loadGridInventar(){
 	            [0, "asc"]
 	        ],
 	        "buttons": [
-				{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 						editDetArticol('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }

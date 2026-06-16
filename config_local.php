@@ -1,7 +1,7 @@
 <?php
 
 	define( 'DB_DRIVER', "MySQL" );
-	define( 'WEB_NAME', 'halmadent');
+	define( 'WEB_NAME', 'halmadent_claude');
 	define( 'DB_HOST', 'localhost');
 	define( 'DB_USER', 'root');
 	define( 'DB_PASS', 'prodent');

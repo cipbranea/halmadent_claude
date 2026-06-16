@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 	
 	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
 	$("#data, #valabil, #data_livrare, #data_factura").datepicker({dateFormat: 'dd.mm.yy'});
@@ -74,8 +74,8 @@ function loadgridComenzi(){
             {"data": "adresaid",bSearchable: false},
             /*
             {"data": "adresaid",render: function (data, type, full, meta) {
-            	//return '<button class="btn btn-sm green" type="button">depozit</button>';
-            	return '<a class="dt-button btn green btn-outlines btn-sm">depozit</a>';
+            	//return '<button class="btn btn-sm btn-success" type="button">depozit</button>';
+            	return '<a class="dt-button btn btn-success btn-outlines btn-sm">depozit</a>';
             }}
             */
         ],
@@ -100,7 +100,7 @@ function loadgridComenzi(){
             [0, "desc"]
         ],
          "buttons": [
-			{ extend: 'excel', className: 'btn purple btn-outline btn-sm exportComenzi hidden', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+			{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm exportComenzi hidden', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	    	  filename: 'Comenzi OnService',
 	    	  title: '*',
 	    	  action: newExportAction
@@ -535,22 +535,22 @@ function loadgridComenzi(){
 	         */
 	        "buttons": [
 	                    
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 				        editDetComanda('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 						editDetComanda('edit');
 				    }				
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editDetComanda('delete');
 				    }				
 				},
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Detalii comanda OnService',
 		    	  title: '*',
 		    	  action: newExportAction
@@ -1107,7 +1107,7 @@ function loadgridComenzi(){
 	            [0, "desc"]
 	        ],
 	        "buttons": [		
-	        	{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+	        	{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 	          	  filename: 'Comenzi OnService',
 	          	  title: '*',
 	          	  action: newExportAction

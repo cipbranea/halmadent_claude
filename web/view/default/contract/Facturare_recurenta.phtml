@@ -26,15 +26,15 @@
 			<div class="col-md-4 col-6 form-group col-md-push-4">
     			<div class="btn-toolbar float-end">
             		<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    	<button type="button" class="btn btn-primary btn-sm"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             				<i class="fa fa-angle-down"></i>
             			</button>
             			<ul class="dropdown-menu float-end" role="menu">
-            				<li><a href="#" id="btn_preview_facturi"><i class="fa fa-eye"></i> Preview facturi luna curenta</a></li>
-            				<li><a href="#" id="btn_genereaza_batch"><i class="fa fa-bolt"></i> Genereaza toate facturile</a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="btn_preview_facturi"><i class="fa fa-eye"></i> Preview facturi luna curenta</a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="btn_genereaza_batch"><i class="fa fa-bolt"></i> Genereaza toate facturile</a></li>
             				<li class="divider"></li>
-            				<li><a href="#" id="btn_factura_selectat"><i class="fa fa-file-text-o"></i> Genereaza factura selectat</a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="btn_factura_selectat"><i class="fa fa-file-text-o"></i> Genereaza factura selectat</a></li>
             			</ul>
             		</div>
         		</div>
@@ -121,9 +121,9 @@
 			</div>
 
 			<div class="btn-set float-end">
-				<button id="ContractFactForm_add" type="button" class="btn blue">Adauga</button>
-				<button id="ContractFactForm_save" type="button" class="btn green">Salveaza</button>
-				<button id="ContractFactForm_delete" type="button" class="btn red cancel">Sterge</button>
+				<button id="ContractFactForm_add" type="button" class="btn btn-primary">Adauga</button>
+				<button id="ContractFactForm_save" type="button" class="btn btn-success">Salveaza</button>
+				<button id="ContractFactForm_delete" type="button" class="btn btn-danger cancel">Sterge</button>
 			</div>
 		</div>
 
@@ -157,7 +157,7 @@
     						<option value="Anulat">Anulat</option>
     					</select>
     					<span class="input-group-btn">
-    						<button class="btn yellow btn-sm" type="button" id="btn_save_status"><i class="fa fa-exchange"></i></button>
+    						<button class="btn btn-warning btn-sm" type="button" id="btn_save_status"><i class="fa fa-exchange"></i></button>
     					</span>
     				</div>
     			</div>
@@ -192,8 +192,8 @@
                 </table>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn darks btn-outline" data-bs-dismiss="modal">Inchide</button>
-                <button type="button" class="btn red" id="btn_confirm_batch"><i class="fa fa-bolt"></i> Confirma generare toate</button>
+				<button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Inchide</button>
+                <button type="button" class="btn btn-danger" id="btn_confirm_batch"><i class="fa fa-bolt"></i> Confirma generare toate</button>
             </div>
          </div>
 	</div>

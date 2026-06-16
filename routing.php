@@ -33,6 +33,10 @@ $app->storeSetting(
 					'agenda',
 					'recall',
 			),
+			'crm' => array(
+					'leads',
+					'proforma',
+			),
 			'vanzari' => array(
 					'contacte',
 					'oferte',

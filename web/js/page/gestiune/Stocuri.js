@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 
 $(document).ready(function(){
 	
@@ -308,12 +308,12 @@ function loadGridArticole(){
 	        ],
 	        "buttons": [
 	            /*
-				{ className: 'btn btn-primary green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
+				{ className: 'btn btn-primary btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('add');
 				    }
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge fisa',
 					action: function ( e, dt, node, config ) {
 				        editDetArticol('delete');
 				    }

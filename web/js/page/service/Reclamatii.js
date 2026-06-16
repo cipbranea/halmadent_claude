@@ -1,4 +1,4 @@
-var dataTable, det_data;
+﻿var dataTable, det_data;
 
 $(document).ready(function(){
 	
@@ -132,12 +132,12 @@ function loadReclamatii(){
             [1, "desc"]
         ],
         "buttons": [
-        	{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+        	{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editClaim('edit');
 			    }				
 			},		
-        	{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i> Export', titleAttr: 'trimite',
+        	{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i> Export', titleAttr: 'trimite',
 			 action: function ( e, dt, node, config ) {
 				var ids = [];
 				

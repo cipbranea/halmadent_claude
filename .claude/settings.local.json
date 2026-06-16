@@ -1,12 +1,25 @@
 {
   "permissions": {
     "defaultMode": "bypassPermissions",
-    "deny": [],
     "allow": [
-      "Read(//c/xampp/**)",     
-      "Bash(/c/xampp/mysql/bin/mysql.exe -u root -pprodent halmadent 2)",
-      "Bash(/dev/null:*)",
-      "Bash", "Edit", "Write", "Read(**)", "Glob(**)", "Grep(**)", "WebSearch"
+      "Read(//c/xampp/htdocs/rares/**)",
+      "Bash",
+      "Bash(c:\\xampp\\mysql\\bin\\mysql.exe:*)",
+      "Bash(mysql:*)",
+      "Bash(New-Item:*)",
+      "Bash(Copy-Item:*)",
+      "Bash(Write-Host:*)",
+      "Edit",
+      "Write",
+      "Read(**)",
+      "Glob(**)",
+      "Grep(**)",
+      "WebSearch",
+      "PowerShell(*)"
+    ],
+    "additionalDirectories": [
+      "c:\\xampp\\htdocs\\onservice\\lib\\model",
+      "c:\\xampp\\htdocs\\prodent_claude\\lib\\storage"
     ]
   }
 }

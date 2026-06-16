@@ -1,4 +1,4 @@
-$(document).ready(function(){	
+﻿$(document).ready(function(){	
 	
 	loadGridConfigClient();
 	
@@ -67,11 +67,11 @@ function loadGridConfigClienti(){
                   $(win.document.body).addClass('print');
                   //.css( 'font-size', 'inherit' );
               },
-              className: 'btn dark btn-outline',
+              className: 'btn btn-outline-dark',
               //autoPrint: false,
           },              
-          { extend: 'pdf', className: 'btn green btn-outline' },
-          { extend: 'excel', className: 'btn purple btn-outline ' }
+          { extend: 'pdf', className: 'btn btn-outline-success' },
+          { extend: 'excel', className: 'btn btn-outline-secondary-secondary ' }
         ],
         //"dom": "<'row'<'col-md-6 col-sm-12'f><'col-md-6 col-sm-12'B>r><'table-scrollables't><'row'<'col-md-5 col-sm-12'i>>",
         //"dom": "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>",

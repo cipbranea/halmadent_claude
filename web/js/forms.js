@@ -162,11 +162,11 @@ $(document).ajaxSuccess(function(evt, request, settings, xhr) {
 			if ($("#preloader" + form)) {
 				$("#preloader" + form).css({"visibility" : "hidden"});
 			}
-			$('#msg' + form).css({"display" : "none"});
+			$('#msg' + form).hide();
 			if (responseText['msg']) {
-				if ($('#msg' + form)) {
-					$('#msg' + form).find('.message').text(responseText['msg']);					
-					$('#msg' + form).css({"opacity" : 1}).animate({display : "toggle"}, 3500);
+				if ($('#msg' + form).length) {
+					$('#msg' + form).find('.message').text(responseText['msg']);
+					$('#msg' + form).fadeIn(300);
 				}
 			}
 			
@@ -226,7 +226,7 @@ $(document).ajaxSuccess(function(evt, request, settings, xhr) {
 	function loadForms() {
 		for (var x = 0; x < document.forms.length; x++) {
 			var id = $(document.forms[x]).attr('id');
-			if ($('#' + id)) {
+			if (id && $('#' + id).length) {
 				$.get(web_path + "token.php?k=" + id, function(txt) {
 					$('#' + id).append('<input type="hidden" name="ts" value="' + txt + '" />');
 					$('#' + id).append('<input type="hidden" name="fn" value="' + id + '" />');
@@ -303,16 +303,8 @@ $(document).ajaxSuccess(function(evt, request, settings, xhr) {
 				$('#msg' + form).css({"display" : "none"});
 				if (responseText['msg']) {
 					if ($('#msg' + form)) {
-						$('#msg' + form).find('.message').text(responseText['msg']);					
-						//console.log(form);
-						//console.log(responseText['msg']);
-						// $('#msg' + form + '.success')
-						// $('#msg' + form).css({"opacity":1});
-						/*
-						 * $('#msg' + form) .animate({opacity: 1, }, 3500,
-						 * function() { $(this).css({"display":"none"}); });
-						 */
-						$('#msg' + form).css({"opacity" : 1}).animate({display : "toggle"}, 3500);
+						$('#msg' + form).find('.message').text(responseText['msg']);
+						$('#msg' + form).fadeIn(300);
 					}
 				}
 				if (responseText['url']) {

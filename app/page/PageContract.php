@@ -773,8 +773,8 @@ class PageContract extends PageBase implements PageModel{
 		$cf->nr_rata_start = $nr_rata_start;
 		$cf->nr_rate_ramase = $nr_rate_total - $nr_rate_emise - ($nr_rata_start - 1);
 		if($cf->nr_rate_ramase < 0) $cf->nr_rate_ramase = 0;
-		$cf->cont_contabil = $this->getPost('cont_contabil') ? $this->getPost('cont_contabil') : '708';
-		$cf->observatii = $this->getPost('observatii_fact');
+		$cf->cont_contabil = $this->getPost('cont_contabil') ? $this->getPost('cont_contabil') : '706';
+		//$cf->observatii = $this->getPost('observatii_fact');
 		$cf->isActive = 1;
 		$cf->save();
 

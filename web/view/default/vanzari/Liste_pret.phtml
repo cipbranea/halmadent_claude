@@ -31,14 +31,14 @@
 				<?php if($this->getRep("user", "Acces") < 1){?>
 				<div class="form-group-sm col-md-4">	
             		<div class="btn-group">
-                    	<button type="button" class="btn blue btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
-            			<button type="button" class="btn blue btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
+                    	<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;"><i class="fa fa-print" style="margin-right:8px;"></i> Actiuni</button>
+            			<button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="padding:3px 10px;">
             				<i class="fa fa-angle-down"></i>
             			</button>
             			<ul class="dropdown-menu float-end" role="menu">
-            				<li><a href="#" id="actualizare_pret" onClick=""><i class="fa fa-refresh"></i> Actualizare in articole </a></li>
-            				<li><a href="#" id="import_liste" onClick=""><i class="fa fa-print"></i> Import liste din xls </a></li>	
-            				<!-- <li><a href="#" id="transferDepozit" onClick=""><i class="fa fa-print"></i> Transfer depozite </a></li> -->	
+            				<li class="nav-item"><a class="nav-link" href="#" id="actualizare_pret" onClick=""><i class="fa fa-refresh"></i> Actualizare in articole </a></li>
+            				<li class="nav-item"><a class="nav-link" href="#" id="import_liste" onClick=""><i class="fa fa-print"></i> Import liste din xls </a></li>	
+            				<!-- <li class="nav-item"><a class="nav-link" href="#" id="transferDepozit" onClick=""><i class="fa fa-print"></i> Transfer depozite </a></li> -->	
             			</ul>
         			</div>
 				</div>
@@ -133,7 +133,7 @@
 									
 										<div class="row">
 											<div class="form-group col-md-12" style="text-align:center;border:1px solid #ccc; min-height:150px;">
-												<button id="deleteImage" class="btn red btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;position:absolute; top:0; left:0" title="Sterge imagine"><i class="fa fa-close"></i></button>
+												<button id="deleteImage" class="btn btn-danger btn-sm" type="button" style="height:24px;line-height:0;padding: 4px 10px;position:absolute; top:0; left:0" title="Sterge imagine"><i class="fa fa-close"></i></button>
                             					<img id="imagine" src="" width="100%" class="img_thumbs" style="max-height:150px; max-width: 200px; width:auto;"/>
                             				</div>
 										</div>	
@@ -173,8 +173,8 @@
 								</div>
 								
 								<div class="btn-set float-end">
-									<button id="ListeForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-									<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>							
+									<button id="ListeForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+									<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>							
 								</div>
 	
 							</div>			
@@ -214,7 +214,7 @@
 										</div>
 									</div>
 									<div class="col-md-4">
-										<button id="download_model" type="button" class="btn green btn-sm" style="width:100%;">Descarca model</button>
+										<button id="download_model" type="button" class="btn btn-success btn-sm" style="width:100%;">Descarca model</button>
 									</div>	
 									
 									<div class="col-md-12">	
@@ -240,7 +240,7 @@
 									
 									<div class="col-md-4"></div>
 									<div class="col-md-4">
-										<button id="process_xls" type="button" class="btn green btn-sm hidden" style="width:100%;">Proceseaza fisier</button>
+										<button id="process_xls" type="button" class="btn btn-success btn-sm hidden" style="width:100%;">Proceseaza fisier</button>
 									</div>
 									<div class="col-md-4"><input type="text" id="uploaded_file" class="hidden" /></div>
 									 
@@ -254,7 +254,7 @@
 								</div>
 								
 								<div class="btn-set float-end">
-									<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>							
+									<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>							
 								</div>
 	
 							</div>			

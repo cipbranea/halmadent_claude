@@ -83,7 +83,7 @@
                                     </div>
                                     <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>	
                                     <span class="input-group-btn">
-                                        <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
+                                        <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Adauga client" data-action="add">
                                         	<i class="fa fa-plus"></i>
                                         </button>
                                     </span>
@@ -91,7 +91,7 @@
     							}
     							if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                                     <span class="input-group-btn">
-                                        <button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
+                                        <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editClient" data-title="Modifica client" data-action="edit">
                                         	<i class="fa fa-pencil"></i>
                                         </button>
                                     </span>
@@ -108,7 +108,7 @@
                                     <select name="adresaid" id="adresaid" class="form-control"></select> 
                                     <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                                     <span class="input-group-btn">
-                                        <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+                                        <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
                                         	<i class="fa fa-plus"></i>
                                         </button>
                                     </span>
@@ -116,7 +116,7 @@
     								}
     								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                                     <span class="input-group-btn">
-                                        <button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+                                        <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
                                         	<i class="fa fa-pencil"></i>
                                         </button>
                                     </span>
@@ -133,7 +133,7 @@
                                     <select name="livrare_adresaid" id="livrare_adresaid" class="form-control"></select> 
                                     <?php if($this->hasPerm(PERM_CLIENT, 'C')) {?>
                                     <span class="input-group-btn">
-                                        <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
+                                        <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Adauga adresa" data-action="add">
                                         	<i class="fa fa-plus"></i>
                                         </button>
                                     </span>
@@ -141,7 +141,7 @@
     								}
     								if($this->hasPerm(PERM_CLIENT, 'U')) {?>
                                     <span class="input-group-btn">
-                                        <button class="btn blue" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
+                                        <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#editAdresa" data-title="Modifica adresa" data-action="edit">
                                         	<i class="fa fa-pencil"></i>
                                         </button>
                                     </span>
@@ -225,9 +225,9 @@
 			</div>
 			
 			<div class="btn-set float-end">
-				<button id="ContractForm_add" type="button" class="btn blue">Adauga</button>
-				<button id="ContractForm_save" type="button" class="btn green">Salveaza</button>
-				<button id="ContractForm_delete" type="button" class="btn red cancel">Sterge</button>							
+				<button id="ContractForm_add" type="button" class="btn btn-primary">Adauga</button>
+				<button id="ContractForm_save" type="button" class="btn btn-success">Salveaza</button>
+				<button id="ContractForm_delete" type="button" class="btn btn-danger cancel">Sterge</button>							
 			</div>		
 		</div>
 												
@@ -259,8 +259,8 @@
         							<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
         						</div>
         						<span class="input-group-btn">
-        							<!-- <button class="btn green" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
-        							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+        							<!-- <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#findProduct" data-title="Cauta produse">din comenzi</button>  -->
+        							<button class="btn btn-success" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
         						</span>
         					</div>        					  					
         				</div>
@@ -293,9 +293,9 @@
                 			</div>
                 			
                 			<div class="btn-set float-end">
-                				<button id="DetContracteForm_add" type="button" class="btn blue btn-sm">Adauga</button>
-                				<button id="DetContracteForm_save" type="button" class="btn green btn-sm">Salveaza</button>
-                				<button id="DetContracteForm_delete" type="button" class="btn red cancel btn-sm">Sterge</button>							
+                				<button id="DetContracteForm_add" type="button" class="btn btn-primary btn-sm">Adauga</button>
+                				<button id="DetContracteForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>
+                				<button id="DetContracteForm_delete" type="button" class="btn btn-danger cancel btn-sm">Sterge</button>							
                 			</div>		
                 		</div>
             		</div>
@@ -335,7 +335,7 @@
         							<input type="text" id="articolid" name="articolid" class="form-control" placeholder="" style="display:none;">
         						</div>
         						<span class="input-group-btn">        							
-        							<button class="btn green" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
+        							<button class="btn btn-success" type="button" id="findProduct" data-title="Cauta produse">din comenzi</button>
         						</span>
         					</div>        					  					
         				</div>
@@ -379,8 +379,8 @@
         						<span class="message"></span>
         					</div>					
         					<div class="btn-set float-end">
-        						<button id="DetContracteForm_save" type="button" class="btn green btn-sm">Salveaza</button>					
-        						<button type="button" class="btn darks btn-outline btn-sm" data-bs-dismiss="modal">Inchide</button>						
+        						<button id="DetContracteForm_save" type="button" class="btn btn-success btn-sm">Salveaza</button>					
+        						<button type="button" class="btn btn-outline-dark btn-sm" data-bs-dismiss="modal">Inchide</button>						
         					</div>		
         				</div>
             				
@@ -406,8 +406,8 @@
             <?php include 'frm/editClient.phtml';?>
             </div>
 			<div class="modal-footer">
-				<button type="button" class="btn darks btn-outline" data-bs-dismiss="modal">Inchide</button>
-                <button id="ClientForm_save" type="button" class="btn green">Salveaza</button>
+				<button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Inchide</button>
+                <button id="ClientForm_save" type="button" class="btn btn-success">Salveaza</button>
             </div>
          </div>
 	</div>
@@ -424,8 +424,8 @@
             <?php include 'frm/editAdresa.phtml';?>
             </div>
 			<div class="modal-footer">
-				<button type="button" class="btn darks btn-outline" data-bs-dismiss="modal">Inchide</button>
-                <button id="AdresaForm_save" type="button" class="btn green">Salveaza</button>
+				<button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Inchide</button>
+                <button id="AdresaForm_save" type="button" class="btn btn-success">Salveaza</button>
             </div>
          </div>
 	</div>
@@ -472,7 +472,7 @@
 						</div>							
 					</div>
 					<div class="form-group col-md-4">
-						<button type="button" class="btn blue btn-sm" id="send_in_contract">Trimite selectia in contract</button>
+						<button type="button" class="btn btn-primary btn-sm" id="send_in_contract">Trimite selectia in contract</button>
 					</div>
 					<div class="form-group col-md-4">
 						<input type="text" class="form-control hidden" name="comanda_det_ids" id="comanda_det_ids"/>	

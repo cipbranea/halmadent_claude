@@ -39,6 +39,7 @@
 	$lang['permission_Detalii_lucrare'] = "Detalii lucrare";
 	$lang['permission_Fisa_service'] = "Fisa service";
 	$lang['permission_Vanzari'] = "Vanzari";
+	$lang['permission_CRM'] = "CRM (Leads)";
 	$lang['permission_Service'] = "Service";
 	$lang['permission_Solicitari'] = "Solicitari";
 	

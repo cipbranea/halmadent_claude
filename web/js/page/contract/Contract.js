@@ -1,4 +1,4 @@
-$(document).ready(function(){
+﻿$(document).ready(function(){
 		
 	$.datepicker.setDefaults( $.datepicker.regional["ro"] );
 	$("#data_contract, #end_contract, #data_garantie, #garantie").datepicker({dateFormat: 'dd.mm.yy'});
@@ -292,11 +292,11 @@ $( "#denumire" ).autocomplete({
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			    },
-	            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-	            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
-	            { extend: 'colvis', className: 'btn dark btn-outline', text: 'Columns'},
+	            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'},
+	            { extend: 'colvis', className: 'btn btn-outline-dark', text: 'Columns'},
 	            { text: 'Reload', className: 'btn default',
 	                action: function ( e, dt, node, config ) {
 	                    dt.ajax.reload();
@@ -457,17 +457,17 @@ $( "#denumire" ).autocomplete({
 	        ],
 	        "buttons": [
 				/*
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editDetContracte('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editDetContracte('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editDetContracte('delete');
 				    }				

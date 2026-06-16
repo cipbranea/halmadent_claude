@@ -148,7 +148,7 @@ _log(dtable);
 	            [0, "asc"]
 	        ],
 	        "buttons": [
-				{ className: 'btn btn-primary green btn-sm', text:'Import SAGA', titleAttr: 'Import SAGA',
+				{ className: 'btn btn-primary btn-success btn-sm', text:'Import SAGA', titleAttr: 'Import SAGA',
 					action: function ( e, dt, node, config ) {
 				        importClientiSaga();
 				    }
@@ -159,10 +159,10 @@ _log(dtable);
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			  },
-	            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-	            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
+	            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
 	          */
 	          ],
 	          initComplete: function() {
@@ -258,7 +258,7 @@ _log(dtable);
 	            [0, "asc"]
 	        ],
 	        "buttons": [
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        //importClientiSaga();
 						if( $("#adresaid").val() != "" ) {
@@ -268,7 +268,7 @@ _log(dtable);
 						}
 				    }
 				},
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge adresa',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge adresa',
 					action: function ( e, dt, node, config ) {
 						if( $("#adresaid").val() != "" ) {
 							if(confirm('Doriti stergerea acestei inregistrari?')){
@@ -403,8 +403,8 @@ _log(dtable);
 				}
 			},
 			open:	function(event, ui) { 
-				$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('blue');
-				$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('red');
+				$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('btn-primary');
+				$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('btn-danger');
 	        }
 		});
 	}
@@ -456,10 +456,10 @@ _log(dtable);
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			  },
-              { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-              { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
+              { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+              { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
             ],	        
             "dom": "<'row'<'col-md-6 col-sm-12'f><'col-md-6 col-sm-12'B>r><'table-scrollables't><'row'<'col-md-5 col-sm-12'i>>",
 	    });
@@ -503,10 +503,10 @@ _log(dtable);
 	                  $(win.document.body).find('table').addClass('compact')
 	                  $(win.document.body).addClass('print');
 	              },
-	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
 			  },
-	            { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-	            { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
+	            { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+	            { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
 	          ],	           
             "dom": "<'row'<'col-md-6 col-sm-12'f><'col-md-6 col-sm-12'B>r><'table-scrollables't><'row'<'col-md-5 col-sm-12'i>>",
 	    });
@@ -559,10 +559,10 @@ _log(dtable);
   	                  $(win.document.body).find('table').addClass('compact')
   	                  $(win.document.body).addClass('print');
   	              },
-  	              className: 'btn dark btn-outline', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
+  	              className: 'btn btn-outline-dark', text:'<i class="fa fa-print fa-lg"></i>', titleAttr: 'Tipareste',
   			  },
-                { extend: 'pdf', className: 'btn green btn-outline', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
-                { extend: 'excel', className: 'btn purple btn-outline', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
+                { extend: 'pdf', className: 'btn btn-outline-success', text:'<i class="fa fa-file-pdf-o fa-lg"></i>', titleAttr: 'Descarca pdf'},
+                { extend: 'excel', className: 'btn btn-outline-secondary-secondary', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel'}
               ],	     
             "dom": "<'row'<'col-md-6 col-sm-12'f><'col-md-6 col-sm-12'B>r><'table-scrollables't><'row'<'col-md-5 col-sm-12'i>>",
 	    });

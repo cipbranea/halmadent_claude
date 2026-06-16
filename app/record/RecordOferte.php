@@ -15,10 +15,18 @@ class RecordOferte extends ModelActiveRecord{
 	public $clientid;
 	public $adresaid;
 	public $livrare_adresaid;
+	public $tip;
+	public $urgent;
+	public $tehn_v_id;
+	public $versiune;
+	public $leadid;
+	public $comandaid;
 	public $data;
 	public $valabil;
 	public $solicitare;
+	public $observatii_interne;
 	public $valoare;
+	public $reducere_procent;
 	public $status;
 	public $isActive;
 

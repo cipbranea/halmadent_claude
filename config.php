@@ -96,6 +96,7 @@
 	define ('PERM_FISASERVICE', 'Fisa_service');
 	define ('PERM_SOLICITARE', 'Solicitari');
 	define ('PERM_VANZARI', 'Vanzari');
+	define ('PERM_CRM', 'CRM');
 	
 	//integrare gestiune/contabilitate externa
 	define ('GEST_EXT', 'Saga');

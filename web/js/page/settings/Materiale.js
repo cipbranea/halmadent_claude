@@ -1,4 +1,4 @@
-	
+﻿	
 $(document).ready(function(){		
 	
 	loadGridMateriale();	
@@ -111,8 +111,8 @@ $(document).ready(function(){
 					}
 				},
 				open:	function(event, ui) { 
-					$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('blue');
-					$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('red');
+					$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('btn-primary');
+					$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('btn-danger');
 		        }
 			});				
 		}
@@ -160,8 +160,8 @@ $(document).ready(function(){
 						}
 					},
 					open:	function(event, ui) { 
-						$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('blue');
-						$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('red');
+						$('.ui-dialog-buttonpane').find('button:contains("Sterge")').addClass('btn-primary');
+						$('.ui-dialog-buttonpane').find('button:contains("Renunta")').addClass('btn-danger');
 			        }
 				});				
 			}

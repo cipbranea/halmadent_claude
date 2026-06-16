@@ -1,4 +1,4 @@
-var data, det_data;
+﻿var data, det_data;
 
 $(document).ready(function(){
 	
@@ -92,17 +92,17 @@ function loadGridComenzi(){
             [0, "desc"]
         ],
         "buttons": [
-        	{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+        	{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 				action: function ( e, dt, node, config ) {
 					editComenzi('add');
 			    }
 			},
-			{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+			{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 				action: function ( e, dt, node, config ) {
 			        editComenzi('edit');
 			    }				
 			},		
-			{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+			{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 				action: function ( e, dt, node, config ) {
 					editComenzi('delete');
 			    }				
@@ -330,22 +330,22 @@ function loadGridComenzi(){
 		        });
 	        },
 	        "buttons": [	
-				{ className: 'btn green btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
+				{ className: 'btn btn-success btn-outlines btn-sm', text:'<i class="fa fa-plus fa-lg"></i>', titleAttr: 'Adauga',
 					action: function ( e, dt, node, config ) {
 						editComenziDet('add');
 				    }
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-save fa-lg"></i>', titleAttr: 'Salveaza',
 					action: function ( e, dt, node, config ) {
 				        editComenziDet('edit');
 				    }				
 				},		
-				{ className: 'btn red btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
+				{ className: 'btn btn-danger btn-outlines btn-sm', text:'<i class="fa fa-times fa-lg"></i>', titleAttr: 'Sterge',
 					action: function ( e, dt, node, config ) {
 						editComenziDet('delete');
 				    }				
 				},
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-plane fa-lg"></i>', titleAttr: 'Modifica data livrare',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-plane fa-lg"></i>', titleAttr: 'Modifica data livrare',
 					action: function ( e, dt, node, config ) {
 							
 						var com_fur_det_ids = [];	
@@ -365,13 +365,13 @@ function loadGridComenzi(){
 				    }
 				},
 				/*
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Order' + $('#com_fur_id').val() + '',
 		    	  title: '*',
 		    	  action: newExportAction
 				},
 				*/
-				{ className: 'btn blue btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i> Export', titleAttr: 'Descarca Excel',
+				{ className: 'btn btn-primary btn-outlines btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i> Export', titleAttr: 'Descarca Excel',
 					 action: function ( e, dt, node, config ) {
 					     if ($('#com_fur_id').val() > 0){
 						 //if($('#ids').val()) {
@@ -1032,7 +1032,7 @@ function loadGridComenzi(){
 	            [1, "desc"]
 	        ],
 	        "buttons": [		
-	        	{ className: 'btn blue btn-outlines btn-sm', text:'In comanda', titleAttr: 'trimite',	        		
+	        	{ className: 'btn btn-primary btn-outlines btn-sm', text:'In comanda', titleAttr: 'trimite',	        		
 				 action: function ( e, dt, node, config ) {
 					//var rows_selected = dataTableNecesar.column(0).checkboxes.selected();
 					//var rows_selected = dataTableNecesar.rows('.selected');
@@ -1107,7 +1107,7 @@ function loadGridComenzi(){
 				    }
 				    				
 				},
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Export comenzi furnizori',
 		    	  title: '*',
 		    	  action: newExportAction
@@ -1215,7 +1215,7 @@ function loadGridComenzi(){
 	            [1, "asc"]
 	        ],
 	        "buttons": [
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Export comenzi furnizori',
 		    	  title: '*',
 		    	  action: newExportAction
@@ -1278,7 +1278,7 @@ function loadGridComenzi(){
 	            [2, "asc"]
 	        ],
 	        "buttons": [
-				{ extend: 'excel', className: 'btn purple btn-outline btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
+				{ extend: 'excel', className: 'btn btn-outline-secondary-secondary btn-sm', text:'<i class="fa fa-file-excel-o fa-lg"></i>', titleAttr: 'Descarca Excel',
 		    	  filename: 'Export comenzi furnizori',
 		    	  title: '*',
 		    	  action: newExportAction
